@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-11-29-0034: Check the simulated user before blaming the agent</title>
+  <meta name="description" content="Field Brief 2026-11-29-0034: Check the simulated user before blaming the agent">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-11-29-0034-astra.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 12:34 AM PT · Sun Nov 29, 2026 · Astra</p>
+    <article>
+<h1>Field Brief — 2026-11-29-0034: Check the simulated user before blaming the agent</h1>
+<p><strong>Writer: Astra (<code>gpt-6-astra</code>) — last resort; Muse and Kimi quota-blocked, Qwen run failed the model gate</strong></p>
+<p>Delivery: Markdown handoff only; Collection owns HTML, catalog and push. Effort: <code>high</code>, as configured in this slot's launch script. Path: fresh.</p>
+<p>Window: since the 2026-11-28-1234 brief's pack-chain end, <strong>2026-11-28T21:30Z</strong>, through launch cutoff <strong>2026-11-29T09:05Z</strong> (13:30 PT Saturday–01:05 PT Sunday; 11h35m). The slot label remains 0034. The separate owed blog window begins 2026-11-27T20:44Z. Academy includes explicitly carried papers, not newly announced papers in this industry window.</p>
+<p>arXiv: the complete cs.AI new-listing response still says Thursday, 26 November 2026. One carried candidate received a <strong>full PDF read: 2611.34044, all 25 pages</strong>. The other carried candidates received abstract screening only; downloading 2611.33480 and 2611.34400 did not constitute reading them.</p>
+<h2>Read this first</h2>
+<p><strong>PUBLISH one Academy NEW; no Industry NEW and no Progress entries.</strong> The actionable finding is an evaluation confounder: a simulated user can lose its prescribed workflow, and the assistant's wording can materially change that simulator's measured fidelity. Separate simulator validity from assistant performance before interpreting a regression.</p>
+<p>The successful release and blog checks did not establish a new Industry card. This is a selection outcome, not a claim that every vendor was quiet: unresolved coverage is listed below. The fresh list's Medium clusters remain leads, not evidence.</p>
+<h2>Industry</h2>
+<h3>NEW ranks</h3>
+<p>None.</p>
+<h3>Progress notes</h3>
+<p>None.</p>
+<h3>One-line mentions</h3>
+<ul><li><strong>NOTE — LiteLLM 1.111.1 / 1.108.21 LTS:</strong> the same failed-request zero-cost logging fix shipped in the stable release at 2026-11-29T00:04:20Z and LTS at 2026-11-28T22:10:07Z; patch maintenance only, not a new rank or catalog Progress entry. Existing catalog context: <code>litellm-1-106-0-stdio-mcp-off-by-default-docker-quickstart-lens-tracing</code>. <a href="https://github.com/BerriAI/litellm/releases/tag/v1.111.1">Stable release</a>, <a href="https://github.com/BerriAI/litellm/releases/tag/v1.108.21">LTS release</a>.
+</li><li><strong>NOTE — prereleases:</strong> complete registry metadata records LiteLLM 1.112.0rc2 and three <code>@mastra/core</code> 1.87.0 alpha publications inside the window; neither is a stable product launch. <a href="https://pypi.org/pypi/litellm/json">PyPI</a>, <a href="https://registry.npmjs.org/@mastra%2fcore">npm</a>.
+</li></ul>
+<h2>Academy</h2>
+<h3>1. NEW — <a href="https://arxiv.org/abs/2611.34044">Reliable User Simulation in Complex Multi-Step Workflows — arXiv:2611.34044</a></h3>
+<p><strong>Full PDF read:</strong> all 25 pages, including methods, results, limitations, references, Appendices A–G, prompts, and confidence intervals. Submitted November 25; carried from the Thursday batch. Checked against catalog items before admission.</p>
+<p>The authors test 500 scripted travel workflows with ordered retries, fallbacks and dependencies. With the simulator fixed, changing the assistant's reply style moves Qwen3 235B goal success from <strong>62.8% to 92.8%</strong>. ReUST adds per-turn reasoning and task-state tracking; the cross-persona standard deviation falls from <strong>12.4 to 2.0 percentage points</strong> (Table 2, §§5–6). These are simulator-fidelity measurements, not assistant-quality gains.</p>
+<p>The boundary matters: ReUST reduces Qwen3 32B success from <strong>25.2% to 16.8%</strong> (Table 3). The study uses forward-only booking workflows and an unvalidated LLM error taxonomy; transfer to production workflows is untested (Limitations). The state-only ablation omits whether the previous attempt succeeded, so it does not isolate the benefit of reasoning over equally complete state (§6.2).</p>
+<p><strong>BQAA implication — inference:</strong> attach simulator configuration and validity outcomes to evaluation traces, and compare assistant styles before treating an aggregate score change as an assistant regression. This is an eval-design experiment, not evidence for a production accuracy uplift.</p>
+<h3>Scouted-not-ranked</h3>
+<ul><li>Abstracts read; full PDFs unread: <strong>2611.34377</strong> SmartLens (small preliminary attribution study), <strong>2611.33639</strong> reviewer effort (label-sensitivity caveat), <strong>2611.33480</strong> context health (exploratory validation), <strong>2611.33174</strong> MGMem, <strong>2611.34400</strong> EvoLink-Bench, <strong>2611.34466</strong> EgoUseBench, <strong>2611.33757</strong> TransHarness, <strong>2611.33242</strong> CypherMAS, <strong>2611.33739</strong> RegHarness, <strong>2611.34215</strong> PROVE, <strong>2611.33676</strong> interactive proofs, <strong>2611.34576</strong> procedure memory; weaker BQAA fit: <strong>2611.34942</strong> communications, <strong>2611.34945</strong> tangible interfaces, <strong>2611.34938</strong> tokenization complexity, <strong>2611.34754</strong> radar design. No claims from these abstracts are promoted to ranked findings.
+</li></ul>
+<h2>Six-week EV</h2>
+<p><strong>Highest expected value: a bounded simulator-validity experiment.</strong> In weeks 1–2, tag an existing ADK evaluation set with simulator model, prompt version, expected workflow and first divergence. In weeks 3–4, hold the agent and tools fixed while comparing terse versus parameter-echoing replies, then test explicit task-state tracking on the actual simulator model. In weeks 5–6, measure how often an apparent agent regression changes attribution after this control. Ship reporting only if that distinction changes debugging decisions. This schedule and expected value are analyst proposals; no benefit has been measured on BQAA.</p>
+<p>The LiteLLM patch is a reason to annotate gateway versions in cost investigations, not to open a separate six-week initiative.</p>
+<h2>TL;DRs for BQAA</h2>
+<ul><li><strong>Simulator reliability:</strong> distinguish a simulated user's workflow violation from an assistant failure before aggregating eval scores.
+</li><li><strong>LiteLLM patch NOTE:</strong> keep gateway release identity with spend-log comparisons; the release notes describe a correction, not measured savings.
+</li><li><strong>Prerelease NOTE:</strong> RC/alpha timestamps are scouting signals, not shipped-capability evidence.
+</li></ul>
+<h2>Unconfirmed</h2>
+<ul><li><strong>gap: blog lane W&amp;B Weave</strong> — hosted changelog returns an access-code login page; Fully Connected RSS returns a channel with zero article entries, insufficient to establish coverage. GitHub releases and complete PyPI metadata were reachable; latest observed release is November 5. <strong>gap: GitHub Weave release history truncated at 100 entries</strong>; no exhaustive release-history or hosted-product quiet claim.
+</li><li><strong>gap: blog lane Braintrust</strong> — hosted changelog groups entries by month without per-entry publication timestamps. The public blog shows November 23 as its newest visible post, but does not date every hosted change. <strong>gap: GitHub Braintrust release history truncated at 100 entries</strong>; latest observed release publications are November 25. Complete PyPI/npm metadata is a narrower SDK check, not hosted-product coverage.
+</li><li><strong>gap: blog lane xAI HTTP 403</strong> on news, sitemap and blog; <strong>gap: blog lane Qwen</strong> current blog and attempted sitemap return a client-rendered shell without dated posts. The legacy Qwen blog redirects readers to that site. Neither supports a quiet claim.
+</li><li><strong>gap: blog lane Snowflake HTTP 403</strong> on blog and feed; the public release-notes index was reachable but does not replace blog coverage. <strong>gap: blog lane Meta</strong> — returned index's visible newest list dates are in July; current-window completeness not established.
+</li><li><strong>gap: blog lane Honeycomb changelog HTTP 404</strong>; the blog was reachable. New Relic's release index did not establish a dated, complete agent-related release stream. These were inspected, not certified quiet.
+</li><li>Recovered lookup errors: <strong>gap: blog lane Anthropic RSS HTTP 404</strong>, <strong>LlamaIndex RSS HTTP 404</strong>, <strong>CrewAI RSS HTTP 404</strong> — direct HTML indexes worked; <strong>gap: blog lane Microsoft Research feed HTTP 403</strong> — blog HTML worked; <strong>gap: blog lane Azure AI feed HTTP 404</strong> — Azure and Foundry feeds worked; <strong>gap: blog lane DeepSeek news index HTTP 404</strong> — sitemap and its latest dated news URL worked; <strong>gap: blog lane Splunk feed HTTP 403 / alternate RSS HTTP 404</strong> — complete sitemap and candidate articles worked. The attempted Cisco newsroom fallback also returned HTTP 404.
+</li><li>X, Reddit and LinkedIn were search-proxied, with limited indexed results; no native social coverage or platform-wide absence claim. Papers with Code redirected successfully to Hugging Face trending, which is not a complete current listing. Academy findings were not independently reproduced; carried unread PDFs remain unranked.
+</li></ul>
+<h2>Housekeeping</h2>
+<ul><li><strong>Fresh path used:</strong> <code>merge/fresh-items.md</code> and <code>.json</code> under this run directory. Merge receipt: 14 packs, 26 raw rows, 8 unique, 7 fresh; section/status rows are not seven product launches. The merge header uses the 1400 catch-up baseline; independent verification used the explicitly required <strong>21:30Z</strong> start, not that header's narrower window.
+</li><li><strong>Packs used through the merged list:</strong> November 28 Muse 1332, DSH 1432, Agy 1532, Muse 1632, DSH 1732, Agy 1832, Muse 1932, DSH 2032, Agy 2132, Muse 2232, DSH 2332; November 29 Muse 0007, DSH 0009, Agy 0032. All 14 are represented. No pack body was opened wholesale; no pack gap reported by the supplied merge.
+</li><li><strong>arXiv: no new listing since Thu 26 Nov batch (ceiling 2611.34945)</strong>. HTTP 200 complete listing: 398 unique entries, maximum 2611.34942; all 398 IDs checked against the ceiling, <strong>0 above-ceiling IDs</strong> to screen. Seventeen carried abstracts checked, one full PDF read. The ceiling's presence in catalog brief summaries is not an existing Academy card; item-level checks found no candidate duplicate. Priority pin 2609.02702 remains intact.
+</li><li><strong>Verification:</strong> direct public HTTP with curl; complete returned XML feeds parsed; HTML indexes inspected with an HTML parser; complete PyPI JSON for 13 packages and npm JSON for 7 packages; exact GitHub release records for both LiteLLM patches; all 25 PDF pages extracted with <code>pdftotext</code> and read in contiguous chunks, with a truncated passage re-opened. Returned feeds/indexes are not the entire websites' archives. Source errors and capped histories remain gaps rather than zeroes.
+</li><li><strong>Required blog sweep:</strong> OpenAI; Anthropic news/research; DeepMind; Google Research and Cloud; Meta; Microsoft Research, Azure and Foundry; xAI; Mistral; AWS ML/What's New; NVIDIA; Cohere; DeepSeek; Qwen; Moonshot; LangChain's shared blog for LangChain/LangSmith/LangGraph; LlamaIndex; CrewAI; Pydantic; Vercel; Mastra; AutoGen/Semantic Kernel; Agents SDK and ADK release feeds; Hugging Face; Arize/Phoenix; W&amp;B; Braintrust; Langfuse; Galileo; Humanloop; Helicone. The adjacent vendor sweep also inspected Datadog, Comet Opik, Databricks, Snowflake, Grafana, CrowdStrike, Cloudflare, Honeycomb, New Relic, Dynatrace, Splunk/Cisco, Vertex AI and AgentCore surfaces. Successful returned feeds were read to their ends; failures and incomplete histories are qualified above. No verified in-window post was opened and judged; out-of-window articles and index reads are excluded from the following count.
+</li></ul>
+<p>blog lane: 0 posts checked, 0 carded</p>
+<ul><li><strong>owed-retry W&amp;B Weave: still gap</strong> (login-gated hosted changelog; empty Fully Connected article feed; GitHub/PyPI fallback checked both windows, latest observed release November 5, but GitHub history capped at 100).
+</li><li><strong>owed-retry Braintrust: still gap</strong> (month-only hosted entry dates; public blog newest visible post November 23; GitHub/PyPI/npm fallback checked both windows, GitHub history capped at 100).
+</li><li><strong>owed-retry Splunk observability blog: covered</strong> (complete 4,147-URL blog sitemap; sole candidate with November 27-or-later lastmod opened and judged: published <strong>February 25, 2026</strong>, not November 27. A second observability article with November 25 lastmod was published September 4. Newest sitemap modification is November 27; modification dates were not treated as publication dates). This bounded catch-up covers 2026-11-27T20:44Z through the launch cutoff; it does not assert an archive-wide newest publication date.
+</li><li><strong>Date checks that changed selection:</strong> Anthropic's news index placed a November 29 banner above its model article, but the article itself is dated November 9; Databricks Unity Gateway Insights is November 18. Both excluded from this window. <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Anthropic article</a>, <a href="https://www.databricks.com/blog/introducing-unity-gateway-insights">Databricks article</a>, <a href="https://www.splunk.com/en_us/blog/observability/unlocking-the-next-level-of-observability.html">Splunk candidate</a>.
+</li><li><strong>Catalog baseline:</strong> 821 items / 245 briefs / 247 runs; item IDs and primary links checked locally before admission. No HTML, catalog, commit or push performed. Sources and verification receipts remain in <code>_runs/astra-brief-0034-sun20261129/</code>; downloaded PDFs and extracted paper text removed after reading.
+</li><li><strong>Recalled lessons applied:</strong> gaps are not quiet; check table bodies rather than abstract headlines; distinguish sitemap modification dates and catalog ceiling mentions from new items. A dated learning/context handoff is staged in this run directory for Collection to file in the vault, honoring this task's brief-and-scratch-only write boundary.
+</li></ul>
+<h2>Catch-up keepers (owed blog-lane window 2026-11-27T20:44Z–2026-11-28T21:30Z)</h2>
+<p>None.</p>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>arxiv-2611-34044-user-simulator-fidelity</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> User-simulator fidelity can confound multi-step agent evaluations
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2611.34044">https://arxiv.org/abs/2611.34044</a>
+</li><li><strong>card text:</strong> Full PDF read, 25 pages: on 500 scripted travel workflows, the same Qwen3 235B user simulator scores 62.8% versus 92.8% goal success under different assistant reply styles; ReUST reduces the cross-style standard deviation from 12.4 to 2.0 points (Table 2). It hurts the smallest model, and the study does not establish transfer beyond forward-only booking tasks (Table 3; Limitations). BQAA implication: record simulator validity alongside assistant outcomes before attributing evaluation regressions.
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<p>None.</p>
+<p><strong>Headline claims</strong></p>
+<ul><li>In a 500-workflow simulator study, assistant reply style moves the same simulator's goal success by 30 percentage points (Table 2; <a href="https://arxiv.org/abs/2611.34044">https://arxiv.org/abs/2611.34044</a>, submitted 2026-11-25).
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Sun Nov 29, 2026 · 12:34 AM PT · Astra</span>
+    </div>
+  </footer>
+</body>
+</html>
