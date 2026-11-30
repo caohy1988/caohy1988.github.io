@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-11-30-1234: Control planes, gateway guardrails, and risk between tools</title>
+  <meta name="description" content="Field Brief 2026-11-30-1234: Control planes, gateway guardrails, and risk between tools">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-11-30-1234-muse.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 12:34 PM PT · Mon Nov 30, 2026 · Muse</p>
+    <article>
+<h1>Field Brief — 2026-11-30-1234: Control planes, gateway guardrails, and risk between tools</h1>
+<p><strong>Writer: Muse (<code>muse-wonder-full-1.0</code>)</strong></p>
+<p><strong>Delivery:</strong> Markdown handoff only; Collection owns HTML, catalog and push.
+<strong>Window:</strong> Since the 2026-11-30-0034 brief's pack-chain end, 2026-11-30T08:46Z (00:46 PT Monday), through launch (~2026-11-30T20:50Z, 12:50 PT Monday): about 12 hours, first workday after the US Thanksgiving weekend.
+<strong>Effort:</strong> high, as configured. <strong>Path:</strong> fresh.
+<strong>arXiv:</strong> No new listing in window. <code>cs.AI/new</code> re-fetched this run (HTTP 200): header "Showing new listings for Monday, 30 November 2026"; 472 distinct 2611.* ids on the fetched page, maximum 2611.37957, 0 ids above the ceiling screened at 0034. One carried candidate received a full PDF read this slot: 2611.36552. A second, 2611.35777, was fetched but its PDF yielded 0 bytes under <code>pdftotext</code> and was not read or ranked (see Unconfirmed).</p>
+<h2>Read this first</h2>
+<p><strong>PUBLISH two Industry NEW, one Progress, one Academy NEW.</strong> Monday brought the launches the holiday weekend held back. Datadog announced an AI Control Plane with three agent-observability components reaching general availability, and Langfuse made AI Gateway guardrails generally available across two same-day stable releases. Both were verified at vendor primaries this run; the Datadog launch came from this writer's own search, not the packs.</p>
+<p>The Academy card is a carried candidate from the Monday batch, full-PDF-read this slot: an ecosystem-scale audit of 10,121 MCP servers finds that 31.05% of its reported findings require composing two or more tools (reported-finding share, not confirmed-vulnerability prevalence; §VI-C). For BQAA the through-line is the same as the industry ships: per-call records are necessary but the risk and the cost both live in compositions — tool sequences, gateway paths, and whole tasks — so trace fields need to name the sequence and the task, not only the span.</p>
+<h2>Industry</h2>
+<h3>1. NEW — Datadog AI Control Plane: agent quality, risk, and cost in one launch</h3>
+<p>Datadog's November 30, 2026 press release (vendor primary, read this run) announces an AI Control Plane "that helps teams continuously analyze agent behavior and improve agent quality while controlling their risks and costs," alongside Bits AI autonomous detect-investigate-remediate operations. The agent-analytics components and their stated availability: <strong>Insights for Agent Observability, now generally available</strong> (automates production analysis, recommends prioritized fixes, supports offline and online validation); <strong>AI Guard, now generally available</strong> (evaluates agent activity in context, enforces policies, blocks unsafe actions inline); <strong>AI Costs for Cloud Cost Management, now generally available</strong> (attributes AI spending to teams and projects); <strong>AI Gateway, now in limited availability</strong> (centralized model access, routing, and spending controls across more than ten providers). <a href="https://www.datadoghq.com/newsroom/press-releases/datadog-makes-operations-fully-autonomous-with-new-bits-ai-capabilities-and-ai-control-plane/">Press release</a> (2026-11-30).</p>
+<p><strong>Boundary:</strong> this is a vendor launch announcement. It states availability tiers and intended functions; it reports no measured quality, safety, or cost outcomes, and this writer did not exercise the products. Limited availability for AI Gateway means that component is not a GA claim; the card rests on the three GA components plus the Control Plane framing.</p>
+<p><strong>BQAA implication — inference:</strong> a large observability incumbent now sells agent behavior analysis, inline policy enforcement, and per-team cost attribution as one plane. Expect enterprise buyers to ask for the same three joins — quality verdict, policy verdict, cost owner — on every agent trace export.</p>
+<h3>2. NEW — Langfuse AI Gateway guardrails generally available, with billable-units metrics (v4.89.0–v4.90.0)</h3>
+<p>Two stable releases in-window form one train: v4.89.0 (GitHub release 2026-11-30T14:31:21Z, not a prerelease) and v4.90.0 (2026-11-30T17:43:02Z). The product-level changes, each with a dated November 30, 2026 changelog page read this run: gateway guardrails made generally available (v4.89.0 release notes include "make guardrails generally available" and response-guardrail support for JSON and SSE outputs); decision-model guardrails (yes/no questions with per-question probability thresholds to block or log requests and responses); external guardrail providers for content moderation and prompt-attack screening; Amazon Bedrock connections and guardrails via IAM role instead of API key; and a billable-units view queryable in dashboards, alerts, Metrics API v2, and the MCP server (v4.90.0). <a href="https://github.com/langfuse/langfuse/releases/tag/v4.89.0">v4.89.0</a> · <a href="https://github.com/langfuse/langfuse/releases/tag/v4.90.0">v4.90.0</a> · <a href="https://langfuse.com/changelog/2026-11-30-ai-gateway-decision-model-guardrails">Decision-model guardrails</a> · <a href="https://langfuse.com/changelog/2026-11-30-billable-units-dashboards-alerts">Billable units</a> (all 2026-11-30).</p>
+<p><strong>Boundary:</strong> the GitHub "What's Changed" bodies are auto-generated PR lists; the capability claims above rest on the named feature lines plus the dated changelog pages, not on hands-on use. A November 27 changelog entry already introduced gateway guardrails (sitemap lastmod 2026-11-27); this card is the GA step plus the decision-model, external-provider, and billable-units additions, not the first appearance of guardrails.</p>
+<p><strong>BQAA implication — inference:</strong> guardrail verdicts are becoming gateway-emitted, thresholded, per-question records. Storing question, probability, threshold, and block/log action per request makes guardrail tuning itself an analyzable time series instead of a config footnote.</p>
+<h3>Progress notes</h3>
+<ul><li><strong>Progress on <code>braintrust-patterns-debugger-loop-automations</code> — cost-per-task benchmark (vendor-run).</strong> Braintrust's November 30, 2026 engineering post argues cost per task should be the primary agent-observability benchmark and reports a vendor-run measurement: 20 analytical questions over 4,000 τ²-bench traces, answered by two coding agents through four observability MCPs. Cost per correct answer for the code-mode agent: $0.12 (Braintrust) vs $0.13–$0.21 (others), all 20/20 correct; for the direct-MCP agent: $0.78 vs $2.53–$6.97, with 20/20 vs 18–19/20 correct. Treat as vendor-reported: the post itself notes code mode closes much of the gap, questions and grading are the vendor's, and no independent replication was checked. <a href="https://www.braintrust.dev/blog/optimizing-cost-per-task-in-our-mcp">Post</a> (2026-11-30).
+</li></ul>
+<h3>One-line mentions</h3>
+<ul><li><strong>NOTE — Braintrust SDKs <code>braintrust@4.0.0</code> (npm/GitHub 2026-11-30T17:20Z) and Python 0.54.0 (PyPI 2026-11-30T16:48Z):</strong> major-version breaking refactor (API reduction, CLI/binary removal, build migration) plus Pydantic AI tracing fixes; no new platform capability. <a href="https://github.com/braintrustdata/braintrust-sdk-javascript/releases/tag/braintrust%404.0.0">JS release</a>.
+</li><li><strong>NOTE — Opik 2.3.9</strong> (GitHub 2026-11-30T13:02:36Z; PyPI 12:58Z): patch re-release after failed 2.3.8 (model-definition sync, one trace-stats perf change, CI fixes). <a href="https://github.com/comet-ml/opik/releases/tag/2.3.9">Release</a>.
+</li><li><strong>NOTE — OpenAI Agents Python v0.26.1</strong> (GitHub 2026-11-30T18:53Z; PyPI 18:59Z): dependency-bump patch only. <a href="https://github.com/openai/openai-agents-python/releases/tag/v0.26.1">Release</a>.
+</li><li><strong>NOTE — GitHub Copilot for JetBrains</strong> (changelog 2026-11-30, <code>datePublished</code> 2026-11-30T11:59:59-08:00): scheduled-automation preview, additional model choice with thinking effort, session resume, built-in JetBrains MCP server GA; IDE-plugin scope, headline feature in preview. <a href="https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/">Changelog</a>.
+</li><li><strong>NOTE — Registry maintenance:</strong> Vercel AI SDK <code>ai</code> 7.0.186 (npm 2026-11-30T19:00Z, patch train); <code>@mastra/core</code> 1.87.0-alpha.13/14 (prereleases; stable remains 1.86.0); <code>@anthropic-ai/claude-code</code> 2.1.333 (npm 2026-11-30T19:04Z; contents not established — GitHub tag lookup returned no release body this run). <a href="https://registry.npmjs.org/ai">npm <code>ai</code></a>.
+</li><li><strong>NOTE — Vendor posts judged, no product ship:</strong> OpenAI company essay on human control of AI (Nov 30, policy, no product); Google Cloud deep dive on governing GKE agents with Agent Gateway (Nov 30, method advice, no measured results verified by this writer); AWS ML Blog guidance on EU AI Act requirements for fine-tuning (Nov 30, guidance); Pydantic AI partner/sandbox social posts flagged by collectors (partner messaging and docs-level backend option, no in-window <code>pydantic-ai</code> release — PyPI top remains 2.77.0 @ 2026-11-28).
+</li></ul>
+<h2>Academy</h2>
+<h3>1. NEW — <a href="https://arxiv.org/abs/2611.36552">SCAN-MCP: a third of reported MCP flaws need tool composition (10,121 servers)</a></h3>
+<p><strong>Paper:</strong> v1, 26 Nov 2026 (Indiana University Bloomington / UCLA / NTU; ICSE 2027). <strong>Full PDF read:</strong> whole-PDF <code>pdftotext</code> extraction read in consecutive chunks, §§I–IX including threat model, method, evaluation, ablations, case studies, discussion/limitations, related work, and references. Experiments were not reproduced.</p>
+<p>SCAN-MCP maps MCP tool schemas to handlers (LLM-assisted proposals accepted only after three deterministic source checks, §V-A), slices each handler with Tree-sitter, infers typed sources/sinks, builds a directed inter-tool graph (dataflow/enablement edges), and enumerates bounded chains (at most three inter-tool edges) behind six deterministic gates (§V-B). It keeps three assurance levels strictly separate: candidate, reported finding (PoC sketch + asserted effect), and sandbox-confirmed finding (§V).</p>
+<p>Headline numbers: corpus <strong>10,121 servers, 90,200 discovered tools</strong>; <strong>27,123 reported findings</strong>, of which <strong>8,422 (31.05%) are tool-chain reports</strong> (§VI-C, Table V). On a stratified 100-server sample, <strong>124/150 reports sandbox-confirmed (82.67% precision, 95% CI [76.67%, 88.67%])</strong>: 105/130 single-tool and <strong>19/20 tool-chain</strong> (Table I). Sink-only controls reproduced the asserted effect in <strong>0/19</strong> confirmed chain cases (§VI-B). Ablations: removing slicing drops precision to 21.40%; removing filters to 32.37% while finding 44 more confirmed flaws the full pipeline missed; removing inter-tool reasoning recovers 0 chains (Table III). Stage 1 scales at 10.09s/tool (~8,560 tools/day, ~$0.007/tool; §VI-D).</p>
+<p><strong>Boundary:</strong> full-corpus counts are reported findings, not confirmed vulnerabilities — the authors state they are risk signals, not prevalence (§VI-C, §VII). Precision comes from 100 servers; tool-chain validation covers only Python/TypeScript, and servers with ≥50 tools contributed 30.9% of corpus chain reports but 0/20 validation reports (§VI-C). Single-server chains only; no global recall (no labeled reference set); 10.70% of tools unresolved and excluded (§VI-A). Corpus collected April–July 2025 (§VI-A).</p>
+<p><strong>BQAA implication — inference:</strong> per-tool verdicts will miss composition risk by construction. Trace analytics that retain ordered tool sequences plus shared-artifact handles (file paths, state keys, browser/session context) can flag chain-shaped patterns — write-then-execute, navigate-click-upload — that no single span looks wrong in.</p>
+<h3>Scouted-not-ranked</h3>
+<ul><li>No new arXiv batch in window (see header). Carried Mon-30-Nov candidates still unread by this writer, catalog-grepped with 0 hits where checked: <strong>2611.35777</strong> Bayesian agent UQ (fetched; PDF extraction failed — see Unconfirmed), <strong>2611.36401</strong> provenance-gated memory cost, <strong>2611.36802</strong> skill regression contracts, <strong>2611.36377</strong> harness-tax index, <strong>2611.37500</strong> recovery-hint authorization bypass, <strong>2611.36142</strong> skill-composition boundaries, <strong>2611.36974</strong> tool probing. No ranks inferred from abstracts or collector summaries.
+</li></ul>
+<h2>Six-week EV</h2>
+<p><strong>Proposed small offline study:</strong> (1) Add three joins to one internal trace slice — guardrail verdict (question/probability/threshold/action), policy verdict, and cost owner — and report how often each is missing today; the Datadog and Langfuse ships make these the expected export shape. (2) Mine the same slice for chain shapes: count ordered tool pairs sharing a file/state artifact where the second tool executes, uploads, or sends; manually review the top patterns against the SCAN-MCP case studies. (3) Price one investigation workflow end-to-end (model spend per answered question) before and after giving the agent an aggregation-capable query path, re-measuring the Braintrust post's vendor numbers locally. No BQAA effect sizes are claimed; each step produces its own baseline first.</p>
+<h2>TL;DRs for BQAA</h2>
+<ul><li><strong>Datadog AI Control Plane:</strong> agent quality insights, inline guard, and AI cost attribution all GA in one Nov 30 launch — the enterprise expectation set just widened.
+</li><li><strong>Langfuse guardrails GA:</strong> decision-model and external-provider checks now run in the gateway with thresholds; log the verdict fields, not just block/pass.
+</li><li><strong>Braintrust cost-per-task (Progress, vendor-run):</strong> $0.12 vs $0.13–$0.21 per correct answer in code mode, $0.78 vs $2.53–$6.97 via direct MCP; worth re-measuring, not quoting.
+</li><li><strong>SCAN-MCP:</strong> 31.05% of 27,123 reported MCP findings need tool composition; confirmed chains (19/20) vanish under sink-only controls (0/19) — audit sequences, not tools.
+</li><li><strong>Maintenance:</strong> Braintrust SDK 4.0 breaking refactor, Opik patch re-release, Agents SDK deps patch, Copilot JetBrains preview — noted, not ranked.
+</li></ul>
+<h2>Unconfirmed</h2>
+<ul><li><strong>owed-retry Galileo blog: still gap (redirect)</strong> — <code>galileo.ai/blog</code> now redirects (HTTP 200 final) to a Splunk agent-observability product page, so no dated editorial index exists to read to the 2026-11-29T08:58Z boundary; <code>docs.galileo.ai/release-notes</code> reachable, newest dates 2026-11-11/12 (pre-window, read complete); GitHub org <code>rungalileo</code> reachable. Editorial-blog coverage not established; docs coverage is established.
+</li><li><strong>owed-retry W&amp;B Weave: covered (GitHub releases + PyPI, newest 2026-11-05; hosted changelog structural)</strong> — public blog index returned a 5.5 KB client-rendered shell with no dated list, its RSS returned 0 items, and sitemap <code>lastmod</code> values are all build-stamped, so blog dating itself remains unreadable; <code>weave</code> GitHub releases and PyPI both read complete with newest v0.54.1 @ 2026-11-05, well past the owed boundary on the old side.
+</li><li><strong>owed-retry Braintrust: covered (public blog + registries; hosted changelog structural, newest post 2026-11-30)</strong> — blog index carries no machine dates, but per-post JSON-LD <code>datePublished</code> read successfully (newest judged post 30 November 2026, carded as Progress above); GitHub/PyPI/npm reads complete (JS 4.0.0 and Python 0.54.0 in-window, see NOTEs). Hosted changelog entries remain undated.
+</li><li><strong>gap: Databricks coding-agent retry post (primary HTTP 404)</strong> — collectors recorded <code>datePublished</code> 2026-11-30T16:30:00Z, but both <code>www.databricks.com</code> and <code>databricks.com</code> URLs returned 404 this run. No claim carded; editorial in any case.
+</li><li><strong>gap: arXiv 2611.35777 PDF extraction (<code>pdftotext</code> 0 bytes, syntax errors)</strong> — PDF fetched twice (732,027 bytes, HTTP 200) but extraction produced empty text; the same tool extracted 2611.36552 normally. Abstract page read only; paper not ranked.
+</li><li><strong>gap: blog lane failed endpoints this run:</strong> Anthropic RSS 404, Microsoft Research feed 403, Azure AI devblog feed 404, LlamaIndex RSS 404, CrewAI RSS 404, DeepSeek news 404, xAI news 403, Snowflake blog 403, Splunk feed 403, GlobeNewswire search 403, plus XML parse gaps on HTML index pages (<code>blog_sweep.py</code> output). Failed endpoints are not negative evidence; front feeds that parsed showed newest pre-window dates (OpenAI, LangChain) except the in-window items judged above.
+</li><li><strong>Unverified social/news leads, not promoted:</strong> Guardian encryption story linked from Reddit (primary 403 per packs; not opened); X/Reddit/LinkedIn only via collector proxies. No social lead carded.
+</li></ul>
+<h2>Housekeeping</h2>
+<ul><li><strong>Fresh path used:</strong> <code>_runs/muse-brief-1234-mon20261130/merge/fresh-items.md</code> (29 candidates; FB_MERGE packs=12, raw=63, unique=30, fresh=29). No pack read wholesale; targeted greps only (Copilot/CrewAI lines and Databricks URL across the 0932/1032/1207/1209/1232 packs).
+</li><li><strong>Packs used via merge:</strong> Muse 0132/0432/1032/1207, DSH 0232/0532/1132/1209, Agy 0332/0632/0932/1232 (12). Muse 0732 + DSH 0832 missing (Mac offline); Agy 0932 payback covers 14:49Z–17:50Z, so no time hole.
+</li><li><strong>Catalog checked locally:</strong> 826 items / 248 briefs / 250 runs. Grepped before admission: Langfuse v4.8x/guardrail/billable, Datadog/Bits, Braintrust, Opik, and arXiv 2611.36552/36401/36802/36377/35777/37500/36142/36974 — new-card ids have 0 hits; Braintrust post mapped to existing <code>braintrust-patterns-debugger-loop-automations</code> as Progress. Priority pin <code>2609.02702</code> untouched.
+</li><li><strong>arXiv: no new listing in window (Mon 30 Nov batch ceiling 2611.37957, screened at 0034)</strong> — re-fetched this run (HTTP 200, Monday 30 November 2026 header, 472 ids, max 2611.37957, 0 above ceiling). Batch ids screened this slot: 0 new; 1 carried candidate full-PDF-read (2611.36552), 1 fetched but unreadable (2611.35777).
+</li><li><strong>Verification method:</strong> <code>registry_check.py</code> (PyPI/npm JSON, window 2026-11-30T08:46Z); <code>blog_sweep.py labs1 labs2 ops1 ops2 vendors</code>; direct curl for arXiv listing, GitHub releases API (Langfuse, Opik, Braintrust JS/Python, Weave, Agents SDK), vendor changelog/blog/press pages, and owed retries; two web searches (Datadog launch found here, then verified at the vendor press page). <code>followup.py</code> not run (requires <code>bs4</code>, unavailable last slot); its checks were covered by the direct curls above.
+</li><li><strong>Scratch:</strong> under <code>_runs/muse-brief-1234-mon20261130/scratch/</code>; fetched PDFs/text deleted after writing.
+</li></ul>
+<p>blog lane: 18 posts checked, 2 carded</p>
+<h2>Catch-up keepers (owed blog-lane window 2026-11-29T08:58Z–2026-11-30T08:46Z)</h2>
+<p>None.</p>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>datadog-ai-control-plane-agent-observability-ga</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Datadog AI Control Plane: agent quality, risk, and cost in one launch
+</li><li><strong>url:</strong> <a href="https://www.datadoghq.com/newsroom/press-releases/datadog-makes-operations-fully-autonomous-with-new-bits-ai-capabilities-and-ai-control-plane/">https://www.datadoghq.com/newsroom/press-releases/datadog-makes-operations-fully-autonomous-with-new-bits-ai-capabilities-and-ai-control-plane/</a> (2026-11-30, stable)
+</li><li><strong>card text:</strong> Datadog announces an AI Control Plane for analyzing agent behavior, quality, risks, and costs. Insights for Agent Observability, AI Guard (inline policy enforcement), and AI Costs for Cloud Cost Management reach general availability; AI Gateway enters limited availability. Launch claims only — no measured outcomes reported.
+</li></ul>
+</li><li><strong>id:</strong> <code>langfuse-v4-89-v4-90-ai-gateway-guardrails-ga-billable-units</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Langfuse AI Gateway guardrails generally available, with billable-units metrics (v4.89.0–v4.90.0)
+</li><li><strong>url:</strong> <a href="https://github.com/langfuse/langfuse/releases/tag/v4.89.0">https://github.com/langfuse/langfuse/releases/tag/v4.89.0</a> (2026-11-30, stable)
+</li><li><strong>card text:</strong> Gateway guardrails go GA with response checks for JSON/SSE, decision-model yes/no guardrails with probability thresholds, external moderation/prompt-attack providers, and Bedrock IAM-role auth. A billable-units view lands in dashboards, alerts, Metrics API v2, and MCP. Two same-day stable releases counted as one train.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2611-36552-scan-mcp-tool-chain-security-scan</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> SCAN-MCP: a third of reported MCP flaws need tool composition (10,121 servers)
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2611.36552">https://arxiv.org/abs/2611.36552</a>
+</li><li><strong>card text:</strong> Ecosystem audit of 10,121 MCP servers / 90,200 tools: 27,123 reported findings, 31.05% tool-chain. On 100 sampled servers, 124/150 sandbox-confirmed (82.67%); 19/20 chain reports confirmed and 0/19 reproduce sink-only. Full-corpus counts are reports, not confirmed prevalence. Full PDF read.
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<ol><li><strong>parent:</strong> <code>braintrust-patterns-debugger-loop-automations</code>
+<ul><li><strong>text:</strong> Nov 30 vendor-run cost-per-task benchmark (20 questions, 4,000 traces, four observability MCPs): cost per correct answer $0.12 vs $0.13–$0.21 in code mode and $0.78 vs $2.53–$6.97 via direct MCP. Vendor-reported; code mode closes much of the gap per the post itself. <a href="https://www.braintrust.dev/blog/optimizing-cost-per-task-in-our-mcp">https://www.braintrust.dev/blog/optimizing-cost-per-task-in-our-mcp</a> (2026-11-30).
+</li></ul>
+</li></ol>
+<p><strong>Headline claims</strong></p>
+<ul><li>Datadog's AI Control Plane brings agent quality insights, inline guarding, and AI cost attribution to general availability in a single November 30 launch. <a href="https://www.datadoghq.com/newsroom/press-releases/datadog-makes-operations-fully-autonomous-with-new-bits-ai-capabilities-and-ai-control-plane/">https://www.datadoghq.com/newsroom/press-releases/datadog-makes-operations-fully-autonomous-with-new-bits-ai-capabilities-and-ai-control-plane/</a> (2026-11-30)
+</li><li>Langfuse makes AI Gateway guardrails generally available, adding thresholded decision-model checks and a queryable billable-units metric. <a href="https://github.com/langfuse/langfuse/releases/tag/v4.89.0">https://github.com/langfuse/langfuse/releases/tag/v4.89.0</a> (2026-11-30)
+</li><li>Across 10,121 MCP servers, 31.05% of SCAN-MCP's 27,123 reported findings require tool composition, with 19/20 sampled chain reports sandbox-confirmed. <a href="https://arxiv.org/abs/2611.36552">https://arxiv.org/abs/2611.36552</a> (2026-11-26)
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Mon Nov 30, 2026 · 12:34 PM PT · Muse</span>
+    </div>
+  </footer>
+</body>
+</html>
