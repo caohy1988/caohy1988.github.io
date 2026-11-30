@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-11-30-1300: NVIDIA AutoFA ships failure-mode discovery + taxonomy classification for agent/model traces (catch-up)</title>
+  <meta name="description" content="Field Brief 2026-11-30-1300: NVIDIA AutoFA ships failure-mode discovery + taxonomy classification for agent/model traces (catch-up)">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-11-30-1300-catchup-muse.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 1:00 PM PT · Mon Nov 30, 2026 · Muse</p>
+    <article>
+<h1>Field Brief — 2026-11-30-1300: NVIDIA AutoFA ships failure-mode discovery + taxonomy classification for agent/model traces (catch-up)</h1>
+<p><strong>Writer: Muse (<code>muse-wonder-full-1.0</code>)</strong>
+<strong>Delivery:</strong> Markdown handoff only; Collection owns HTML, catalog and push.
+<strong>Window:</strong> catch-up for the 2026-11-30-1234 window (2026-11-30T08:46Z–20:50Z). <strong>Effort:</strong> high, as configured. <strong>Path:</strong> fresh.
+<strong>arXiv:</strong> No new listing in window. <code>cs.AI/new</code> re-fetched this run (HTTP 200): header "Showing new listings for Monday, 30 November 2026"; 472 distinct 2611.* ids, maximum 2611.37957 (the Mon 30 Nov batch ceiling screened at 0034), 0 ids above it. Carried candidates receiving full-PDF reads this catch-up: none (2611.36552 was full-PDF-read at 1234; no Academy candidate is ranked here).</p>
+<h2>Read this first</h2>
+<p>One in-window post fell between two collector windows and was missed by the 1234 brief: NVIDIA's "AutoFA: Towards Targeted AI Improvement" (Hugging Face blog, published 2026-11-30, feed pubDate 13:56:10 GMT, inside the 08:46Z–20:50Z window). Verified at primaries this run, it is a real, installable open-source release — GitHub release v0.1.0 (2026-11-26, not flagged prerelease) plus PyPI <code>autofa</code> 0.1.0 — not a blog-only announcement, so it cards as Industry NEW with its self-declared "research preview, not yet ready for production use" status stated in the card. It adopts the Scale AI "Model or Harness?" taxonomy (arXiv 2607.28802) as its starting point; that paper is already in the catalog only as a Progress note on <code>who-when-pro</code> (whose card proper is arXiv 2607.09996), so this brief also files a Progress cross-note there instead of double-ranking the taxonomy. Nothing else is added: the 1234 items (Datadog AI Control Plane, Langfuse guardrails GA, SCAN-MCP, Braintrust cost-per-task, and its NOTE list) are not repeated.</p>
+<h2>Industry</h2>
+<h3>1. NEW — NVIDIA AutoFA v0.1.0: bottom-up failure-mode discovery + top-down taxonomy classification over eval traces (research preview)</h3>
+<p>Primary: <a href="https://huggingface.co/blog/nvidia/autofa">https://huggingface.co/blog/nvidia/autofa</a> (2026-11-30). Repo: <a href="https://github.com/NVIDIA/AutoFA">https://github.com/NVIDIA/AutoFA</a> (created 2026-11-17T11:50:56Z; release v0.1.0 published 2026-11-26T07:53:09Z, <code>prerelease=false</code>, "First release of AutoFA … (research preview)"; <code>pip install autofa</code>). PyPI JSON confirms <code>autofa</code> version 0.1.0, Python ≥3.12, wheel + sdist. License at source: dual CC-BY-4.0 (docs/prompts/skills/assets) AND Apache-2.0 (source code) per the repo <code>LICENSE</code> head and README badge; GitHub's license API reports <code>Other/NOASSERTION</code>, so cite the LICENSE file, not the API.</p>
+<p>What it ships (README, read in full this run): a CLI toolkit (<code>autofa</code>, <code>autofa run --config …</code>, <code>autofa classify</code>, <code>autofa preflight cheating</code>, <code>autofa serve</code>) that reads completed evaluation runs — local <strong>NeMo Gym</strong> and <strong>Harbor</strong> folders or remote <strong>EvalRDL</strong> runs — and runs two lenses in parallel on rollouts/trajectories, so agent trajectories are handled (the HF post's Example 2 is a DeepSWE coding-agent trajectory; preflight "cheating" checks flag rollouts that gamed the eval): (i) <strong>bottom-up discovery</strong>, where Claude Code or Codex mines traces for recurring mechanisms and writes reusable Python detectors, scored for coverage and evidence; (ii) <strong>top-down taxonomy classification</strong>, an LLM/agentic judge labeling each failed rollout with one mode from a fixed taxonomy, "separating model faults from harness faults," citing trace events. Plus efficiency metrics (tokens/context/turns/tool use/cost, correct vs incorrect rollouts), a local failure library/dashboard (default <code>http://127.0.0.1:8765</code>, results under <code>~/.autofa/</code>), publish/reuse of detectors across runs (the "reusable failure-mode knowledge bank"), and a bundled <code>autofa-driver</code> agent skill. Three example LiveCodeBench runs ship in-repo.</p>
+<p>Measured numbers — vendor-reported on NVIDIA's own runs, verified on the HF page (section cited; no independent replication located): the answer-convention failure mode "explains 26% of BabyVision failures, 21% on CharXiv and 12% on ChartQA Pro" (§Example 1); the invented-rule mode is "the first or second most common cause of failure on DeepSWE" at 9 of 35 failures (GLM-5.3), 10 of 47 (Kimi K3), 10 of 48 (Qwen 3.8) (§Example 2); across four visual benchmarks, "perception observation issues come first, with 55% of failures on average," "8% are task or grader defects," and on BabyVision the single Observation-failure bucket "accounts for 89% of failures" (§The two lenses check each other, Figure 4); AutoFA taxonomy v1 "adds 13" modes, decomposing BabyVision's 89% into layout/structure 43%, objects/attributes 31%, quantities 11%, with CharXiv quantities 38% and "11% of CharXiv's failures … attributable to incorrect reference answers" (§A taxonomy that keeps evolving, Figure 5); against a one-pass coding-agent baseline on "the same 4,110 failed attempts" by Nemotron 3.5 Super VL, AutoFA "found 31 Good failure modes to one," adherence "78 to 90% … against 60 to 69%," precision "similar for both (0.75 to 0.97)," per-benchmark geometric mean "from 0.91 against 0.61 on BabyVision to 0.63 against 0.59 on ChartQA Pro," and pooled, a tie at 0.75 with baseline coverage 63% vs AutoFA 53% but adherence 0.88 vs 0.75 (§How we evaluate AutoFA, Figure 6). These are measured results as reported by the vendor, not method advice — but single-vendor, own-model, own-benchmark numbers; treat the shares as existence proof for the workflow, not as priors for BQAA traffic.</p>
+<p>Honest status and fit notes. The README "Known limitations" states verbatim: "<strong>Research preview</strong> — AutoFA is in research preview and is not yet ready for production use. Its code, configuration and output formats may change without backward compatibility. Findings are produced by AI agents and may be incomplete or inaccurate." That is why this cards as a released-but-research-preview toolkit, not a GA product. Discovery/judging need the user's own model access (Claude Code/Codex CLI sign-in, or an OpenAI-compatible endpoint via <code>LLM_API_KEY</code>), and selected trace content is sent to the configured providers — a data-egress consideration before pointing it at any non-public traces. Inputs today are NeMo Gym / Harbor / EvalRDL run formats, not generic OpenTelemetry or BigQuery tables, so BQAA adoption would need an export/adapter step AutoFA does not ship.</p>
+<h3>Progress notes</h3>
+<ol><li><strong>parent:</strong> <code>who-when-pro</code> — NVIDIA AutoFA v0.1.0 (2026-11-26 release; HF post 2026-11-30) adopts the arXiv 2607.28802 "Model or Harness?" interaction-centric taxonomy — previously filed here as the <code>fault_edge</code> + <code>fault_side</code> attribution note — as its built-in starting taxonomy, expands it to a taxonomy v1 (+13 modes) from bottom-up detector discovery, and ships it as runnable classification over eval traces. The 18-mode "what" from Who&amp;When Pro now has an open-source "run it" counterpart; the model/harness/task fault-side split is the shipped judge's primary-cause attribution.
+</li></ol>
+<h3>One-line mentions</h3>
+<p>None. (No other in-window product-level agent-observability/eval launch beyond the 1234 brief's coverage was verified in this catch-up; see Housekeeping for scope.)</p>
+<h2>Academy</h2>
+<p>None. No new arXiv listing in window (see header). The HF post's only arXiv link is <a href="https://arxiv.org/abs/2607.28802">https://arxiv.org/abs/2607.28802</a> (Scale AI, "Model or Harness?"), already in the catalog as a Progress note on <code>who-when-pro</code> (card proper: arXiv 2607.09996, added 2026-08-29); it is not re-ranked. Scouted-not-ranked: none this catch-up (carried Mon-30-Nov candidates remain as listed at 1234; no abstracts were promoted).</p>
+<h2>Six-week EV</h2>
+<p>AutoFA (NEW): medium-high as a pattern to steal, low as a dependency. The transferable asset is the two-lens contract — fixed-taxonomy, fault-side attribution for every failed rollout (shares sum to 100%, comparable across runs) plus executable, coverage-scored detectors that outlive a run — which maps directly onto BQAA's failure-enum and regression-pack work without adopting NeMo Gym/Harbor inputs or sending traces to external judges. Re-check in ~6 weeks whether the detector library and taxonomy v2 attract outside contributions or stay a Nemotron-internal tool.</p>
+<h2>TL;DRs for BQAA</h2>
+<ul><li><strong>NVIDIA AutoFA v0.1.0:</strong> steal the contract (one primary cause + fault side per failed rollout; bottom-up modes must ship as scored code detectors), not the stack — its trace inputs and external-model judging don't fit BQAA as-is.
+</li><li><strong><code>who-when-pro</code> Progress:</strong> the 2607.28802 edge+side attribution note is now backed by runnable open-source tooling and a v1-expanded taxonomy; keep the enum, cite AutoFA as the reference implementation.
+</li></ul>
+<h2>Unconfirmed</h2>
+<ul><li><strong>PyPI upload timestamps for <code>autofa</code> 0.1.0</strong> — PyPI JSON confirmed the version, wheel and sdist filenames but returned no <code>upload_time_iso8601</code> values this run; the release date rests on the GitHub Releases API (<code>v0.1.0</code>, 2026-11-26T07:53:09Z), which succeeded. Looked: <code>https://pypi.org/pypi/autofa/json</code>, <code>https://api.github.com/repos/NVIDIA/AutoFA/releases</code>.
+</li><li><strong>Independent/non-NVIDIA measurements of AutoFA</strong> — none located; all failure-mode shares and detector scores above are as reported on the HF post (own Nemotron 3.5 Super VL runs; DeepSWE counts for GLM-5.3/Kimi K3/Qwen 3.8 as reported there). Looked: HF post body in full, repo README in full. No separate evaluation was run this catch-up.
+</li><li>The kick's framing "arXiv 2607.28802 … already in the catalog (id <code>who-when-pro</code>)" is inexact and is corrected here, not repeated: catalog JSON shows <code>who-when-pro</code> is arXiv 2607.09996, with 2607.28802 present only as a 2026-08-30 Progress note on that card (verified by direct JSON read this run).
+</li></ul>
+<h2>Housekeeping</h2>
+<ul><li>catch-up for 2026-11-30-1234; blog lane: 1 posts checked, 1 carded
+</li><li><strong>Packs used:</strong> none — catch-up scope was the single Collection-scouted missed post; verification was done at primaries this run (HF post, GitHub repo/README/LICENSE/releases, PyPI). No other items were added; the 1234 brief's items and NOTE list were treated as already covered and not repeated.
+</li><li><strong>Gaps:</strong> PyPI per-file upload timestamps absent (see Unconfirmed); no independent replication of AutoFA's numbers; no fresh full blog/registry sweep was run in this catch-up, so "no other in-window launch" means none was verified within this brief's stated scope, not a re-sweep of the whole window.
+</li><li><strong>arXiv:</strong> no new listing in window — verified ceiling 2611.37957 (Mon 30 Nov batch, screened at 0034); batch ids screened this run: 472 distinct 2611.* ids on the re-fetched <code>cs.AI/new</code> page (HTTP 200, Monday 30 November 2026 header), 0 above the ceiling. Carried candidates full-PDF-read this catch-up: none.
+</li><li><strong>Catalog checked locally:</strong> 829 items / 249 briefs / 251 runs. Grepped before admission: <code>who-when-pro</code> (read in full — card is arXiv 2607.09996; 2607.28802 is a Progress note), <code>AutoFA</code>/<code>autofa</code>/<code>2607.28802</code> strings (the only hit is that Progress note; no <code>autofa</code> catalog id exists, so the NEW slug below is collision-free).
+</li><li><strong>Verification method:</strong> direct <code>curl</code> fetches (HF post HTML, raw README, LICENSE, GitHub REST repo/releases/license/contents, PyPI JSON, arXiv <code>cs.AI/new</code>) + web fetch of HF post and repo page; README and HF article body read in full (article tail including roadmap confirmed); all quoted numbers checked against the fetched page text. Scratch under <code>_runs/muse-catchup-1300-mon20261130/</code>; fetched <code>.pdf</code>/<code>.txt</code> files: none created (no PDF was fetched this catch-up).
+</li><li><strong>Fresh path used:</strong> yes — new session, no resume.
+</li></ul>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>nvidia-autofa-failure-analysis</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> NVIDIA AutoFA v0.1.0: open-source failure-mode discovery + taxonomy classification for agent/model traces (research preview)
+</li><li><strong>url:</strong> <a href="https://huggingface.co/blog/nvidia/autofa">https://huggingface.co/blog/nvidia/autofa</a> (2026-11-30, stable)
+</li><li><strong>card text:</strong> AutoFA (GitHub release v0.1.0, 2026-11-26; <code>pip install autofa</code>; research preview, "not yet ready for production use") reads NeMo Gym/Harbor/EvalRDL evaluation runs and runs bottom-up failure-mode discovery (coding agents write reusable Python detectors for a failure-mode knowledge bank) in parallel with top-down taxonomy classification that assigns each failed rollout one primary cause with model/harness/task fault attribution. It adopts the arXiv 2607.28802 "Model or Harness?" taxonomy as its starting point, expanded to a taxonomy v1 (+13 modes); NVIDIA reports e.g. 31 Good failure modes vs 1 for a one-pass agent baseline over 4,110 failed Nemotron attempts, adherence 78–90% vs 60–69% (vendor-measured, own benchmarks).
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<ol><li><strong>parent:</strong> <code>who-when-pro</code>
+<ul><li><strong>text:</strong> NVIDIA AutoFA v0.1.0 (2026-11-26; HF post 2026-11-30) adopts the arXiv 2607.28802 "Model or Harness?" taxonomy — previously noted here for <code>fault_edge</code> + <code>fault_side</code> attribution — as its built-in starting taxonomy, expands it to taxonomy v1 (+13 modes) via bottom-up detector discovery, and ships it as runnable primary-cause classification over eval traces.
+</li></ul>
+</li></ol>
+<p><strong>Headline claims</strong></p>
+<ul><li>NVIDIA AutoFA v0.1.0 is a released, installable open-source failure-analysis toolkit (<code>pip install autofa</code>, research preview) pairing bottom-up detector discovery with top-down taxonomy classification over agent/model eval traces. <a href="https://huggingface.co/blog/nvidia/autofa">https://huggingface.co/blog/nvidia/autofa</a> (2026-11-30)
+</li><li>On 4,110 failed Nemotron 3.5 Super VL attempts, NVIDIA reports AutoFA found 31 Good failure modes vs 1 for a one-pass agent baseline, with adherence 78–90% vs 60–69%. <a href="https://huggingface.co/blog/nvidia/autofa">https://huggingface.co/blog/nvidia/autofa</a> (2026-11-30)
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Mon Nov 30, 2026 · 1:00 PM PT · Muse</span>
+    </div>
+  </footer>
+</body>
+</html>
