@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-01-1234: AWS ships agent-fleet governance at re:Invent, and three papers attack the holes in agent logs</title>
+  <meta name="description" content="Field Brief 2026-12-01-1234: AWS ships agent-fleet governance at re:Invent, and three papers attack the holes in agent logs">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-01-1234-muse.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 12:34 PM PT · Tue Dec 1, 2026 · Muse</p>
+    <article>
+<h1>Field Brief — 2026-12-01-1234: AWS ships agent-fleet governance at re:Invent, and three papers attack the holes in agent logs</h1>
+<p><strong>Writer: Muse (<code>muse-wonder-full-1.0</code>)</strong></p>
+<p><strong>Delivery:</strong> Markdown handoff only; Collection owns HTML, catalog and push.
+<strong>Window:</strong> Since the 2026-12-01-0034 brief (pack chain through Muse 0007, as-of 2026-12-01T08:28Z = 00:28 PT Tuesday) through launch (~13:00 PT Tuesday, 2026-12-01T21:00Z). Scheduled 12-hour slot, fired late at 12:40 PT. AWS re:Invent 2026 is running, and most in-window industry news is AWS.
+<strong>Effort:</strong> high, as configured. <strong>Path:</strong> fresh.
+<strong>arXiv:</strong> <code>cs.AI</code>, <code>cs.LG</code>, <code>cs.CL</code>, <code>cs.SE</code> and <code>cs.MA</code> <code>/new</code> re-fetched this run (all HTTP 200); every header now reads "Showing new listings for Tuesday, 1 December 2026". The Tuesday batch is posted: previous screened ceiling 2611.37957, new announced maximum 2611.41910 (cs.AI). I parsed the five listings and screened every announced id above the ceiling by title (1,103 distinct ids; per-listing counts in Housekeeping), read abstracts for the 13 strongest candidates, and full-PDF-read 3 of them (2611.41784, 2611.38588, 2611.38579). This pays the owed <code>CATCHUP-OWED-arxiv-2026-11-30-1834</code> catch-up. Already-carded ids through 2611.37957 were grepped against the live catalog and not re-carded; priority pin <code>2609.02702</code> Trace-as-State is intact.</p>
+<h2>Read this first</h2>
+<p><strong>PUBLISH — 5 Industry NEW (2 are catch-ups from the previous window), 1 Progress, 3 Academy NEW.</strong> The daytime re:Invent wave is the industry story. On primary AWS pages dated December 1, with What's New feed times inside the window, AWS made three agent-governance capabilities generally available or newly supported: a fleet-wide agent inventory with one-click quarantine (AWS Agent Registry fleet view, GA), third-party guardrails enforced inside AgentCore policy (GA), and per-action sandbox policy checks in AgentCore Runtime via Strands Box, with every allow/deny decision logged. The rest of the AWS wave is preview-stage — cost visibility, a policy-reasoning service, per-agent identity, a model gateway — and is noted, not ranked. Two further AWS launches dated December 1 (CloudWatch Omni agent experiments and AWS Context GA) carry feed times 28 minutes before this slot's SINCE and were not visible in the previous brief's feed check; Collection re-read both pages (HTTP 200, "Posted on: Dec 1, 2026") and cards them below as catch-ups (NEW 4 and NEW 5), because the 0034 brief missed them and the no-skip rule owes that window.</p>
+<p>Academy is the deeper story for BQAA, because all three ranked papers are about what agent logs cannot tell you. One shows how to count the agent actions that no log recorded, and lists the deployment conditions under which that count silently fails. One improves root-cause localization in failed trajectories by anchoring attribution on negative user feedback, though absolute accuracy stays below 50%. One shows research agents treating echoes of a single weak source as corroboration, and fixes it by handing the provenance verdict downstream as an explicit field instead of prose. Each was full-PDF-read by this writer; key numbers below carry section or table citations.</p>
+<p>Eight ranked items (two of them catch-ups) plus one Progress note follow, then one-line mentions. Nothing was padded: several collector-pitched launches failed the product-level bar on inspection (patch trains, previews, a model release), and they are named as mentions so the next slot does not re-litigate them.</p>
+<h2>Industry</h2>
+<h3>NEW 1 — AWS Agent Registry fleet view reaches GA: one inventory, risk signals, one-click quarantine</h3>
+<p>AWS Agent Registry's fleet view is generally available in all Regions where Agent Registry runs (What's New page, posted Dec 1, 2026; feed 2026-12-01T16:00Z; read this run). It gives platform administrators one view of agents across the AWS organization: agents are auto-discovered on AgentCore Runtime and Gateway, now extended to Amazon Quick, Amazon EKS (via a reserved deployment label) and AWS DevOps Agent. Each record can carry the organization's own risk data, used in approval workflows for production promotion, and administrators can quarantine a misbehaving AgentCore Runtime agent with one click or an API call, ending running sessions and blocking new ones until reinstatement. Discovery policies control which teams can find which agents.</p>
+<p>Read the fine print before quoting the headline: three parts of the fleet record are still preview — "shadow agent" detection on EKS (via AWS Continuum), the per-agent workload identity shown on the record, and per-agent cost and usage. The GA core is the inventory, approval workflow and quarantine.</p>
+<p><strong>TL;DR for BQAA:</strong> fleet inventory plus quarantine is now a hyperscaler GA feature; agent analytics is expected to answer "what agents exist, what do they cost, and can we stop one" from one registry, not from trace queries alone.</p>
+<p><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-agent-registry-fleet-view-governance/">AWS What's New</a> (2026-12-01, stable).</p>
+<h3>NEW 2 — AgentCore policy brings third-party guardrails into the enforcement path (GA)</h3>
+<p>Third-party guardrails for Amazon Bedrock AgentCore are generally available as a capability of AgentCore policy (What's New, Dec 1; feed 2026-12-01T16:00Z). Customers plug in an existing provider license (five named at launch: Check Point Lakera Guard, Netskope AI Guardrails, Rubrik Agent Cloud, SentinelOne Prompt Security, Zscaler AI Guard; a sixth listed as coming soon), pick detectors or a provider profile, and AgentCore turns the provider's detection result into a consistent allow/deny decision before selected agent actions proceed — covering prompts, model responses and tool interactions. Enforcement happens outside the agent's code, so the same control does not need rebuilding per application (page truncated at "agents can't bypas…" in my extract; no stronger bypass claim is made here).</p>
+<p><strong>TL;DR for BQAA:</strong> the guardrail decision point is moving into the platform policy layer with third-party detectors; expect allow/deny decision logs, not model outputs, to become the audit record for agent actions.</p>
+<p><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/">AWS What's New</a> (2026-12-01, stable).</p>
+<h3>NEW 3 — AgentCore Runtime supports Strands Box: per-action sandbox policy with a decision log</h3>
+<p>Amazon Bedrock AgentCore Runtime now supports Strands Box, the open-source sandbox that confines agents under policies written in Dogwood, an open-source policy language for agents (What's New, Dec 1; feed 2026-12-01T16:00Z; no preview label on the page). Each session runs in its own microVM, and inside it Box checks every file path, command, HTTP request and MCP tool call against the policy, taking into account what the agent has already done. Allowed requests exit through AgentCore Gateway, which injects tool credentials from AgentCore Identity so the agent never holds them; the runtime can also sit in a VPC with no internet route. Box records every allow and deny decision in Amazon CloudWatch Logs.</p>
+<p><strong>TL;DR for BQAA:</strong> history-aware, per-action authorization with a complete decision log is shipping as runtime infrastructure — the trace question shifts from "what did the agent do" to "what was it allowed to do, and what was it denied".</p>
+<p><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/">AWS What's New</a> (2026-12-01, stable).</p>
+<h3>NEW 4 (catch-up, 0034 window) — CloudWatch Omni adds agent experiments: dataset-scored release gates with regression auto-fail</h3>
+<p>Amazon CloudWatch Omni now includes agent experiments, agent cost visibility (preview) and SLOs (What's New, posted Dec 1, 2026; feed 2026-12-01T08:00Z, 28 minutes before this slot's SINCE and not visible to the 0034 brief). With agent experiments a team tests a new agent version against its datasets, scores each case with its evaluators, and gets a pass/fail verdict before release; a rule can fail the run when a case that passed on the last passing run now fails, and one command in CI gates agents on AgentCore Runtime or any HTTPS endpoint. Agent cost (preview) estimates model-call and evaluation cost by agent, model, session or a recorded attribute such as release version. SLO burn-rate and error-budget alerts can trigger investigations by AWS DevOps Agent or partner agents.</p>
+<p><strong>TL;DR for BQAA:</strong> eval-gated agent releases with regression rules now sit inside a hyperscaler observability product, next to SLOs and cost — the bar for "agent analytics" now includes pre-release experiment verdicts, not only post-hoc trace queries.</p>
+<p><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/">AWS What's New</a> (2026-12-01, stable).</p>
+<h3>NEW 5 (catch-up, 0034 window) — AWS Context GA: a governed context graph for agents over MCP, with per-answer provenance</h3>
+<p>AWS Context is generally available (What's New, posted Dec 1, 2026; feed 2026-12-01T08:00Z, same catch-up case as NEW 4). It connects to Glue Data Catalog, S3, Redshift, Aurora, RDS, DynamoDB and SaaS sources and builds a context graph of business terms, metric definitions and rules; any agent reaches it through MCP tools to search, retrieve and query data directly. Curation policies with human review decide which changes agents may use, evaluation tests validate context quality, access follows the end user's permissions, and every answer shows which data and documents it came from so audit teams can retrace it. Ontologies, learning from agent feedback and Databricks/Snowflake/SageMaker connections are preview. GA in us-east-1, us-west-2 and eu-west-1.</p>
+<p><strong>TL;DR for BQAA:</strong> a semantic/context layer with answer-level provenance is now a GA AWS service reachable over MCP; agent analytics on warehouses will be compared against "every answer is traceable to its sources".</p>
+<p><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">AWS What's New</a> (2026-12-01, stable).</p>
+<h3>Progress</h3>
+<ul><li><strong>Langfuse</strong> (<code>langfuse-v4-89-v4-90-ai-gateway-guardrails-ga-billable-units</code>): v4.91.0 shipped 2026-12-01T17:23Z (GitHub, non-prerelease; release notes read this run) and three December 1 changelog entries landed with it: a unified trace-and-session view (traces gain the Messages conversation view; sessions gain the drawer with tree, timeline and graph views; one toggle switches between the two from Observations), Alibaba Cloud (Model Studio) connections in the AI Gateway, and Microsoft Entra ID auth for Azure gateway connections (also in the v4.91.0 notes). Incremental features on the already-carded gateway, not a new product capability — Progress, not a rank. <a href="https://langfuse.com/changelog/2026-12-01-unified-trace-session-view">Changelog</a> (2026-12-01, date-only page).
+</li></ul>
+<h3>One-line mentions</h3>
+<ul><li><strong>Catch-up note:</strong> CloudWatch Omni agent experiments and AWS Context GA (feed-dated 2026-12-01T08:00Z, pre-SINCE) are carded above as NEW 4 and NEW 5, not as in-window launches.
+</li><li><strong>NOTE — AgentCore cost visibility (preview) plus cheaper evaluations:</strong> near-real-time cost estimates by agent, session, trace and span in AgentCore Observability and a fleet cost view in Agent Registry, both explicitly preview (feed 16:00Z); alongside, AWS says built-in evaluator prices drop 10× and custom evaluators 3× (vendor pricing statement on the launch page, not independently priced here). Preview = mention, not a rank. AWS also put AI cost governance into Billing and Cost Management (feed 08:54Z, in-window): AI spend dashboard by account/Region/service/model/principal with budgets and alerts; user/group budgets are preview and spend-blocking covers Bedrock at account level only. <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/">Cost visibility</a> · <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-cost-governance/">AI cost governance</a> (2026-12-01).
+</li><li><strong>NOTE — The rest of the Dec 1 AWS preview wave (all read on primary pages, all preview/beta, none ranked):</strong> AWS Greenlight (automated-reasoning policy drafted from documents and agent traces, enforced outside the agent), IAM verifiable agent/workload identity (SPIFFE-compliant, short-lived credentials, CloudTrail-auditable), Amazon Bedrock Gateway with smart routing (per-request caller/model/cost records; gated preview), AWS Continuum for software supply chain (preview), Claude Managed Agents on Bedrock (preview), Databricks Marketplace Agent Skills (Beta, vendor blog 17:06Z per collectors), Snowflake CoCo Bots (private preview, RSS 16:08Z per collectors; Snowflake blog itself returned 403 to this writer — see Unconfirmed). Links: <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/">Greenlight</a> · <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/">IAM identity</a> · <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/">Bedrock Gateway</a> (2026-12-01).
+</li><li><strong>NOTE — Model launches, not analytics products:</strong> Amazon Ergo, an open-weights agentic reasoning model, became available on Bedrock, and the AgentCore managed harness can now run it (feed 17:00Z; vendor benchmark tables on the launch page are vendor-reported and not reproduced as findings). A partner lab's security-focused model pair also landed on Bedrock under a red/blue naming scheme, announced jointly in that lab's re:Invent partnership post (Dec 1, 16:30Z feed), which also puts its managed-agents offering on Bedrock in public preview. Model availability is not an observability or evaluation capability; mentioned for fleet context only. <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-harness-amazon-ergo/">Ergo on Bedrock</a> (2026-12-01).
+</li><li><strong>NOTE — Microsoft Durable Task extension for Agent Framework reaches GA</strong> (.NET and Python; engineering post dated December 1, 2026, read this run): durable execution state outside the worker so stateful agents survive restarts and scale to zero while waiting. Reliability infrastructure adjacent to this beat, not analytics. <a href="https://devblogs.microsoft.com/agent-framework/engineering-durable-ai-agents-for-production-design-decisions-behind-ga/">Post</a> (2026-12-01).
+</li><li><strong>NOTE — NVIDIA announces Model Risk Bench</strong> (blog, Dec 1): a shared model-risk taxonomy and evaluation guidance built with a partner lab, third-party safety-index reporting, and contributed eval datasets including agent-misuse cases (malicious tool calls, authority overreach, sandbox escapes). Framework announcement; the post reports no measured results of its own, so no numbers are claimed. <a href="https://blogs.nvidia.com/blog/open-model-risk-management-framework/">Post</a> (2026-12-01).
+</li><li><strong>NOTE — Method/engineering posts (method advice, no measured results):</strong> Arize explains using decision models (probability-returning classifiers) as eval judges to cut evaluation cost; its numbers are demo latencies/confidences and an unverified "80–90% of a typical eval suite" suitability claim, not a benchmark. Langfuse describes how it built cross-harness skill tracing (unifying what "using a skill" means across harnesses so skill versions can be compared from traces) — useful design reading, no measurements. <a href="https://arize.com/blog/decision-models-cut-llm-evaluation-costs/">Arize</a> · <a href="https://langfuse.com/blog/2026-12-01-building-skill-management-and-tracing">Langfuse</a> (2026-12-01).
+</li><li><strong>NOTE — Release trains (registry/GitHub verified, no material product capability):</strong> Opik 2.4.0 (09:59Z) and 2.4.1 (12:54Z) — long fix/feature lists with no headline capability (notes read); OpenAI Agents SDK 0.26.2 (PyPI 18:48Z, patch); Inspect AI 0.3.293 (16:32Z, patch train); Vercel <code>ai</code> 7.0.187 / 6.0.341 (npm, patch train); Claude Code 2.1.334 (npm 18:55Z, patch). BigQuery's own Dec 1 posts (AI.AGG GA, document intelligence GA, 17:00Z) are first-party Google BigQuery items — noted for awareness, never carded here.
+</li></ul>
+<h2>Academy</h2>
+<p>All three ranks below state <strong>full PDF read</strong> by this writer: each PDF was downloaded, converted with <code>pdftotext</code>, and read end to end in chunks, including methods, results, limitations and appendices. Fetched PDFs/text were deleted from scratch after writing.</p>
+<h3>NEW 1 — <a href="https://arxiv.org/abs/2611.41784">Estimating the agent actions that no log recorded: six conditions for capture-recapture over incomplete logs</a></h3>
+<p>Full PDF read (18 pp., §1–§9, Tables 1–7, Appendices A–B). The question is completeness, not integrity: hash chains prove a log was not altered, but a line never written leaves no gap. The paper treats actions missing from every log as a hidden population and estimates their count from the overlap of several incomplete witnesses (harness trace, gateway log, end-state diff), with five pre-registered studies. In the live rig (Study 5, §5–§6: two uncoordinated MCP originators, OpenTelemetry relays killed and restarted, no simulated loss), the pre-registered estimator's 95% interval held the true action count in 269 of 277 runs (Wilson 0.944–0.985, Table 4) and its point estimate beat a sequence-gap baseline in 223 of 277 runs. Two honest dents: counting the 23 integrity-excluded runs as misses gives 269/300, which the paper itself reads as "not shown", and runs replay shared sessions, so the independence assumption is unresolved (§6, §8).</p>
+<p>The lasting content is the failure catalogue. The same estimator fails silently — nothing in its output signals trouble — when records are linked by effect instead of exact id (coverage 0.893 vs 0.948 with exact ids, §4), when a batch/scripting channel is logged as one opaque call (0.759, Table 1), when loss depends on the action type (0.187), or when loss arrives in blocks (0.559). Most striking for observability design: drop the end-state witness and keep only the two telemetry logs, and coverage collapses to 10 of 277 (§6) — correlated telemetry cannot estimate its own holes. Section 7 distills six checkable deployment conditions; §8 is candid that this is one rig, replayed sessions, no adversary in Study 5.</p>
+<p><strong>TL;DR for BQAA:</strong> log completeness is measurable only with a witness of a different kind (end state) plus exact ids on every channel, including batch tools; without those, "the trace shows everything" is untestable, and this paper gives the audit method and its breaking points.</p>
+<h3>NEW 2 — <a href="https://arxiv.org/abs/2611.38588">SIRCA: Root Cause Attribution in LLM Agent Trajectories via Static Interventions</a></h3>
+<p>Full PDF read (16 pp., §1–§5, Limitations, Appendices A–E). SIRCA localizes which trajectory step caused a failure without replaying execution. It anchors attribution on negative user feedback (or a synthetic anchor from task-failure info when none exists), builds an attribution graph with step roles (origin / propagation / manifestation, Table 1) and evidence-checked edges, then scores hypothetical "static intervention" repairs to pick a root-cause set (§3). On Who&amp;When (§4.2, Fig. 2) exact-step accuracy reaches 44.44% on Algorithm-Generated (a 36.59% relative improvement over the strongest baseline) and improves 13.51% relative on Hand-Crafted. On the authors' new 50-trajectory wireless-operations dataset with multi-root-cause labels (§4.3, Fig. 3), trajectory F1 is 23.30% and recall improves 32.52% relative, but precision (19.56%) trails the simpler baselines (23.21%) — it over-retains suspects. Backbone swaps barely move results (§4.4, Table 2).</p>
+<p>The caveats are the point for a TL: every judgment inside SIRCA is an LLM judgment (the paper's first stated limitation), long trajectories remain hard, and even the best number here means the exact culprit step is found less than half the time. The usable idea is architectural — feedback-anchored, evidence-validated attribution graphs over stored traces, no replay required — plus a released dataset and code.</p>
+<p><strong>TL;DR for BQAA:</strong> user complaints are a first-class attribution anchor worth storing against traces; expect candidate culprit sets with useful recall, not exact answers, and budget human review for precision.</p>
+<h3>NEW 3 — <a href="https://arxiv.org/abs/2611.38579">LaunderBench: A Controlled Diagnostic of Provenance Use and Handoffs in LLM Research Agents</a></h3>
+<p>Full PDF read (28 pp., §1–§8, Limitations, Appendices A–I). The diagnostic isolates one failure: several retrieved pages echo a claim that traces to a single weak origin (an anonymous guess, a hunch), and the answering step presents the echo count as corroboration — "source-dependence citation laundering". On 100 fictional, prior-free weak-origin scenarios with 96 matched independent-source controls (§4, §6.2, Table 1), seven of twelve models presented the weak-origin claim as established fact 29–96% of the time, while five stayed at 0–5% yet still accepted 79–100% of controls — discrimination, not blanket caution. A graph-only rewiring probe (§6.3, Table 2) then separates reading the citation edges from reacting to the origin's own hedging text: only three models changed their answer strength on the edges alone. Diagnosis also exceeds use: the heaviest launderer still laundered 22 of 30 cases when handed the citation graph, and 0 of 30 when handed the distilled provenance verdict.</p>
+<p>That last contrast becomes the proposed system shape (§6.4, Table 3): type provenance once upstream, then carry the verdict downstream as an explicit record the answering model cannot rewrite. With a correct verdict, four low-cost carriers laundered 0 of 400 weak-origin claims and accepted all 384 controls; with a deliberately wrong verdict they faithfully laundered 159 of 164 — the field controls behavior, so typer quality becomes the auditable single point. Limitations are real: synthetic English scenarios with visible citation links, single-claim handoffs, no missing-citation recovery, and rates that are properties of the scenario population (Limitations; Appendix E).</p>
+<p><strong>TL;DR for BQAA:</strong> in any multi-hop research or summarization pipeline, pass provenance as a typed verdict field, not as prose summary — and log that field per claim, because downstream steps will obey it whether it is right or wrong.</p>
+<h3>Scouted-not-ranked</h3>
+<p>Screened by title across the full Tuesday batch; abstracts read for the strongest, none full-PDF-read by this writer (3-read cap), so none are ranked and no findings are claimed: when agreement hides disagreement in LLM-judge evaluation (2611.40719); a tool-use agent efficiency benchmark beyond task success (2611.38972); anytime-valid certification that an agent skill helps, for skill registries (2611.40028); risk-limiting audits for executable agent evaluation (2611.39541); decomposing coding-agent ability into model vs scaffold with item-response theory (2611.41619); deterministic evidence gates for autonomous research (2611.38363); what context compaction loses about an agent's own past (2611.39334); absence conventions in stateful tool use (2611.41768); fail-closed evidence completeness at an agent policy decision point (2611.40782); differential testing of agent governance interception points (2611.40820). Any of these can be promoted later only after a full PDF read.</p>
+<h2>Six-week EV</h2>
+<p><strong>Proposed small offline studies (no BQAA effect sizes claimed):</strong> (1) <strong>Log-completeness audit on one internal agent:</strong> per the capture-recapture paper's §7 checklist, verify exact-id linkage across harness trace, gateway and end-state for every action channel — explicitly including batch/scripting tools, its loudest silent-failure mode — then run the overlap estimate on one week of stored traces to get a first unlogged-action rate with an interval. (2) <strong>Feedback-anchored attribution trial:</strong> join negative user feedback (thumbs-down, corrections) to stored trajectories and score a SIRCA-style origin/propagation/manifestation labeling pass against a small hand-labeled set; use its published precision (~20% on their wireless set) as the planning assumption for reviewer load, not its relative gains. (3) <strong>Provenance-field contract test:</strong> for one research-style pipeline, add a typed provenance verdict (independent / single-weak-origin / circular) at the retrieval boundary and A/B answer-strength errors with and without it, logging the field per claim; LaunderBench predicts the field, not the graph, is what downstream steps obey. (4) <strong>Fleet-governance gap check:</strong> with registry quarantine and policy decision logs now GA at a hyperscaler, enumerate what BQAA would need to answer "which agents ran, under whose identity, denied what, at what cost" from existing trace tables versus a registry join — a schema exercise on current data, no new collection.</p>
+<h2>TL;DRs for BQAA</h2>
+<ul><li><strong>AWS Agent Registry fleet view GA (NEW):</strong> one inventory with risk signals and one-click quarantine; shadow-agent, identity and cost parts remain preview.
+</li><li><strong>AgentCore third-party guardrails GA (NEW):</strong> outside detectors feed a platform allow/deny decision before agent actions run.
+</li><li><strong>AgentCore Runtime Strands Box (NEW):</strong> history-aware per-action sandbox policy inside a microVM, every decision logged.
+</li><li><strong>Langfuse (Progress):</strong> unified trace/session view plus two new gateway connections on the already-carded AI Gateway.
+</li><li><strong>Capture-recapture over incomplete logs (Academy NEW):</strong> unlogged agent actions are countable only with exact ids, itemized channels and an end-state witness; otherwise the estimate fails in silence.
+</li><li><strong>SIRCA (Academy NEW):</strong> feedback-anchored root-cause attribution without replay improves recall, but exact localization stays under 50% and precision lags.
+</li><li><strong>LaunderBench (Academy NEW):</strong> agents mistake echoes for corroboration; carrying a typed provenance verdict downstream fixes it and becomes the thing to audit.
+</li><li><strong>CloudWatch Omni agent experiments (NEW, catch-up):</strong> dataset-scored pass/fail release gates with regression auto-fail, CI-gated; agent cost is preview.
+</li><li><strong>AWS Context GA (NEW, catch-up):</strong> governed context graph over MCP with per-answer provenance and context-quality evaluation tests.
+</li><li><strong>AWS preview wave (NOTEs):</strong> cost visibility, Greenlight, agent identity and Bedrock Gateway are preview.
+</li></ul>
+<h2>Unconfirmed</h2>
+<ul><li><strong>CloudWatch Omni / AWS Context in-window visibility:</strong> What's New feed timestamps are 2026-12-01T08:00Z (pre-SINCE), but the 0034 brief's feed fetch at ~08:41Z recorded a Nov 30 newest item, and collectors first surfaced both pages later on Dec 1. Whether the feed entries were backdated on publish cannot be confirmed from the pages (both show only "Posted on: Dec 1, 2026"); Collection re-read both pages at ~13:00 PT (HTTP 200) and carded them as catch-ups for the 0034 window; the exact publish minute stays unconfirmed.
+</li><li><strong>gap: blog lane failed endpoints this run:</strong> Microsoft Research feed 403, xAI news 403, Anthropic RSS 404 (news/research HTML returned 200 with no parseable entries), Azure AI devblog feed 404, LlamaIndex RSS 404, CrewAI RSS 404, DeepSeek news 404, Snowflake blog 403, Splunk blog feed 403, Honeycomb changelog 404, plus XML parse gaps on several HTML index pages (<code>blog_sweep.py</code> output this run). Failed endpoints are not negative evidence; Snowflake's CoCo Bots timing above rests on collector RSS reporting, not a page this writer opened. Collection will owe a blog-lane catch-up for the failed required sources. <strong>Collection catch-up (~13:05 PT, box curl):</strong> re-read the failed required sources at index pages — Microsoft Research blog 200 (newest Nov 30 unlearning stress-test post, pre-window, off-beat), xAI news 200 (no Nov 30/Dec 1 entry), Anthropic news 200 (Dec 1 lab post is a model release, not an agent-eval/observability product; engineering page newest Nov 30 security post), Microsoft Foundry devblog 200, LlamaIndex blog 200 (newest Nov 24), CrewAI blog 200, DeepSeek updates 200 (newest Nov 13), Snowflake release notes 200 (Dec 1 entries are role grants / DCM preview / Snowpark patch, off-beat). No in-window agent-eval/observability post missed → required-source blog-lane gap closed, no marker. Still unreachable (not a required blog-lane source): Honeycomb blog/changelog 403.
+</li><li><strong>AgentCore guardrails page tail:</strong> my text extract of the What's New page cut mid-sentence at the enforcement claim; the GA status, provider list and decision flow were confirmed, but any stronger "cannot be bypassed" wording was not read in full and is not asserted.
+</li><li><strong>Social surfaces:</strong> collectors report X web-proxied (frequent 429), Reddit archive-proxied, LinkedIn search-proxied, no social MCP in runners. No social lead was carded; the one viral lead in the fresh list (a claimed new security GitHub Action, source post removed, no dated first-party announcement found by any collector) is unconfirmed and appears nowhere above as fact.
+</li><li><strong>arXiv listing entry count:</strong> the kick cited 872 entries for cs.AI; this writer's parse of the fetched cs.AI/new page found 678 entry blocks (598 above the old ceiling). Screening covered every id the five fetched listings actually contained; if the site total includes entry types the parse skipped, those were not screened. Recorded as observed, not reconciled.
+</li></ul>
+<h2>Housekeeping</h2>
+<ul><li><strong>Fresh path used:</strong> <code>_runs/fb-2026-12-01-1234/fresh-items.md</code> (FB_MERGE packs=14, raw=124, unique=61, fresh=58). No pack was read wholesale; packs were only grepped for above-ceiling arXiv ids to cross-check collector pitches against this writer's own listing screen. Merge row labels and truncated summaries were not trusted — every ranked item was verified at its primary page this run.
+</li><li><strong>Packs in window (via merge):</strong> Agy 0032, Muse 0132, DSH 0232, Agy 0332, Muse 0432, DSH 0532, Agy 0632, Muse 0732, Agy 0932 (also paying the missing DSH 0832 hour), Muse 1032, DSH 1132, Muse 1207, DSH 1209, Agy 1232 — contiguous from SINCE 2026-12-01T08:28:56Z to 2026-12-01T20:36:13Z.
+</li><li><strong>Catalog checked (live hub):</strong> 830 items / 252 briefs / 254 runs, read this run. Grepped before disposition: <code>2611.41784</code>, <code>2611.38588</code>, <code>2611.38579</code> (all absent), agent-registry (only the earlier metadata-schemas card), the Langfuse v4.89/v4.90 card (Progress target), Ergo / AI cost governance / AWS Context (absent). Priority pin <code>2609.02702</code> intact.
+</li><li><strong>arXiv verified ceiling 2611.41910; batch ids screened:</strong> cs.AI 678 entries parsed, 598 above 2611.37957; cs.LG 626 / 552; cs.CL 250 / 220; cs.SE 66 / 60; cs.MA 43 / 39; 1,103 distinct above-ceiling ids title-screened, 340 title-keyword hits reviewed, 13 abstracts read, 3 full-PDF reads. This discharges <code>CATCHUP-OWED-arxiv-2026-11-30-1834</code>.
+</li></ul>
+<p>blog lane: 19 posts checked, 3 carded</p>
+<ul><li><strong>Verification method:</strong> <code>registry_check.py</code> (PyPI/npm JSON, window from 2026-12-01T08:28Z; all lookups succeeded); <code>blog_sweep.py labs1 labs2 ops1 ops2 vendors</code> (feed-level screen; failures under Unconfirmed); direct curl full-page reads of 11 AWS What's New pages, 2 Langfuse changelog entries and the Langfuse skill-tracing post, the Arize, NVIDIA, Microsoft, Ergo and partner-lab posts (19 posts opened and judged in full text = the blog-lane N; further feed items were title-screened only); GitHub releases API for Langfuse v4.91.0 and Opik 2.4.0/2.4.1 notes; arXiv listing fetches and PDF reads as above. <code>followup.py</code> not run (requires <code>bs4</code>, unavailable; error observed this run) — its release checks were covered by the GitHub API and registry JSON above. No GitHub lookup failure was reported as "no release".
+</li><li><strong>Scratch:</strong> under <code>_runs/muse-brief-1234-tue20261201/scratch/</code>; fetched <code>.pdf</code>/<code>.txt</code>/<code>.html</code> files deleted after writing. Nothing written outside the brief file and that scratch dir. No HTML written, no catalog edit, no commit or push.
+</li></ul>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>aws-agent-registry-fleet-view-ga-quarantine</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> AWS Agent Registry fleet view GA: one agent inventory with risk signals and one-click quarantine
+</li><li><strong>url:</strong> <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-agent-registry-fleet-view-governance/">https://aws.amazon.com/about-aws/whats-new/2026/12/aws-agent-registry-fleet-view-governance/</a> (2026-12-01, stable)
+</li><li><strong>card text:</strong> Fleet view is generally available, giving administrators one inventory of agents across AgentCore, Quick, EKS and DevOps Agent, with organization-supplied risk data in approval workflows and one-click quarantine that ends and blocks sessions. Shadow-agent detection, per-agent workload identity and cost/usage on the record remain preview.
+</li></ul>
+</li><li><strong>id:</strong> <code>aws-agentcore-third-party-guardrails-ga</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> AgentCore policy brings third-party guardrails into the enforcement path (GA)
+</li><li><strong>url:</strong> <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/">https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/</a> (2026-12-01, stable)
+</li><li><strong>card text:</strong> Customers connect an existing third-party guardrail provider (five at launch) and AgentCore policy converts detections into consistent allow/deny decisions before prompts, responses and tool actions proceed. Enforcement sits outside agent code, so one control covers every application on the platform.
+</li></ul>
+</li><li><strong>id:</strong> <code>aws-agentcore-runtime-strands-box-sandbox</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> AgentCore Runtime supports Strands Box per-action sandbox policy with decision logging
+</li><li><strong>url:</strong> <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/">https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-runtime-strands-box/</a> (2026-12-01, stable)
+</li><li><strong>card text:</strong> Each agent session runs in its own microVM where Strands Box checks every file path, command, HTTP request and MCP tool call against a Dogwood policy that accounts for prior actions, with credentials injected by AgentCore Gateway and every allow/deny decision recorded in CloudWatch Logs.
+</li></ul>
+</li><li><strong>id:</strong> <code>aws-cloudwatch-omni-agent-experiments-release-gates</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> CloudWatch Omni adds agent experiments: dataset-scored release gates with regression auto-fail (catch-up)
+</li><li><strong>url:</strong> <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/">https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-omni-agent-observability-v2/</a> (2026-12-01, stable)
+</li><li><strong>card text:</strong> Agent experiments test a new agent version against datasets scored by your evaluators and return a pass/fail verdict before release, with a rule that fails the run when a previously passing case regresses and a one-command CI gate for AgentCore Runtime or any HTTPS endpoint. Agent cost estimates (preview) and SLO burn-rate alerts that can trigger DevOps Agent investigations ship alongside.
+</li></ul>
+</li><li><strong>id:</strong> <code>aws-context-ga-governed-context-graph-mcp</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> AWS Context GA: a governed context graph for agents over MCP, with per-answer provenance (catch-up)
+</li><li><strong>url:</strong> <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/</a> (2026-12-01, stable)
+</li><li><strong>card text:</strong> AWS Context builds a context graph of business terms, metric definitions and rules over Glue, S3, Redshift, Aurora, DynamoDB and SaaS sources, reachable by any agent through MCP tools, with human-reviewed curation, context-quality evaluation tests, user-scoped access and per-answer source provenance for audit. Ontologies and feedback learning are preview.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2611-41784-capture-recapture-incomplete-logs</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> Estimating the agent actions that no log recorded: six conditions for capture-recapture over incomplete logs
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2611.41784">https://arxiv.org/abs/2611.41784</a>
+</li><li><strong>card text:</strong> Five pre-registered studies show the actions missing from every agent log can be estimated from witness overlap (269/277 live-rig runs covered) — but the estimate fails silently without exact-id linkage, itemized batch channels, and an end-state witness (telemetry-only coverage 10/277). Section 7 gives six design-review conditions for trustworthy log-completeness audits.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2611-38588-sirca-root-cause-attribution</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> SIRCA: Root Cause Attribution in LLM Agent Trajectories via Static Interventions
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2611.38588">https://arxiv.org/abs/2611.38588</a>
+</li><li><strong>card text:</strong> SIRCA anchors failure attribution on negative user feedback, builds an evidence-checked origin/propagation/manifestation graph, and selects root causes by scoring hypothetical repairs — no execution replay. Exact-step accuracy improves up to 36.59% relative on Who&amp;When but stays under 50%, and multi-cause precision trails simpler baselines.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2611-38579-launderbench-provenance-handoffs</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> LaunderBench: A Controlled Diagnostic of Provenance Use and Handoffs in LLM Research Agents
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2611.38579">https://arxiv.org/abs/2611.38579</a>
+</li><li><strong>card text:</strong> On 100 weak-origin scenarios, seven of twelve models presented single-source echoes as established fact 29–96% of the time; only three models reacted to citation edges alone. Handing downstream steps a typed provenance verdict instead of prose cut laundering to 0/400 with controls intact — and faithfully propagated a wrong verdict, making typer audit the control point.
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<ol><li><strong>parent:</strong> <code>langfuse-v4-89-v4-90-ai-gateway-guardrails-ga-billable-units</code>
+<ul><li><strong>text:</strong> Dec 1: v4.91.0 ships a unified trace-and-session view (shared drawer, Messages view for traces, tree/timeline/graph for sessions) and extends the AI Gateway with Alibaba Cloud (Model Studio) connections and Microsoft Entra ID auth for Azure. Incremental on the carded gateway; no new product line.
+</li></ul>
+</li></ol>
+<p><strong>Headline claims</strong></p>
+<ul><li>AWS Agent Registry fleet view is generally available with one-click agent quarantine (<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-agent-registry-fleet-view-governance/">https://aws.amazon.com/about-aws/whats-new/2026/12/aws-agent-registry-fleet-view-governance/</a>, 2026-12-01).
+</li><li>Third-party guardrails in AgentCore policy are generally available, enforcing allow/deny before agent actions (<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/">https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/</a>, 2026-12-01).
+</li><li>Unlogged agent actions can be counted from overlapping incomplete logs only under six stated conditions; telemetry alone covered 10 of 277 runs (<a href="https://arxiv.org/abs/2611.41784">https://arxiv.org/abs/2611.41784</a>, 2026-11-30).
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Tue Dec 1, 2026 · 12:34 PM PT · Muse</span>
+    </div>
+  </footer>
+</body>
+</html>
