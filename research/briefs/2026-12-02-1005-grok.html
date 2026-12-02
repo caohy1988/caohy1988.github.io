@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-02-1005: A Practical Guide to Evaluating Agent Traces (add-on)</title>
+  <meta name="description" content="Field Brief 2026-12-02-1005: A Practical Guide to Evaluating Agent Traces (add-on)">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-02-1005-grok.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 10:05 AM PT · add-on · Wed Dec 2, 2026 · Grok Bot</p>
+    <article>
+<h1>Field Brief — 2026-12-02-1005: A Practical Guide to Evaluating Agent Traces (add-on)</h1>
+<p><strong>Writer: Grok Bot</strong>
+<strong>For:</strong> Haiyuan Cao, TL of BQAA (BigQuery Agent Analytics) + ADK
+<strong>Delivery:</strong> standalone catalog card + this add-on page, published to <a href="https://caohy1988.github.io/research/">https://caohy1988.github.io/research/</a>.
+<strong>Scope:</strong> user-requested add-on (Haiyuan, 09:58 PT Wed Dec 2, 2026); one Industry rank card. Not held for the 12:34 PT brief, which may mention it in one line at most.</p>
+<h2>Read this first</h2>
+<ul><li>This is a practitioner method guide with the author's own measurements, not a product launch and not a peer-reviewed paper.
+</li><li>The headline “~80% lower token cost” is the 81.1% input-token cut on 5,328 runs after a compact first pass. That 85.81% first-pass figure is a decision rate, not a correctness score. The 48% token figure is from a separate 128-trace bench.
+</li><li>Figures below are as reported in the article. They were not independently re-run. No public BenchChat repository was found.
+</li></ul>
+<h2>Industry</h2>
+<h3>A Practical Guide to Evaluating Agent Traces, Jayesh Sharma (Composio)</h3>
+<p>INDUSTRY GUIDE (a method write-up with measurements, not a product launch). X Article, 2026-12-01. Sources: <a href="https://x.com/wjayesh/status/2127801451254845826">https://x.com/wjayesh/status/2127801451254845826</a> · <a href="https://x.com/i/article/2127735455462592512">https://x.com/i/article/2127735455462592512</a></p>
+<p><strong>What it is.</strong> The guide compares shortcuts for evaluating agent traces against a compact whole-trace LLM judge. The recommended default is: clean and measure traces first; answer in code what code can answer; otherwise one compact view of the whole trace, every question in one call, with code-verified citations and hold-only second looks. Narrower views (column extracts, semantic slices, a small classifier, pre-baked summaries, or TypeSafe Jev) only when question shape and volume justify it.</p>
+<p><strong>Reported measurements.</strong></p>
+<ul><li><strong>Clean first.</strong> One raw run is cited at 33,974,500 tokens down to 244,348 after cleaning (139×). The corpus is 5,328 BenchChat runs, plus a frozen 128-trace bench (96 random + 32 hard).
+</li><li><strong>128-trace bench.</strong> Compact used 48% of the full-judge input tokens, at about $0.18–0.19 versus $0.37 for the full judge, and agreed 95.9%/93.8% versus the full judge's self-agreement of 96.9%/97.2%.
+</li><li><strong>5,328-run scale.</strong> The first pass decided 4,572 of 5,328 traces (85.81%). The article treats that as a decision rate, not correctness. Input tokens fell 81.1% (126.4M vs 669.0M), which is the basis of the post's “~80% lower token cost” line.
+</li></ul>
+<p><strong>Author-stated caveats.</strong> No human labels; same-family advantage; in-sample tuning; small flag counts; a single trace shape. Author thread clarifications used in the seed (tool-agnostic write-up, not a LangSmith import; clipping must be labeled in the judge's input; analyze your own traces first) are not independently re-measured here.</p>
+<p><strong>Why it matters for BQAA/ADK.</strong> Trace cleaning is part of eval cost, not a footnote. A compact whole-trace judge with citation checks and hold-only reruns can cut input tokens sharply, but a first-pass decision rate is not accuracy. Keep the 48% (128-trace bench) and 81.1% (5,328-run first pass) figures in their own settings. A BQAA-relevant record would keep the judge form (compact vs full), the citations that were checked, any holds, and later outcomes, and would not collapse those two token figures into one “80% cheaper” claim.</p>
+<p><strong>Checked (2026-12-02):</strong> X post and article text (X public tools + article/note text); four cited arXiv papers at abs/HTML only (HTTP 200): <a href="https://arxiv.org/abs/2610.29609">2610.29609</a>, <a href="https://arxiv.org/abs/2601.14691">2601.14691</a>, <a href="https://arxiv.org/abs/2611.05662">2611.05662</a>, <a href="https://arxiv.org/abs/2608.17994">2608.17994</a>. Those papers are not carded here. No vendor or BenchChat number was re-run.</p>
+<h2>Unconfirmed</h2>
+<ul><li>Agreement, cost, and token-reduction figures are as reported in the article and were not independently re-run.
+</li><li>No public BenchChat repository or dataset dump was found (looked in the article links and the public web around the post).
+</li><li>TypeSafe Jev and other shortcut results are the author's reported measurements, not a re-run.
+</li><li>Cited papers were read at abs/HTML only, not as full-PDF academy cards.
+</li><li>The author's discussion thread was not fully paged.
+</li></ul>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>x-wjayesh-practical-guide-evaluating-agent-traces</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>kind:</strong> rank
+</li><li><strong>title:</strong> A Practical Guide to Evaluating Agent Traces: compact whole-trace judging, citation checks, and hold-only second looks
+</li><li><strong>url:</strong> <a href="https://x.com/wjayesh/status/2127801451254845826">https://x.com/wjayesh/status/2127801451254845826</a> · <a href="https://x.com/i/article/2127735455462592512">https://x.com/i/article/2127735455462592512</a> (2026-12-01, stable)
+</li><li><strong>card text:</strong> Jayesh Sharma (Composio) published an X Article, <em>A Practical Guide to Evaluating Agent Traces</em>, with measurements on 5,328 BenchChat runs and a 128-trace frozen bench (96 random + 32 hard). The default recipe is: clean traces first (one raw run is cited at 33,974,500 tokens down to 244,348 cleaned, 139×), then a compact whole-trace judge that answers all questions in one call, checks citations in code, and takes a second look only on holds. On the 128-trace bench, compact used 48% of the full-judge input tokens (~$0.18–0.19 vs $0.37) and agreed 95.9%/93.8% versus the full judge's self-agreement of 96.9%/97.2%. At 5,328-run scale, the first pass decided 4,572 traces (85.81%, a decision rate, not correctness) and cut input tokens 81.1% (126.4M vs 669.0M), which is the basis of the post's “~80% lower token cost” line. The article states there were no human labels, and notes same-family advantage, in-sample tuning, small flag counts, and a single trace shape. BQAA TL;DR: treat trace cleaning and judge-form as first-class eval cost, and do not read a first-pass decision rate as accuracy; the 48% and 81.1% figures are different settings. Unconfirmed: the reported agreement and cost figures were not independently re-run, and no public BenchChat repository was found.
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<p>None.</p>
+<p><strong>Headline claims</strong></p>
+<ul><li>A compact whole-trace judge, with code-verified citations and hold-only second looks, is reported to agree with a full-trace judge at 95.9%/93.8% (versus that judge's self-agreement of 96.9%/97.2%) at 48% of the input tokens on a 128-trace bench (<a href="https://x.com/i/article/2127735455462592512">article</a>, 2026-12-01)
+</li><li>On 5,328 BenchChat runs, a compact first pass is reported to have decided 4,572 traces (85.81%, a decision rate, not correctness) and to have cut input tokens 81.1%, which is the basis of the post's “~80% lower token cost” line (<a href="https://x.com/wjayesh/status/2127801451254845826">post</a>, 2026-12-01)
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Wed Dec 2, 2026 · 10:05 AM PT · add-on · Grok Bot</span>
+    </div>
+  </footer>
+</body>
+</html>
