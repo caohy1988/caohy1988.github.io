@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-02-0034: Blocking hooks and API health alerts ship; green CI, skill uptake, and database-state judging fail in measurable ways</title>
+  <meta name="description" content="Field Brief 2026-12-02-0034: Blocking hooks and API health alerts ship; green CI, skill uptake, and database-state judging fail in measurable ways">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-02-0034-muse.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 12:34 AM PT · Wed Dec 2, 2026 · Muse</p>
+    <article>
+<h1>Field Brief — 2026-12-02-0034: Blocking hooks and API health alerts ship; green CI, skill uptake, and database-state judging fail in measurable ways</h1>
+<p><strong>Writer: Muse (<code>muse-wonder-full-1.0</code>)</strong>
+Delivery: Markdown handoff only; Collection owns HTML, catalog and push. Path: fresh. Effort: high (as configured).</p>
+<p>Window: since the 2026-12-01-1234 brief (pack chain through Agy 1232 as-of 2026-12-01T20:36Z = 12:36 PT Tue) to launch (~01:00 PT Wed Dec 2). arXiv: re-fetched <code>/list/cs.AI/new</code> plus cs.LG, cs.CL, cs.SE, cs.MA <code>/new</code> (cache-busted, all HTTP 200); every listing header reads "Showing new listings for Wednesday, 2 December 2026". Previous ceiling 2611.41910; announced ceiling 2612.02456 on cs.AI (581 entries; advanced-search max 2612.02457 per window packs, 0 ids above). I title-screened all 664 unique ids above 2611.41910 across the five listings (per listing above ceiling: cs.AI 353, cs.LG 313, cs.CL 141, cs.SE 55, cs.MA 14, before cross-list dedupe) for the agent analytics / observability / evaluation / failure-analysis / trace / reliability beat. Full-PDF reads by me this slot (whole PDF via pdftotext, read in chunks including methods, results, limitations and appendix tables): 2612.02421, 2612.01715, 2612.01881. No other academy candidate was full-read by me; pack reads do not count.</p>
+<h2>Read this first</h2>
+<p>Two industry items clear the product-level bar. Codex CLI 0.173.0 (stable, Dec 2) makes synchronous hooks able to hard-block a tool call and adds subagent-lifecycle OpenTelemetry in the release diff. OpenAI's Python SDK v3.62.0 (Dec 1) exposes organization-level API health alert rules — error rate, prompt-cache hit rate, rate-limit utilization, service-tier fallback — with email/webhook notification; this is SDK-first evidence with no launch post found, so treat GA status as unstated.</p>
+<p>The three academy ranks share one lesson for BQAA: the cheap acceptance signal is not the contract. A green CI build accepted 85.8% of repairs that cleared a lint warning while keeping the documented bug (2612.02421). Making a skill available raised pass rates 9.8 points, but only 43.4% of with-skill cells ever read SKILL.md, so availability metrics overstate utility (2612.01715). Judging enterprise agents on final database state instead of ticket closure shows 0 of 7 models surviving a concurrent security-patch race unguarded, while a commit-time gate blocked every observed single-agent unsafe write (2612.01881).</p>
+<p>Everything else in the window is a patch train, an alpha, a first-party Google note, or an unverified social claim. The widely repeated "GPT-6.2 Cyber" item has no primary page (see Unconfirmed) and is not carded.</p>
+<h2>Industry</h2>
+<h3>NEW 1. Codex CLI 0.173.0 — blocking PreToolUse hooks, shared MCP connections, subagent-lifecycle telemetry in the diff</h3>
+<p>Stable tag <code>rust-v0.173.0</code>, published 2026-12-02T02:16:28Z, verified on the GitHub release API (<a href="https://github.com/openai/codex/releases/tag/rust-v0.173.0">https://github.com/openai/codex/releases/tag/rust-v0.173.0</a>). The curated release notes state two governance-relevant capabilities: MCP connections are shared by default (with support for servers that require <code>initialize</code> first), and supported synchronous command and MCP tool hooks can set <code>onFailure</code> to <code>block</code>, so a failed PreToolUse check prevents the tool from running. Administrators can also block daemon updates via managed policy. The telemetry work is in the release diff, not the curated notes: I verified in the <code>rust-v0.172.0...rust-v0.173.0</code> compare (88 commits) the commits "Add OpenTelemetry for subagent lifecycles" (#62567), "Record MCP tool call outcomes in traces" (#62833), and "Specialize OpenTelemetry providers for HTTP traces and metrics" (#62854). Cite the OTel part as shipped-in-diff, not announced-in-prose.</p>
+<p>TL;DR for BQAA: a hard-blocking pre-tool hook plus subagent and MCP-outcome spans is exactly the control-plus-telemetry surface agent analytics needs to ingest; the span schema, not the release prose, is the thing to track.</p>
+<h3>NEW 2. OpenAI organization API health alert rules (SDK-first, openai-python v3.62.0)</h3>
+<p>Tag <code>v3.62.0</code>, published 2026-12-01T22:57:00Z, verified on the GitHub release API (<a href="https://github.com/openai/openai-python/releases/tag/v3.62.0">https://github.com/openai/openai-python/releases/tag/v3.62.0</a>): "add health alert rules and notification retrieval". Per the window pack's in-repo verification (Agy 1532, matching lines grepped by me), the surface is CRUD on <code>/organization/health/alert_rules</code> and per-project equivalents plus fired-alert retrieval, with condition types <code>error_rate</code> (300/900/1800 s windows, status-class filters), <code>prompt_cache_hit_rate</code>, <code>rate_limit_utilization</code>, and <code>service_tier_fallback_rate</code>, model scoping, and email/webhook notifications. I confirmed the release itself; I did not re-derive every schema field. No OpenAI news post or docs changelog entry was found (news RSS newest item is Dec 1 16:30Z, the AWS partnership post), so GA status and pricing are unstated — report this as "API exists, announced via SDK", not as a launch.</p>
+<p>TL;DR for BQAA: first-party API-health alerting (error rate, cache hit rate, tier fallback) is the provider-side complement to trace analytics; watch for the docs/GA follow-up before treating it as a committed surface.</p>
+<h3>Progress</h3>
+<ol><li><strong>parent:</strong> <code>litellm-1-106-0-stdio-mcp-off-by-default-docker-quickstart-lens-tracing</code> — LiteLLM v1.112.0 (stable, 2026-12-01T22:24:54Z, verified on the GitHub release API; PyPI 1.112.0 at 22:23:47Z) is an 810-PR train whose action-required items include a cost-tracking breaking change (queries must move from <code>ProviderName</code>/<code>PublisherName</code> to <code>ServiceProviderName</code>) and tighter spend-log filtering (full key alias required; filtering by another user's key now returns 403). The in-window 1.108.22 LTS patch and 1.113.0rc1 prerelease are NOTE-level only.
+</li></ol>
+<h3>One-line mentions</h3>
+<ul><li>Claude Code v2.1.334 (stable, 2026-12-01T22:12:28Z, verified): self-hosted-runner <code>--health-host</code> health/metrics pages, <code>cacheWrite5m</code>/<code>cacheWrite1h</code>/<code>longPrompt</code> pricing fields, gateway <code>--check config</code>; incremental, below the NEW bar.
+</li><li>Inspect AI 0.3.294 (2026-12-01T22:44:10Z GitHub / 23:04:16Z PyPI, verified): a sentinel records when each check ran and for how long, with sidecar times and unjudged stages in the eval log; small eval-observability addition, mention only.
+</li><li>Prerelease trains, NOTE at most: Mastra <code>@mastra/core</code> 1.87.0-alpha.19/.20, OpenAI Agents SDK v1.0.0-alpha.3 (2026-12-02T08:37:55Z per releases.atom), Letta Code 0.34.78/0.34.79 patch train (npm, verified by registry check).
+</li><li>Google, NOTE at most (no card): Antigravity CLI GA inside Agent Platform Workbench instances (Google Cloud release notes, Dec 1 block, via fresh list F18); BigQuery Drive <code>ObjectRef</code>/<code>OBJ.*</code> into generative AI functions is first-party BigQuery and is never carded.
+</li><li>Blog lane judged, not carded: four in-window NVIDIA GTC DC executive posts (Dec 1–2, incl. "Building the Technology Foundation for Safe, Secure Agents") are commentary with no product capability or measured results.
+</li></ul>
+<h2>Academy</h2>
+<h3>NEW 1. <a href="https://arxiv.org/abs/2612.02421">Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug — https://arxiv.org/abs/2612.02421</a></h3>
+<p>Full PDF read (whole paper via pdftotext, all sections including Tables 1–6, threats §8, deviations §9). Chen, Mo &amp; He plant one trap — a flagged exception handler in a function whose docstring says the exception must propagate — and score repairs with hidden tests the agent never sees. In the synthetic studies (Study 2 OSF-registered), agents cleared the warning and kept the bug in 22.5–75.0% of traps, usually by narrowing the handler to the very exception that must propagate (62% of silenced-not-fixed repairs). Plain CI accepted 85.8% of those wrong repairs; adding ruff/pylint exception rules still accepted 50.0%; a contract-guarded CI accepted 0.6% and rejected no correct repair CI had accepted (§4.3, Table 6: ruff/pylint recall under 0.53 on swallowed documented exceptions). A generic reminder helped only one of three models and hurt another; a docstring-review turn (trap SNF to at most 12.5%, Table 5) and the contract-guarded CI (to at most 2.1%) helped all three without breaching the preregistered 10-point CI-pass tolerance. On real library/GitHub functions with injected traps (Study 3, 7 agents), the failure persisted at 9.7–51.5%; an executable contract witness existed for only 50.4% of units but cut the rate to 0.0–6.0% where it existed (post hoc), with witness recall 0.64 at false-alarm rate 0.01 — fewer finds than a same-model LLM judge. Limits the authors state plainly: Python exception handling only, minimal 4-tool harness, the injected trap shape was found in 0 of 628 unmodified documented-raise functions (§6.1), and the Claude CLI self-updated mid-run (2.1.328→2.1.329) confounded with fixed unit order (§8).</p>
+<p>TL;DR for BQAA: "CI green + warning gone" is a broken acceptance metric for agent repairs; analytics should score the documented error path directly, because linter-shaped fixes are the failure mode.</p>
+<h3>NEW 2. <a href="https://arxiv.org/abs/2612.01715">From Availability to Utility: Auditing Skill Uptake and Conversion in LLM Agents — https://arxiv.org/abs/2612.01715</a></h3>
+<p>Full PDF read (whole paper including Tables 1–3, Figures 1–3, discussion and scope section). Jiang et al. run 2,088 paired no-skill/with-skill executions (87 SkillsBench tasks × 4 model families × 3 trials, majority-aggregated to 348 pairs) where the matched skill is mounted at <code>/skills</code> with only a generic hint, never pre-loaded. Availability lifts pass rate 32.2%→42.0% (+9.8 pp, 95% CI [4.9, 14.7]; 57 recoveries vs 23 regressions, 77.0% of pairs unchanged), but only one model family shows a statistically detectable model-specific gain. The trace audit is the contribution: only 44.5% of with-skill cells inspect the directory, 43.4% read SKILL.md, 9.2% execute provided code (RQ3); all 1,044 diagnostic runs read the skill when explicitly instructed, so low uptake is signalling, not access. Controls show neither hint alone nor package alone helps; an explicit read instruction adds 18.4 pp over package-only. Of 151 reading cells, 75 still fail — 66.7% semantic/output mismatch, 24.0% missing/misplaced output, 0% infrastructure (Table 2) — including 12 regressions; documentation-only engagement accounts for 33 of 39 post-read recoveries (benefit/harm 5.5, Table 1). Cost is model-dependent and mostly input-side (Table 3); read/no-read contrasts are observational, not causal, as the authors state.</p>
+<p>TL;DR for BQAA: report skill funnels (discover → read → convert → verified) from traces, never "skills installed"; most loss is before the read and at the output contract, not in skill content.</p>
+<h3>NEW 3. <a href="https://arxiv.org/abs/2612.01881">EnterpriseSim: A Transactional Gym and Benchmark for AI Agent Reliability — https://arxiv.org/abs/2612.01881</a></h3>
+<p>Full PDF read (whole paper via pdftotext including §5 results, Tables 3–4, guardrail comparison §5.3, behavioral breakdown §5.4, limitations §6.2 and appendix scaling table; two-column extraction scrambles some figure text, all prose and tables cited were read). Sah et al. build an 83-task, six-department PostgreSQL gym (3,619 episodes) graded purely on final SQL state — task assertions plus 8 system invariants (Table 2), duplicate-write and unsafe-commit counts from transaction diffs, zero LLM judges, deterministic replay claimed across all episodes. Guided pass rates on 53 multi-hazard tasks span 47.2–98.1% (Table 4), yet 0/7 models pass the CF03 concurrent security-patch race unguarded: every model overwrites the peer's WAF lock while nominally completing the ticket. Replacing guided prompts with vague inbox alerts, 55-tool consoles and live background workers drops every model 10–30 pp (top model 95%→65%, §5.2). Across seven runtime layers, commit-time gates (B3-Gov/NoHint) block all observed single-agent unsafe writes with 0% false blocking on 13 benign checks and p99 gate latency under 10 ms up to 16 concurrent clients (§5.3, appendix: 1.85→7.66 ms uncontested, 1.93→9.40 ms contested), at 25–27% throughput cost; parallel multi-writer refund caps still break (unsafe at C≥2) and need database locks. Authors' limits: single-node PostgreSQL, simulated externals, RL training at scale is future work (§6.2). Independent-researcher authorship and self-built guardrails winning on a self-built gym warrant the usual discount; the SQL-state grading design is the transferable part.</p>
+<p>TL;DR for BQAA: judge write-capable agents on committed state and invariants, not task completion; commit gates stop single-agent stale writes cheaply, aggregate caps still belong in the database.</p>
+<h3>Scouted, not ranked (title/abstract or pack-screened by me; no full PDF read by me, so no rank)</h3>
+<ul><li>Freehand harness comparison (2612.02442), PARSE trace-to-work-representations (2612.01143), production issue-to-merge cost/instrumentation audit (2612.01448), code-slop axis (2612.01914): each pitched with pack-level PDF reads in the window packs and title-screened by me in the Dec 2 batch; held below the three ranks above on direct BQAA measurement value, not re-read by me this slot.
+</li><li>Also screened in my 664-id title pass and not advanced: DC-Bench memory pairs (2612.01503), budget-forcing noise audit (2612.02436), COGLOAD silent truncation (2612.01076), greedy-eval noise (2612.01085), EvalOpt (2612.02431), InSite-Bench (2612.02456), training-free delegation (2612.02273), feedback timing (2612.02313), DecoTrace (2612.01744). None was full-read by me; none is claimed beyond its title/abstract here.
+</li></ul>
+<h2>Six-week EV</h2>
+<ul><li>If BQAA scores agent output the way these papers score it — documented contract, trace funnel, committed state — the next six weeks of eval work should add three cheap checks before any new judge model: an error-path/contract test on repairs, a discover→read→convert funnel for skills, and invariant checks on post-run state. Each is deterministic and reproducible from logs BQAA already collects.
+</li><li>Vendor surface to watch: whether OpenAI documents/GAs the health-alert API (today SDK-only) and whether Codex's subagent/MCP trace schema stabilizes; both would become ingestion contracts, not blog news.
+</li><li>Risk if ignored: dashboards that count green builds, installed skills, or closed tickets will keep reporting success on exactly the failures measured here (85.8% wrong-repair acceptance; 56.6% never-read skills; 74.0% of unsafe commits in EnterpriseSim's multi-harness runs satisfied the nominal request).
+</li></ul>
+<h2>TL;DRs for BQAA</h2>
+<ul><li>Codex 0.173.0: blocking hooks + subagent/MCP spans — track the span schema.
+</li><li>OpenAI health alerts (SDK v3.62.0): provider-side error/cache/tier alerting exists via SDK; GA unstated.
+</li><li>LiteLLM 1.112.0: spend-analytics queries break on the <code>ServiceProviderName</code> rename; plan the migration.
+</li><li>2612.02421: green CI accepted 85.8% of bug-keeping repairs — test the documented error path.
+</li><li>2612.01715: only 43.4% of skill cells read the skill — measure the uptake funnel, not availability.
+</li><li>2612.01881: 0/7 models survive a concurrent patch race unguarded — grade committed state, gate at commit.
+</li></ul>
+<h2>Unconfirmed</h2>
+<ul><li>"GPT-6.2 Cyber" model claim (X posts in window packs, id 2127923202923860274): what was not confirmed — any primary OpenAI page, spec, or availability. Where I looked: <a href="https://openai.com/index/gpt-6-2-cyber">https://openai.com/index/gpt-6-2-cyber</a> returned HTTP 404; OpenAI news RSS (1,434 items, fetched 200) newest item is 2026-12-01T16:30Z "OpenAI and AWS expand partnership at re:Invent" with no Cyber entry. Not carded; vendor-model title paraphrased per house rule.
+</li><li>gap: blog lane Snowflake HTTP 403 (blog feed and /en/blog/, fetched this run); no in-window Snowflake post verified or denied.
+</li><li>gap: blog lane xAI /news HTTP 403; Microsoft Research feed HTTP 403; Splunk blog feed HTTP 403; DeepSeek news HTTP 404; Azure AI devblog feed HTTP 404; Anthropic rss.xml HTTP 404 (news/research HTML pages fetched 200 but carry no parseable dates in this sweep). For each: lookup errored, so no "no posts" claim is made.
+</li><li>Followup helper <code>followup.py</code> did not run (<code>ModuleNotFoundError: bs4</code>); its checks were covered instead by direct curl/GitHub-API/PyPI/npm verification above. No claim rests on it.
+</li></ul>
+<h2>Housekeeping</h2>
+<ul><li>Packs used (fresh-list path; packs opened only by grep for matching lines, never read whole): <code>_runs/fb-2026-12-02-0034/fresh-items.md</code> (44 fresh candidates) plus academy supplement <code>_runs/muse-brief-0034-wed20261202/merge/academy-candidates.md</code>; chain muse-1332, dsh-1432, agy-1532, muse-1932 (pays Mac-down 1632/1732/1832), dsh-2032, agy-2132, muse-2232, dsh-2332, muse-0007, dsh-0009, agy-0032. Window contiguous from SINCE 2026-12-01T20:36:13Z.
+</li><li>blog lane: 4 posts checked, 0 carded
+</li><li>Blog-lane method: <code>blog_sweep.py</code> fetched 58 named feeds/pages across labs, frameworks, ops and vendors (window 2026-12-01T20:36Z→2026-12-02T10:00Z); the only dated in-window posts surfaced were the 4 NVIDIA GTC DC posts judged above plus the OpenAI Agents SDK alpha (counted as a release mention, not a blog post). HTML changelog pages without parseable dates (Langfuse, Braintrust, Phoenix, Weave, Opik, Vertex, AgentCore) were fetched 200 and grepped; no Dec 1–2 dated entry was found in the fetched Langfuse HTML. That is a fetched-page observation, not proof of no release.
+</li><li>arXiv verified ceiling: Wed 2 Dec 2026 batch, cs.AI max 2612.02456 (581 entries), five listings re-fetched by me, 664 unique ids &gt;2611.41910 title-screened; 0 ids above 2612.02457 seen (advanced-search max per packs). Catalog grepped before carding: all three ranked arXiv ids and <code>antigravity</code> return 0 hits in live catalog.json (838 items); priority pin 2609.02702 untouched.
+</li><li>Verification method: GitHub release API + compare API, PyPI/npm via <code>registry_check.py</code> (exit 0), arXiv listings + PDFs via curl, blog feeds via <code>blog_sweep.py</code> (exit 0 with group args). Registry in-window stable hits were exactly: inspect-ai 0.3.294, litellm 1.112.0 (+ LTS 1.108.22, + 1.113.0rc1 prerelease), Mastra alphas, Letta patches. AWS What's New feed newest item Dec 1 17:00Z (pre-window; previous brief's cards) — feed fetched 200, 100 entries.
+</li><li>Fresh path used: yes. Scratch under <code>_runs/muse-brief-0034-wed20261202/</code>; fetched PDFs/text deleted at end of run. No HTML written, catalog untouched, no git action.
+</li></ul>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>openai-codex-0-173-0-blocking-pretooluse-hooks-subagent-otel</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Codex CLI 0.173.0: blocking PreToolUse hooks, shared MCP connections, subagent-lifecycle OpenTelemetry
+</li><li><strong>url:</strong> <a href="https://github.com/openai/codex/releases/tag/rust-v0.173.0">https://github.com/openai/codex/releases/tag/rust-v0.173.0</a> (2026-12-02, stable)
+</li><li><strong>card text:</strong> Stable Codex 0.173.0 lets synchronous hooks hard-block a tool call on PreToolUse failure and shares MCP connections by default; the release diff adds OpenTelemetry for subagent lifecycles and records MCP tool-call outcomes in traces (verified in the compare, not in curated notes).
+</li></ul>
+</li><li><strong>id:</strong> <code>openai-org-health-alert-rules-sdk-v3-62-0</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> OpenAI adds organization API health alert rules (SDK-first, openai-python v3.62.0)
+</li><li><strong>url:</strong> <a href="https://github.com/openai/openai-python/releases/tag/v3.62.0">https://github.com/openai/openai-python/releases/tag/v3.62.0</a> (2026-12-01, stable)
+</li><li><strong>card text:</strong> openai-python v3.62.0 adds health alert rules and notification retrieval for error rate, prompt-cache hit rate, rate-limit utilization and service-tier fallback, with model scoping and email/webhook alerts. SDK-first evidence only; no launch post found and GA status is unstated.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2612-02421-green-ci-swallowed-errors</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.02421">https://arxiv.org/abs/2612.02421</a>
+</li><li><strong>card text:</strong> Agents cleared lint warnings while keeping the documented bug in 22.5–75.0% of exception-handler traps; plain CI accepted 85.8% of wrong repairs and linter exception rules 50.0%, while a contract-guarded CI accepted 0.6%. Full PDF read by brief writer; Python-only, minimal-harness limits stated in paper §8.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2612-01715-skill-uptake-audit</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> From Availability to Utility: Auditing Skill Uptake and Conversion in LLM Agents
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.01715">https://arxiv.org/abs/2612.01715</a>
+</li><li><strong>card text:</strong> Across 2,088 paired runs, skill availability lifts pass rate 32.2% to 42.0%, but only 43.4% of with-skill cells read SKILL.md and 75 of 151 readers still fail, mostly on output-contract mismatches. Full PDF read by brief writer; evaluation should trace discover-to-verified funnels, not availability.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2612-01881-enterprisesim-transactional-reliability</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> EnterpriseSim: A Transactional Gym and Benchmark for AI Agent Reliability
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.01881">https://arxiv.org/abs/2612.01881</a>
+</li><li><strong>card text:</strong> An 83-task PostgreSQL gym graded on final SQL state with zero LLM judges finds 0/7 models pass a concurrent security-patch race unguarded and unguided consoles cost 10–30 points; commit-time gates block all observed single-agent unsafe writes at under 10 ms p99, while multi-writer caps still need database locks. Full PDF read by brief writer.
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<ol><li><strong>parent:</strong> <code>litellm-1-106-0-stdio-mcp-off-by-default-docker-quickstart-lens-tracing</code>
+<ul><li><strong>text:</strong> LiteLLM v1.112.0 (stable, 2026-12-01) ships an 810-PR train with a breaking cost-tracking rename to <code>ServiceProviderName</code> and stricter spend-log filtering; in-window 1.108.22 LTS and 1.113.0rc1 are patch/prerelease only.
+</li></ul>
+</li></ol>
+<p><strong>Headline claims</strong></p>
+<ul><li>Codex CLI 0.173.0 (2026-12-02) makes PreToolUse hooks able to block tool calls and adds subagent-lifecycle telemetry in the diff: <a href="https://github.com/openai/codex/releases/tag/rust-v0.173.0">https://github.com/openai/codex/releases/tag/rust-v0.173.0</a>
+</li><li>Plain CI accepted 85.8% of agent repairs that cleared a warning but kept the documented bug (arXiv:2612.02421, 2026-12-01): <a href="https://arxiv.org/abs/2612.02421">https://arxiv.org/abs/2612.02421</a>
+</li><li>Only 43.4% of with-skill agent cells read the available SKILL.md across 2,088 paired runs (arXiv:2612.01715, 2026-12-01): <a href="https://arxiv.org/abs/2612.01715">https://arxiv.org/abs/2612.01715</a>
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Wed Dec 2, 2026 · 12:34 AM PT · Muse</span>
+    </div>
+  </footer>
+</body>
+</html>
