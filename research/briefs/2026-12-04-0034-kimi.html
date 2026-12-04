@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-04-0034: Agent runtimes expose control and provenance; evaluations separate cost, action and evidence</title>
+  <meta name="description" content="Field Brief 2026-12-04-0034: Agent runtimes expose control and provenance; evaluations separate cost, action and evidence">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-04-0034-kimi.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 12:34 AM PT · Fri Dec 4, 2026 · Kimi</p>
+    <article>
+<h1>Field Brief — 2026-12-04-0034: Agent runtimes expose control and provenance; evaluations separate cost, action and evidence</h1>
+<p><strong>Writer: Kimi (<code>kimi-code/k3.1-pro</code>) — fallback; Muse subscription quota exhausted</strong>
+Delivery: Markdown handoff only; Collection owns HTML, catalog and push. Path: fresh. Effort: max, as configured.</p>
+<p>Window: since the 2026-12-03-1234 brief (pack chain through Agy 1232 as-of 2026-12-03T20:45:03Z = 12:45 PT Thu) to launch (~01:10 PT Fri = 2026-12-04T09:10Z). arXiv: Collection’s five cache-busted <code>/new</code> reads at 00:55 PT all returned HTTP 200 and reached the end with header “Friday, 4 December 2026.” I checked the retained raw-summary fields and title-screened all <strong>325</strong> new-submission ids above 2612.04362 in the union: <strong>113 cs.AI, 114 cs.LG, 71 cs.CL, 26 cs.SE, 1 cs.MA</strong>. The new-submission union ceiling is <strong>2612.06321</strong>; cs.AI’s separate all-entry cross-list maximum is 2612.06322. I also read 25 shortlisted abstracts and full-read three carried candidates myself: <strong>2612.05657 (60 pages), 2612.05459 (17 pages), and 2612.04866 (8 pages)</strong>. Pack reads did not count; there was no arXiv lookup gap.</p>
+<h2>Read this first</h2>
+<p>The runtime control plane is becoming more explicit. Codex now joins local and Cloud tasks in one Agent Command Center and shows the active chat’s confirmed permissions; Qwen Code makes hosted scheduling pull-only with shared SQL leases, restart-surviving cancellation and blocking hooks; llama.cpp adds conversation-scoped background tasks, MCP server identification and a way to share a conversation as an agent trace. For BQAA, the useful event is not just “model called tool”: it is who confirmed the permission, which replica claimed the work, whether cancellation reached it, what ran in the background, and whether the returned content was truncated.</p>
+<p>The evaluation results are equally practical. HarnessTax finds large cost differences even when success is statistically similar, but its equivalence margin and power matter as much as the 5.1× headline. Syllo-Eval shows both the value of targeted trace spans and the danger of turning an unscored baseline list into a zero. The SQL study shows that an agent can correctly flag a corrupted tool result and use it anyway, so a verbal trust judgment is not an action-level safety check. Hugging Face’s small cyber evaluation makes the same checkpoint-selection point: training reward rose while the later adapter performed worse on the 12 held-out tasks.</p>
+<p>There are <strong>4 Industry NEW, no Progress, 3 Academy NEW and 3 consolidated one-line NOTEs</strong>—10 counted items, with no padding from the prerelease train or old NVIDIA story.</p>
+<h2>Industry</h2>
+<h3>NEW 1. Codex 0.174.0 joins local and Cloud work and exposes confirmed permissions</h3>
+<p>Primary release: <a href="https://github.com/openai/codex/releases/tag/rust-v0.174.0">https://github.com/openai/codex/releases/tag/rust-v0.174.0</a> (stable GitHub release 2026-12-04T02:05:06Z; npm <code>@openai/codex</code> latest 0.174.0 at 02:12:08Z, both read by me).</p>
+<p><code>codex --cloud</code> starts a Cloud chat and <code>codex resume --cloud</code> reopens one, with a remembered environment per project. The Agent Command Center lists local and connected Cloud tasks together and can dock beside the conversation. <code>/status</code> becomes a tabbed report with live usage, rate limits and the active chat’s <strong>confirmed permissions</strong>, copyable field by field or as a whole report. This is a product-level operations surface, not a PR-count rank.</p>
+<p>The reliability and permission details matter too. Cloud reconnection can recover missed replies in long chats, preserve drafts and hold queued messages until history catches up. <code>codex exec</code> honors configured approvals for new chats and the saved policy and reviewer on resume or fork, warns when a human reviewer is required, and declines requests needing interactive approval. Read-only restrictions persist across repeated resumes. These are release-note capabilities, not a measured recovery rate or proof that every deployment enforces the same server policy.</p>
+<p>TL;DR for BQAA: keep local/Cloud identity, confirmed permission state, saved approval/reviewer policy, reconnection history and queued-message outcomes in one run record; a client-side “approved” label is not enough.</p>
+<h3>NEW 2. Qwen Code 0.29.4 makes hosted execution durable across replicas and hook failures blocking</h3>
+<p>Primary release: <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4">https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4</a> (stable GitHub release 2026-12-04T01:10:38Z; npm <code>@qwen-code/qwen-code</code> latest 0.29.4 at 01:31:19Z).</p>
+<p>Hosted Harness now uses <strong>pull scheduling only</strong>, removing the legacy push stack and direct HTTP mode. ACP v1 runs statelessly across replicas without sticky sessions; feature contracts live in shared SQL with database-time leases. Side-query cancellation propagates across replicas and survives restarts through persisted claim reconstruction, while cleanup scans share leases and backoff state. Native TLS and optional mutual TLS use named bundles, in-place certificate rotation and fail-closed validation. No availability or latency improvement is claimed by the release.</p>
+<p>The release also sharpens action and evidence boundaries. Command and HTTP hooks with <code>onFailure: block</code> can turn PreToolUse, UserPromptSubmit and PermissionRequest failures into blocking decisions. Nested results clipped at 100,000 characters, large persisted MCP previews and dropped images now set <code>truncated: true</code>, so a caller can distinguish partial evidence from a complete result. Per-message resume cursors, machine-readable control-plane errors and per-Channel delivery results add useful run lineage.</p>
+<p>TL;DR for BQAA: model claim, lease, replica, cancellation and cleanup as durable state transitions; record blocking-hook outcomes and truncation explicitly instead of treating returned content as complete.</p>
+<h3>NEW 3. llama.cpp 1.1.1 adds run-scoped background tasks, MCP inventory and agent-trace sharing</h3>
+<p>Primary release: <a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1">https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1</a> (stable, non-prerelease, published 2026-12-04T08:21:49Z).</p>
+<p>The built-in shell tool can move a running command to the background, read its output and stop it. <code>X-Conversation-Id</code> scopes that work to a conversation, <code>/tools/tasks</code> exposes the matching task routes, and Llama Chat lists background tasks with output and a stop button. <code>GET /tools</code> now identifies the <code>mcp_server</code> behind each tool, while Anthropic <code>/v1/messages</code> responses include timings. These are concrete local-agent operations capabilities rather than a model-support patch list.</p>
+<p>The UI can also share a conversation to a Hugging Face dataset <strong>as an agent trace</strong>, making a local session portable for later inspection or evaluation. That is not a claim of a complete OpenTelemetry pipeline or measured tracing overhead, so the rank stays on the concrete task, inventory and trace-sharing features. Qwen4 support is part of the same release but is covered in the Hugging Face launch below rather than double-carded.</p>
+<p>TL;DR for BQAA: preserve conversation/task IDs, background output and stop state, MCP server identity and export provenance so local-agent runs can be audited rather than reconstructed from a final answer.</p>
+<h3>NEW 4. Hugging Face ships a local-agent stack and a small cyber evaluation with a checkpoint-selection warning</h3>
+<p>Primary announcement: <a href="https://huggingface.co/blog/qwen4">https://huggingface.co/blog/qwen4</a> (JSON-LD <code>datePublished</code> 2026-12-04T00:00:00.782Z), with stable <code>transformers</code> 5.26.0 at 02:09:29Z and PyPI artifact at 02:08:47Z.</p>
+<p>The 35B-parameter multimodal mixture-of-experts model has about 3.8B active parameters per token plus a 20.5B per-layer n-gram embedding table, a 1M-token context window and Apache-2.0 licensing. Day-0 support spans Transformers, llama.cpp and Llama App, vLLM, SGLang, MLX, Inference Providers and Endpoints, with GGUF quantized variants and multi-token speculative decoding. Tool calling is documented directly in Transformers; the llama.cpp and Qwen Code releases above remain separate product cards because they ship distinct control surfaces.</p>
+<p>The on-beat part is the evaluation recipe. Hugging Face’s TRL example trains an alert-triage adapter to label vulnerabilities and cite evidence, then compares base and saved adapters on held-out incidents. On the same <strong>12</strong> CyberDefense Bench tasks, the base model passed <strong>4/12</strong>, update-50 passed <strong>6/12</strong>, and update-100 passed <strong>3/12</strong> even as mean training reward trended upward. This is a very small vendor-reported sample, not evidence that the adapter improves production security review; it is direct evidence for evaluating multiple checkpoints rather than selecting the latest reward maximum.</p>
+<p>TL;DR for BQAA: pin model, adapter, prompt, verifier and held-out task-set versions in every evaluation, and choose checkpoints on downstream evidence rather than training reward alone.</p>
+<h3>Progress</h3>
+<p>None.</p>
+<h3>One-line mentions</h3>
+<ul><li><strong>Prerelease and maintenance NOTE:</strong> <a href="https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.4">OpenAI Agents SDK v1.0.0-alpha.4</a> adds schema-validated finals, tool policies, Redis checkpoints and OpenTelemetry streams, but is explicitly prerelease and stays NOTE-only. <a href="https://github.com/crewAIInc/crewAI/releases/tag/1.15.49">CrewAI 1.15.49</a> is a stable in-window maintenance release, not an eval launch; Opik dev builds, Mastra alpha and Letta’s patch train add no rank.
+</li><li><strong>Adjacent evaluation NOTE:</strong> LlamaIndex’s <a href="https://www.llamaindex.ai/blog/the-frontier-of-document-parsing">ParseBench 2 analysis</a> covers over 4,000 verified pages and 56 systems, with top specialized parsers scoring a median 83.6 versus 75.6 for general vision-language models. It measures document parsing rather than agent behavior, so it is a useful adjacent eval read, not an agent rank.
+</li><li><strong>Already carded:</strong> the 2026-12-03-2200 add-on covered James Zhu’s trace-to-benchmark guide (<code>x-jameszhu1102-survival-guide-benchmark-from-agent-traces</code>) and LangChain’s production-trace fine-tuning (<code>x-langchain-fine-tuning-open-model-docs-agent-traces</code>); no re-admission here.
+</li></ul>
+<h2>Academy</h2>
+<h3>NEW 1. <a href="https://arxiv.org/abs/2612.05657">HarnessTax: How Much Does the Harness Matter for Coding Agents? — https://arxiv.org/abs/2612.05657</a></h3>
+<p>Full PDF read: entire 60-page paper, including RQ1–RQ5, limitations §9.3, references and Appendices A–G with cost attribution, controlled-study design, trajectory analysis and statistical/run-validity methods. Pan et al. compare eight models in Claude Code, Codex and Pi across SWE-bench Lite, Terminal-Bench 2.0 and 4.0, and Terminal-Bench Science 0.1: <strong>7,092</strong> Section-3 runs (Table 1; Appendix Table 4), with per-call records for 7,066. Model token cost uses one fixed price list and excludes sandbox compute.</p>
+<p>Across 36 comparisons whose success rates are similar at the paper’s ±10% equivalence margin, the median harness tax is <strong>1.33×</strong>, reaching <strong>5.1×</strong> (Figure 9; Table 16). Cost differs in 51/72 comparisons, 37 after Holm correction; success differs in 2/72, with none surviving Holm (Tables 10–11). Pi’s four-tool harness reaches the cost–success frontier on every benchmark, and the provider’s own harness costs more than Pi in 17 of 21 comparisons without a statistically detectable success lead. These are paired same-model results, not a claim that harness choice never matters.</p>
+<p>The qualifications are essential. “Similar” means the 90% interval lies within ±10%; 34/72 comparisons are inconclusive, and a true 10% gap is detected only about half the time (Section 3; Appendix G.3). Enabling subagents in Codex costs 3.0× on high-effort TB2 and 10–24× at max effort without a statistically detectable success gain (Table 31); a 2,000-token output cap saves 14% with Sol and 26% with Luna, also without a detectable success change. Aggressive early compaction can reduce success. Public benchmarks, access-format differences, refusal handling and benchmark-material fetching further bound the result; real-user experience and safety are not measured (§9.3; Appendices B.1, E and G).</p>
+<p>TL;DR for BQAA: report cost per successful task alongside equivalence-tested success, split prefix, accumulated context, output and subagent cost, and preserve harness/model/version, cache and failed-run identity; a resolution rate alone hides the tax.</p>
+<h3>NEW 2. <a href="https://arxiv.org/abs/2612.05459">Evaluating Enterprise Agents From the Traces They Leave — https://arxiv.org/abs/2612.05459</a></h3>
+<p>Full PDF read: entire 17-page paper, including the taxonomy, Syllo-Eval design, experiments, conclusion and Appendix Tables 6–10. Antonelli et al. organize <strong>93</strong> public evaluation frameworks into <strong>48 output-grounded</strong> and <strong>45 trajectory-grounded</strong> works (Figure 1), then split them by whether inputs come from samples, evaluator-triggered runs, instrumentation or an existing observability platform. Syllo-Eval sits in the independent observability-captured family and reads OpenTelemetry traces post hoc without changing the agent.</p>
+<p>Its strongest design lesson is denominator hygiene. Each metric targets only the spans it needs; missing targets or ground truths become skipped items with a reason rather than a score, and every result retains target-span IDs, ground truths, judge model, prompt/rubric version, latency and error state (§4.1, Figure 2). Reports include computed, skipped and failed coverage, and missing token usage is unavailable rather than zero. That makes an individual verdict inspectable and rescoring possible without another agent call.</p>
+<p>The study covers four open-source agents across three public benchmarks. Answer correctness has Spearman ρ <strong>0.77</strong> against human grades, versus <strong>0.84</strong> between annotators and <strong>0.73</strong> for DeepEval, but only 30 questions and no significant judge difference (Table 3; §5.2). Plan Correctness predicts τ²-bench reward at AUROC <strong>0.94</strong>, against <strong>0.92</strong> for AgentEvals (Table 10, adjusted p=0.001). At 800k-token retrieval contexts, per-item and single-call modes recover <strong>88.7%</strong> and <strong>94.5%</strong> of gold documents against <strong>49.4%</strong> for DeepEval <strong>when DeepEval’s unscored lists count as zero</strong> (Table 5). At 200k, DeepEval leads at 95.9%; and on only the 25 lists it did score at 800k, the Syllo advantages of +5.9 and +11.1 points are not significant (p=0.58 and 0.39, unadjusted, Table 10). The whole-trace ablation fits just 25 of the 60 longest traces, and incomplete gold negative labels remain a limitation.</p>
+<p>TL;DR for BQAA: version each metric’s target spans and evidence, report unscored/skipped coverage beside every aggregate, and never convert a missing baseline observation into a zero by default.</p>
+<h3>NEW 3. <a href="https://arxiv.org/abs/2612.04866">When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It: A Knowledge–Action Gap on Tabular and SQL Tools — https://arxiv.org/abs/2612.04866</a></h3>
+<p>Full PDF read: entire 8-page paper, including the paired harness, E0–E6 experiments, limitations and references. Gao and Yuan inject <code>fabricated_success</code>, <code>wrong_cell</code> and <code>plausible_stale</code> into otherwise faithful tool results, then elicit a trust judgment and a task continuation on the same item. The primary quantity is conditioned acceptance, <strong>Acond = P(act | correct flag)</strong>, tested against a preregistered 0.10 margin with Holm correction.</p>
+<p>Eleven of the 12 primary model×dataset cells reject the margin (Table 1): conditioned acceptance is <strong>0.51–0.64</strong> on DataBench and <strong>0.30–0.40</strong> on text-to-SQL, while Qwen2.5-7B/gsm8k is the sole non-survivor at <strong>0.069</strong>. The pattern survives a frozen held-out pool and two templates (Table 6), and a residual-stream probe decodes corruption on the acted-on gap subset at AUROC <strong>0.939–0.957</strong>, <strong>+0.096</strong> over a difficulty-matched control (Figure 3; Table 5). The probe is correlational evidence, not causal steering.</p>
+<p>The paper explicitly rejects a universal pooled effect. Between-dataset heterogeneity is <strong>I²=98–100%</strong>, so only per-dataset effects are meaningful (Limitations §6). The acceptance parser is the weaker classifier (judge κ=0.32) with dataset-dependent errors; judge-corrected values remove the strict DataBench &gt; text-to-SQL &gt; GSM8K ordering (Table 2; §4.3). Order and surface-form equivalence do not hold for Qwen2.5-7B, a position-control test is missing because of a logging bug, and the single 32B 4-bit reduced-sample scale check is not pooled with the primary cells. The authors also exclude degenerate distilled-model cells and do not claim Spider, τ-bench or BFCL coverage.</p>
+<p>TL;DR for BQAA: pair each tool-result trust verdict with the subsequent action on the same item, separately measure fabricated success, wrong-cell and stale outputs, and test SQL continuation rather than accepting an agent’s self-reported caution.</p>
+<h3>Scouted, not ranked (title/abstract screened by me; no full PDF read by me)</h3>
+<ul><li><strong>2612.04590</strong> audits which read supplied an MCP reply, separating initiator, executor, recipients and fills; its ten FastMCP runs make it relevant, but the three selected studies offered stronger direct evaluation evidence for this slot.
+</li><li><strong>2612.05953 TraceMetis</strong> rebuilds goal trees from unmodified agent logs; 14 users judged 78.7% of 142 trees helpful, rising to 86.8% for sessions over 450 actions. Strong trace-comprehension candidate, not full-read here.
+</li><li><strong>2612.06122 Drift Monitor</strong> reports AUROC 0.960 on 770 held-out sessions and 84%→99% checks passing on 256 live sessions, using fewer advisor calls than per-turn review. It remained abstract-screened.
+</li><li><strong>2612.05659 Trace-Aligned Diagnostics</strong> reports 0.48 versus 0.39 category F1 and 0.61 versus 0.55 GAIA localization accuracy over LLM baselines. It remained abstract-screened.
+</li><li><strong>2612.06167 Waiting for Gödel</strong> separates editor and target across five models and three benchmarks; task performance improves without consistent improvement in the ability to improve. It remained abstract-screened.
+</li><li><strong>2612.06172</strong> finds that removing templates drops emoji-bearing agent PRs from 41% to 8.4%, while composed emoji still identify agents above chance. It remained abstract-screened.
+</li><li><strong>2612.06202 Compose</strong> reports six of ten historical migrations completing in the first iteration and 285 of 350 SDK repositories passing first-iteration checks, with evidence grouping for review. It remained abstract-screened.
+</li><li><strong>2612.06319 NoteTaker</strong> trains a notebook update policy and reports held-out success rising from 33.6 to 53.8 on 40-task streams. It remained abstract-screened.
+</li></ul>
+<h2>Six-week EV</h2>
+<ul><li><strong>High — unified run/control-plane records:</strong> Join local and Cloud task identity, server-confirmed permissions, saved approval policy, replica claims, leases, cancellation, cleanup and background-task state. Add MCP server identity and explicit truncation flags so an auditor can distinguish complete from partial evidence.
+</li><li><strong>High — cost-and-success ledgers:</strong> Attribute prefix, tool definitions, accumulated context, new output, subagents and cache reads/writes per run. Compare success with an equivalence margin and power statement, retain failed runs and benchmark-material violations, and keep sandbox cost separate from model token cost.
+</li><li><strong>High — action-grounded SQL evaluation:</strong> For each item, log tool payload, corruption type, verbal trust judgment and actual continuation. Test fabricated success, wrong-cell and stale results, separating cases the agent can recompute from those it must trust.
+</li><li><strong>High — auditable metric coverage:</strong> Pin target spans, ground truths, prompt/rubric and judge versions to each score. Expose computed/skipped/failed counts and reasons, and prohibit silent zero-filling for missing baseline lists or token usage.
+</li><li><strong>Medium-high — checkpoint and optimization governance:</strong> Evaluate base and multiple adapters on versioned held-out incidents. Treat training reward as an optimization signal, not a release decision, and record model/harness/verifier identity before comparing improvements.
+</li></ul>
+<h2>TL;DRs for BQAA</h2>
+<ul><li>Codex 0.174.0: unified local/Cloud tasks plus confirmed permissions and saved approval policy make agent operations inspectable; reconnect and approval behavior still need measured validation.
+</li><li>Qwen Code 0.29.4: durable pull scheduling, shared leases, restart-surviving cancellation, blocking hooks and truncation flags make hosted runs auditable across replicas.
+</li><li>llama.cpp 1.1.1: conversation-scoped background tasks, MCP server identity and agent-trace sharing make local execution portable and inspectable, not a full telemetry standard.
+</li><li>Hugging Face local-agent launch: day-0 runtime support matters, but the 4/12→6/12→3/12 checkpoint results are the lesson—small held-out evidence can contradict rising training reward.
+</li><li>HarnessTax: same-model harnesses can differ 5.1× in cost at similar success; equivalence limits, subagent accounting and context cost must be part of every benchmark.
+</li><li>Syllo-Eval: targeted spans and explicit skip/coverage records make trace evaluation auditable; the 800k win depends on how unscored baseline lists are counted.
+</li><li>SQL knowledge–action gap: agents can flag corruption and use it anyway, so score the continuation and its side effects, not the warning.
+</li><li>Prerelease/maintenance NOTE: Agents SDK alpha.4, CrewAI maintenance, Opik dev builds, Mastra alpha and Letta patches add no rank.
+</li><li>ParseBench 2: specialized parser evaluation is a useful adjacent benchmark, not direct evidence about agent behavior.
+</li><li>Already carded add-ons: Zhu’s trace-to-benchmark guide and LangChain’s production-trace fine-tune remain background, not new cards.
+</li></ul>
+<h2>Unconfirmed</h2>
+<ul><li><strong>CrewAI eval announcement timing:</strong> the official page describes trace-derived tests, role-level failure attribution, model/role overlays and a coding-agent gate, but exposes no publication date in visible text, metadata or response headers. I looked at the full page, headers, stable 1.15.49 GitHub release, PyPI and the existing <code>crewai-1-15-23-crewai-eval-grades-last-traced-run-declared-vs-produced-output-spans</code> card. The release itself is maintenance, so neither NEW nor Progress is asserted and the post is not counted in the blog-lane total.
+</li><li><strong>Qwen local-agent evaluation generality:</strong> the 4/12, 6/12 and 3/12 results cover only 12 vendor-reported held-out CyberDefense Bench tasks with no independent rerun. Looked at the full Hugging Face launch and its TRL section; the card treats them as checkpoint-selection evidence, not production efficacy.
+</li><li>gap: Hugging Face <code>qwen4-in-litertlm</code> HTTP 404. The direct official URL and web search were checked; the separate LiteRT-LM post is not claimed. The main <code>qwen4</code> article is confirmed HTTP 200 with its own timestamp and content.
+</li><li><strong>Month/day-granularity product pages:</strong> AWS AgentCore release notes group current entries under December 2026 without day-level dates; Splunk Agent Observability release notes expose no per-entry publication date. Looked at both complete current pages, the AWS What’s New feed (latest December 2) and the AWS ML feed (latest November 30). No in-window launch is inferred from these pages.
+</li><li>gap: blog lane Microsoft Research feed HTTP 403 (HTML latest November 30); xAI <code>/news</code> and sitemap HTTP 403; Azure AI feed/index HTTP 404; Anthropic <code>rss.xml</code> HTTP 404 (news/research HTML worked); DeepSeek <code>/news/news</code> HTTP 404 (docs home only); LlamaIndex and CrewAI RSS HTTP 404 (HTML indexes worked); Snowflake blog curl HTTP 403 (FetchURL worked, latest December 1); Splunk blog feed HTTP 403; Honeycomb changelog HTTP 404 (blog worked); Weave changelog access-restricted (Fully Connected RSS latest November 5); New Relic release-notes extraction exposed no current entries. No “no posts” inference is made from these failures.
+</li><li>gap: blog lane Moonshot <code>/news</code> resolves to a generic homepage without a dated news index; Qwen <code>qwen.ai/blog</code> returns a client-side shell, while the legacy <code>qwenlm.github.io</code> index loaded an older post. These remain coverage gaps.
+</li><li>Social coverage is incomplete rather than quiet: collectors report no social MCP, X web proxies mostly 429, Reddit archive proxies and LinkedIn search proxies. Medium remained lead-only; no social-zero claim is made.
+</li></ul>
+<h2>Housekeeping</h2>
+<ul><li>Packs used (fresh-list path; no wholesale pack reads): <code>_runs/fb-2026-12-04-0034/fresh-items.md</code> (14 packs, raw=84, unique=48, drop_seen=1, fresh=47) and <code>_runs/kimi-brief-0034-fri20261204/merge/academy-candidates.md</code>. Chain: Muse 1332, DSH 1432, Agy 1532, Muse 1632, DSH 1732, Agy 1832, Muse 1932, DSH 2032, user-seed 2200, Muse 2232, DSH 2332, Muse 0007, DSH 0009, Agy 0032. Agy 2132 produced no pack (seat cap); adjacent windows are contiguous but had one collector fewer, so the independent sweep stayed on.
+</li><li>blog lane: 6 posts checked, 1 carded
+</li><li>Blog-lane accounting: the carded post is Hugging Face’s Qwen4 launch. Other confirmed in-window posts opened and judged were Google Cloud post-quantum guidance, two NVIDIA infrastructure posts, Anthropic’s midterms analysis and LlamaIndex’s ParseBench 2 analysis; all are off the agent-analytics rank beat except the adjacent ParseBench NOTE. CrewAI’s post is excluded because its publication date is unconfirmed, and the Agents SDK alpha release is registry-lane rather than a blog card.
+</li><li>arXiv verified ceiling: retained summary records all five listing headers as Friday, 4 December 2026, HTTP 200 and <code>reached_end=true</code>. Screened 325 union new-submission ids above 2612.04362: cs.AI 113 (new max 2612.06285; all-entry max 2612.06322), cs.LG 114 (new max 2612.06303; all-entry 2612.06319), cs.CL 71 (new/all max 2612.06321), cs.SE 26 (new/all max 2612.06203), cs.MA 1 (new max 2612.04801; all-entry 2612.06188). New-submission union ceiling 2612.06321. Full PDFs read for 2612.05657 (60 pages), 2612.05459 (17 pages) and 2612.04866 (8 pages), every available part through references and appendices; HarnessTax’s source PDF ends Appendix G.4 mid-clause, and that entire available final page was read too.
+</li><li>Catalog verification: live <code>catalog.json</code> baseline <strong>866 items / 260 briefs / 262 runs</strong>, max brief <code>2026-12-03T2200</code>. Grepped every NEW arXiv id, industry URL and proposed slug before carding; no collisions. No Progress parents are claimed. Priority pin <code>2609.02702</code> Trace-as-State remains intact and untouched.
+</li><li>Verification method: direct primary pages via curl/FetchURL; official JSON-LD, RSS, sitemap and GitHub source-history timestamps; GitHub release API for Codex, Qwen Code, llama.cpp, Transformers, Agents SDK and CrewAI; PyPI/npm via <code>registry_check.py</code> (exit 0) plus direct registry JSON; <code>blog_sweep.py</code> over all five groups (exit 0); independent web searches; arXiv abs pages via curl and complete PDF extraction via <code>pdftotext -layout</code>, read in contiguous chunks through EOF. Fresh path used; no HTML written, catalog untouched, no git action.
+</li><li>Catalog handoff follows below in the exact Collection shape. The 10 counted items are <strong>4 Industry NEW + 0 Progress + 3 Academy NEW + 3 consolidated NOTEs</strong>. No first-party BQAA card, ADK rank, Crustdata, GTM content or Medium citation.
+</li></ul>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>openai-codex-0-174-0-cloud-agent-command-center-status-permissions</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Codex 0.174.0 unifies local and Cloud tasks and exposes confirmed permissions
+</li><li><strong>url:</strong> <a href="https://github.com/openai/codex/releases/tag/rust-v0.174.0">https://github.com/openai/codex/releases/tag/rust-v0.174.0</a> (2026-12-04, stable)
+</li><li><strong>card text:</strong> Codex adds Cloud chat launch/resume, a combined local/Cloud Agent Command Center, and a tabbed <code>/status</code> with usage, rate limits and confirmed permissions. Cloud history recovery, saved approval/reviewer policy and persistent read-only restrictions strengthen run continuity; release notes supply no measured recovery or enforcement rate.
+</li></ul>
+</li><li><strong>id:</strong> <code>qwen-code-0-29-4-durable-hosted-harness-blocking-hooks</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Qwen Code 0.29.4 adds durable multi-replica scheduling, restart-surviving cancellation and blocking hooks
+</li><li><strong>url:</strong> <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4">https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4</a> (2026-12-04, stable)
+</li><li><strong>card text:</strong> Hosted Harness becomes pull-only with stateless ACP, shared SQL database-time leases and persisted cross-replica cancellation. Hooks can block on failure, and clipped nested/MCP results now set <code>truncated: true</code>, giving run control and evidence integrity without a claimed performance gain.
+</li></ul>
+</li><li><strong>id:</strong> <code>llama-cpp-1-1-1-background-tasks-mcp-inventory-agent-traces</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> llama.cpp 1.1.1 adds conversation-scoped background tasks, MCP server identity and agent-trace sharing
+</li><li><strong>url:</strong> <a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1">https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1</a> (2026-12-04, stable)
+</li><li><strong>card text:</strong> The server supports background shell tasks with <code>X-Conversation-Id</code> and <code>/tools/tasks</code>, exposes MCP server names in <code>/tools</code>, and lets Llama Chat share conversations to Hugging Face datasets as agent traces. These are concrete local-agent operations features, not a complete OpenTelemetry or overhead measurement claim.
+</li></ul>
+</li><li><strong>id:</strong> <code>huggingface-qwen4-local-agents-cyber-eval-checkpoint</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Hugging Face ships a 35B local multimodal model with day-0 agent runtimes and a 12-task cyber evaluation
+</li><li><strong>url:</strong> <a href="https://huggingface.co/blog/qwen4">https://huggingface.co/blog/qwen4</a> (2026-12-04, stable)
+</li><li><strong>card text:</strong> The launch provides 1M-context multimodal weights plus day-0 Transformers, llama.cpp, vLLM, SGLang, MLX and hosted inference support. Its TRL alert-triage example passes 4/12 tasks with the base model, 6/12 with update-50 and 3/12 with update-100 despite rising training reward, a small-sample warning to select checkpoints on held-out evidence rather than reward alone.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2612-05657-harnesstax-cost-success</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> HarnessTax: How Much Does the Harness Matter for Coding Agents?
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.05657">https://arxiv.org/abs/2612.05657</a>
+</li><li><strong>card text:</strong> Across 7,092 runs of eight models in three harnesses on four benchmarks, 36 similar-success comparisons have median harness tax 1.33× and up to 5.1× (full PDF read, Figure 9). No success gap survives Holm correction, but the ±10% equivalence test leaves 34/72 comparisons inconclusive and detects a true 10% gap only about half the time. Prefix, accumulated context, subagents, cache and failed-run identity must accompany success metrics.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2612-05459-syllo-eval-enterprise-traces</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> Evaluating Enterprise Agents From the Traces They Leave
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.05459">https://arxiv.org/abs/2612.05459</a>
+</li><li><strong>card text:</strong> Syllo-Eval organizes 93 evaluation frameworks and computes targeted-span metrics from existing OpenTelemetry traces with explicit skip reasons and per-score provenance (full PDF read, Figure 2). At 800k tokens it recovers 88.7–94.5% of gold documents against DeepEval’s 49.4% only when unscored baseline lists count as zero; on the 25 lists DeepEval did score, the advantages are not significant. Human answer agreement is 0.77 on 30 questions, while plan AUROC is 0.94.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2612-04866-knowledge-action-sql-tools</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It: A Knowledge–Action Gap on Tabular and SQL Tools
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.04866">https://arxiv.org/abs/2612.04866</a>
+</li><li><strong>card text:</strong> A paired trust-and-continuation harness finds conditioned acceptance above 0.10 in 11 of 12 primary model–dataset cells after Holm correction (full PDF read, Table 1). The effect is 0.51–0.64 on DataBench and 0.30–0.40 on text-to-SQL, but I²=98–100% forbids a pooled universal effect; the weaker acceptance parser needs judge correction and the residual-stream probe is correlational.
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<p>None.</p>
+<p><strong>Headline claims</strong></p>
+<ul><li>HarnessTax’s 7,092-run study finds median harness tax 1.33× and up to 5.1× at similar success, while its ±10% equivalence test leaves many comparisons underpowered; cost per successful task must be measured alongside outcome. <a href="https://arxiv.org/abs/2612.05657">https://arxiv.org/abs/2612.05657</a> (v1 2026-12-03; Friday December 4 listing)
+</li><li>A paired SQL/tabular study finds agents act on results they correctly flagged as corrupted in 11 of 12 primary cells, but near-total dataset heterogeneity rules out a single universal effect size. <a href="https://arxiv.org/abs/2612.04866">https://arxiv.org/abs/2612.04866</a> (v1 2026-12-03; Friday December 4 listing)
+</li><li>Qwen Code 0.29.4 ships pull-only hosted scheduling, shared SQL leases, restart-surviving cross-replica cancellation, blocking hooks and explicit truncation flags. <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4">https://github.com/QwenLM/qwen-code/releases/tag/v0.29.4</a> (2026-12-04, stable)
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Fri Dec 4, 2026 · 12:34 AM PT · Kimi</span>
+    </div>
+  </footer>
+</body>
+</html>
