@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Customer posts, talks, and essays that explicitly feature BigQuery Agent Analytics, plus a short product progress check (checked 2026-11-18) — companion to the Field Brief.">
+  <meta name="description" content="Customer posts, talks, and essays that explicitly feature BigQuery Agent Analytics, plus a short product progress check (checked 2026-12-03) and a PM view — companion to the Field Brief.">
   <meta name="theme-color" content="#101828">
   <title>BigQuery Agent Analytics — Stories</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,6 +87,23 @@
       color: var(--ink-faint);
       font-size: 0.86rem;
     }
+
+    /* Page tabs: Overview (stories + product progress) and PM */
+    .page-tabs { display: flex; gap: 8px; padding: 22px 0 0; }
+    .page-tabs [role="tab"] {
+      appearance: none; border: 1px solid var(--line); background: var(--cream); color: var(--ink-soft);
+      font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .page-tabs [role="tab"]:hover { border-color: var(--accent); color: var(--ink); }
+    .page-tabs [role="tab"][aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .page-tabs [role="tab"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    [role="tabpanel"][hidden] { display: none; }
+    .pm { padding-bottom: 32px; }
+    .pm .progress ul { margin: 0 0 8px; }
+    .pm code { font-family: var(--mono); font-size: 0.86em; }
+    .progress code { font-family: var(--mono); font-size: 0.86em; }
+    body[data-page-tab="pm"] .board-tray, body[data-page-tab="pm"] .board-review { display: none; }
   </style>
   <link rel="stylesheet" href="../../assets/site-nav.css" data-site-nav>
   <script defer src="../../assets/site-nav.js" data-site-nav></script>
@@ -135,7 +152,14 @@
 </div>
 <!-- site-nav:end -->
 
-  <main class="shell" data-board="stories" data-entries="/research/stories/stories.json" data-board-url="https://caohy1988.github.io/research/stories/" data-entry-noun="stor">
+  <div class="shell">
+    <div class="page-tabs" role="tablist" aria-label="BQAA page views">
+      <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" tabindex="0">Overview</button>
+      <button type="button" role="tab" id="tab-pm" aria-controls="panel-pm" aria-selected="false" tabindex="-1">PM</button>
+    </div>
+  </div>
+
+  <main class="shell" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" data-board="stories" data-entries="/research/stories/stories.json" data-board-url="https://caohy1988.github.io/research/stories/" data-entry-noun="stor">
     <header class="hero">
       <p class="kicker">Field Brief · companion</p>
       <h1>BigQuery Agent Analytics</h1>
@@ -144,62 +168,167 @@
       <div class="filters" id="filters" role="group" aria-label="Filter by type"></div>
     </header>
     <section class="progress" aria-labelledby="progress-heading">
-      <h2 id="progress-heading">Product progress (checked 2026-11-18)</h2>
-      <p>A short check of the public releases. The stories follow below. Our five checks since the Nov 15 update found no new stories. This refresh updates the product progress.</p>
-      <p>The latest SDK release is <strong>v0.7.0</strong> from Nov 13. PyPI also shows <strong>0.7.0</strong>. SDK <strong>v0.6.2</strong> shipped on Nov 5, before v0.7.0 on Nov 13. See the <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/releases">SDK releases</a> and the <a href="https://pypi.org/project/bigquery-agent-analytics/">PyPI page</a> (checked 2026-11-18).</p>
+      <h2 id="progress-heading">Product progress (checked 2026-12-03)</h2>
+      <p>A short check of the public releases. The stories follow below. Since the Dec 3 12:34 PT Stories update, this refresh adds five community stories: four open GitHub issues from Dec 1–2 and a LinkedIn demo video from Nov 16.</p>
+      <p>The latest SDK release on GitHub is <strong>v0.8.0</strong>, published Dec 3 (01:20 PT); its changelog entry is dated Dec 1. PyPI still shows <strong>0.7.0</strong> as the latest version, so <code>pip install bigquery-agent-analytics</code> does not install 0.8.0 yet. See the <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/releases/tag/v0.8.0">SDK v0.8.0 release</a> and the <a href="https://pypi.org/project/bigquery-agent-analytics/">PyPI page</a> (checked 2026-12-03).</p>
       <figure>
-        <svg viewBox="0 0 800 100" role="img" aria-label="Timeline: Oct 22 ADK 2.13 (v2.13.0); Nov 4 ADK 2.14 (v2.14.0); Nov 5 SDK v0.6.2; Nov 13 SDK v0.7.0; Nov 16 SDK publishing update. PR #590 changed only how the SDK is published to PyPI. ADK dates come from the changelog." font-family="IBM Plex Sans, Inter, ui-sans-serif, sans-serif">
-          <title>Product timeline, Oct 22 to Nov 16</title>
-          <desc>Five points in order: Oct 22 ADK v2.13.0, Nov 4 ADK v2.14.0, Nov 5 SDK v0.6.2, Nov 13 SDK v0.7.0, and Nov 16 SDK publishing update. PR #590 changed only how the SDK is published to PyPI. ADK dates come from the changelog.</desc>
+        <svg viewBox="0 0 800 100" role="img" aria-label="Timeline: Nov 11 LangGraph and LangChain callback handler GA (BigQuery release notes); Nov 13 SDK v0.7.0; Nov 19 ADK v2.15.0; Dec 3 SDK v0.8.0 on GitHub; Dec 3 ADK v2.16.0. ADK dates come from the changelog." font-family="IBM Plex Sans, Inter, ui-sans-serif, sans-serif">
+          <title>Product timeline, Nov 11 to Dec 3</title>
+          <desc>Five points in order: Nov 11 LangGraph and LangChain callback handler GA in the BigQuery release notes, Nov 13 SDK v0.7.0, Nov 19 ADK v2.15.0, Dec 3 SDK v0.8.0 on GitHub, and Dec 3 ADK v2.16.0. ADK dates come from the changelog.</desc>
           <line x1="60" y1="34" x2="740" y2="34" stroke="#d9d0c3" stroke-width="2" />
-          <circle cx="60" cy="34" r="6" fill="#0f766e" stroke="#fbf7f0" stroke-width="2" />
-          <circle cx="230" cy="34" r="6" fill="#0f766e" stroke="#fbf7f0" stroke-width="2" />
-          <circle cx="400" cy="34" r="6" fill="#e87324" stroke="#fbf7f0" stroke-width="2" />
+          <circle cx="60" cy="34" r="6" fill="#101828" stroke="#fbf7f0" stroke-width="2" />
+          <circle cx="230" cy="34" r="6" fill="#e87324" stroke="#fbf7f0" stroke-width="2" />
+          <circle cx="400" cy="34" r="6" fill="#0f766e" stroke="#fbf7f0" stroke-width="2" />
           <circle cx="570" cy="34" r="6" fill="#e87324" stroke="#fbf7f0" stroke-width="2" />
-          <circle cx="740" cy="34" r="6" fill="#101828" stroke="#fbf7f0" stroke-width="2" />
-          <text x="60" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="#161410">Oct 22</text>
-          <text x="60" y="76" text-anchor="middle" font-size="12" fill="#5c564c">ADK v2.13.0</text>
-          <text x="230" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="#161410">Nov 4</text>
-          <text x="230" y="76" text-anchor="middle" font-size="12" fill="#5c564c">ADK v2.14.0</text>
-          <text x="400" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="#161410">Nov 5</text>
-          <text x="400" y="76" text-anchor="middle" font-size="12" fill="#5c564c">SDK v0.6.2</text>
-          <text x="570" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="#161410">Nov 13</text>
-          <text x="570" y="76" text-anchor="middle" font-size="12" fill="#5c564c">SDK v0.7.0</text>
-          <text x="740" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="#161410">Nov 16</text>
-          <text x="740" y="76" text-anchor="middle" font-size="12" fill="#5c564c">SDK publishing</text>
-          <text x="740" y="92" text-anchor="middle" font-size="11" fill="#8a8378">update</text>
+          <circle cx="740" cy="34" r="6" fill="#0f766e" stroke="#fbf7f0" stroke-width="2" />
+          <text x="60" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="#161410">Nov 11</text>
+          <text x="60" y="76" text-anchor="middle" font-size="12" fill="#5c564c">LangGraph handler</text>
+          <text x="60" y="92" text-anchor="middle" font-size="11" fill="#8a8378">GA</text>
+          <text x="230" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="#161410">Nov 13</text>
+          <text x="230" y="76" text-anchor="middle" font-size="12" fill="#5c564c">SDK v0.7.0</text>
+          <text x="400" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="#161410">Nov 19</text>
+          <text x="400" y="76" text-anchor="middle" font-size="12" fill="#5c564c">ADK v2.15.0</text>
+          <text x="570" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="#161410">Dec 3</text>
+          <text x="570" y="76" text-anchor="middle" font-size="12" fill="#5c564c">SDK v0.8.0</text>
+          <text x="570" y="92" text-anchor="middle" font-size="11" fill="#8a8378">(GitHub)</text>
+          <text x="740" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="#161410">Dec 3</text>
+          <text x="740" y="76" text-anchor="middle" font-size="12" fill="#5c564c">ADK v2.16.0</text>
         </svg>
-        <figcaption>Timeline in words: Oct 22 ADK v2.13.0, Nov 4 ADK v2.14.0, Nov 5 SDK v0.6.2, Nov 13 SDK v0.7.0, and Nov 16 <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/commits/main">SDK publishing update</a>. PR #590 changed only how the SDK is published to PyPI. ADK dates come from the changelog. See the <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/releases">SDK releases</a> (checked 2026-11-18).</figcaption>
+        <figcaption>Timeline in words: Nov 11 the LangGraph and LangChain BigQuery callback handler became GA (<a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_11_2026">BigQuery release notes</a>), Nov 13 SDK v0.7.0, Nov 19 ADK v2.15.0, Dec 3 SDK v0.8.0 on GitHub, and Dec 3 ADK v2.16.0. ADK dates come from the changelog. See the <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/releases">SDK releases</a> (checked 2026-12-03).</figcaption>
       </figure>
-      <h3>SDK v0.7.0 and v0.6.2</h3>
+      <h3>SDK v0.8.0</h3>
       <ul>
-        <li>v0.7.0 (Nov 13): Evaluation reports now list scores separately for sessions that passed and sessions that failed (#581).</li>
-        <li>v0.7.0: create_all_views() and bq-agent-sdk views create-all now deploy four more ADK 2.0 cross-event views: agent_transfer_chains, branch_fanout, scope_cardinality, and workflow_invocations (#587).</li>
-        <li>v0.7.0: Client.insights() now calls the configured Gemini API model instead of a fixed gemini-2.5-flash (#580). The SDK can now follow SKOS links between concepts imported with gm import-owl (#579).</li>
-        <li>v0.6.2 (Nov 5): a security audit closes SQL injection paths through configuration values (#539–#542). Drift and deep analysis check the events table, project ID, and dataset ID, and the client checks its project and dataset IDs. Invalid values in those fields raise ValueError before a query is sent. A wildcard events table for drift and deep analysis is now refused.</li>
-        <li>v0.6.2: outside the Python package, the bqaa-tracing plugin marketplace moved to GoogleCloudPlatform/BigQuery-Agent-Analytics-Plugins (#573) with the add-on for coding agents (#538). Dashboards were consolidated under dashboards/ (#548), and a Power BI port (#567) and a Grafana efficiency-trial dashboard (#572) landed.</li>
+        <li><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/releases/tag/v0.8.0">v0.8.0</a>: <code>rule_taxonomy</code> labels a failed session with offline rules for turn waste, incomplete evidence, tool blockers and finalization (#594). <code>session_dossier</code>, <code>failure_judge</code> and <code>failure_diagnosis</code> add an LLM judge whose evidence quote must be copied from the session, and accept a label only when the judge and the rules agree; otherwise the session is left for review with both opinions (#607).</li>
+        <li>v0.8.0: <code>bq-agent-sdk views create-all --dry-run</code> and <code>ViewManager.plan_all_views()</code> preview the view plan without changing BigQuery, and keep planning the other views when one fails to render (#641, #664). <code>gm import-dataplex-glossary</code> imports a Knowledge Catalog (Dataplex) business glossary into an ontology (#613). <code>Span</code> keeps the events table's <code>is_truncated</code> flag (#593).</li>
+        <li>v0.8.0 changes some results: <code>Trace.final_response</code>, <code>SessionTrace.extract_final_response()</code> and the SQL judge no longer take a tool call, an empty turn or an earlier invocation's answer as the final answer (#593, #601). Error checks no longer count a blank or placeholder <code>error_message</code> as an error, and the SQL error filters no longer drop rows whose <code>event_type</code> or <code>status</code> is NULL (#622, #624). Generated Python UDFs must be redeployed to pick up the error rule.</li>
+        <li>v0.8.0, outside the Python package: a TypeScript MCP App dashboard prototype in <code>dashboards/mcp_app/</code> (#635), a grafana.com gallery export of the Grafana efficiency trial (#592, #598, #634), a combined trace-search and eval cost-cascade demo in <code>examples/</code> (#606), and a failure-diagnosis walkthrough notebook (#690).</li>
       </ul>
-      <h3>On main since v0.7.0 — unreleased</h3>
-      <p>Only a CI publishing change (#590, Nov 16) is on <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/commits/main">main</a> since v0.7.0, and it does not change the library (checked 2026-11-18).</p>
+      <h3>On main since v0.8.0 — unreleased</h3>
+      <p>Six commits are on <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/compare/v0.8.0...main">main since v0.8.0</a>. Two add features: a browser-only Looker Studio-style preview that builds report pages from prompts with in-browser keyword rules, with no language model and no Looker Studio connection (<a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/pull/695">#695</a>), and a BQAA dashboard setup Agent Skill that helps choose among the six shipped dashboards and walks through Streamlit setup (<a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/pull/696">#696</a>). The other four are follow-up fixes and tests for views, native events, the Power BI preview and the Dataplex glossary import (#703, #698, #697, #708) (checked 2026-12-03).</p>
       <h3>ADK plugin updates</h3>
       <ul>
+        <li>ADK Python <a href="https://github.com/google/adk-python/releases/tag/v2.16.0">v2.16.0</a> (Dec 3) makes the BigQuery plugin compare schema field names case-insensitively and retry aborted writes, while auth refresh errors stay non-retryable (<a href="https://github.com/google/adk-python/commit/f5ace77fffe140acdf4ccf3add19d03503ac909a">f5ace77</a>). Its BQAA eval SQL adds tiebreakers and reads <code>SessionRollup.root_agent</code> from the turns so a later turn no longer overrides turn 1 (<a href="https://github.com/google/adk-python/commit/851b7707ad0af9d6ee248a70f836a1388f501281">851b770</a>), resolves the per-turn system prompt so later turns reflect updated instructions (<a href="https://github.com/google/adk-python/commit/3e322e9a988d6360508e7f6c9fa68983741bea23">3e322e9</a>), and falls back to <code>text_summary</code> for custom, non-inline user messages (<a href="https://github.com/google/adk-python/commit/7d7a275d11008c0e0c94e4ab15c5ea284d1b8a59">7d7a275</a>) (checked 2026-12-03).</li>
+        <li>ADK Python <a href="https://github.com/google/adk-python/releases/tag/v2.15.1">v2.15.1</a> (Nov 24) has no BigQuery plugin change (checked 2026-12-03).</li>
+        <li>ADK Python <a href="https://github.com/google/adk-python/releases/tag/v2.15.0">v2.15.0</a> (Nov 19) adds eval session and turn query templates with filters, so the eval queries can run without creating a view and without the <code>bigquery-analytics</code> extra (<a href="https://github.com/google/adk-python/commit/5e83dd5b2bd2d7bc80514efaa46f963052b27a70">5e83dd5</a>). It isolates nested AgentTool state and records <code>parent_session_id</code> and <code>parent_invocation_id</code> on nested rows, so the eval queries skip nested sub-agent sessions and score only top-level conversations (<a href="https://github.com/google/adk-python/commit/5ce1d0c15af9edef87692f43230bc5bc01103202">5ce1d0c</a>). It also adds a sample for the BigQuery plugin (<a href="https://github.com/google/adk-python/commit/389f80a0e6b7c1fa4cc680018142e8aeef49b13d">389f80a</a>) (checked 2026-12-03).</li>
         <li>ADK Python <a href="https://github.com/google/adk-python/releases/tag/v2.14.1">v2.14.1</a> (Nov 12) only turns off FastAPI's native tracing on Agent Engine, with no BigQuery plugin change (checked 2026-11-18).</li>
-        <li>ADK Python <a href="https://github.com/google/adk-python/releases/tag/v2.14.0">v2.14.0</a> (Nov 4) records workflow node observations in the BigQuery plugin. A new flag can write content_formatter error details to BigQuery. Stream-level non-retryable write errors are labeled non_retryable, and errors are clearer when write_mode is BLOCKED. Built-in BigQuery skills are now loadable via get_bigquery_skill (checked 2026-11-18).</li>
-        <li>ADK Python <a href="https://github.com/google/adk-python/releases/tag/v2.13.0">v2.13.0</a> (Oct 22) now labels write-time 403 and 404 drops in the BigQuery plugin (checked 2026-11-18).</li>
-        <li>ADK Python <a href="https://github.com/google/adk-python/releases/tag/v2.12.0">v2.12.0</a> (Oct 13) added schema callbacks for the BigQuery logger, richer start metadata, and code-execution formatting and custom metadata capture in BQAA telemetry (checked 2026-11-18).</li>
       </ul>
       <h3>Docs</h3>
-      <p>The docs page says BigQuery agent analytics is supported in ADK and LangGraph, with no Preview label on the page. Logging uses the ADK plugin or the LangGraph and LangChain BigQueryCallbackHandler, from the langchain-google-community[bigquery] package. See <a href="https://docs.cloud.google.com/bigquery/docs/bigquery-agent-analytics">BigQuery Agent Analytics docs</a> (checked 2026-11-18).</p>
-      <p>The latest BQAA entry in the release notes is April 15, 2026, when BigQuery agent analytics became generally available (GA) in ADK, with no newer BQAA entry since then. See <a href="https://docs.cloud.google.com/bigquery/docs/release-notes">BigQuery release notes</a> (checked 2026-11-18).</p>
+      <p>The docs page (last updated 2026-12-03 UTC) says BigQuery agent analytics is supported in ADK and LangGraph, with no Preview label on the page. It describes two logging integrations, the ADK plugin (<code>google-adk[bigquery-analytics]</code>) and the LangGraph and LangChain BigQueryCallbackHandler (<code>langchain-google-community[bigquery]</code>), and one analysis SDK, <code>bigquery-agent-analytics</code>. For other languages such as Java it points to the ADK plugin guide. See <a href="https://docs.cloud.google.com/bigquery/docs/bigquery-agent-analytics">BigQuery Agent Analytics docs</a> (checked 2026-12-03).</p>
+      <p>The newest BQAA entry in the release notes is November 11, 2026, when the LangGraph and LangChain BigQuery callback handler for BigQuery agent analytics became generally available (GA). Before that, April 15, 2026, BigQuery agent analytics became GA in ADK. See <a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_11_2026">BigQuery release notes</a> (checked 2026-12-03).</p>
     </section>
     <section class="list" id="list" aria-live="polite">
       <p class="empty">Loading stories…</p>
     </section>
   </main>
 
+  <section class="shell pm" id="panel-pm" role="tabpanel" aria-labelledby="tab-pm" tabindex="0" hidden>
+    <header class="hero">
+      <p class="kicker">BQAA · PM view</p>
+      <h1>What PMs should know</h1>
+      <p class="lede">A short, sourced read for product managers: what shipped, what it lets customers do, open asks from the community, outside moves worth knowing, and what to watch next. Public sources only (checked 2026-12-03).</p>
+    </header>
+
+    <section class="progress" aria-labelledby="pm-shipped">
+      <h2 id="pm-shipped">What shipped recently</h2>
+      <ul>
+        <li><strong>SDK v0.8.0 (GitHub, Dec 3).</strong> Adds failure diagnosis for failed sessions: offline rules label why a session failed, an LLM judge must quote its evidence from the session, and a label is kept only when the rules and the judge agree. Also adds a dry-run preview of the analytics views and a Knowledge Catalog (Dataplex) glossary import. <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/releases/tag/v0.8.0">Release notes</a> (checked 2026-12-03).</li>
+        <li><strong>PyPI is one release behind.</strong> PyPI still lists 0.7.0 as the latest <code>bigquery-agent-analytics</code>, so customers who install from PyPI do not get v0.8.0 yet. <a href="https://pypi.org/project/bigquery-agent-analytics/">PyPI</a> (checked 2026-12-03).</li>
+        <li><strong>ADK Python v2.16.0 (Dec 3).</strong> The BigQuery plugin now matches schema field names regardless of case and retries aborted writes. The BQAA eval SQL is steadier across multi-turn sessions (deterministic tiebreakers, turn 1's root agent, per-turn system prompts) and reads a text summary for custom, non-inline user messages. <a href="https://github.com/google/adk-python/releases/tag/v2.16.0">Release notes</a> (checked 2026-12-03).</li>
+        <li><strong>ADK Python v2.15.0 (Nov 19).</strong> Eval session and turn queries can run without creating a view, and nested sub-agent sessions are left out of those eval queries so only top-level conversations are scored. <a href="https://github.com/google/adk-python/releases/tag/v2.15.0">Release notes</a> (checked 2026-12-03).</li>
+        <li><strong>LangGraph and LangChain callback handler GA (Nov 11).</strong> The BigQuery release notes say the LangGraph and LangChain BigQuery callback handler for BigQuery agent analytics is generally available. <a href="https://docs.cloud.google.com/bigquery/docs/release-notes#November_11_2026">BigQuery release notes</a> (checked 2026-12-03).</li>
+      </ul>
+    </section>
+
+    <section class="progress" aria-labelledby="pm-customers">
+      <h2 id="pm-customers">What it lets customers do</h2>
+      <p>Log agent events from ADK, or from LangGraph and LangChain, into a BigQuery table the customer owns, then reconstruct multi-turn sessions, run rule-based and LLM-as-a-judge evaluations, and build dashboards in Data Studio or the Looker Block. <a href="https://docs.cloud.google.com/bigquery/docs/bigquery-agent-analytics">BQAA docs</a> (checked 2026-12-03).</p>
+      <p>With SDK v0.8.0, teams can ask why a session failed and get a label they can trust more, because the rules and a quote-checked LLM judge have to agree. They can also preview which analytics views would be deployed before anything changes in BigQuery, and bring a Knowledge Catalog business glossary into their ontology. <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/releases/tag/v0.8.0">SDK v0.8.0</a> (checked 2026-12-03).</p>
+      <p>Watch-out: v0.8.0 changes how the final answer is picked and how errors are counted, so judge and response-match results and error counts can change for some sessions, and generated Python UDFs need a redeploy. <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/releases/tag/v0.8.0">SDK v0.8.0</a> (checked 2026-12-03).</p>
+    </section>
+
+    <section class="progress" aria-labelledby="pm-asks">
+      <h2 id="pm-asks">Open asks and gaps from the community</h2>
+      <ul>
+        <li><strong>Slow first request after a restart.</strong> With default settings, the plugin recreates all 27 analytics views one at a time on every process start, so the first request after a deploy or restart can wait about a minute. The reporter opened a fix, <a href="https://github.com/google/adk-python/pull/8495">PR #8495</a>, which is still open. <a href="https://github.com/google/adk-python/issues/8470">adk-python #8470</a> (checked 2026-12-03).</li>
+        <li><strong>Logged prompt can differ from the prompt the model got.</strong> The plugin logs the LLM request before later plugins and agent callbacks change it, so the BigQuery table can silently show a system prompt the model never received. No fix is proposed yet. <a href="https://github.com/google/adk-python/issues/8484">adk-python #8484</a> (checked 2026-12-03).</li>
+        <li><strong>Reviewer recipes miss parts of the trace.</strong> Two open bugs in the Ambient Quality Agent (AQuA) recipe say its ingestion of BigQuery Agent Analytics rows skips <code>TOOL_PAUSED</code> calls from client-side tools and text sent in the same response as a tool call, which leads its reviewer to wrong findings. <a href="https://github.com/google/adk-recipes/issues/2910">adk-recipes #2910</a>, <a href="https://github.com/google/adk-recipes/issues/2911">adk-recipes #2911</a> (checked 2026-12-03).</li>
+        <li><strong>Redaction gap.</strong> An open pull request says the plugin does not redact OAuth authorization-code fields (<code>auth_code</code>, <code>code_verifier</code>, <code>auth_response_uri</code>) that the debug logging plugin does redact. <a href="https://github.com/google/adk-python/pull/8195">adk-python PR #8195</a> (checked 2026-12-03).</li>
+      </ul>
+    </section>
+
+    <section class="progress" aria-labelledby="pm-competition">
+      <h2 id="pm-competition">Outside moves worth knowing</h2>
+      <ul>
+        <li><strong>Datadog (Nov 30).</strong> Datadog Agent Observability Insights is generally available: it analyzes production traces for recurring issues and hands evidence to coding agents, with offline and live experiments to check a fix. <a href="https://www.datadoghq.com/blog/automate-improvements-datadog-agent-observability/">Datadog blog</a> (checked 2026-12-03).</li>
+        <li><strong>Braintrust (November 2026).</strong> Patterns is generally available and investigates agent traces and logs for recurring problems; Patterns and Loop start consuming Braintrust credits on December 7, 2026. <a href="https://docs.braintrust.dev/changelog">Braintrust changelog</a> (checked 2026-12-03).</li>
+        <li><strong>Arize (November 2026).</strong> Alyx, the AI engineering agent in Arize AX, can now investigate issues found by Signal, configure Managed Agents and Decision Judges, and build dashboards. <a href="https://arize.com/blog/alyx-gets-better-at-doing-things">Arize blog</a> (checked 2026-12-03).</li>
+        <li><strong>Langfuse (Nov 11).</strong> The Langfuse MCP server lets agents set the default evaluation model and run batch evaluations on existing data. <a href="https://langfuse.com/changelog/2026-11-11-default-evaluation-model-and-batch-evaluation-via-mcp">Langfuse changelog</a> (checked 2026-12-03).</li>
+        <li><strong>Kubit (Nov 21).</strong> Kubit reads the BQAA <code>agent_events</code> table in place and writes span labels back to BigQuery, building on top of BQAA data rather than replacing it. <a href="https://kubit.ai/blog/agent-analytics-bigquery-clickhouse">Kubit blog</a> (checked 2026-12-03).</li>
+      </ul>
+      <p>The common thread: these vendors are packaging the loop from finding a problem in traces to fixing and re-testing it. SDK v0.8.0's failure diagnosis moves BQAA in the same direction, inside the customer's warehouse.</p>
+    </section>
+
+    <section class="progress" aria-labelledby="pm-watch">
+      <h2 id="pm-watch">What to watch next</h2>
+      <ul>
+        <li>When PyPI lists <code>bigquery-agent-analytics</code> 0.8.0. <a href="https://pypi.org/project/bigquery-agent-analytics/">PyPI</a> (checked 2026-12-03).</li>
+        <li>Whether the startup-delay fix (<a href="https://github.com/google/adk-python/pull/8495">PR #8495</a>) and the logged-prompt issue (<a href="https://github.com/google/adk-python/issues/8484">#8484</a>) are resolved in adk-python (checked 2026-12-03).</li>
+        <li>The unreleased dashboard work on SDK main: the Looker Studio-style prompt-to-report preview (<a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/pull/695">#695</a>) and the dashboard setup Agent Skill (<a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/pull/696">#696</a>) (checked 2026-12-03).</li>
+      </ul>
+    </section>
+
+    <section class="progress" aria-labelledby="pm-sources">
+      <h2 id="pm-sources">Where we looked</h2>
+      <p>GitHub releases and commits for the BQAA SDK and ADK Python, PyPI, the BQAA docs page, the BigQuery release notes, issues and pull requests in google/adk-python, google/adk-js, google/adk-go and google/adk-recipes, an X search for "BigQuery Agent Analytics" (no posts since Nov 15), and web searches for blogs and LinkedIn posts. Nothing here comes from internal sources.</p>
+    </section>
+  </section>
+
   <footer>
     <div class="shell">Every card explicitly features BigQuery Agent Analytics. Companion to the Field Brief — not catalog ranks. Use the checkbox to select cards, then Copy for Google Docs / plain text.</div>
   </footer>
 
+
+  <script>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.page-tabs [role="tab"]'));
+    if (!tabs.length) return;
+    function nameOf(tab) { return tab.id.replace(/^tab-/, ''); }
+    function activate(name, opts) {
+      opts = opts || {};
+      var found = false;
+      tabs.forEach(function (tab) {
+        var on = nameOf(tab) === name;
+        if (on) found = true;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(tab.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      if (!found) return activate('overview', opts);
+      document.body.setAttribute('data-page-tab', name);
+      if (opts.updateHash) {
+        var url = window.location.pathname + window.location.search + (name === 'overview' ? '' : '#' + name);
+        try { history.replaceState(null, '', url); } catch (e) { /* ignore */ }
+      }
+      if (opts.focus) tabs.filter(function (t) { return nameOf(t) === name; })[0].focus();
+    }
+    function fromHash() { return (window.location.hash || '').replace(/^#/, '').toLowerCase(); }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { activate(nameOf(tab), { updateHash: true }); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        if (next === null) return;
+        e.preventDefault();
+        activate(nameOf(tabs[next]), { updateHash: true, focus: true });
+      });
+    });
+    window.addEventListener('hashchange', function () { activate(fromHash() || 'overview'); });
+    activate(fromHash() || 'overview');
+  })();
+  </script>
 </body>
 </html>

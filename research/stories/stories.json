@@ -1,8 +1,80 @@
 {
-  "updatedAt": "2026-12-03T13:35:00-08:00",
+  "updatedAt": "2026-12-03T20:40:00-08:00",
   "title": "BigQuery Agent Analytics (BQAA)",
   "blurb": "Every story here explicitly features BigQuery Agent Analytics — customers, essays, talks, and community write-ups that show the product helping teams observe, evaluate, and improve agents. Pointers only; the source remains the authority.",
   "entries": [
+    {
+      "id": "github-adk-recipes-aqua-tool-call-text-not-ingested-2911",
+      "kind": "community",
+      "source": "GitHub (google/adk-recipes) · @lucasbarzotto-axonify",
+      "date": "2026-12-02",
+      "displayDate": "Dec 2, 2026",
+      "title": "[BUG] ambient-quality-agent: text the model sends in the same response as a tool call is never ingested, so the reviewer doesn't see it (issue #2911, open)",
+      "href": "https://github.com/google/adk-recipes/issues/2911",
+      "why": "This issue is open. The reporter runs the Ambient Quality Agent (AQuA) recipe against their own agent and says AQuA's BigQuery ingestion queries skip LLM_RESPONSE rows. When the model writes text in the same response as a tool call, that text lives only in the LLM_RESPONSE row, because BigQueryAgentAnalyticsPlugin logs an AGENT_RESPONSE row only for final responses without function calls. The reviewer then reports that the agent acted without telling the user, although the agent announced the change. The reporter counted about 16 such findings across 18 sessions in one review run, and suggests also reading LLM_RESPONSE rows that include a function call (only the final row of each model call when streaming).",
+      "tags": [
+        "BigQuery Agent Analytics",
+        "BQAA",
+        "GitHub",
+        "ADK",
+        "AQuA",
+        "eval ingestion"
+      ]
+    },
+    {
+      "id": "github-adk-recipes-aqua-tool-paused-not-ingested-2910",
+      "kind": "community",
+      "source": "GitHub (google/adk-recipes) · @lucasbarzotto-axonify",
+      "date": "2026-12-02",
+      "displayDate": "Dec 2, 2026",
+      "title": "[BUG] ambient-quality-agent: a tool call that only exists as TOOL_PAUSED is never ingested, so the reviewer sees the user's answer but not the question (issue #2910, open)",
+      "href": "https://github.com/google/adk-recipes/issues/2910",
+      "why": "This issue is open. The reporter says AQuA's session ingestion query lists TOOL_STARTING, TOOL_COMPLETED and the HITL_* event types but not TOOL_PAUSED. When a client-side long-running tool stops the run (their agent uses ag_ui_adk frontend tools), TOOL_PAUSED is the only BigQuery Agent Analytics row that records the call. The reviewer then sees the user's answer with no question before it and reports that the agent acted on a confirmation it never asked for. Suggested fix: add TOOL_PAUSED to the ingestion list and render it as a function call, without duplicating ordinary long-running tool calls.",
+      "tags": [
+        "BigQuery Agent Analytics",
+        "BQAA",
+        "GitHub",
+        "ADK",
+        "AQuA",
+        "human-in-the-loop"
+      ]
+    },
+    {
+      "id": "github-adk-python-bqaa-llm-request-logged-early-8484",
+      "kind": "community",
+      "source": "GitHub (google/adk-python) · @lucasbarzotto-axonify",
+      "date": "2026-12-02",
+      "displayDate": "Dec 2, 2026",
+      "title": "BigQueryAgentAnalyticsPlugin logs LLM_REQUEST before later plugins and agent callbacks modify the request, so the logged prompt differs from what the model received (issue #8484, open)",
+      "href": "https://github.com/google/adk-python/issues/8484",
+      "why": "This issue is open, with no fix proposed yet. The reporter says the plugin writes the LLM_REQUEST row from its own before_model_callback. Plugins run in registration order and the agent's before_model_callbacks run after all plugins, while the analytics plugin has to be registered first so its tool spans wrap other plugins' tool callbacks. So anything a later plugin or agent callback adds to the system instruction or contents reaches the model but not the logged row, and the BigQuery table silently shows a system prompt the model never received. Reproduced on google-adk 2.12.0 and also seen in production.",
+      "tags": [
+        "BigQuery Agent Analytics",
+        "BQAA",
+        "GitHub",
+        "ADK",
+        "prompt logging",
+        "data quality"
+      ]
+    },
+    {
+      "id": "github-adk-python-bqaa-view-setup-delay-8470",
+      "kind": "community",
+      "source": "GitHub (google/adk-python) · @GermanGerken",
+      "date": "2026-12-01",
+      "displayDate": "Dec 1, 2026",
+      "title": "BigQueryAgentAnalyticsPlugin: first invocation after every start waits ~1 minute while 27 analytics views are recreated (issue #8470, open; fix PR #8495, open)",
+      "href": "https://github.com/google/adk-python/issues/8470",
+      "why": "This issue is open. With the default create_views=True, the first agent invocation in each process waits about a minute because lazy setup runs CREATE OR REPLACE VIEW for all 27 analytics views one at a time, and it does this on every process start even when the views already exist, so every deploy or container restart adds the delay to a real request. A commenter confirmed it on 2.15.1 and main. The reporter opened pull request #8495 (open, unmerged) to list the managed views first and replace only missing or changed views, running the remaining view jobs in parallel.",
+      "tags": [
+        "BigQuery Agent Analytics",
+        "BQAA",
+        "GitHub",
+        "ADK",
+        "views",
+        "startup latency"
+      ]
+    },
     {
       "id": "kubit-agent-analytics-bigquery-clickhouse-2026-11-21",
       "kind": "essay",
@@ -18,6 +90,24 @@
         "ADK",
         "agent_events",
         "third-party integration"
+      ]
+    },
+    {
+      "id": "linkedin-sara-r-bqaa-eval-demo-video-2026-11-16",
+      "kind": "video",
+      "source": "LinkedIn · Sara R. (Developer Advocate at Google)",
+      "date": "2026-11-16",
+      "displayDate": "Nov 16, 2026",
+      "title": "How can you evaluate your agents' performance, and then use that data to improve them? (BigQuery Agent Analytics demo video)",
+      "href": "https://www.linkedin.com/posts/sara-r-40377924_how-can-you-evaluate-your-agents-performance-activity-7528177523189329920-rh54",
+      "why": "A recorded demo, shared after a presentation, that walks through streaming 30 days of telemetry from a retail agent into BigQuery with the BigQuery Agent Analytics plugin and its typed views, then using the SDK in a BigQuery Studio notebook: session traces, the built-in latency evaluator, built-in and custom LLM-as-a-judge evaluators (hallucination, sub-agent routing), and the performance evaluator against a golden data set of expected trajectories and responses, ending with the built-in Data Studio dashboard. A commenter asks how golden trajectories can stay useful as tools evolve without penalizing a different valid route.",
+      "tags": [
+        "BigQuery Agent Analytics",
+        "BQAA",
+        "LinkedIn",
+        "SDK",
+        "LLM-as-a-judge",
+        "Data Studio"
       ]
     },
     {
