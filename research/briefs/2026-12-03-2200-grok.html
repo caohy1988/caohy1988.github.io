@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-03-2200: Trace-to-benchmark guide and LangChain docs-agent fine-tune (add-on)</title>
+  <meta name="description" content="Field Brief 2026-12-03-2200: Trace-to-benchmark guide and LangChain docs-agent fine-tune (add-on)">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-03-2200-grok.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 10:00 PM PT · add-on · Thu Dec 3, 2026 · Grok Bot</p>
+<article>
+<h1>Field Brief — 2026-12-03-2200: Trace-to-benchmark guide and LangChain docs-agent fine-tune (add-on)</h1>
+<p><strong>Writer: Grok Bot</strong>
+<strong>For:</strong> Haiyuan Cao, TL of BQAA (BigQuery Agent Analytics) + ADK
+<strong>Delivery:</strong> two standalone catalog cards + this add-on page, published to <a href="https://caohy1988.github.io/research/">https://caohy1988.github.io/research/</a>.
+<strong>Scope:</strong> user-requested add-on (Haiyuan, Thu Dec 3, 2026); two Industry rank cards. Not held for the 00:34 PT Friday brief, which may mention them in one line at most.</p>
+<h2>Read this first</h2>
+<ul>
+<li>Both items are practitioner write-ups about turning agent traces into evals. The first is a method guide with no measured scores. The second is a vendor engineering report with measured offline and online figures.</li>
+<li>The LangChain “83% cheaper” line is versus GPT-6.1 Sol, not versus the prior production model. Versus Gemini 3.5 Flash Lite, the reported cost is $12 against $20 per 1,000 questions.</li>
+<li>Figures below are as reported in the sources. They were not independently re-run. No public task set, training dump, or checkpoint was found.</li>
+</ul>
+<h2>Industry</h2>
+<h3>Survival Guide for the Great Benchmark Era, James Zhu (BenchLastExam)</h3>
+<p>INDUSTRY GUIDE (a method write-up, not a product launch and not a peer-reviewed paper). Chinese X Article, 2026-11-27. Sources: <a href="https://x.com/JamesZhu1102/status/2126350662892138733">https://x.com/JamesZhu1102/status/2126350662892138733</a> · <a href="https://x.com/i/article/2126349045027463168">https://x.com/i/article/2126349045027463168</a>. Terminal-Bench is cited as the quality bar: <a href="https://www.tbench.ai/">https://www.tbench.ai/</a>.</p>
+<p><strong>What it is.</strong> The guide argues that one high-quality task is worth more than starting with a whole bench, and that the best raw material is already in a practitioner’s own agent traces. The purpose of a benchmark, as stated, is to define valuable work the model still cannot do well. If the gap is large and the work has economic value, the bench is worth building.</p>
+<p><strong>Method, as stated.</strong></p>
+<ul>
+<li><strong>Find.</strong> Look for sessions where the user rejected the output and rework clearly changed it; where the agent ran a long trajectory on that problem; where the failure was not just missing user context (a solver could have avoided the bad decision from information already present); and where the task has a clear input, deliverable, and checkable standard.</li>
+<li><strong>Cut.</strong> Take the segment from just before the bad decision to the unsatisfactory output, so the slice is a task with a clear input and output, not the whole messy session (literature review, experiments, write-up, and all).</li>
+<li><strong>Restore the environment.</strong> Turn pre-cut context into an instruction plus a starting workspace, and pack the needed tools into a Docker image in the style of official Terminal-Bench tasks.</li>
+<li><strong>Run and iterate.</strong> Give the item to a new agent in a clean context. If it does not fail where expected, the scene may be under-restored, a newer model may already solve it, the original miss may have been a fluke, or the prompt may be doing too much of the work. The author warns against making tasks long just to be long: if stages B, C, and D of a large task each fail on their own, card those stages first.</li>
+<li><strong>Verifier and oracle.</strong> Write the rubric like an exam key (pass/fail or a 0–100 score), include an oracle so the item is solvable, and watch for false positives and false negatives. Then read the eval traces and keep revising the item.</li>
+</ul>
+<p><strong>Author clarifications from the thread.</strong> The problem statement should be written by a human; the environment should be clean and reproducible; all materials the solver needs should sit in a shared environment so every model sees the same thing at the start. Run checks in a clean-context session or subagent, rather than scoring the same session that produced the task. People who already have the workspace should be the ones who build the tasks. A single all-domain skill is unlikely; the author would rather people complete one task end to end and maintain their own skill. These replies were not independently re-measured.</p>
+<p><strong>Why it matters for BQAA/ADK.</strong> Production traces are a source of eval items, not only logs. The cut, the frozen environment, and a careful verifier are what make a later score mean anything; a long messy session is not itself a benchmark. A BQAA-relevant record would keep the source trace, the cut points, the restored starting workspace, the verifier and oracle, and the clean-context rerun, and would not treat “we built a bench from traces” as done until those pieces exist.</p>
+<p><strong>Checked (2026-12-03):</strong> X post and full X Article text (X public tools, including <code>article.plain_text</code>); author replies via <code>conversation_id:2126350662892138733 from:JamesZhu1102</code> (five replies found; a next_token remained, so the thread was not fully paged); Terminal-Bench site <a href="https://www.tbench.ai/">https://www.tbench.ai/</a> (HTTP 200). No public task set or scores were linked.</p>
+
+<h3>Fine-tuning an open model on our docs agent’s traces, LangChain</h3>
+<p>INDUSTRY REPORT (a vendor engineering write-up with measurements, not a peer-reviewed paper). Official blog, 2026-12-02, also posted as an X Article the same day. Sources: <a href="https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces">https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces</a> · <a href="https://x.com/LangChain/status/2128191633363534159">https://x.com/LangChain/status/2128191633363534159</a> · <a href="https://x.com/i/article/2128121095156903936">https://x.com/i/article/2128121095156903936</a>. Product: <a href="https://chat.langchain.com/">https://chat.langchain.com/</a>. Online-eval concepts as cited: <a href="https://docs.langchain.com/langsmith/evaluation-concepts#online-evaluations">https://docs.langchain.com/langsmith/evaluation-concepts#online-evaluations</a>.</p>
+<p><strong>What it is.</strong> LangChain says it has deployed a fine-tuned GLM 5.3 Flash as the main model in Chat LangChain, the agent that answers questions about the LangChain stack from docs and the public support knowledge base. The fine-tune was trained on tasks built from Chat LangChain’s own production traces.</p>
+<p><strong>Reported measurements.</strong></p>
+<ul>
+<li><strong>Benchmark.</strong> 128 held-out real user questions, made harder on purpose (78 of 128 chosen because the base model struggled). An internal agent clustered traces into usage patterns and built tasks with answer keys; automated verifiers score the agent’s answer. A mocked environment is described as matching production so a score change comes from the model, not from a moving tool or data surface. The set was calibrated to rank stronger models above weaker ones, and verifiers were revised until a review pass found no errors. Each answer scores 1 if correct and complete, 0 if it falls short, and −0.5 if it is confidently wrong. A model’s score is the average over 8 attempts at each question.</li>
+<li><strong>Held-out scores and cost.</strong> The deployed fine-tune is reported at 0.735, up from 0.679 for the base model and close to GPT-6.1 Sol’s 0.748, and 83% cheaper than Sol. Base GLM 5.3 Flash is listed at $9 per 1,000 questions, the fine-tune at $12, Gemini 3.5 Flash Lite (the prior production model) at $20, Sol as the quality reference, and Sonnet 5.5 / Opus 5.5 at $192 / $330.</li>
+<li><strong>Training methods.</strong> Teacher SFT from larger GLM 5.3: +0.052, 14.5 tool calls per question versus 5 for the base and 8 for the teacher, median latency 17s to 75s in the offline setup; self-distillation only +0.014. GRPO: +0.037, 42% more tool calls and 40% more turns; soft penalties did not hold research down; hard caps dropped the score below the base model. Answer-only DPO, the deployed version: +0.056, 33% more tool calls and 25% more turns. Candidate answers came from the base model (best-of-four 0.914 versus about 0.7 for a single attempt). About one in five rejected answers was a confident “does not exist” claim after a shallow search; the authors’ best explanation is that avoiding those answers taught the model not to stop searching early.</li>
+<li><strong>Production.</strong> Traffic was split evenly between the fine-tune, base GLM 5.3 Flash, and Gemini 3.5 Flash Lite, and scored with LangSmith online evals. The fine-tune led on groundedness (whether the answer was supported by retrieved docs) every day of the test, and users came back with a follow-up in 36% of threads versus 41% for Gemini. It answers about twice as slowly as Gemini and costs $12 versus $20 per 1,000 questions. Where a model judge saw a substantive difference among the three answers, it picked a GLM model 82% of the time across 119 comparisons, split evenly between the fine-tune and the base model. In the first days, 18.7% of fine-tune runs took longer than 30 seconds; after a “keep answers concise” instruction, that share fell to 5.9% over six days, near the base model’s 5.4%.</li>
+</ul>
+<p><strong>Why it matters for BQAA/ADK.</strong> This is a worked example of the same trace-to-eval loop: production traces become a hill-climbable benchmark, with a production-matched mock environment and verifiers, and then become training data. Online evals (groundedness, follow-up rate, latency) are what decide whether the fine-tune takes traffic. The held-out set was built with headroom (78 of 128 hard for the base model); without that, training may not show up. A BQAA-relevant record would keep the source traces, the train/held-out split, the environment pin, the verifier, the training method (here, answer-only DPO beat trajectory SFT and GRPO), and the online metrics, and would keep the 83% cheaper claim tied to Sol rather than to the prior production model.</p>
+<p><strong>Checked (2026-12-03):</strong> X post and full X Article text (X public tools); official blog (HTTP 200, body matches the X Article); Chat LangChain and LangSmith evaluation-concepts pages (HTTP 200). LangChain’s official account had no follow-up posts in the conversation. No vendor number was re-run. No public dataset or checkpoint was found.</p>
+
+<h2>Unconfirmed</h2>
+<ul>
+<li>The James Zhu guide has no public task set, Docker image, verifier, or measured scores. It is a method write-up, not a result.</li>
+<li>The James Zhu discussion thread was not fully paged (a next_token remained after the first reply page and after the author-reply search). Author clarifications above are from the five author replies that search returned.</li>
+<li>LangChain’s training-set size, training cost, and full online sample sizes or confidence intervals were not disclosed.</li>
+<li>LangChain’s offline and online figures are vendor-reported and were not independently re-run. No public dataset, mocked environment, or checkpoint was found.</li>
+<li>The drop in LangChain runs over 30 seconds (18.7% to 5.9%) is mixed with a later prompt change, so it is not a pure training effect.</li>
+<li>List prices and model marketing names were not independently checked against vendor price pages.</li>
+</ul>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol>
+<li><strong>id:</strong> <code>x-jameszhu1102-survival-guide-benchmark-from-agent-traces</code>
+<ul>
+<li><strong>tag:</strong> Industry</li>
+<li><strong>kind:</strong> rank</li>
+<li><strong>title:</strong> Survival Guide for the Great Benchmark Era: cut agent traces into Terminal-Bench-quality tasks</li>
+<li><strong>url:</strong> <a href="https://x.com/JamesZhu1102/status/2126350662892138733">https://x.com/JamesZhu1102/status/2126350662892138733</a> · <a href="https://x.com/i/article/2126349045027463168">https://x.com/i/article/2126349045027463168</a> (2026-11-27, stable)</li>
+<li><strong>card text:</strong> James Zhu (BenchLastExam) published a Chinese X Article, <em>大bench时代生存指南</em> (Survival Guide for the Great Benchmark Era), arguing that one high-quality task is worth more than starting with a whole bench, and that the best raw material is already in a practitioner’s own agent traces. The method is: find sessions where the user rejected the output, rework clearly changed it, the failure was not just missing context, and the task has a clear input, deliverable, and checkable standard; cut the segment from just before the bad decision to the unsatisfactory output; restore that scene as an instruction plus a starting workspace, with dependencies packed into a Docker image in the style of official <a href="https://www.tbench.ai/">Terminal-Bench</a> tasks; then run a new agent in a clean context and iterate. A verifier should be written like an exam rubric (pass/fail or a 0–100 score), with an oracle so the item is solvable, and with care for false positives and false negatives. The article warns against making tasks long just to be long: if the stages of a large task each fail on their own, card those stages first. In the thread, the author restates that the problem statement should be written by a human, that every model should see the same shared environment, and that people who already have the workspace should be the ones who build the tasks; a single all-domain skill is unlikely. BQAA TL;DR: production traces are a source of eval items, not only logs, but only the cut, the frozen environment, and a careful verifier make a score mean anything; a long messy session is not itself a benchmark. Unconfirmed: this is a method guide with no public task set or measured scores, and the discussion thread was not fully paged.</li>
+</ul>
+</li>
+<li><strong>id:</strong> <code>x-langchain-fine-tuning-open-model-docs-agent-traces</code>
+<ul>
+<li><strong>tag:</strong> Industry</li>
+<li><strong>kind:</strong> rank</li>
+<li><strong>title:</strong> Fine-tuning an open model on our docs agent's traces: answer-only DPO on Chat LangChain production traces</li>
+<li><strong>url:</strong> <a href="https://x.com/LangChain/status/2128191633363534159">https://x.com/LangChain/status/2128191633363534159</a> · <a href="https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces">https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces</a> · <a href="https://x.com/i/article/2128121095156903936">https://x.com/i/article/2128121095156903936</a> (2026-12-02, stable)</li>
+<li><strong>card text:</strong> LangChain published an official blog, <em>Fine-tuning an open model on our docs agent’s traces</em> (also posted as an X Article), and deployed a fine-tuned GLM 5.3 Flash as the main model in <a href="https://chat.langchain.com/">Chat LangChain</a>, its docs-and-support agent. Tasks were built from Chat LangChain’s own production traces, clustered into usage patterns, given answer keys, and scored by automated verifiers; a mocked environment is described as matching production so a score change comes from the model. The held-out benchmark is 128 real user questions, made harder on purpose (78 of 128 chosen because the base model struggled). Each answer scores 1 if correct and complete, 0 if it falls short, and −0.5 if it is confidently wrong; a model’s score is the average over 8 attempts. The deployed fine-tune is reported at 0.735, up from 0.679 for the base model and close to GPT-6.1 Sol’s 0.748, and 83% cheaper than Sol. Among three training methods, answer-only DPO posted the largest gain (+0.056) with a smaller research blow-up (+33% tool calls, +25% turns) than teacher SFT (+0.052, 14.5 tool calls vs 5, median latency 17s to 75s) or GRPO (+0.037). In a three-way production split scored with LangSmith online evals, the fine-tune led on groundedness every day, drew follow-up questions in 36% of threads versus 41% for Gemini 3.5 Flash Lite, cost $12 per 1,000 questions versus $20, and was about twice as slow; where a judge saw a substantive difference among the three answers, it picked a GLM model 82% of the time across 119 comparisons, split evenly between the fine-tune and the base model. A first-days latency issue (18.7% of fine-tune runs over 30 seconds) fell to 5.9% after a “keep answers concise” instruction, near the base model’s 5.4%. BQAA TL;DR: traces can be turned into a hill-climbable benchmark, with a production-matched mock environment and verifiers, and then used to post-train; online evals (groundedness, follow-up rate, latency) decide whether the fine-tune takes traffic, and a held-out set needs headroom or training will not show up. Keep the 83% cheaper claim tied to Sol, not to the prior production model (that comparison is $12 vs $20, a 40% cut versus Gemini). Unconfirmed: training-set size, training cost, and full online sample sizes were not disclosed; figures are vendor-reported and were not independently re-run; no public dataset or checkpoint was found.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Progress</strong></p>
+<p>None.</p>
+<p><strong>Headline claims</strong></p>
+<ul>
+<li>A practitioner can cut a Terminal-Bench-quality eval item from an everyday agent trace by finding a real gap, cutting the failing segment, restoring a frozen environment, and writing a careful verifier with an oracle (<a href="https://x.com/i/article/2126349045027463168">article</a>, 2026-11-27).</li>
+<li>LangChain reports that a GLM 5.3 Flash fine-tune trained on Chat LangChain production traces, using answer-only DPO, scored 0.735 on a 128-question held-out bench (base 0.679; GPT-6.1 Sol 0.748), 83% cheaper than Sol, and is now the main model in Chat LangChain after leading a three-way online eval on groundedness (<a href="https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces">blog</a>, 2026-12-02).</li>
+</ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Thu Dec 3, 2026 · 10:00 PM PT · add-on · Grok Bot</span>
+    </div>
+  </footer>
+</body>
+</html>

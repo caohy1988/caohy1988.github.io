@@ -1,6 +1,26 @@
 {
   "items": [
     {
+      "id": "x-jameszhu1102-survival-guide-benchmark-from-agent-traces",
+      "tag": "Industry",
+      "kind": "rank",
+      "title": "Survival Guide for the Great Benchmark Era: cut agent traces into Terminal-Bench-quality tasks",
+      "html": " <a href=\"https://x.com/JamesZhu1102/status/2126350662892138733\">Launch page</a> · <a href=\"https://x.com/i/article/2126349045027463168\">article</a> (2026-11-27, stable) — James Zhu (BenchLastExam) published a Chinese X Article, <em>大bench时代生存指南</em> (Survival Guide for the Great Benchmark Era), arguing that one high-quality task is worth more than starting with a whole bench, and that the best raw material is already in a practitioner’s own agent traces. The method is: find sessions where the user rejected the output, rework clearly changed it, the failure was not just missing context, and the task has a clear input, deliverable, and checkable standard; cut the segment from just before the bad decision to the unsatisfactory output; restore that scene as an instruction plus a starting workspace, with dependencies packed into a Docker image in the style of official <a href=\"https://www.tbench.ai/\">Terminal-Bench</a> tasks; then run a new agent in a clean context and iterate. A verifier should be written like an exam rubric (pass/fail or a 0–100 score), with an oracle so the item is solvable, and with care for false positives and false negatives. The article warns against making tasks long just to be long: if the stages of a large task each fail on their own, card those stages first. In the thread, the author restates that the problem statement should be written by a human, that every model should see the same shared environment, and that people who already have the workspace should be the ones who build the tasks; a single all-domain skill is unlikely. BQAA TL;DR: production traces are a source of eval items, not only logs, but only the cut, the frozen environment, and a careful verifier make a score mean anything; a long messy session is not itself a benchmark. Unconfirmed: this is a method guide with no public task set or measured scores, and the discussion thread was not fully paged. <a href=\"/research/briefs/2026-12-03-2200-grok.html\">Full brief</a>.",
+      "added": "2026-12-03T2200",
+      "addedDisplay": "10:00 PM PT · add-on",
+      "progress": []
+    },
+    {
+      "id": "x-langchain-fine-tuning-open-model-docs-agent-traces",
+      "tag": "Industry",
+      "kind": "rank",
+      "title": "Fine-tuning an open model on our docs agent's traces: answer-only DPO on Chat LangChain production traces",
+      "html": " <a href=\"https://x.com/LangChain/status/2128191633363534159\">Launch page</a> · <a href=\"https://www.langchain.com/blog/fine-tuning-an-open-model-on-our-docs-agents-traces\">blog</a> · <a href=\"https://x.com/i/article/2128121095156903936\">X article</a> (2026-12-02, stable) — LangChain published an official blog, <em>Fine-tuning an open model on our docs agent’s traces</em> (also posted as an X Article), and deployed a fine-tuned GLM 5.3 Flash as the main model in <a href=\"https://chat.langchain.com/\">Chat LangChain</a>, its docs-and-support agent. Tasks were built from Chat LangChain’s own production traces, clustered into usage patterns, given answer keys, and scored by automated verifiers; a mocked environment is described as matching production so a score change comes from the model. The held-out benchmark is 128 real user questions, made harder on purpose (78 of 128 chosen because the base model struggled). Each answer scores 1 if correct and complete, 0 if it falls short, and −0.5 if it is confidently wrong; a model’s score is the average over 8 attempts. The deployed fine-tune is reported at 0.735, up from 0.679 for the base model and close to GPT-6.1 Sol’s 0.748, and 83% cheaper than Sol. Among three training methods, answer-only DPO posted the largest gain (+0.056) with a smaller research blow-up (+33% tool calls, +25% turns) than teacher SFT (+0.052, 14.5 tool calls vs 5, median latency 17s to 75s) or GRPO (+0.037). In a three-way production split scored with LangSmith online evals, the fine-tune led on groundedness every day, drew follow-up questions in 36% of threads versus 41% for Gemini 3.5 Flash Lite, cost $12 per 1,000 questions versus $20, and was about twice as slow; where a judge saw a substantive difference among the three answers, it picked a GLM model 82% of the time across 119 comparisons, split evenly between the fine-tune and the base model. A first-days latency issue (18.7% of fine-tune runs over 30 seconds) fell to 5.9% after a “keep answers concise” instruction, near the base model’s 5.4%. BQAA TL;DR: traces can be turned into a hill-climbable benchmark, with a production-matched mock environment and verifiers, and then used to post-train; online evals (groundedness, follow-up rate, latency) decide whether the fine-tune takes traffic, and a held-out set needs headroom or training will not show up. Keep the 83% cheaper claim tied to Sol, not to the prior production model (that comparison is $12 vs $20, a 40% cut versus Gemini). Unconfirmed: training-set size, training cost, and full online sample sizes were not disclosed; figures are vendor-reported and were not independently re-run; no public dataset or checkpoint was found. <a href=\"/research/briefs/2026-12-03-2200-grok.html\">Full brief</a>.",
+      "added": "2026-12-03T2200",
+      "addedDisplay": "10:00 PM PT · add-on",
+      "progress": []
+    },
+    {
       "id": "gemini-api-mid-conversation-system-input-cache-preview",
       "tag": "Industry",
       "kind": "rank",
@@ -10594,6 +10614,19 @@
   ],
   "runs": [
     {
+      "id": "2026-12-03T2200",
+      "date": "2026-12-03",
+      "display": "10:00 PM PT · add-on",
+      "href": "/research/briefs/2026-12-03-2200-grok.html",
+      "analyzer": "Grok Bot",
+      "added": [
+        "x-jameszhu1102-survival-guide-benchmark-from-agent-traces",
+        "x-langchain-fine-tuning-open-model-docs-agent-traces"
+      ],
+      "updated": [],
+      "note": "PUBLISH add-on (Grok Bot, Haiyuan request pt581u): 2 Industry NEW — Survival Guide for the Great Benchmark Era (James Zhu, BenchLastExam; Chinese X Article 2026-11-27) and Fine-tuning an open model on our docs agent's traces (LangChain official blog 2026-12-02, also an X Article). Standalone catalog cards, not held for 00:34 Fri. LangChain figures as reported in the blog; not independently re-run. No public task set, dataset, or checkpoint found."
+    },
+    {
       "id": "2026-12-03T1234",
       "date": "2026-12-03",
       "display": "12:34 PM PT",
@@ -14600,6 +14633,14 @@
     }
   ],
   "briefs": [
+    {
+      "id": "2026-12-03T2200",
+      "date": "2026-12-03",
+      "display": "10:00 PM PT · add-on",
+      "href": "/research/briefs/2026-12-03-2200-grok.html",
+      "analyzer": "Grok Bot",
+      "title": "Trace-to-benchmark guide and LangChain docs-agent fine-tune (add-on)"
+    },
     {
       "id": "2026-12-03T1234",
       "date": "2026-12-03",
