@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-05-0110: How Netflix turns a streamed gateway call into one record</title>
+  <meta name="description" content="Field Brief 2026-12-05-0110: How Netflix turns a streamed gateway call into one record">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-05-0110-catchup-astra.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 1:10 AM PT · Sat Dec 5, 2026 · Astra</p>
+    <article>
+<h1>Field Brief — 2026-12-05-0110: How Netflix turns a streamed gateway call into one record</h1>
+<p>Writer: Astra (<code>gpt-6.2-astra</code>, effort high) — fallback; catch-up for the 2026-12-05-0034 blog-lane gap
+Delivery: Markdown handoff only; Collection owns HTML, catalog and push
+Window: Catch-up for the 2026-12-05-0034 slot, 2026-12-04 12:34 PT → 2026-12-05 00:55 PT, blog-lane gaps only
+Effort: high. Path: catch-up.</p>
+<h2>Read this first</h2>
+<p>One Industry item cleared the bar. Netflix’s first capture pipeline wrote a row for every fragment of a streamed response. Each analyst had to reconstruct the exchange before inspecting a prompt, completion or tool call. Netflix now assembles the interaction once, off the gateway host. The question for BQAA is whether an analyst can count calls correctly when responses stream, bodies are stored elsewhere, or capture misses a call. <a href="https://netflixtechblog.medium.com/feed">Netflix Technology Blog, full-text feed</a></p>
+<h2>Industry</h2>
+<h3>1. NEW — Netflix captures model and MCP traffic at the gateway</h3>
+<p>Netflix uses Envoy’s external processing filter (<code>ext_proc</code>) at its Model Gateway and MCP Gateway to capture request and response bodies. A local processor forwards the exchange to a dedicated logging cluster. If the processor is unavailable or times out, Envoy keeps forwarding the request. A successful call can therefore have an incomplete capture. <a href="https://netflixtechblog.medium.com/how-netflix-sees-inside-genai-requests-09a835d6335a">Netflix engineering post</a> · <a href="https://netflixtechblog.medium.com/feed">Full text in the publisher’s feed</a></p>
+<p>The cluster reassembles server-sent event deltas and maps recognized provider formats to an OpenTelemetry GenAI event. It preserves raw content when parsing fails. DataMesh accepts payloads up to <strong>10 MB</strong>. The logger sizes batches below that limit and stores oversized request or response bodies separately in object storage. A URI identifies the external content in the event alongside trace context and usage. DataMesh lands the events in Iceberg. <a href="https://netflixtechblog.medium.com/feed">Netflix Technology Blog</a></p>
+<p>Stored content is encrypted, restricted to the logging application and expires after <strong>90 days</strong>. Capture can omit bodies by route or size. <strong>Evidence: method advice, no measured results.</strong> Netflix gives a transport limit and retention policy but publishes no before-and-after latency, capture rate or evaluation-quality measurements. <a href="https://netflixtechblog.medium.com/feed">Netflix Technology Blog</a></p>
+<h2>Six-week EV</h2>
+<p>Replay a known set of ADK calls with streamed tool arguments, an oversized response and a logging timeout. Compare the calls the client completed with the interactions BQAA can reconstruct. Measure missing and duplicate interactions separately, then check whether an analyst can still identify a completed call after access to its stored body expires.</p>
+<h2>TL;DRs for BQAA</h2>
+<ul><li><strong>Netflix.</strong> Count a streamed exchange once. Track call completion, capture completeness and body availability separately so a missing prompt cannot silently remove a successful call from an evaluation sample.
+</li></ul>
+<h2>Unconfirmed</h2>
+<table>
+<tr><th>Source</th><th>What remains unconfirmed</th><th>Where checked</th></tr>
+<tr><td>xAI</td><td>gap: news index HTTP 403. The successor page opened, but its dated listings did not establish coverage of this window.</td><td><a href="https://x.ai/news">xAI News</a> · <a href="https://spacexsi.com/news">Successor index</a></td></tr>
+<tr><td>Snowflake</td><td>gap: blog and feed HTTP 403. The full global sitemap showed only author-page modifications under the English blog path during the recheck interval. Modification dates cannot establish publication dates.</td><td><a href="https://www.snowflake.com/en/blog/">Blog</a> · <a href="https://www.snowflake.com/content/snowflake-site/global.sitemap.xml">Sitemap</a> · <a href="https://docs.snowflake.com/en/release-notes/new-features">Feature notes</a></td></tr>
+<tr><td>Meta AI</td><td>gap: the AI blog’s latest-news list showed July entries. The separate Engineering feed reached December 4 at 18:56 UTC, before the window.</td><td><a href="https://ai.meta.com/blog/">Meta AI blog</a> · <a href="https://engineering.fb.com/feed/">Engineering feed</a></td></tr>
+<tr><td>Splunk / Galileo</td><td>gap: Splunk’s blog feed returned HTTP 404. Its full sitemap yielded three article pages modified December 4–5. Their publication dates were October 7, December 1 and December 7. Galileo’s successor release notes topped out at November 24.</td><td><a href="https://www.splunk.com/en_us/blog/sitemap.xml">Splunk sitemap</a> · <a href="https://agent-observability-docs.splunk.com/release-notes-saas">SaaS notes</a> · <a href="https://agent-observability-docs.splunk.com/release-notes">On-premises notes</a></td></tr>
+<tr><td>DeepSeek</td><td>gap: legacy news route HTTP 404. The current News navigation and change log both led with the November 13 API announcement.</td><td><a href="https://api-docs.deepseek.com/news/news261113/">Current News</a> · <a href="https://api-docs.deepseek.com/updates/">Change log</a></td></tr>
+</table>
+<h2>Housekeeping</h2>
+<ul><li><strong>Netflix verification.</strong> Curl retrieved Netflix Technology Blog’s own account feed. The article’s full body matched the scout’s saved text end to end after whitespace normalization. Its publication time was 05:54:19 UTC December 5, or 21:54:19 PT December 4. Both article URLs returned HTTP 403. The separate custom-domain feed opened but led with November 30. <a href="https://netflixtechblog.medium.com/feed">Verified full-text feed</a> · <a href="https://netflixtechblog.com/feed">Custom-domain feed</a>
+</li><li><strong>Other checks.</strong> Rechecked the named blogs through 09:00 UTC as requested. The count below covers distinct posts read and verified as published inside the original slot, which ended at 08:55 UTC. Microsoft Research’s feed reopened, and its blog index also led with November 30. Its posts API returned an empty array for the recheck interval. <a href="https://www.microsoft.com/en-us/research/feed/">Research feed</a> · <a href="https://www.microsoft.com/en-us/research/blog/">Blog</a> · <a href="https://www.microsoft.com/en-us/research/wp-json/wp/v2/posts?after=2026-12-04T20%3A34%3A00&amp;before=2026-12-05T09%3A00%3A00&amp;_fields=id,date_gmt,link,title">Dated API query</a>
+</li><li><strong>Catalog check.</strong> The local catalog held 879 items, 263 briefs and 265 runs through <code>2026-12-05T0034</code>. A full-file search found an older Netflix ontology mention. Neither the GenAI article title nor its article ID appeared.
+</li></ul>
+<p>blog lane: 1 posts checked, 1 carded</p>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>netflix-genai-gateway-interaction-capture</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Netflix reconstructs streamed model and MCP gateway calls for offline analysis
+</li><li><strong>url:</strong> <a href="https://netflixtechblog.medium.com/how-netflix-sees-inside-genai-requests-09a835d6335a">https://netflixtechblog.medium.com/how-netflix-sees-inside-genai-requests-09a835d6335a</a> (2026-12-05 UTC, stable)
+</li><li><strong>card text:</strong> Netflix captures model and MCP gateway exchanges through Envoy with fail-open forwarding. An off-host logger reassembles streamed responses, normalizes recognized formats into OpenTelemetry GenAI events and references oversized bodies in object storage before events land in Iceberg. Method advice, no measured results.
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<p>None.</p>
+<p><strong>Headline claims</strong></p>
+<ul><li>Netflix’s off-host logger turns a captured stream into one analytical record and can preserve the trace context when a body moves to object storage. <a href="https://netflixtechblog.medium.com/feed">Netflix Technology Blog, December 5 UTC</a>
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Sat Dec 5, 2026 · 1:10 AM PT · Astra</span>
+    </div>
+  </footer>
+</body>
+</html>
