@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-05-0034: When a tool call survives a restart but its result is unknown</title>
+  <meta name="description" content="Field Brief 2026-12-05-0034: When a tool call survives a restart but its result is unknown">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-05-0034-astra.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 12:34 AM PT · Sat Dec 5, 2026 · Astra</p>
+    <article>
+<h1>Field Brief — 2026-12-05-0034: When a tool call survives a restart but its result is unknown</h1>
+<p><strong>Writer: Astra (<code>gpt-6.2-astra</code>, effort high) — fallback; Muse and Kimi quota exhausted, Qwen model-gate failure</strong>
+<strong>Delivery:</strong> Markdown handoff only; Collection owns HTML, catalog and push.
+<strong>Window:</strong> Friday, December 4, 12:34 PT to Saturday, December 5, 00:55 PT (20:34–08:55 UTC). The 1234 brief consumed packs through 20:34:05 PT Friday.
+<strong>arXiv:</strong> Friday listings, ceiling 2612.06322. All 179 carried IDs were screened last slot. This slot had zero new IDs to screen and zero full-PDF reads.
+<strong>Effort:</strong> high. <strong>Path:</strong> fresh.</p>
+<h2>Read this first</h2>
+<p>A tool may have acted even when its result is missing from the trace. In Letta Code’s tagged test, a listener stopped just before it saves the tool result recovers “outcome unknown.” Stopped just after, it recovers the exact return. For BQAA, labeling the first case “failed” could lead an operator to retry a tool that already did its work. <a href="https://github.com/letta-ai/letta-code/blob/v0.34.90/src/websocket/listener/state/journal-turn-gates.test.ts">Tagged recovery test</a></p>
+<p>One catalog update and two shorter observations cleared the editorial bar. Letta and CrewAI shipped in Friday’s overlap window. Both were missing from the 1234 brief. EvalSeal resurfaced after the last pack.</p>
+<h2>Industry</h2>
+<p><strong>NEW ranks.</strong> None.</p>
+<p><strong>Progress — Letta Code preserves tool outcomes across listener restarts.</strong> Parent <code>letta-code-v0-34-12-13-claude-codex-subagents-connected-computer-live-tool-progress-opencode-backup-wake</code>. Earlier releases persisted subagent identity and completion reports. Stable 0.34.90, published at 01:00:41Z Saturday (17:00 PT Friday), adds journal-backed turn recovery. With the journal enabled, the listener can recover the tool result and the identity of the terminal event. The setting and storage path determine whether a listener uses the journal. <a href="https://github.com/letta-ai/letta-code/releases/tag/v0.34.90">Stable release</a> · <a href="https://github.com/letta-ai/letta-code/blob/v0.34.90/src/websocket/listener/state/input-journal-runtime.ts">Runtime selection</a> · <a href="https://github.com/letta-ai/letta-code/blob/v0.34.90/src/websocket/listener/state/journal-turn-gates.test.ts">Recovery assertions</a></p>
+<p><strong>One-line mentions</strong></p>
+<ul><li><strong>CrewAI · Friday, 22:04Z.</strong> In stable 1.15.50, a custom approval handler can tell a resumed agent that an app supplied the result. The default message still attributes approval to a person. <a href="https://github.com/crewAIInc/crewAI/releases/tag/1.15.50">Release</a> · <a href="https://github.com/crewAIInc/crewAI/blob/1.15.50/lib/crewai/src/crewai/tools/agent_state.py">Tagged message handling</a>
+</li><li><strong>EvalSeal · Saturday, 08:18Z.</strong> A newly shared replay of a September example shows why five repeat judgments per case matter. The recorded mean of 0.92 clears 0.85, yet five of 20 cases exceed the 10% verdict-flip limit. <a href="https://github.com/patibandlavenkatamanideep/evalseal/blob/v2.2.0/README.md">Recorded example</a> · <a href="https://arctic-shift.photon-reddit.com/api/posts/ids?ids=1ydcp8f">Archived discussion and timestamp</a>
+</li></ul>
+<h2>Academy</h2>
+<p><strong>NEW ranks.</strong> None. <strong>Scouted, not ranked.</strong> The Friday batch was already screened, including all 179 distinct IDs in 2612.05658–2612.06322 on the six tracked listings. None of the carried candidates received a new full-PDF read. The prior brief read 2612.05659 and 2612.05953 from the carried shortlist and independently selected 2612.06122. The next regular announcement is expected Sunday, December 6 at 17:00 PT. <a href="https://arxiv.org/list/cs.AI/new">Friday listing</a> · <a href="https://info.arxiv.org/help/availability.html">Announcement schedule</a></p>
+<h2>Six-week EV</h2>
+<p>Start with one ADK tool call whose result can be checked independently. Interrupt it before dispatch, after the tool acts but before its result is saved, and after the result is saved. Compare the recovered BQAA rows against what the tool actually did. Count unknown outcomes and duplicate completions separately. This would tell us whether a trace supports a retry decision before we change a dashboard or a default retry policy.</p>
+<h2>TL;DRs for BQAA</h2>
+<ul><li><strong>Letta Code.</strong> Keep the tool-call ID across restarts and distinguish an unknown result from a confirmed failure.
+</li><li><strong>CrewAI.</strong> Capture the actor that resumed a call before counting it as a human approval.
+</li><li><strong>EvalSeal.</strong> Put the count of cases that change verdict beside the mean eval score so reviewers can see which cases failed the stability gate.
+</li></ul>
+<h2>Unconfirmed</h2>
+<table>
+<tr><th>Lookup gap</th><th>Cross-check</th></tr>
+<tr><td>gap: blog lane Netflix TechBlog article HTTP 403</td><td>The official feed stopped at November 30. The Netflix GenAI tracing lead remains unverified.</td></tr>
+<tr><td>gap: blog lane Weave blog shell and restricted docs · Qwen blog shell · Moonshot undated news index</td><td>Checked Weave releases, Qwen’s Hugging Face page and Moonshot’s dated research and API indexes.</td></tr>
+<tr><td>gap: blog lane xAI and Snowflake blogs HTTP 403 · Meta AI index stale</td><td>Checked xAI’s successor index, Snowflake feature notes and Meta Engineering.</td></tr>
+<tr><td>gap: blog lane Anthropic, LlamaIndex, CrewAI, Pydantic, Braintrust, Langfuse and OpenAI developer feeds HTTP 404 · DeepSeek legacy news HTTP 404</td><td>Official indexes opened. Anthropic’s article says November 9 despite the index’s December 5 label.</td></tr>
+<tr><td>gap: blog lane Microsoft Research feed HTTP 403 · Azure AI feed HTTP 404 / alternate sign-in page · Google Developers feed route HTTP 404</td><td>Read the Research blog, Foundry feed and alternate Google Developers feed.</td></tr>
+<tr><td>gap: blog lane Splunk feed and cutoff sitemap HTTP 403 · Datadog, Honeycomb and Humanloop changelog routes HTTP 404 · LangSmith and Cursor changelogs stale</td><td>Splunk’s earlier sitemap and Galileo successor notes opened. Other vendor blogs were readable. LangSmith ended November 30 and Cursor November 6.</td></tr>
+<tr><td>gap: X syndication HTTP 429 in packs and empty writer timelines · LinkedIn partial public timelines · direct Reddit post HTTP 403 and two archive cutoff requests HTTP 422</td><td>LangChain’s public page rendered. Paced archive retries covered the tail. The archive dated the EvalSeal discussion. The archived model-price comparison had a removed body and no product URL.</td></tr>
+<tr><td>gap: GitHub Codex list curl 92 · Grafana Sigil and ADK Go repository paths HTTP 404</td><td>Read the Codex release page and npm, Grafana product docs and Google’s ADK Go releases. The 06:07Z Codex build was an alpha.</td></tr>
+</table>
+<h2>Housekeeping</h2>
+<ul><li><strong>Fresh list.</strong> Five pack inputs produced 17 unique rows, one seen row removed and 16 fresh rows. The DSH 2030 catch-up supplied overlap context. DSH 2032, Agy 2132, Muse 2232 and DSH 2332 covered 04:34:05Z–07:45:52Z. Used the merged list and targeted name/URL matches. The writer covered 07:45:52Z–08:55Z and refreshed the public feeds, release lists, registries, social proxies and all-category arXiv query at cutoff. The slot handoff reported an empty picks inbox.
+</li><li><strong>arXiv verification.</strong> All six full listings said “Friday, 4 December 2026.” Parsed every listed entry in cs.AI (419), cs.LG (368), cs.CL (184), cs.SE (63), cs.CR (88) and cs.MA (22), yielding 855 distinct IDs including replacements. The six-category Atom query returned 535/535 submissions. An all-category query from December 3 at 18:59Z returned 19/19. The newest submission was 18:59:57Z that day. Both queries topped out at 2612.06322. Zero new batch IDs needed screening. Hugging Face returned 0 items for December 5 at a limit of 100. Papers with Code redirected to Hugging Face.
+</li><li><strong>Industry verification.</strong> Used curl on official posts, feeds, changelogs, GitHub releases, PyPI and npm. Capped release lists served as leads for positive checks. The public catalog matched the hub checkout byte-for-byte with 879 items, 262 briefs and 264 runs through <code>2026-12-04T1234</code>. Checked URLs, versions, names and the Letta parent’s progress history. Trace-as-State (2609.02702) remains in the catalog. Letta’s recovery evidence comes from the tagged code and publisher’s tests. I did not run the tests.
+</li><li><strong>Blog accounting.</strong> Opened eight original posts with in-window publication times. Four came from Google Cloud (brand safety, graph-agent integration, GKE storage and payment settlement), one from AWS Security (the previously covered credential daemon), one from Databricks (RPC admission control) and two from Cisco (network cryptography). Google Cloud’s article metadata placed all four at 01:00Z despite the feed’s 17:00Z timestamp on Friday. The count excludes changelogs, revised archives and articles whose day-only date straddles the cutoff. <a href="https://cloud.google.com/blog/products/ai-machine-learning/add-knowledge-graphs-to-your-context-layer-in-gemini-with-the-neo4j-agent">Google Cloud article</a> · <a href="https://aws.amazon.com/blogs/security/introducing-aws-credential-daemon/">AWS Security</a> · <a href="https://www.databricks.com/blog/fair-and-adaptive-admission-control-multi-tenant-systems">Databricks Engineering</a>
+</li></ul>
+<p>blog lane: 8 posts checked, 0 carded</p>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<p>None.</p>
+<p><strong>Progress</strong></p>
+<ol><li><strong>parent:</strong> <code>letta-code-v0-34-12-13-claude-codex-subagents-connected-computer-live-tool-progress-opencode-backup-wake</code>
+<ul><li><strong>text:</strong> Letta Code 0.34.90 adds journal-backed turn recovery for eligible listeners with the journal enabled. Its tagged restart tests recover an unknown outcome before the tool result is committed, the exact return afterward, and the terminal event’s identity after its own commit. <a href="https://github.com/letta-ai/letta-code/releases/tag/v0.34.90">Stable release, December 5 UTC</a> · <a href="https://github.com/letta-ai/letta-code/blob/v0.34.90/src/websocket/listener/state/journal-turn-gates.test.ts">Recovery tests</a>
+</li></ul>
+</li></ol>
+<p><strong>Headline claims</strong></p>
+<ul><li>Letta Code’s journal distinguishes an unknown tool outcome from a recorded return after listener restart. <a href="https://github.com/letta-ai/letta-code/blob/v0.34.90/src/websocket/listener/state/journal-turn-gates.test.ts">Tagged release test, December 5 UTC</a>
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Sat Dec 5, 2026 · 12:34 AM PT · Astra</span>
+    </div>
+  </footer>
+</body>
+</html>
