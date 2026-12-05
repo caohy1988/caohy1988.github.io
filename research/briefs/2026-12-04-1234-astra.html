@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-04-1234: Who started the agent, why the gateway stopped it, and which span to inspect</title>
+  <meta name="description" content="Field Brief 2026-12-04-1234: Who started the agent, why the gateway stopped it, and which span to inspect">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-04-1234-astra.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 12:34 PM PT · Fri Dec 4, 2026 · Astra</p>
+    <article>
+<h1>Field Brief — 2026-12-04-1234: Who started the agent, why the gateway stopped it, and which span to inspect</h1>
+<p><strong>Writer: Astra (<code>gpt-6.2-astra</code>) — fallback; Muse and Kimi quota exhausted, Qwen model-gate failure</strong>
+<strong>Delivery:</strong> Markdown handoff only; Collection owns HTML, catalog and push.
+<strong>Window:</strong> From the 2026-12-04-0034 brief’s last pack, Agy 0032 at 08:44Z (00:44 PT Friday), through catch-up launch at about 04:40Z December 5 (20:40 PT Friday). The scheduled slot remains 12:34 PT December 4. The Mac was offline roughly 13:35–20:20 PT.
+<strong>arXiv:</strong> Friday’s six listings contained 855 distinct IDs, with 179 in the carried range and a ceiling of 2612.06322. Full reads covered carried papers 2612.05659 and 2612.05953 and independent pick 2612.06122.
+<strong>Effort:</strong> <code>max</code> as configured. <strong>Path:</strong> fresh. <strong>Audience:</strong> Haiyuan Cao, BQAA and ADK.</p>
+<h2>Read this first</h2>
+<p>GitHub now credits a cloud-agent pull request to the person who started the agent. Cloudflare’s gateway distinguishes a caller who lacks model access from one who has exhausted a budget. For BQAA, those details change the diagnosis. Two people can receive review credit for the same PR, and a gateway 429 can point to an exhausted budget before a request reaches the model. <a href="https://github.blog/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/">GitHub usage metrics</a> · <a href="https://developers.cloudflare.com/ai-gateway/features/policies/">Cloudflare policy behavior</a></p>
+<p>For debugging, I’d start with five likely failure spans linked to their underlying events. In the TRAIL study, that list contained the labeled span in 86.0% of GAIA cases and 78.1% of SWE-bench cases. A separate study shows people often find an evidence-linked goal tree helpful, but leaves open whether it shortens a real investigation. <a href="https://arxiv.org/abs/2612.05659">TRAIL diagnostics, Table IV</a> · <a href="https://arxiv.org/abs/2612.05953">TraceMetis, §6</a></p>
+<h2>Industry</h2>
+<h3>NEW ranks</h3>
+<p><strong>1. Cloudflare lets teams restrict models and cap spend by caller.</strong> Policies can use a verified identity or group from Cloudflare Access, or metadata supplied with the request. Operators can restrict models and layer an individual cap inside a team budget. A policy block returns HTTP 403. An exhausted applicable budget returns 429. The public changelog names December 4, and the change that added that announcement merged at 19:33:57Z. <a href="https://developers.cloudflare.com/changelog/post/2026-12-04-policies/">Launch</a> · <a href="https://developers.cloudflare.com/ai-gateway/features/policies/">Policy behavior</a> · <a href="https://github.com/cloudflare/cloudflare-docs/pull/34063">Announcement timing</a></p>
+<p><strong>2. Pydantic AI changes how coding agents stop and which capabilities can run durably.</strong> Version 2.79.0 turns on loop detection and a wrap-up step near usage limits in <code>Coder</code>, with switches for both. Durable runs refuse capabilities declared unsupported. Failed model-request spans can carry the provider’s request ID. The stable GitHub release was published at 21:37:44Z. Both Python distributions have unyanked wheels and source archives uploaded at 21:58Z, after the earlier collectors’ failed lookups. <a href="https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0">Release</a> · <a href="https://pypi.org/pypi/pydantic-ai/2.79.0/json">PyPI</a> · <a href="https://pypi.org/pypi/pydantic-ai-slim/2.79.0/json">Slim distribution</a></p>
+<p><strong>3. Gemini 4 can reuse evicted prompt prefixes for up to 12 hours.</strong> The Gemini API can move an evicted implicit-cache prefix to encrypted SSD at no additional storage fee. Projects with an approved zero-data-retention exception retain RAM-only caching. This changes how to interpret cached-input tokens on a resumed agent session. The changelog gives no fleet-wide hit-rate or savings measurement. Its December 4 entry appeared between the collectors’ 13:51Z and 14:38Z reads. <a href="https://aistudio.google.com/docs/changelog#12-04-2026">Dated changelog</a> · <a href="https://aistudio.google.com/docs/caching#implicit-caching">Caching documentation</a></p>
+<h3>Progress</h3>
+<p><strong>4. GitHub attributes pull-request work per Copilot user</strong> · parent <code>copilot-usage-metrics-api</code>. In enterprise and organization 1-day and 28-day user reports, a cloud-agent PR counts for the human who started it. <code>total_reviewed</code> counts other people’s PRs that the user reviewed. <code>total_reviewed_by_copilot</code> counts the user’s own PRs reviewed by Copilot. Only Copilot-active user-days appear, and a PR with two reviewers counts for each. Summing these rows can give a different answer from the organization report. <a href="https://github.blog/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/">December 4 changelog, 22:38Z</a></p>
+<p><strong>5. Langfuse adds model access alongside gateway budgets</strong> · parent <code>langfuse-v4-89-v4-90-ai-gateway-guardrails-ga-billable-units</code>. Administrators can now choose which models a group, user or API key can call, down to a single approved model for a service key. The change shipped in stable v4.94.0 at 10:53Z. Langfuse still labels the overall gateway public beta. <a href="https://langfuse.com/changelog/2026-12-04-ai-gateway-model-access-policies">December 4 changelog</a> · <a href="https://github.com/langfuse/langfuse/releases/tag/v4.94.0">Release</a> · <a href="https://langfuse.com/docs/gateway/features/models#model-access-policies">Product status</a></p>
+<h3>One-line mentions</h3>
+<ul><li><strong>6. AWS workload identity, preview.</strong> AWS’s 18:03Z walkthrough shows how STS attests a supported workload and CloudTrail records its SPIFFE identity in <code>onBehalfOf.subject</code> alongside the IAM role. <a href="https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/">AWS Security</a>
+</li><li><strong>7. AWS Quick and Kiro adoption.</strong> The 15:47Z guide joins Quick usage logs to daily Kiro reports by user, with split rows across identity stores and unmatched empty IDs. This is method advice, no measured results on productivity. <a href="https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/">AWS Machine Learning</a>
+</li><li><strong>8. Enterprise file checks, beta.</strong> A security service can allow or deny eligible claude.ai uploads before storage. The documented exclusions include Claude Code, Cowork and the Files API. <a href="https://platform.claude.com/docs/en/release-notes/overview#december-4-2026">December 4 release note</a> · <a href="https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks">Coverage</a>
+</li><li><strong>9. LangChain Python tracer.</strong> The stable <code>langchain-core</code> 1.9.1 patch sends an explicit cancelled/interrupted run status, giving dashboards evidence for a separate terminal category. <a href="https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.1">December 4 release, 21:00Z</a>
+</li><li><strong>10. OpenAI Python cost reporting.</strong> One SDK update across 3.64.0 and 3.65.0 adds organization costs by model and token category, then completion-window grouping for usage and costs. The first release also exposes memory and history for beta agents. <a href="https://github.com/openai/openai-python/releases/tag/v3.64.0">3.64.0, 02:59Z December 5</a> · <a href="https://github.com/openai/openai-python/releases/tag/v3.65.0">3.65.0, 04:19Z</a>
+</li><li><strong>11. AWS Credential Daemon, preview.</strong> The 21:57Z announcement identifies a local audit record for each credential request with the caller’s OS user ID, process ID and executable path. The project labels the daemon itself a prerelease preview. <a href="https://aws.amazon.com/blogs/security/introducing-aws-credential-daemon/">AWS Security</a> · <a href="https://github.com/aws/credential-daemon">Project status</a>
+</li></ul>
+<h2>Academy</h2>
+<p><strong>NEW ranks</strong></p>
+<h3>12. <a href="https://arxiv.org/abs/2612.05659">Which five spans should an investigator open?</a></h3>
+<p><strong>Full PDF read</strong> (7 pages). A supervised linear classifier scores individual OpenTelemetry spans on TRAIL’s 148 traces. Table IV gives top-five localization of 0.8602 on GAIA and 0.7812 on SWE-bench for a trace and known error category. On GAIA, AgentCompass ranks the right span first more often (0.657 versus 0.613, Table II). The LLM baselines come from earlier studies, and explicit error strings may help the classifier. Human debugging time remains unmeasured (§§V-A, VII-A/C). <a href="https://arxiv.org/abs/2612.05659">Paper</a></p>
+<h3>13. <a href="https://arxiv.org/abs/2612.05953">TraceMetis groups scattered actions by the goal they served</a></h3>
+<p><strong>Full PDF read</strong> (23 pages). TraceMetis revises a goal tree as new actions arrive, checks its structure in code and links its summaries back to raw actions. Fourteen users judged trees built from 142 of their own sessions. They rated 78.7% of 948 tree presentations easier to understand than reading the transcript (§§6.1–6.2.1, Fig. 12). One participant cast 52.3% of the votes. Removing that participant yielded 77.2% helpfulness (§6.3). The study measured perceived helpfulness. Review time and accuracy remain open. <a href="https://arxiv.org/abs/2612.05953">Paper</a></p>
+<h3>14. <a href="https://arxiv.org/abs/2612.06122">Drift Monitor calls a reviewer when the agent departs from the request</a></h3>
+<p><strong>Full PDF read</strong> (9 pages). In a sandbox experiment with induced drift, the unwatched agent left 2.48 unrequested files per session. With a monitor-triggered advisor, it left zero and task checks rose from 84% to 99% (Table 4, 96 sessions per arm). Agents could first create extra files and then remove them. In a later comparison, gated review used 1.39 advisor calls per drifting session versus 4.81 for per-turn review. Those arms were run at different times (§5.3, Fig. 1). Advice failed to protect against deletion in the harder test (Table 5). The tasks used author-created fixtures. <a href="https://arxiv.org/abs/2612.06122">Paper</a></p>
+<h3>Scouted, not ranked</h3>
+<p>I read the abstracts of the other seven carried candidates. The trajectory survey (2612.05702) maps prior work. The others concern guardrail coverage (2612.06023), stateful protection (2612.06137), reasoning reliability (2612.06002), multilingual safety judging (2612.05682), multi-repository migrations (2612.06202) and self-improvement evaluation (2612.06167). The two carried empirical trace studies and the independently found Drift Monitor received this slot’s three PDF reads.</p>
+<h2>Six-week EV</h2>
+<ul><li><strong>Weeks 1–2 · Reconcile attribution.</strong> Build an ADK fixture with two reviewers on one PR, a caller denied a model, a caller over budget and a cancelled run. Compare SQL counts at user, run and artifact level. The deliverable is a query that explains each discrepancy from the recorded initiator, policy decision and terminal state.
+</li><li><strong>Weeks 3–4 · Test the failure-span shortlist.</strong> Have investigators diagnose held-out runs from two workflows, with and without the top-five links. Measure time to the first verified fault, correctness and top-five hit rate. Repeat with explicit error strings masked to see how much the ranker depends on them.
+</li><li><strong>Weeks 5–6 · Price the review step.</strong> Replay long sessions against a fixed advisor-call budget. Record alerts, calls, repairs and unresolved failures separately. Test goal-grouped evidence against the chronological view with the same reviewers and tasks. Ship the view only if reviewers reach correct answers faster.
+</li></ul>
+<h2>TL;DRs for BQAA</h2>
+<ol><li><strong>Cloudflare</strong> — Keep the policy outcome and identity source so a budget 429 can be distinguished from ordinary throttling.
+</li><li><strong>Pydantic AI</strong> — Capture why the agent stopped, whether a capability was refused and the provider request ID when present.
+</li><li><strong>Gemini</strong> — Compare cached-input usage by elapsed time between turns and by cache eligibility before estimating savings.
+</li><li><strong>GitHub</strong> — Keep the initiating user, the agent’s role in the PR and the active-user reporting denominator.
+</li><li><strong>Langfuse</strong> — Attribute a model decision to the group, user or service key it governed.
+</li><li><strong>AWS IAM</strong> — Pair the workload subject with its issuer when relating CloudTrail activity to an agent.
+</li><li><strong>Quick and Kiro</strong> — Surface unmatched user IDs and the date logging began in adoption reports.
+</li><li><strong>Enterprise file checks</strong> — Record which upload surface was eligible for inspection.
+</li><li><strong>LangChain</strong> — Count interrupted runs separately from errors and completed runs.
+</li><li><strong>OpenAI Python</strong> — Retain the reported completion-window bucket, including <code>unlabeled</code>, in cost rollups.
+</li><li><strong>AWS Credential Daemon</strong> — Treat a local credential request and downstream cloud activity as distinct events.
+</li><li><strong>Span diagnostics</strong> — Give investigators five candidate span IDs and measure how often the labeled fault is among them.
+</li><li><strong>TraceMetis</strong> — Link each inferred goal to raw actions so a reviewer can verify the grouping.
+</li><li><strong>Drift Monitor</strong> — Track whether advice led to a repair and whether the action had already taken effect.
+</li></ol>
+<h2>Unconfirmed</h2>
+<ul><li><strong>Publication timing.</strong> The two Gemini changelog reads bracket its appearance but give no exact minute. Mastra’s case study and Alibaba’s QBot/Forge posts give only December 4. Qoder already listed both features on December 1. Google’s token-misuse page says December 3, and its feed supplies no item timestamp. <a href="https://mastra.ai/blog/marketing-agents-we-built-at-mastra">Mastra</a> · <a href="https://changelog.qoder.com/app">Qoder release history</a> · <a href="https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection/">Google Developers</a>
+</li><li>gap: GitHub HTTP 404 on the Inspect AI version tag and an OpenAI generated-type path. PyPI verified the Inspect upload, and the OpenAI releases and type change verified cost grouping.
+</li><li>gap: social coverage used web-proxied X, archived Reddit and search-proxied LinkedIn. Some X reads were throttled or empty. Direct-feed coverage remains unknown.
+</li></ul>
+<table>
+<tr><th>Blog lookup</th><th>What the alternative established</th></tr>
+<tr><td>gap: blog lane Snowflake HTTP 403 on blog and feed</td><td>The public feature-release index opened.</td></tr>
+<tr><td>gap: blog lane W&amp;B Weave access-code gate on changelog, client-rendered report index</td><td>Public GitHub releases and PyPI covered the SDK.</td></tr>
+<tr><td>gap: blog lane Qwen client-rendered blog, legacy RSS ending in 2025</td><td>Alibaba’s dated public blog opened.</td></tr>
+<tr><td>gap: blog lane xAI news and sitemap HTTP 403</td><td>The successor news index opened.</td></tr>
+<tr><td>gap: blog lane Anthropic RSS 404 · gap: blog lane Azure AI feed 404</td><td>Anthropic’s news, research and engineering indexes and the Azure and Foundry feeds opened.</td></tr>
+<tr><td>gap: blog lane LlamaIndex RSS 404 · gap: blog lane CrewAI RSS 404 · gap: blog lane Pydantic RSS 404</td><td>All three public blog indexes opened.</td></tr>
+<tr><td>gap: blog lane DeepSeek legacy news 404</td><td>The API docs linked to a readable dated news page.</td></tr>
+<tr><td>gap: blog lane Datadog release-note route 404 · gap: blog lane Honeycomb changelog 404</td><td>Both blog feeds opened.</td></tr>
+<tr><td>gap: blog lane Splunk article initially HTTP 403</td><td>The retry showed October 7 on the article despite a December 4 sitemap change. The Galileo successor release notes also opened.</td></tr>
+</table>
+<h2>Housekeeping</h2>
+<ul><li><strong>Fresh inputs.</strong> Used <code>_runs/fb-2026-12-04-1234/fresh-items.md</code> and the catch-up leads. The merge covered 12 packs, 31 raw rows, 23 unique and 22 fresh. The chain was DSH 0232, Muse 0432, DSH 0532, Agy 0632, DSH 0832 catch-up, Agy 0932, Muse 1032, DSH 1132, Muse 1207, DSH 1209, Agy 1232 and DSH 2030 catch-up. The last pack covers the seven missed 13:32–19:32 seats through 04:34:05Z. DSH 0232 and Muse 0432 covered 01:32/03:32, and DSH 0832 catch-up covered 07:32/08:32. Used targeted pack lookups and independent primary checks through the launch cutoff. The slot handoff reports an empty picks inbox.
+</li><li><strong>Academy coverage.</strong> All six cache-busted <code>/new</code> pages said <strong>Friday, 4 December 2026</strong>. Complete listing counts were cs.AI 419, cs.LG 368, cs.CL 184, cs.SE 63, cs.CR 88 and cs.MA 22. I screened <strong>855 distinct listing IDs</strong>, including replacements, and <strong>179 titles</strong> in 2612.05658–2612.06322. The submitted-date-sorted six-category API returned all <strong>535/535</strong> entries for December 2 19:00Z through cutoff. Its newest submission was December 3 at 18:59:57Z. Both checks topped out at <strong>2612.06322</strong>, with zero above it. DSH’s broader pass separately reported 1,378 distinct IDs. Hugging Face returned 78 papers for December 4 and zero for December 5 with a 100-item limit. Papers with Code redirected to Hugging Face. Next scheduled announcement is Sunday, December 6 at about 17:00 PT. <a href="https://info.arxiv.org/help/availability.html">arXiv schedule</a>
+</li><li><strong>PDF provenance.</strong> The two carried full reads were 2612.05659 and 2612.05953. The independent full read was 2612.06122. All three v1 submissions date to December 3. I read the complete <code>pdftotext</code> output, including references and appendices where present.
+</li><li><strong>Primary-source checks.</strong> Used curl for official posts, changelogs, GitHub releases, PyPI and npm, then checked candidate URLs, paper IDs and related product titles against the live catalog and its matching local copy. The baseline contained 873 items, 261 briefs and 263 runs. The newest brief was <code>2026-12-04T0034</code>, and the 2609.02702 priority item was present. Kitesurf’s dated changelog concerns an experimental engine. The coding CLI’s idle-session counter and the Opik and Vercel SDK patch trains stayed below the rank bar.
+</li><li><strong>Blog accounting.</strong> The 13 time-confirmed editorial posts came from OpenAI (1), Google Research (1), Google Cloud (2), Meta Engineering (1), AWS (3), NVIDIA (2), Cohere (2) and Cisco (1). The AWS items appear as mentions. Product changelogs, community-hosted posts and date-only articles are outside this count. Discovery gaps are listed above.
+</li></ul>
+<p>blog lane: 13 posts checked, 0 carded</p>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>cloudflare-ai-gateway-identity-model-policies-spend-caps</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Cloudflare AI Gateway applies model rules and spend caps per caller
+</li><li><strong>url:</strong> <a href="https://developers.cloudflare.com/changelog/post/2026-12-04-policies/">https://developers.cloudflare.com/changelog/post/2026-12-04-policies/</a> (2026-12-04, stable)
+</li><li><strong>card text:</strong> Gateway policies can use verified Access identity or caller-supplied metadata to restrict models and set user or shared team budgets. Policy denial returns HTTP 403 and an exhausted applicable budget returns 429.
+</li></ul>
+</li><li><strong>id:</strong> <code>pydantic-ai-coder-loop-detection-durable-capability-checks</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Pydantic AI enables loop detection in Coder and enforces durable-run capability checks
+</li><li><strong>url:</strong> <a href="https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0">https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0</a> (2026-12-04, stable)
+</li><li><strong>card text:</strong> Coder enables loop detection and wrap-up near usage limits by default, and durable runs refuse unsupported capabilities. Failed model-request spans can carry the provider request ID. GitHub published the stable release at 21:37Z and PyPI uploaded unyanked files at 21:58Z.
+</li></ul>
+</li><li><strong>id:</strong> <code>gemini-4-durable-implicit-cache-ssd</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Gemini 4 can cache evicted input prefixes on encrypted SSD for up to 12 hours
+</li><li><strong>url:</strong> <a href="https://aistudio.google.com/docs/changelog#12-04-2026">https://aistudio.google.com/docs/changelog#12-04-2026</a> (2026-12-04, stable)
+</li><li><strong>card text:</strong> Eligible projects can reuse evicted implicit-cache prefixes for up to 12 hours without an extra storage fee. Projects with an approved zero-data-retention exception use RAM-only caching. Google gives no measured change in hit rate.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2612-05659-span-failure-shortlist</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> Span-level diagnostics rank the likely failure locations in agent traces
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.05659">https://arxiv.org/abs/2612.05659</a>
+</li><li><strong>card text:</strong> A supervised span classifier places a labeled failure in its top five for 86.0% of GAIA trace-category pairs and 78.1% on SWE-bench (Table IV, full PDF read). AgentCompass has higher top-one accuracy on GAIA (Table II), and lexical error cues may aid the classifier.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2612-05953-tracemetis-goal-trees</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> TraceMetis turns agent logs into evidence-linked goal trees
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.05953">https://arxiv.org/abs/2612.05953</a>
+</li><li><strong>card text:</strong> Fourteen users judged 78.7% of 948 tree presentations helpful for understanding 142 of their own sessions (§6.2.1, Fig. 12, full PDF read). One participant cast 52.3% of votes. The study measures perceived helpfulness.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2612-06122-drift-monitor-advisor-calls</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> Drift-triggered review reduces advisor calls in a sandbox agent experiment
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.06122">https://arxiv.org/abs/2612.06122</a>
+</li><li><strong>card text:</strong> In 96 induced-drift sessions per arm, the watched agent left zero unrequested files per session versus 2.48 unwatched (Table 4, full PDF read). A later per-turn comparison used 4.81 advisor calls per drifting session versus 1.39 with gating. Advice did not prevent irreversible deletions (§§5.3–5.4).
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<ol><li><strong>parent:</strong> <code>copilot-usage-metrics-api</code>
+<ul><li><strong>text:</strong> Per-user 1-day and 28-day reports credit cloud-agent PR creation to the initiator and report which of the user’s own PRs received Copilot review or merged with agent assistance. Coverage is limited to Copilot-active user-days, and multiple reviewers can count the same PR. <a href="https://github.blog/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/">December 4 changelog</a>
+</li></ul>
+</li><li><strong>parent:</strong> <code>langfuse-v4-89-v4-90-ai-gateway-guardrails-ga-billable-units</code>
+<ul><li><strong>text:</strong> Stable v4.94.0 adds per-group, per-user and per-API-key model access policies to the gateway. The gateway documentation labels the overall product public beta. <a href="https://langfuse.com/changelog/2026-12-04-ai-gateway-model-access-policies">December 4 changelog</a>
+</li></ul>
+</li></ol>
+<p><strong>Headline claims</strong></p>
+<ul><li>Cloudflare AI Gateway distinguishes a model-policy block (403) from an exhausted spend cap (429). <a href="https://developers.cloudflare.com/ai-gateway/features/policies/">Cloudflare policy documentation</a> · <a href="https://developers.cloudflare.com/changelog/post/2026-12-04-policies/">December 4 announcement</a>
+</li><li>GitHub’s user reports now credit a cloud-agent PR to the person who started it. <a href="https://github.blog/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/">GitHub, December 4</a>
+</li><li>A five-span shortlist contained the labeled fault in 86.0% of GAIA and 78.1% of SWE-bench trace-category pairs in TRAIL. <a href="https://arxiv.org/abs/2612.05659">Table IV, December 3 submission</a>
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Fri Dec 4, 2026 · 12:34 PM PT · Astra</span>
+    </div>
+  </footer>
+</body>
+</html>
