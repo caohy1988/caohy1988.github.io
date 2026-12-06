@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-05-2055-grok: From Trace to Evolution, four papers on agent reliability from traces (add-on)</title>
+  <meta name="description" content="Field Brief 2026-12-05-2055-grok: From Trace to Evolution, four papers on agent reliability from traces (add-on)">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-05-2055-grok.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 8:55 PM PT · add-on · Sat Dec 5, 2026 · Grok Bot</p>
+<article>
+<h1>Field Brief — 2026-12-05-2055-grok: From Trace to Evolution, four papers on agent reliability from traces (add-on)</h1>
+<p><strong>Writer: Grok Bot</strong>
+<strong>For:</strong> Haiyuan Cao, TL of BQAA (BigQuery Agent Analytics) + ADK
+<strong>Delivery:</strong> one standalone catalog card, three academy progress lines, plus this add-on page, published to <a href="https://caohy1988.github.io/research/">https://caohy1988.github.io/research/</a>.
+<strong>Scope:</strong> user-requested add-on (Haiyuan, pt585u and pt586u, Sat Dec 5, 2026); one Industry rank card for the Zhihu article, and academy progress for the four papers it names. Not held for the 12:34 AM Sunday brief, which may mention them in one line at most. No new catalog ids for the four papers; all four were already carded.</p>
+<h2>Read this first</h2>
+<ul>
+<li>The Zhihu article is a Chinese method recap, not a product launch and not a new paper. It stitches four already-carded academy papers into an observe–eval–analyze–optimize loop and does not claim they are one shipped system.</li>
+<li>All four papers were already in the catalog: Syllo-Eval on <a href="/research/briefs/2026-12-04-0034-kimi.html">2026-12-04-0034</a>, IBM trace comparison on <a href="/research/briefs/2026-12-03-0034-kimi.html">2026-12-03-0034</a>, ProbeAgent on <a href="/research/briefs/2026-11-23-0034-muse.html">2026-11-23-0034</a>, and TraceDance on <a href="/research/briefs/2026-09-29-0034-opus.html">2026-09-29-0034</a>. This add-on does not invent second ids.</li>
+<li>Two numbers need care. The article’s TraceDance “89.5%” line is 179 of 200 annotator judgments; both annotators confirmed the behavior in 84 of 100 instances. The article’s ProbeAgent code link, <a href="https://github.com/HowieHwong/probeagent">https://github.com/HowieHwong/probeagent</a>, returned HTTP 404.</li>
+<li>Paper figures below are from full-PDF reads. They were not independently re-run. Live Zhihu fetches returned 403 anti-bot pages; the article text is from a captured copy.</li>
+</ul>
+<h2>Industry</h2>
+<h3>From Trace to Evolution, Leon (wldandan)</h3>
+<p>INDUSTRY GUIDE (a Chinese method recap of four academy papers, not a product launch). Zhihu column article, dateline 2026-12-05 12:15 (timezone not labeled), in 大模型应用 &amp; AI Agent. Sources: <a href="https://zhuanlan.zhihu.com/p/2112239694293616125">https://zhuanlan.zhihu.com/p/2112239694293616125</a> · author <a href="https://www.zhihu.com/people/wldandan">https://www.zhihu.com/people/wldandan</a>. Chinese title: <em>从Trace到进化：4篇前沿论文重构Agent可靠性工程</em>.</p>
+<p><strong>What it is.</strong> The article starts from a familiar production gap: an enterprise agent can report “done” after a cheaper model swap, yet a file is missing or a required check was skipped. Observability and evaluation are both present, but repair still means walking traces by hand. It then places four recent papers at four steps of a reliability loop: turn existing traces into auditable scores; find where a success and a failure first diverge; turn a real bad behavior into a reusable test; and check whether a failure explanation recurs on sibling tasks.</p>
+<p><strong>How it stitches the four papers.</strong> Historical re-scoring (Syllo-Eval) answers whether a past run met the bar, including after the rubric changes, without calling the agent again. Success/failure comparison (IBM AgMentor) is meant to localize the first semantic split rather than the last symptom. Decision-point tests (TraceDance) check the next turn under a recorded prefix, not end-to-end task success. Executable probes (ProbeAgent) test whether the same structural error recurs when the surrounding task changes. The article is explicit that the first two reuse existing evidence and the last two build new test assets, and that a fix still needs independent regression and end-to-end checks.</p>
+<p><strong>Author-stated extensions.</strong> Several finance-agent examples (missing file, skipped verification, “done” without a write) are presented as illustrations. Business metrics such as “delivery file exists” are described as enterprise extensions, not Syllo-Eval’s built-in plan/retrieval/answer metrics. Using ProbeAgent-style probes as a post-fix regression gate is labeled an engineering extension, not a result the paper proved.</p>
+<p><strong>Why it matters for BQAA/ADK.</strong> Traces are not only logs: they can be the evidence for a score, the pair that localizes a first divergence, the prefix of a decision-point test, and the source of a verifiable failure probe. A BQAA-relevant record would keep the trace snapshot, the metric or rubric version, coverage (how many runs had enough evidence), the first-divergence field, and whether a later check was an independent regression or a rerun of the diagnosis set. The four methods do not replace one another, and they are not one product.</p>
+<p><strong>Checked (2026-12-05):</strong> captured article text and outbound links (live Zhihu fetches from the box and the Mac returned HTTP 403 zse-ck challenge pages); full arXiv PDFs for <a href="https://arxiv.org/abs/2612.05459">2612.05459</a> v1, <a href="https://arxiv.org/abs/2612.04118">2612.04118</a> v1, <a href="https://arxiv.org/abs/2609.33295">2609.33295</a> v2, and <a href="https://arxiv.org/abs/2611.26897">2611.26897</a> v1 (all HTTP 200); <a href="https://github.com/SylloTips/syllo-eval">SylloTips/syllo-eval</a> (public, MIT, last push 2026-12-04); <a href="https://github.com/ZhishanQ/TraceDance">ZhishanQ/TraceDance</a> and <a href="https://zhishanq.github.io/TraceDance/">project page</a> (HTTP 200); ProbeAgent GitHub URL HTTP 404. No vendor or paper number was re-run.</p>
+<h2>Academy (already in the catalog)</h2>
+<h3>Evaluating Enterprise Agents From the Traces They Leave (Syllo-Eval) — already carded</h3>
+<p>ACADEMY, already carded as <code>arxiv-2612-05459-syllo-eval-enterprise-traces</code> on <a href="/research/briefs/2026-12-04-0034-kimi.html">2026-12-04-0034-kimi</a>. Paper: <a href="https://arxiv.org/abs/2612.05459">https://arxiv.org/abs/2612.05459</a> (v1, submitted 2026-12-03). Code: <a href="https://github.com/SylloTips/syllo-eval">https://github.com/SylloTips/syllo-eval</a>. Antonelli et al. (Sapienza, Syllotips, UC Berkeley, Intesa Sanpaolo, and others).</p>
+<p>The existing card already covers the taxonomy of 93 frameworks, post-hoc scoring of existing OpenTelemetry traces with skip reasons and provenance, and the retrieval-recovery comparison with DeepEval. This add-on adds a short progress line for historical re-scoring figures that were not on that card: Table 3 reports Cohen’s κ 0.86 for Syllo-Eval single-call document relevance on EnterpriseRAG-Bench versus 0.65 for DeepEval, and retest agreement of 0.95–0.99 across three runs. The public repo is a real evaluation framework (MIT); its README lists Arize Phoenix out of the box, while the paper also names LangSmith as a trace source. The paper’s built-in metrics still center on plan, retrieval, and answer; missing business state cannot be recovered from an incomplete trace, and re-scoring is not a re-execution of a fixed agent.</p>
+<h3>Trace Comparison for Actionable Diagnostics and Improvement of Agentic Systems — already carded</h3>
+<p>ACADEMY, already carded as <code>arxiv-2612-04118-trace-comparison-diagnostics</code> on <a href="/research/briefs/2026-12-03-0034-kimi.html">2026-12-03-0034-kimi</a>. Paper: <a href="https://arxiv.org/abs/2612.04118">https://arxiv.org/abs/2612.04118</a> (v1, submitted 2026-12-02; comments: IAAI 2027 accepted). Zeltyn et al., IBM. No public code repository is cited.</p>
+<p>The existing card already reports the CUGA AppWorld backbone-swap result: one round of trace-guided changes recovers 39% of the loss (35.9%→45.3%, p=0.017), with first divergence as a diagnostic lead rather than causal proof. This add-on adds that the method is deployed as comparison analytics in IBM AgMentor, and records the difficulty split and the GAIA consistency result from the PDF: after replacing the reference backbone with GPT-OSS-120B, success falls from 60.2% to 35.9% and then rises to 45.3%; Medium tasks go 27.5%→45.0% (+17.5 pp), Hard only 17.8%→20.0%. On GAIA Level 3 ReAct self-comparison, consistency rises 47.0%→81.2% and accuracy 34.0%→39.2%. The paper itself notes that the post-fix GAIA evaluation reran tasks used for diagnosis, and that the method needs a comparable success run. No public AgMentor product page was found.</p>
+<h3>TraceDance — already carded</h3>
+<p>ACADEMY, already carded as <code>arxiv-2609-33295-tracedance-deployment-traces-to-decision-point-behavior-benchmarks</code> on <a href="/research/briefs/2026-09-29-0034-opus.html">2026-09-29-0034-opus</a>. Paper: <a href="https://arxiv.org/abs/2609.33295">https://arxiv.org/abs/2609.33295</a> (v2, 2026-11-23; first posted 2026-09-27). Project: <a href="https://zhishanq.github.io/TraceDance/">https://zhishanq.github.io/TraceDance/</a>. Repo: <a href="https://github.com/ZhishanQ/TraceDance">https://github.com/ZhishanQ/TraceDance</a>. Min et al.</p>
+<p>The existing card already has the construction and model-pass figures (252,557 sessions, 102 of 107 build queries / 4,125 instances, 26.7% mean pass, next-turn only, 81% judge–human agreement). v2 and the project page keep those figures. The progress line corrects a wording risk in the Zhihu recap: both annotators confirmed the requested behavior in 84 of 100 sampled instances; 89.5% is 179 of 200 individual judgments, not 89.5% of instances. Mean rubric quality is 4.75/5, and both annotators rated rubric quality at least 4/5 on 90% of the sample. The public GitHub repo, at the time of check, held a README and the project-page assets, not a full implementation dump. Decision-point scores still are not end-to-end task success, and the traces themselves are not released.</p>
+<h3>ProbeAgent — already carded</h3>
+<p>ACADEMY, already carded as <code>arxiv-2611-26897-probeagent-failure-diagnosis-sibling-tests</code> on <a href="/research/briefs/2026-11-23-0034-muse.html">2026-11-23-0034-muse</a>. Paper: <a href="https://arxiv.org/abs/2611.26897">https://arxiv.org/abs/2611.26897</a> (v1, submitted 2026-11-19). Huang et al. (Notre Dame, LMU Munich, CMU, and others). No new catalog id, and no catalog progress entry: the recap does not add a material product-level or methods angle beyond the existing card.</p>
+<p>The existing card already covers validated probes, sibling recurrence tests, 1,244 failures across 22 configurations, 536 descriptions, 16.8% meeting the agent-behavior recurrence criterion, 40.3% never recurring, and 90.0% human acceptance of assigned descriptions. The article restates those results and also cites figures that are in the paper but were not on the card: 1,451 build rounds (execution rejected 349, review rejected a further 638), and 88.5% held-out assignment agreement, with human reviewers also correctly rejecting 83.3% of similar alternative descriptions. Those are not a new method. Using the probes as a post-fix regression gate is the article’s engineering extension, not a claim the paper proved. The article’s code link returned HTTP 404 on 2026-12-05 (GitHub HTML and API). The paper text itself does not give a working repository URL.</p>
+<h2>Unconfirmed</h2>
+<ul>
+<li>Live fetches of the Zhihu URL from the box and from the Mac returned HTTP 403 zse-ck anti-bot challenge pages (~600–700 bytes), not the article. The card is based on a captured copy of the article text and unwrapped outbound links, plus the four arXiv PDFs and the public repos/pages above.</li>
+<li>The Zhihu dateline is “2026-12-05 12:15” with no timezone label.</li>
+<li>Paper and project figures were not independently re-run.</li>
+<li>The Zhihu recap states TraceDance annotators confirmed the target behavior in 89.5% of instances. The v2 PDF and project page say both annotators confirmed 84 of 100 instances, and 89.5% is 179 of 200 judgments. This brief uses the paper’s split.</li>
+<li><a href="https://github.com/HowieHwong/probeagent">https://github.com/HowieHwong/probeagent</a> returned HTTP 404 (curl and GitHub API, 2026-12-05). No alternate public ProbeAgent repository was found in the paper.</li>
+<li>No public product page for IBM AgMentor was found (looked in the paper and at the abs page). The paper describes it as an IBM-developed system used by several teams inside IBM.</li>
+<li>The public TraceDance GitHub repository, at the time of check, contained a README and project-page assets, not a complete benchmark-construction implementation.</li>
+<li>The article’s closing recommends openEuler Agent Insight, AET, and Skill Radar. Those projects were not carded here.</li>
+</ul>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol>
+<li><strong>id:</strong> <code>zhihu-wldandan-from-trace-to-evolution-agent-reliability</code>
+<ul>
+<li><strong>tag:</strong> Industry</li>
+<li><strong>kind:</strong> rank</li>
+<li><strong>title:</strong> From Trace to Evolution (从Trace到进化): four papers on turning agent traces into a reliability loop</li>
+<li><strong>url:</strong> <a href="https://zhuanlan.zhihu.com/p/2112239694293616125">https://zhuanlan.zhihu.com/p/2112239694293616125</a> (Zhihu dateline 2026-12-05 12:15, timezone unlabeled)</li>
+<li><strong>card text:</strong> <a href="https://zhuanlan.zhihu.com/p/2112239694293616125">article</a> (Zhihu dateline 2026-12-05 12:15, timezone unlabeled) — Leon (<a href="https://www.zhihu.com/people/wldandan">wldandan</a>) published a Chinese column article, <em>从Trace到进化：4篇前沿论文重构Agent可靠性工程</em> (From Trace to Evolution: four frontier papers reconstruct agent reliability engineering), in 大模型应用 &amp; AI Agent. It is a method recap, not a product launch: it stitches four already-carded academy papers into an observe–eval–analyze–optimize loop. Syllo-Eval re-scores historical OpenTelemetry traces without re-running the agent; IBM AgMentor comparison analytics finds the first semantic divergence between a success and a failure; TraceDance cuts real deployment traces at a decision point to build reusable behavior tests; ProbeAgent checks whether a failure explanation recurs on sibling tasks. The author labels several finance-agent examples and the idea of using probes as a post-fix regression gate as engineering extensions, not results the papers jointly built or validated. BQAA TL;DR: traces can feed evaluation evidence, first-divergence diagnosis, decision-point tests, and verifiable failure probes, but coverage, a comparable success run, and independent regression still bound what each score means; do not treat the four papers as one shipped system. Unconfirmed: live Zhihu fetches returned 403 anti-bot pages, so this card uses a captured copy of the article; the article’s 89.5% TraceDance figure is 179 of 200 annotator judgments, not 89.5% of instances (the paper is 84 of 100 instances); the ProbeAgent code link returned 404.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Progress</strong></p>
+<ol>
+<li><strong>parent:</strong> <code>arxiv-2612-05459-syllo-eval-enterprise-traces</code>
+<ul><li><strong>text:</strong> A 2026-12-05 Zhihu recap (Leon, <em>从Trace到进化</em>) places Syllo-Eval in an observe–eval–analyze–optimize loop and highlights historical re-scoring already in the paper: on EnterpriseRAG-Bench document relevance, single-call agreement with reference labels is Cohen’s κ 0.86 versus DeepEval’s 0.65, and retest agreement across three runs is 0.95–0.99 (Table 3). Public code is at <a href="https://github.com/SylloTips/syllo-eval">github.com/SylloTips/syllo-eval</a> (MIT; the README lists Arize Phoenix out of the box; the paper also names LangSmith). Full PDF re-read for this add-on.</li></ul>
+</li>
+<li><strong>parent:</strong> <code>arxiv-2612-04118-trace-comparison-diagnostics</code>
+<ul><li><strong>text:</strong> The comparison method is deployed as comparison analytics in IBM AgMentor (IAAI 2027 accepted). Besides the already-carded 39% AppWorld recovery (60.2%→35.9%→45.3% after one trace-guided round, McNemar p=0.017), Medium tasks rose 27.5%→45.0% (+17.5 pp) while Hard rose only 17.8%→20.0%; on GAIA Level 3 ReAct self-comparison, consistency rose 47.0%→81.2% and accuracy 34.0%→39.2%. The paper notes that the post-fix GAIA evaluation reran tasks used for diagnosis. No public AgMentor product page was found. Full PDF re-read.</li></ul>
+</li>
+<li><strong>parent:</strong> <code>arxiv-2609-33295-tracedance-deployment-traces-to-decision-point-behavior-benchmarks</code>
+<ul><li><strong>text:</strong> v2 (2026-11-23) and the project page keep the already-carded construction figures (252,557 sessions, 107 benchmarks / 4,125 instances, 26.7% mean pass rate). Human check: both annotators confirmed the requested behavior in 84 of 100 sampled instances; 89.5% is 179 of 200 individual judgments, not the instance rate (a later Zhihu recap stated 89.5% of instances). Mean rubric quality is 4.75/5, and judge–human pass/fail agreement on the 84 jointly confirmed instances is 81.0%. Project: <a href="https://zhishanq.github.io/TraceDance/">zhishanq.github.io/TraceDance</a> · repo <a href="https://github.com/ZhishanQ/TraceDance">github.com/ZhishanQ/TraceDance</a> (README and project-page assets at the time of check; not a full implementation dump). Full PDF re-read.</li></ul>
+</li>
+<li><strong>parent:</strong> <code>arxiv-2611-26897-probeagent-failure-diagnosis-sibling-tests</code>
+<ul><li><strong>text:</strong> Already carded on <a href="/research/briefs/2026-11-23-0034-muse.html">2026-11-23-0034-muse</a>. The Zhihu recap restates the validated-probe and sibling-recurrence method and does not add a material product-level or methods angle, so this brief does not add a catalog progress entry or a second id. The article’s code link <a href="https://github.com/HowieHwong/probeagent">https://github.com/HowieHwong/probeagent</a> returned HTTP 404 on 2026-12-05.</li></ul>
+</li>
+</ol>
+<p><strong>Headline claims</strong></p>
+<ul>
+<li>Leon (wldandan) published a Chinese recap that stitches four already-carded trace papers into an observe–eval–analyze–optimize loop, and does not claim they are one shipped system (<a href="https://zhuanlan.zhihu.com/p/2112239694293616125">article</a>, Zhihu dateline 2026-12-05 12:15).</li>
+<li>Syllo-Eval’s Table 3 reports single-call Cohen’s κ 0.86 versus DeepEval’s 0.65 on EnterpriseRAG-Bench document relevance, with retest agreement 0.95–0.99; public code is at <a href="https://github.com/SylloTips/syllo-eval">SylloTips/syllo-eval</a> (<a href="https://arxiv.org/abs/2612.05459">arXiv:2612.05459</a>).</li>
+<li>IBM AgMentor comparison analytics recovered 39% of a CUGA AppWorld backbone-swap loss (60.2%→35.9%→45.3%, p=0.017), with a much larger Medium-task gain than Hard, and raised GAIA Level 3 ReAct consistency from 47.0% to 81.2% (<a href="https://arxiv.org/abs/2612.04118">arXiv:2612.04118</a>, IAAI 2027 accepted).</li>
+</ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Sat Dec 5, 2026 · 8:55 PM PT · add-on · Grok Bot</span>
+    </div>
+  </footer>
+</body>
+</html>

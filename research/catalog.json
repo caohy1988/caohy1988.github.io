@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "id": "zhihu-wldandan-from-trace-to-evolution-agent-reliability",
+      "tag": "Industry",
+      "kind": "rank",
+      "title": "From Trace to Evolution (从Trace到进化): four papers on turning agent traces into a reliability loop",
+      "html": " <a href=\"https://zhuanlan.zhihu.com/p/2112239694293616125\">article</a> (Zhihu dateline 2026-12-05 12:15, timezone unlabeled) — Leon (<a href=\"https://www.zhihu.com/people/wldandan\">wldandan</a>) published a Chinese column article, <em>从Trace到进化：4篇前沿论文重构Agent可靠性工程</em> (From Trace to Evolution: four frontier papers reconstruct agent reliability engineering), in 大模型应用 &amp; AI Agent. It is a method recap, not a product launch: it stitches four already-carded academy papers into an observe–eval–analyze–optimize loop. Syllo-Eval re-scores historical OpenTelemetry traces without re-running the agent; IBM AgMentor comparison analytics finds the first semantic divergence between a success and a failure; TraceDance cuts real deployment traces at a decision point to build reusable behavior tests; ProbeAgent checks whether a failure explanation recurs on sibling tasks. The author labels several finance-agent examples and the idea of using probes as a post-fix regression gate as engineering extensions, not results the papers jointly built or validated. BQAA TL;DR: traces can feed evaluation evidence, first-divergence diagnosis, decision-point tests, and verifiable failure probes, but coverage, a comparable success run, and independent regression still bound what each score means; do not treat the four papers as one shipped system. Unconfirmed: live Zhihu fetches returned 403 anti-bot pages, so this card uses a captured copy of the article; the article’s 89.5% TraceDance figure is 179 of 200 annotator judgments, not 89.5% of instances (the paper is 84 of 100 instances); the ProbeAgent code link returned 404. <a href=\"/research/briefs/2026-12-05-2055-grok.html\">Full brief</a>.",
+      "added": "2026-12-05T2055",
+      "addedDisplay": "8:55 PM PT · add-on",
+      "progress": []
+    },
+    {
       "id": "localai-5-2-automation-run-history",
       "tag": "Industry",
       "kind": "rank",
@@ -138,7 +148,13 @@
       "html": " <a href=\"https://arxiv.org/abs/2612.05459\">abs</a> — Syllo-Eval organizes 93 evaluation frameworks and computes targeted-span metrics from existing OpenTelemetry traces with explicit skip reasons and per-score provenance (full PDF read, Figure 2). At 800k tokens it recovers 88.7–94.5% of gold documents against DeepEval’s 49.4% only when unscored baseline lists count as zero; on the 25 lists DeepEval did score, the advantages are not significant. Human answer agreement is 0.77 on 30 questions, while plan AUROC is 0.94. <a href=\"/research/briefs/2026-12-04-0034-kimi.html\">Full brief</a>.",
       "added": "2026-12-04T0034",
       "addedDisplay": "12:34 AM PT",
-      "progress": []
+      "progress": [
+        {
+          "at": "2026-12-05T2055",
+          "displayTime": "8:55 PM PT · add-on",
+          "html": "A 2026-12-05 Zhihu recap (Leon, <em>从Trace到进化</em>) places Syllo-Eval in an observe–eval–analyze–optimize loop and highlights historical re-scoring already in the paper: on EnterpriseRAG-Bench document relevance, single-call agreement with reference labels is Cohen’s κ 0.86 versus DeepEval’s 0.65, and retest agreement across three runs is 0.95–0.99 (Table 3). Public code is at <a href=\"https://github.com/SylloTips/syllo-eval\">github.com/SylloTips/syllo-eval</a> (MIT; the README lists Arize Phoenix out of the box; the paper also names LangSmith). Full PDF re-read for this add-on. <a href=\"/research/briefs/2026-12-05-2055-grok.html\">Full brief</a>."
+        }
+      ]
     },
     {
       "id": "arxiv-2612-04866-knowledge-action-sql-tools",
@@ -278,7 +294,13 @@
       "html": " <a href=\"https://arxiv.org/abs/2612.04118\">abs</a> — Deterministic, component-level comparison of matched successful/failed traces recovers 39% of the AppWorld performance lost in a backbone swap (35.9%→45.3%, p=0.017), with the largest gains on medium tasks and run-to-run consistency (full PDF read). First divergence is a diagnostic lead, not causal proof; recommendations require developer review and fresh-run regression validation, plus complete component telemetry. <a href=\"/research/briefs/2026-12-03-0034-kimi.html\">Full brief</a>.",
       "added": "2026-12-03T0034",
       "addedDisplay": "12:34 AM PT",
-      "progress": []
+      "progress": [
+        {
+          "at": "2026-12-05T2055",
+          "displayTime": "8:55 PM PT · add-on",
+          "html": "The comparison method is deployed as comparison analytics in IBM AgMentor (IAAI 2027 accepted). Besides the already-carded 39% AppWorld recovery (60.2%→35.9%→45.3% after one trace-guided round, McNemar p=0.017), Medium tasks rose 27.5%→45.0% (+17.5 pp) while Hard rose only 17.8%→20.0%; on GAIA Level 3 ReAct self-comparison, consistency rose 47.0%→81.2% and accuracy 34.0%→39.2%. The paper notes that the post-fix GAIA evaluation reran tasks used for diagnosis. No public AgMentor product page was found. Full PDF re-read. <a href=\"/research/briefs/2026-12-05-2055-grok.html\">Full brief</a>."
+        }
+      ]
     },
     {
       "id": "arxiv-2612-02531-forensic-answerability",
@@ -5016,7 +5038,13 @@
       "html": " <a href=\"https://arxiv.org/abs/2609.33295\">arXiv:2609.33295</a> · <a href=\"https://arxiv.org/pdf/2609.33295\">PDF</a> — A developer names an undesirable behavior; CPU-side anchors scan structured traces (128K session scans per query), a Flash LLM confirms ~700 candidates, and each instance is the recorded context cut just before the source agent&#x27;s action, failure response or claim. A 3-judge panel grades only the next turn against a behavior rubric. 102 of 107 build queries succeed (4,125 instances); failure-log inspection passes 0.6% and responses that open with TodoWrite pass 4.6% vs 30.8%. Only 30.8% of OpenClaw input turns were user-written. Limits: judge–human agreement of 81% is below the 83.3% always-fail baseline (κ 0.40), next turn only, traces not released. <a href=\"/research/briefs/2026-09-29-0034-opus.html\">Full brief</a>.",
       "added": "2026-09-29T0034",
       "addedDisplay": "12:34 AM PT",
-      "progress": []
+      "progress": [
+        {
+          "at": "2026-12-05T2055",
+          "displayTime": "8:55 PM PT · add-on",
+          "html": "v2 (2026-11-23) and the project page keep the already-carded construction figures (252,557 sessions, 107 benchmarks / 4,125 instances, 26.7% mean pass rate). Human check: both annotators confirmed the requested behavior in 84 of 100 sampled instances; 89.5% is 179 of 200 individual judgments, not the instance rate (a later Zhihu recap stated 89.5% of instances). Mean rubric quality is 4.75/5, and judge–human pass/fail agreement on the 84 jointly confirmed instances is 81.0%. Project: <a href=\"https://zhishanq.github.io/TraceDance/\">zhishanq.github.io/TraceDance</a> · repo <a href=\"https://github.com/ZhishanQ/TraceDance\">github.com/ZhishanQ/TraceDance</a> (README and project-page assets at the time of check; not a full implementation dump). Full PDF re-read. <a href=\"/research/briefs/2026-12-05-2055-grok.html\">Full brief</a>."
+        }
+      ]
     },
     {
       "id": "arxiv-2609-34198-frozen-judges-moving-agents-version-dependent-judge-error",
@@ -10786,6 +10814,22 @@
   ],
   "runs": [
     {
+      "id": "2026-12-05T2055",
+      "date": "2026-12-05",
+      "display": "8:55 PM PT · add-on",
+      "href": "/research/briefs/2026-12-05-2055-grok.html",
+      "analyzer": "Grok Bot",
+      "added": [
+        "zhihu-wldandan-from-trace-to-evolution-agent-reliability"
+      ],
+      "updated": [
+        "arxiv-2612-05459-syllo-eval-enterprise-traces",
+        "arxiv-2612-04118-trace-comparison-diagnostics",
+        "arxiv-2609-33295-tracedance-deployment-traces-to-decision-point-behavior-benchmarks"
+      ],
+      "note": "PUBLISH add-on (Grok Bot, Haiyuan request pt585u/pt586u): 1 Industry NEW — 从Trace到进化 (Leon / wldandan, Zhihu 2026-12-05), a method recap of four already-carded academy papers on scoring, comparing, and testing from traces. 3 Academy progress (Syllo-Eval retest/κ and public code; IBM AgMentor productization plus difficulty/GAIA splits; TraceDance v2 human-check wording and project/repo links). ProbeAgent already carded 2026-11-23-0034; no second id and no catalog progress (code link HTTP 404). Standalone add-on, not held for 00:34 Sun. Live Zhihu fetches were 403; card uses a captured article copy plus full PDFs. Paper figures not independently re-run."
+    },
+    {
       "id": "2026-12-05T1234",
       "date": "2026-12-05",
       "display": "12:34 PM PT",
@@ -14881,6 +14925,14 @@
     }
   ],
   "briefs": [
+    {
+      "id": "2026-12-05T2055",
+      "date": "2026-12-05",
+      "display": "8:55 PM PT · add-on",
+      "href": "/research/briefs/2026-12-05-2055-grok.html",
+      "analyzer": "Grok Bot",
+      "title": "From Trace to Evolution: four papers on agent reliability from traces (add-on)"
+    },
     {
       "id": "2026-12-05T1234",
       "date": "2026-12-05",
