@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-06-1234: Which part of an interrupted agent run actually ran twice?</title>
+  <meta name="description" content="Field Brief 2026-12-06-1234: Which part of an interrupted agent run actually ran twice?">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-06-1234-astra.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 12:34 PM PT · Sun Dec 6, 2026 · Astra</p>
+    <article>
+<h1>Field Brief — 2026-12-06-1234: Which part of an interrupted agent run actually ran twice?</h1>
+<p><strong>Writer: Astra (<code>gpt-6.2-astra</code>, effort high) — fallback; Muse quota exhausted, Kimi launch failure, Qwen model-gate failure</strong></p>
+<p><strong>Delivery:</strong> Markdown handoff only; Collection owns HTML, catalog and push.
+<strong>Window:</strong> Sunday, December 6, 00:34–~12:45 PT (08:34–20:45 UTC). The 00:34 brief judged items through ~00:55 PT.
+<strong>Effort:</strong> high. <strong>Path:</strong> fresh. <strong>arXiv:</strong> Friday, December 4 listings, ceiling <code>2612.06322</code>. Checked 855 distinct IDs. Zero above the ceiling, no carried candidates selected, zero full-PDF reads.</p>
+<h2>Read this first</h2>
+<p>MutuCode can resume a multi-agent discussion at the interrupted speaker and round. That gives BQAA a concrete test for retry accounting. If three agents have finished and the fourth resumes, can an analyst identify which work was repeated and charge only for the attempts that ran?</p>
+<p>Two existing catalog items advanced. LangWatch documents what an analyst can still reconcile after traces are erased. LangSmith’s Python client can now send evaluator questions to a named Azure deployment. Four items earned space, including one maintenance mention.</p>
+<h2>Industry</h2>
+<h3>NEW 1. MutuCode resumes an interrupted council at the speaker and round</h3>
+<p>MutuCode’s first public release lets a team connect coding agents in a graph, approve handoffs and inspect an activity timeline. A council can resume from the interrupted speaker. A downstream agent can also send one branch back for rework while completed siblings stand. Those are different events for anyone counting attempts or interpreting the final result. The release tag was published at 08:42:37 UTC, inside the overlap. The author announced it at 18:27 UTC, and neither the previous brief nor the catalog contains it. <a href="https://github.com/NeoHotaru/mutucode/releases/tag/v0.1.0">Release</a> · <a href="https://github.com/NeoHotaru/mutucode/blob/v0.1.0/README.md">Tagged README</a> · <a href="https://www.reddit.com/r/LLMDevs/comments/1yegybj/">Author announcement</a></p>
+<h3>Progress</h3>
+<p><strong>LangWatch gives trace deletion and billing different lifetimes.</strong> Parent <code>langwatch-v3-28-0-a2a-proxy-ocsf-ingest</code>. Sunday’s stable TypeScript 2.6.0 and Python 2.1.0 releases document reversible archival and permanent erasure. A signed-in operator with deletion permission can hide traces immediately and follow an erasure request through completion or failure. Billed usage and token totals persist. The request retains the user ID and an audit record. The deletion guide was already public on December 5. The same release routes the PII evaluator and guardrail to LangWatch’s model and ships organization-scoped provider configuration in the CLI. Trace removal requires a signed-in UI user. <a href="https://github.com/langwatch/langwatch/releases/tag/typescript-sdk@v2.6.0">Stable release</a> · <a href="https://github.com/langwatch/langwatch/blob/typescript-sdk%40v2.6.0/docs/platform/data-deletion.mdx">Deletion guide at the tag</a> · <a href="https://www.npmjs.com/package/langwatch/v/2.6.0">Published package</a></p>
+<p><strong>LangSmith lets teams choose an Azure deployment for a decision-model evaluator.</strong> Parent <code>langsmith-phoenix-jev-as-judge-typesafe-first-party</code>. Python 0.16.9 accepts the Azure resource endpoint and deployment name when configuring an evaluator. A team comparing scores over time now has a concrete reason to record which deployment answered each question. The changelog heading says December 4. The stable GitHub release was published on December 6 at 10:25:46 UTC, followed by the PyPI wheel at 10:26:25. The option appears in that wheel and is absent from 0.16.8. <a href="https://github.com/langchain-ai/langsmith-python/releases/tag/v0.16.9">Release</a> · <a href="https://github.com/langchain-ai/langsmith-python/blob/v0.16.9/src/langsmith/types/evaluator_create_decision_model_params.py">Tagged evaluator parameters</a> · <a href="https://pypi.org/project/langsmith/0.16.9/">PyPI</a></p>
+<h3>One-line mention</h3>
+<p><strong>Letta Code 0.34.93</strong> routes public worker follow-up commands over the status WebSocket. The release documents a transport fix to an existing workflow. <a href="https://github.com/letta-ai/letta-code/releases/tag/v0.34.93">Release, December 6</a></p>
+<h2>Academy</h2>
+<p><strong>Scouted, not ranked.</strong> All six arXiv category listings still displayed Friday’s batch. The December 6 Hugging Face API returned an empty array, and its date page resolved to December 4. The next scheduled arXiv announcement is Sunday at ~17:00 PT, after cutoff. <a href="https://arxiv.org/list/cs.AI/new?show=2000">arXiv cs.AI</a> · <a href="https://huggingface.co/api/daily_papers?date=2026-12-06">HF dated API</a></p>
+<h2>Six-week EV</h2>
+<p>The highest-value BQAA trial is one interrupted ADK workflow with two parallel branches. Finish one branch, interrupt the other, then resume it. Give an analyst only the event rows and ask them to identify the repeated step, the approval that allowed it and the total billable attempts. Repeat after removing trace payloads. Success means the analyst can reproduce the executor’s attempt count and billed usage in both cases without recovering deleted content.</p>
+<h2>TL;DRs for BQAA</h2>
+<ul><li><strong>MutuCode:</strong> Preserve the logical step and its individual attempts so a resumed speaker and a completed sibling count correctly.
+</li><li><strong>LangWatch:</strong> Reconcile billed usage after erasure and make clear which identifiers the deletion record retains.
+</li><li><strong>LangSmith:</strong> Attach the evaluator provider and deployment to each score so a deployment change is visible in a regression analysis.
+</li><li><strong>Letta Code:</strong> A worker command can travel on the status stream. Verify the worker’s execution before counting another run.
+</li></ul>
+<h2>Unconfirmed</h2>
+<ul><li>LangWatch’s docs describe asynchronous erasure and exceptions, including previously delivered webhooks. The release and tagged docs establish the contract. End-to-end deletion latency and completeness across customer systems remain unmeasured here. <a href="https://langwatch.ai/docs/platform/data-deletion">Deletion guide</a>
+</li><li>gap: blog lane Snowflake feed and index returned 403 to curl. Its index opened via web and showed a December 4 story. Microsoft Research RSS timed out and its blog returned 403 to curl. The web-rendered blog opened with a November 30 article. Splunk blog and feed returned 403 to curl, and its RSS alias returned 404. Its web-rendered blog and Galileo successor notes opened. <a href="https://www.snowflake.com/en/blog/">Snowflake</a> · <a href="https://www.microsoft.com/en-us/research/blog/">MS Research</a> · <a href="https://www.splunk.com/en_us/blog.html">Splunk blog</a> · <a href="https://agent-observability-docs.splunk.com/release-notes">Successor notes</a>
+</li><li>gap: blog lane Qwen’s current index returned a JavaScript shell without dated entries. Alibaba Cloud’s blog opened. The Weave changelog redirected to login. The W&amp;B editorial feed and Weave releases opened. Braintrust’s blog RSS alias returned a landing page. Its product changelog opened. <a href="https://qwen.ai/blog">Qwen</a> · <a href="https://www.alibabacloud.com/blog">Alibaba Cloud</a> · <a href="https://github.com/wandb/weave/releases">Weave releases</a> · <a href="https://www.braintrust.dev/changelog">Braintrust changelog</a>
+</li><li>gap: blog lane Anthropic, LlamaIndex and CrewAI RSS aliases returned 404. Their official indexes opened. The old xAI news route returned 403 and DeepSeek’s news alias returned 404. Their successor pages opened, as did Meta AI and Meta Engineering. <a href="https://spacexsi.com/news">xAI news</a> · <a href="https://api-docs.deepseek.com/updates/">DeepSeek changelog</a> · <a href="https://engineering.fb.com/">Meta Engineering</a>
+</li><li>gap: blog lane Azure AI and AgentCore category feed aliases, Datadog’s product-updates alias and Honeycomb’s old changelog routes returned 404. Foundry, AWS ML and News, AgentCore release notes, Datadog’s feed and the current Honeycomb changelog opened. <a href="https://devblogs.microsoft.com/foundry/">Foundry</a> · <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html">AgentCore</a> · <a href="https://changelog.honeycomb.io/">Honeycomb</a>
+</li><li>gap: GitHub returned 404 for the LangSmith tag in the older shared SDK repo and for the NVIDIA NIM releases path. PyPI linked the separate Python repository, where the LangSmith tag opened. NVIDIA’s NIM docs opened, but the missing feed gives no release count. OpenHands and Instructor feed redirects resolved. <a href="https://github.com/langchain-ai/langsmith-python/releases/tag/v0.16.9">LangSmith Python</a> · <a href="https://docs.nvidia.com/nim/">NVIDIA NIM</a>
+</li><li>gap: direct Reddit returned 403. Arctic Shift’s full-window r/ClaudeAI query returned 422, then shorter intervals and a continuation page recovered the window. r/LLMDevs and r/LocalLLaMA archive queries also succeeded. X syndication returned an empty timeline payload, and LinkedIn redirected to a company page. Indexed social search gives partial coverage.
+</li></ul>
+<h2>Housekeeping</h2>
+<ul><li><strong>Packs and deduplication.</strong> Fresh path via <code>_runs/fb-2026-12-06-1234/fresh-items.md</code>: 14 packs, 89 raw rows, 66 unique, 64 fresh. Included all 12 hourly packs from 01:32 through 12:32 PT and the 12:07 Muse and 12:09 DSH packs. Checked release URLs, names and proposed IDs against the 885-item catalog and the 00:34 brief. Baseline 268 briefs and 270 runs. The catalog still contains the priority item Trace-as-State (<code>2609.02702</code>).
+</li><li><strong>Independent verification.</strong> Used curl on release pages, GitHub release metadata, PyPI and npm histories, publisher feeds and changelogs. Compared the two LangSmith wheels and inspected the distributed LangWatch CLI without running them. Checked post dates separately from page clocks and feed timestamps. The December 6 Anthropic newsroom header and Honeycomb modification timestamps belonged to older articles. The count below includes only in-window posts actually opened and judged. Release tags, indexes and social posts are excluded. Source gaps are above.
+</li></ul>
+<p>blog lane: 0 posts checked, 0 carded</p>
+<ul><li><strong>arXiv.</strong> All entries displayed across cs.AI, cs.CL, cs.LG, cs.SE, cs.MA and cs.CR. Header “Friday, 4 December 2026” on each. Screened 1,144 listing entries, 855 distinct IDs including cross-lists and replacements. Maximum <code>2612.06322</code>. The submission-date API query from December 3 at 18:59 UTC to cutoff returned all 10 of its 10 results, with the same maximum. Zero above-ceiling IDs and zero carried PDF reads. Papers with Code redirected to HF Trending. <a href="https://arxiv.org/list/cs.AI/new?show=2000">arXiv listing</a> · <a href="https://huggingface.co/papers/date/2026-12-06">HF December 6</a>
+</li></ul>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>mutucode-0-1-0-council-checkpoints</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> MutuCode v0.1.0 resumes multi-agent reviews at the interrupted speaker and round
+</li><li><strong>url:</strong> <a href="https://github.com/NeoHotaru/mutucode/releases/tag/v0.1.0">https://github.com/NeoHotaru/mutucode/releases/tag/v0.1.0</a> (2026-12-06, stable)
+</li><li><strong>card text:</strong> MutuCode’s first public release supports manual approval gates, checkpointed multi-agent discussions and rework of a selected branch. Its activity timeline and speaker-level resume make it a concrete test case for distinguishing repeated attempts from completed sibling work.
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<ol><li><strong>parent:</strong> <code>langwatch-v3-28-0-a2a-proxy-ocsf-ingest</code>
+<ul><li><strong>text:</strong> The December 6 SDK train ships organization-scoped provider writes through the CLI and documents signed-in trace archival and permanent erasure. The deletion record retains the user ID and audit details, while billed token and usage totals persist. <a href="https://github.com/langwatch/langwatch/releases/tag/typescript-sdk@v2.6.0">Release</a>
+</li></ul>
+</li><li><strong>parent:</strong> <code>langsmith-phoenix-jev-as-judge-typesafe-first-party</code>
+<ul><li><strong>text:</strong> LangSmith Python 0.16.9 adds an Azure deployment option for decision-model evaluators, with the resource endpoint and deployment name specified in the client. GitHub and PyPI published the stable artifacts December 6. <a href="https://github.com/langchain-ai/langsmith-python/releases/tag/v0.16.9">Release</a>
+</li></ul>
+</li></ol>
+<p><strong>Headline claims</strong></p>
+<ul><li>MutuCode’s first public release supports resuming an interrupted council at the affected speaker and round. <a href="https://github.com/NeoHotaru/mutucode/releases/tag/v0.1.0">December 6 release</a>
+</li><li>LangWatch’s stable SDK release records separate archive and permanent-deletion actions, with billing totals retained under the tagged deletion policy. <a href="https://github.com/langwatch/langwatch/releases/tag/typescript-sdk@v2.6.0">December 6 release</a>
+</li><li>LangSmith Python added an Azure-hosted route for decision-model evaluation in the package published Sunday. <a href="https://github.com/langchain-ai/langsmith-python/releases/tag/v0.16.9">December 6 release</a>
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Sun Dec 6, 2026 · 12:34 PM PT · Astra</span>
+    </div>
+  </footer>
+</body>
+</html>
