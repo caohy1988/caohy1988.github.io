@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harbor: what the Terminal-Bench harness teaches BQAA and the BigQuery agent lake</title>
+<meta name="description" content="A sourced research page on Harbor, the open framework for evaluating and optimizing agents in sandboxes: tasks, trials, verifiers, ATIF trajectories, Hub and plugins, and twelve prioritized lessons for BigQuery Agent Analytics and BigQuery as an agent lake.">
+<meta property="og:title" content="Harbor: what the Terminal-Bench harness teaches BQAA and the BigQuery agent lake"><meta property="og:description" content="What Harbor is, what it writes, and how BQAA and BigQuery can use its trajectory format, reward rules and eval loops."><meta property="og:type" content="article"><meta property="og:url" content="https://caohy1988.github.io/research/harbor/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%231b2129'/%3E%3Cpath%20d='M6%2010h9M6%2016h12M6%2022h7'%20stroke='%2391c3e8'%20stroke-width='3'/%3E%3Cpath%20d='M20%209l6%207-6%207'%20fill='none'%20stroke='%23f2622e'%20stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://caohy1988.github.io/research/harbor/">
+<meta name="theme-color" content="#1b2129">
+<link rel="stylesheet" href="../../assets/site-nav.css" data-site-nav>
+<script defer src="../../assets/site-nav.js" data-site-nav></script>
+<link rel="stylesheet" href="styles.css">
+<style>
+.deck { max-width: 46ch; }
+.stack-diagram { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr); gap: 18px; margin: 20px 0 26px; font-family: var(--sans); }
+.stack-main { display: grid; gap: 8px; }
+.stack-layer { border: 1px solid var(--line-2); border-left: 4px solid var(--steel); border-radius: 4px; padding: 12px 15px; background: var(--paper); }
+.stack-layer h3 { margin: 0 0 4px; font-size: 17px; }
+.stack-layer p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.stack-layer .layer-role { color: var(--steel); font-weight: 700; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 3px; }
+.stack-arrow { text-align: center; color: var(--muted); font: 15px/1 var(--sans); }
+.stack-side { display: grid; gap: 10px; align-content: start; }
+.stack-note { border: 1px dashed var(--line-2); border-radius: 4px; padding: 11px 13px; background: var(--wash); }
+.stack-note h3 { margin: 0 0 4px; font-size: 15px; }
+.stack-note p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.figure-cap { margin: 0 0 10px; font: 650 15px/1.45 var(--sans); color: var(--ink-2); }
+.evidence-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 12px 0 24px; }
+.evidence-card { border: 1px solid var(--line-2); border-radius: 4px; padding: 12px 15px; font-family: var(--sans); }
+.evidence-card h3 { margin: 0 0 5px; font-size: 17px; }
+.evidence-card p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.55; }
+.evidence-card p:last-child { margin-bottom: 0; }
+.status-word { display: inline-block; margin-bottom: 5px; }
+.compare.wide { min-width: 1880px; table-layout: auto; font-size: 13.5px; }
+.compare.wide .c-dim { width: 135px; }
+.compare.wide th, .compare.wide td { padding: 10px; }
+.compare.medium { min-width: 820px; }
+.compare.comfort { min-width: 700px; }
+.compare td .cell-note { display: block; margin-top: 4px; color: var(--muted); }
+.question-list > li { margin-bottom: 18px; }
+.question-list .why { display: block; margin-top: 3px; color: var(--ink-2); font-size: .92em; }
+.small-print { font: 14px/1.6 var(--sans); color: var(--muted); }
+blockquote { margin: 18px 0; padding: 12px 18px; border-left: 3px solid var(--steel); background: var(--wash); }
+blockquote p { margin: 0 0 8px; }
+blockquote p:last-child { margin-bottom: 0; }
+.method-note { border: 1px solid var(--line-2); background: var(--wash); padding: 16px 18px; border-radius: 4px; font-family: var(--sans); }
+.method-note p { font-size: 14.5px; }
+.pack-list li { margin-bottom: 7px; }
+.source-list li[id] { scroll-margin-top: 90px; }
+.source-list .source-date { color: var(--muted); }
+@media (max-width: 860px) { .stack-diagram { grid-template-columns: minmax(0, 1fr); } }
+@media print { .stack-layer, .stack-note, .evidence-card { break-inside: avoid; } .compare.wide { min-width: 0; font-size: 7pt; } }
+.highlight-chapter { border: 2px solid var(--steel); border-radius: 6px; padding: 22px 24px; background: var(--wash); }
+.callout-lede { border-left: 4px solid #f2622e; background: var(--paper); padding: 12px 16px; margin: 6px 0 18px; font-family: var(--sans); }
+.callout-lede p { margin: 0; font-size: 16px; line-height: 1.55; }
+.takeaway-list > li { margin-bottom: 14px; }
+.takeaway-list code, .evidence-card code { font-size: .9em; }
+@media (max-width: 700px) { .highlight-chapter { padding: 14px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#study">Skip to study</a>
+<!-- site-nav:start -->
+<div class="site-topbar" data-site-nav data-sticky="">
+  <div class="site-topbar-inner">
+    <a class="site-brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+    <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav-links site-nav" id="site-nav" aria-label="Primary">
+      <a href="/research/" aria-current="page">Research</a>
+      <a href="/research/stories/">BQAA</a>
+      <div class="site-nav-folder">
+        <button type="button" class="site-nav-folder-button" aria-haspopup="true" aria-expanded="false" aria-controls="site-nav-menu-bigquery">BigQuery</button>
+        <div class="site-nav-menu" id="site-nav-menu-bigquery">
+          <a href="/research/conversational-analytics/">Conversational Analytics</a>
+          <a href="/research/bqml-ai-operators/">BQ ML / AI Ops</a>
+          <a href="/research/bigquery-graph/">BQ Graph</a>
+          <a href="/research/bigquery-lakehouse/">BQ Lakehouse</a>
+          <a href="/research/bigquery-search/">BQ Search</a>
+        </div>
+      </div>
+      <a href="/research/usage/">Usage</a>
+      <a href="/research/harness/">Harness</a>
+      <a href="/research/harness-lab/">Lab</a>
+      <a href="/research/templates/">Templates</a>
+      <a href="/research/jev/">Jev</a>
+      <a href="/research/durable-agents/">Durable</a>
+      <a href="/research/tl-agent-era/">Leadership</a>
+      <a href="/research/profile/">Profile</a>
+      <div class="site-nav-folder">
+        <button type="button" class="site-nav-folder-button" aria-haspopup="true" aria-expanded="false" aria-controls="site-nav-menu-builds">Builds</button>
+        <div class="site-nav-menu" id="site-nav-menu-builds">
+          <a href="/rfc/">RFC</a>
+          <a href="/rfc/detailed-rfc/">Detailed RFC</a>
+          <a href="/evalbench/">EvalBench</a>
+          <a href="/research/builds/mcp-apps-feature-matrix/">MCP Apps matrix</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>
+<!-- site-nav:end -->
+<header class="topbar">
+<a class="brand" href="/research/" aria-label="Field notes, Harbor and BQAA (Research home)"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6"/><path class="bm-a" d="M6 10h9M6 16h12M6 22h7"/><path class="bm-cut" d="M20 9l6 7-6 7"/></svg><span class="brand-name">Field notes</span> <span class="brand-sub">Harbor and BQAA</span></a>
+<div class="top-actions"><a href="#sources">Sources <span class="source-count">60</span></a></div>
+</header>
+<main id="study">
+<section class="hero" aria-labelledby="title">
+<div class="hero-copy">
+<p class="eyebrow">A research page, prepared 6 December 2026</p>
+<h1 id="title">Harbor: what the Terminal-Bench harness teaches BQAA and the BigQuery agent lake</h1>
+<p class="deck">A product look at Harbor, the open framework for running any agent on any task in any sandbox, and a prioritized list of what BigQuery Agent Analytics (BQAA) and BigQuery-as-agent-lake should borrow from it.</p>
+<div class="tldr" role="note" aria-labelledby="tldr-h">
+<p class="tldr-title" id="tldr-h">01 / Read this first</p>
+<ul>
+<li><strong>Harbor is the eval and rollout layer, not an observability product.</strong> It turns a task (instruction + container environment + verifier) into parallel trials of any agent, in local or cloud sandboxes, and writes rewards, errors, tokens, cost and an ATIF trajectory for every trial.<sup class="cite"><a href="#s1">1</a>,<a href="#s2">2</a>,<a href="#s3">3</a></sup></li>
+<li><strong>It has real pull.</strong> Apache-2.0, about 7.8k GitHub stars, 2.4k forks and roughly 400 contributors in 16 months; v0.28.0 shipped 3 December 2026; it is the official harness for Terminal-Bench 2.0 and the vehicle for 80+ adapted benchmarks.<sup class="cite"><a href="#s4">4</a>,<a href="#s5">5</a>,<a href="#s6">6</a>,<a href="#s7">7</a>,<a href="#s8">8</a></sup></li>
+<li><strong>The trajectory format is the strategic asset.</strong> ATIF (v1.8) is written by about 37 pre-integrated agents, from coding CLIs to LangGraph and Strands. The open ATIF v2.0 RFC adds streaming event logs, lineage DAGs and an informative four-table warehouse projection (<code>sessions</code>, <code>trajectories</code>, <code>steps</code>, <code>actions</code>).<sup class="cite"><a href="#s9">9</a>,<a href="#s10">10</a>,<a href="#s11">11</a></sup></li>
+<li><strong>Headline for BQAA:</strong> make BigQuery the place where ATIF trajectories and Harbor job results land as typed tables, keep Harbor's <code>reward_valid</code> and versioning rules, and close the loop from failed production traces to re-runnable Harbor tasks. Harbor already gives you the producer side (an <code>atif2otel</code> plugin, job and trial hooks); the warehouse side is open.<sup class="cite"><a href="#s12">12</a>,<a href="#s13">13</a>,<a href="#s14">14</a></sup></li>
+<li><strong>The competitive gap:</strong> LangSmith, Braintrust, Docent and MLflow already ingest Harbor jobs or ATIF, and Snowflake ships both a Harbor sandbox provider and an RL-training integration. No Google ADK agent appears in Harbor's pre-integrated list and no BigQuery sink exists, even though GKE, Gemini CLI and Antigravity are in. That is the exposure and the cheapest opening.<sup class="cite"><a href="#s12">12</a>,<a href="#s15">15</a>,<a href="#s16">16</a>,<a href="#s17">17</a>,<a href="#s18">18</a>,<a href="#s10">10</a></sup></li>
+</ul>
+</div>
+</div>
+<div class="hero-notes">
+<p class="provenance">Prepared and sources fetched on 6 December 2026, Pacific time. Product-level only: no authenticated Hub use and no benchmark of our own. Written from the BQAA side, so weigh its recommendations accordingly.</p>
+<p class="citation-key">Evidence discipline: “confirmed” means the cited docs, code or paper say it; “inferred” means the evidence points there but Harbor does not say so; “unconfirmed” items are listed in section 07 with where we looked.</p>
+<p class="hero-meta">Eight sections, a flow diagram, an artifact-to-table map, twelve prioritized takeaways, an unconfirmed register and 60 numbered sources.</p>
+</div>
+</section>
+<div class="study-layout">
+<nav class="contents" aria-label="In this study">
+<p class="small-label" aria-hidden="true">In this study</p>
+<ol>
+<li><a href="#title"><span class="toc-num">01</span> Read this first</a></li>
+<li><a href="#what"><span class="toc-num">02</span> What Harbor is</a></li>
+<li><a href="#how"><span class="toc-num">03</span> How a run works, what it writes</a></li>
+<li><a href="#ecosystem"><span class="toc-num">04</span> Ecosystem, backing, maturity</a></li>
+<li><a href="#lessons"><span class="toc-num">05</span> Lessons for BQAA and the agent lake</a></li>
+<li><a href="#caveats"><span class="toc-num">06</span> What not to copy</a></li>
+<li><a href="#unconfirmed"><span class="toc-num">07</span> Unconfirmed</a></li>
+<li><a href="#sources"><span class="toc-num">08</span> Sources and method</a></li>
+</ol>
+</nav>
+<div class="study">
+
+<section id="what" class="chapter" aria-labelledby="what-h">
+<p class="chapter-number" aria-hidden="true">02 / Product</p>
+<h2 id="what-h"><span class="visually-hidden">2. </span>What Harbor is</h2>
+<p>Harbor describes itself as “a framework for specifying sandboxed agent tasks for evaluation and optimization,” installed with <code>uv tool install harbor</code>, “from the makers of terminal-bench.”<sup class="cite"><a href="#s19">19</a></sup> The docs widen that to “running any agent with any model on any task in any sandbox in parallel.”<sup class="cite"><a href="#s3">3</a></sup> It launched together with Terminal-Bench 2.0, as a rebuild of the Terminal-Bench harness to fix three problems agent builders kept raising: container evals are slow to scale, teams want to improve agents (SFT, RL, prompt optimization) and not only score them, and every framework/benchmark pair needed custom glue.<sup class="cite"><a href="#s20">20</a></sup></p>
+
+<figure class="viz" aria-labelledby="flow-cap">
+<p class="figure-cap" id="flow-cap">Figure 1. Harbor as a rollout engine: five inputs in, five kinds of output out (redrawn from the docs landing diagram).<sup class="cite"><a href="#s3">3</a></sup></p>
+<div class="stack-diagram" role="img" aria-label="Tasks, models, agents, sandboxes and skills feed the Harbor rollout engine, which produces trajectory analysis, evaluation, optimization, task QA and artifacts.">
+<div class="stack-main">
+<div class="stack-layer"><p class="layer-role">Inputs</p><h3>Tasks · Models · Agents · Sandboxes · Skills</h3><p>A task is a directory: instruction, container environment, verifier, optional solution, artifacts and skills. Datasets are versioned collections of tasks.</p></div>
+<div class="stack-arrow" aria-hidden="true">↓</div>
+<div class="stack-layer"><p class="layer-role">Rollout engine</p><h3>Jobs fan out into trials, in parallel</h3><p>A trial is one agent's attempt at one task in one sandbox; a job is many trials across datasets, agents and models. Retries and grading follow one central error policy.</p></div>
+<div class="stack-arrow" aria-hidden="true">↓</div>
+<div class="stack-layer"><p class="layer-role">Outputs</p><h3>Rewards · ATIF trajectories · artifacts · usage</h3><p>Per-trial results JSON, <code>agent/trajectory.json</code>, verifier logs, collected artifacts, optional workspace recordings; job-level stats and pass@k.</p></div>
+</div>
+<div class="stack-side">
+<div class="stack-note"><h3>Distribution</h3><p>Harbor Hub stores datasets, tasks, jobs, trials and trajectories, hosts leaderboards and remote (hosted) jobs, and exposes an MCP server for coding agents.</p></div>
+<div class="stack-note"><h3>Programmatic surface</h3><p><code>harbor serve</code> is an HTTP API with a Python SDK and MCP, including read-only SQL over public views of jobs and rollouts.</p></div>
+<div class="stack-note"><h3>Extension points</h3><p>Custom agents (<code>BaseAgent</code>), custom sandboxes (<code>BaseEnvironment</code>), job plugins with trial hooks, custom verifiers and RewardKit judges.</p></div>
+</div>
+</div>
+</figure>
+
+<h3>Core concepts</h3>
+<p>The docs define seven nouns: <strong>task</strong> (instructions, sandbox environment, verifier), <strong>dataset</strong> (a collection of tasks, usually one benchmark), <strong>agent</strong>, <strong>sandbox</strong>, <strong>verifier</strong> (produces the reward), <strong>trial</strong> (one attempt at one task) and <strong>job</strong> (a collection of trials run in parallel). A <strong>trajectory</strong> is the conversation and action history, stored as ATIF.<sup class="cite"><a href="#s2">2</a></sup> Tasks can be split into sequential steps with their own instructions and verifiers, and verification can run in a separate sandbox with explicit artifact handoff.<sup class="cite"><a href="#s21">21</a>,<a href="#s22">22</a></sup></p>
+
+<h3>Agents and sandboxes</h3>
+<p>About 45 agents are pre-integrated, including Codex, Gemini CLI, Antigravity CLI and SDK, Cursor CLI, Copilot CLI, OpenHands, Goose, Kimi, Qwen Coder, Muse Code, Grok Build, LangGraph, Strands, DeerFlow, NeMo Agent and Harbor's own neutral Terminus-2; others run through the Agent Client Protocol (ACP) registry or a custom <code>BaseAgent</code>.<sup class="cite"><a href="#s10">10</a>,<a href="#s23">23</a></sup> Sandboxes default to local Docker and include more than 30 remote providers, among them Daytona, Modal, E2B, Runloop, Vercel, LangSmith, Hugging Face, CoreWeave, EC2 and Google Kubernetes Engine (<code>gke</code>).<sup class="cite"><a href="#s17">17</a></sup> An Agent Sandbox Protocol (ASP) runs any harness's tools in a remote sandbox over SSH.<sup class="cite"><a href="#s24">24</a></sup></p>
+
+<h3>Verification and rewards</h3>
+<p>A verifier writes a reward, which can be a multi-key dictionary. RewardKit adds declarative programmatic criteria, weights and LLM or agent judges configured in TOML, with per-sample judge details.<sup class="cite"><a href="#s25">25</a>,<a href="#s26">26</a></sup> <code>harbor trial regrade</code> reruns an updated verifier against recorded outputs without rerunning the agent.<sup class="cite"><a href="#s27">27</a></sup> An October 2026 post describes infrastructure hardening against reward hacking and new <code>harbor check</code> and <code>harbor analyze</code> tooling.<sup class="cite"><a href="#s28">28</a></sup></p>
+
+<h3>Beyond scoring</h3>
+<p>Harbor also covers simulated multi-turn users, loading a prior trajectory into a new agent session, handing a finished trial off to a local CLI, live streaming of agent actions, and record-and-replay of workspace file changes per step.<sup class="cite"><a href="#s29">29</a>,<a href="#s30">30</a>,<a href="#s31">31</a>,<a href="#s22">22</a></sup> Optimization recipes (GEPA, Tinker) live in the Harbor cookbook,<sup class="cite"><a href="#s32">32</a>,<a href="#s33">33</a></sup> and Hugging Face's OpenEnv runs Harbor as a black-box harness whose rollouts come back as <code>TrainingTrace</code> records (token IDs, logprobs, loss masks plus the task reward) for TRL's <code>AsyncGRPOTrainer</code>.<sup class="cite"><a href="#s34">34</a></sup></p>
+</section>
+
+<section id="how" class="chapter" aria-labelledby="how-h">
+<p class="chapter-number" aria-hidden="true">03 / Data model</p>
+<h2 id="how-h"><span class="visually-hidden">3. </span>How a run works and what it writes</h2>
+<p><code>harbor run</code> takes datasets or tasks, agents, models and a sandbox, resolves a job config (saved as <code>config.json</code>) and runs trials concurrently.<sup class="cite"><a href="#s35">35</a></sup> The on-disk shape is what matters for a warehouse, so here it is as the source code defines it.</p>
+<div class="evidence-grid">
+<div class="evidence-card"><p class="status-word">CONFIRMED — job directory</p><h3><code>&lt;jobs_dir&gt;/&lt;job_name&gt;/</code></h3><p><code>config.json</code>, <code>lock.json</code> (resolved inputs for reproducibility), <code>result.json</code>, <code>job.log</code>, and one directory per trial. Hub upload requires <code>config.json</code> and <code>result.json</code>.<sup class="cite"><a href="#s36">36</a>,<a href="#s37">37</a></sup></p><p><code>JobResult</code> carries <code>id</code>, timestamps, <code>n_total_trials</code> and <code>stats</code>: completed/errored/running/pending/cancelled counts, retries, input/cache/output tokens, <code>cost_usd</code>, and <code>evals</code> keyed by <code>agent__model__dataset</code> with <code>metrics</code>, <code>pass_at_k</code>, <code>reward_stats</code> and <code>exception_stats</code>.<sup class="cite"><a href="#s37">37</a></sup></p></div>
+<div class="evidence-card"><p class="status-word">CONFIRMED — trial result</p><h3>One typed record per attempt</h3><p><code>TrialResult</code> holds <code>task_name</code>, <code>trial_name</code>, <code>task_checksum</code>, <code>source</code>, <code>agent_info</code> (name, version, model name and provider), <code>agent_result</code> (tokens, cache tokens, cost, per-model usage, <code>rollout_details</code>), <code>verifier_result.rewards</code>, <code>exception_info</code>, phase timings and <code>step_results</code> for multi-step tasks.<sup class="cite"><a href="#s38">38</a>,<a href="#s39">39</a></sup> The trial folder holds <code>agent/</code> (with <code>trajectory.json</code>), <code>verifier/</code>, optional <code>workspace/</code> recordings and <code>artifacts/manifest.json</code>.<sup class="cite"><a href="#s40">40</a>,<a href="#s31">31</a></sup></p></div>
+<div class="evidence-card"><p class="status-word">CONFIRMED — ATIF trajectory</p><h3><code>agent/trajectory.json</code>, schema <code>ATIF-v1.8</code></h3><p>Root fields <code>agent</code> (name, version, model, tool definitions), ordered <code>steps</code> (system, user, agent; agent steps carry <code>tool_calls</code>, matching <code>observation</code> results and per-step <code>metrics</code>), optional <code>session_id</code>, <code>trajectory_id</code>, <code>final_metrics</code>, embedded <code>subagent_trajectories</code> and an <code>extra</code> bag. Pydantic models ship in <code>harbor.models.trajectories</code>.<sup class="cite"><a href="#s9">9</a>,<a href="#s41">41</a></sup></p></div>
+<div class="evidence-card"><p class="status-word">CONFIRMED — reward validity</p><h3>One error policy decides retry, grade and whether a reward counts</h3><p>Every exception type maps to <code>should_retry</code>, <code>should_grade</code> and <code>has_valid_reward</code>. Agent timeouts and context-window overflows are graded and count; sandbox build failures retry and do not count; API rate limits retry, grade, but do not count. <code>result.reward_valid</code> says whether a reward may enter benchmarks or RL training; invalid rewards leave both numerator and denominator.<sup class="cite"><a href="#s14">14</a></sup></p></div>
+<div class="evidence-card"><p class="status-word">CONFIRMED — open RFC, not shipped</p><h3>ATIF v2.0: events, lineage and a warehouse projection</h3><p>Opened 6 November 2026 and still open: dual-mode NDJSON (an append-only <code>events</code> log mapping 1:1 to harness events, and consolidated <code>trajectories</code>), typed agent and environment definitions, canonical actions, async task correlation, namespaced extensions replacing <code>extra</code>, a DAG for subagents, compaction, forks, retries and best-of-N, content-addressed blob offloading, a Protobuf schema and an informative four-table SQL/Arrow/Parquet projection.<sup class="cite"><a href="#s11">11</a></sup></p></div>
+</div>
+</section>
+
+<section id="ecosystem" class="chapter" aria-labelledby="ecosystem-h">
+<p class="chapter-number" aria-hidden="true">04 / Adoption</p>
+<h2 id="ecosystem-h"><span class="visually-hidden">4. </span>Ecosystem, backing and maturity</h2>
+<div class="table-wrap" role="region" aria-label="Harbor maturity signals" tabindex="0">
+<table class="compare comfort" aria-labelledby="maturity-caption">
+<caption id="maturity-caption">Point-in-time signals, read 6 December 2026 PT</caption>
+<thead><tr><th scope="col">Signal</th><th scope="col">Reading</th><th scope="col">Source</th></tr></thead>
+<tbody>
+<tr><td>Builder</td><td>Harbor Framework Team, presented as the creators of Terminal-Bench; GitHub org <code>harbor-framework</code> (old <code>laude-institute/harbor</code> URL redirects). The Terminal-Bench site credits Stanford, Harbor and Laude Institute.</td><td><sup class="cite"><a href="#s42">42</a>,<a href="#s19">19</a>,<a href="#s43">43</a></sup></td></tr>
+<tr><td>License</td><td>Apache-2.0</td><td><sup class="cite"><a href="#s4">4</a>,<a href="#s5">5</a></sup></td></tr>
+<tr><td>GitHub</td><td>7,790 stars, 2,385 forks, 1,047 open issues, about 400 contributors; created August 2025, last push 5 December 2026</td><td><sup class="cite"><a href="#s4">4</a></sup></td></tr>
+<tr><td>Releases</td><td>PyPI <code>harbor</code> 0.28.0 (3 December 2026), Python ≥3.12; stable releases roughly biweekly plus daily nightlies; frequent breaking renames flagged in the changelog</td><td><sup class="cite"><a href="#s5">5</a>,<a href="#s44">44</a>,<a href="#s6">6</a></sup></td></tr>
+<tr><td>Benchmarks</td><td>Official harness for Terminal-Bench 2.0 (89 tasks, frontier agents under 65%); 80+ benchmarks adapted, 54 run across 8 models, and the 82-task Harbor-Index where no configuration passes 30%; Spider 2.0 adapter merged January 2026</td><td><sup class="cite"><a href="#s45">45</a>,<a href="#s8">8</a>,<a href="#s46">46</a></sup></td></tr>
+<tr><td>Benchmark upkeep</td><td>Terminal-Bench 2.1 repaired issues in about 30% of tasks: accuracy up more than 10 points, ranks moved up to three places; longer wall-clock limits closed a 20-point harness gap</td><td><sup class="cite"><a href="#s47">47</a></sup></td></tr>
+<tr><td>Observability</td><td>Two official plugins: <code>langsmith</code> (tasks as a dataset, jobs as experiments) and <code>atif2otel</code> (ATIF to OpenTelemetry spans, files or an OTLP/MLflow endpoint)</td><td><sup class="cite"><a href="#s12">12</a>,<a href="#s48">48</a></sup></td></tr>
+<tr><td>Data and cloud vendors</td><td>Snowflake: a <code>snowflake</code> Cortex Sandboxes provider plus Cortex Training, which trains model weights on unchanged Harbor tasks and verifiers. Braintrust: a native Harbor job plugin. Docent: ATIF ingestion. Google: a <code>gke</code> sandbox (the only TPU provider) and Gemini CLI and Antigravity agents, but no data-side integration</td><td><sup class="cite"><a href="#s17">17</a>,<a href="#s18">18</a>,<a href="#s15">15</a>,<a href="#s16">16</a>,<a href="#s10">10</a></sup></td></tr>
+<tr><td>Hosted</td><td>Harbor Hub: registry, uploads, leaderboards with a public read API, hosted jobs, MCP</td><td><sup class="cite"><a href="#s49">49</a>,<a href="#s50">50</a>,<a href="#s51">51</a></sup></td></tr>
+<tr><td>Usage stats</td><td>The CLI collects usage statistics with a documented opt-out</td><td><sup class="cite"><a href="#s52">52</a></sup></td></tr>
+</tbody>
+</table>
+</div>
+<p>ATIF is also spreading beyond Harbor's own tooling: our <a href="/research/oceanbase-agentbase-vs-bqaa/">OceanBase Agentbase study</a> found its AgentOps documentation describing ATIF v1.8 without citing Harbor.</p>
+<p><strong>Our read:</strong> Harbor is the de facto open harness for agentic benchmarks and RL rollouts, moving fast enough that anything pinned to it should pin a minor version. The ATIF v2 RFC claims ATIF is already “the de facto standard for sharing trajectories”; that is the project's own claim, but the agent count behind it is real.<sup class="cite"><a href="#s11">11</a>,<a href="#s10">10</a></sup></p>
+</section>
+
+<section id="lessons" class="chapter highlight-chapter" aria-labelledby="lessons-h">
+<p class="chapter-number" aria-hidden="true">05 / The point of this page</p>
+<h2 id="lessons-h"><span class="visually-hidden">5. </span>What BQAA and the BigQuery agent lake should take from Harbor</h2>
+<div class="callout-lede">
+<p><strong>One sentence:</strong> Harbor standardized the <em>producer</em> side of agent evaluation (tasks, trials, rewards, ATIF trajectories); nobody owns the <em>warehouse</em> side yet, and the ATIF v2 RFC has already sketched the tables. BigQuery should be the reference lake for that data, and BQAA the bridge between production traces and Harbor runs.</p>
+</div>
+<p>BQAA here means the BigQuery Agent Analytics SDK and ADK plugin that log agent events into BigQuery for analysis and evaluation; the agent lake is BigQuery as the system of record for traces, trajectories, evals and context. Everything below is an implication drawn from Harbor's public material, not a description of BQAA plans.</p>
+
+<figure class="viz" aria-labelledby="map-cap">
+<p class="figure-cap" id="map-cap">Figure 2. Harbor artifacts and the BigQuery tables they map to (field names are Harbor's).</p>
+<div class="table-wrap" role="region" aria-label="Harbor artifact to BigQuery table map" tabindex="0">
+<table class="compare medium">
+<thead><tr><th scope="col">Harbor artifact</th><th scope="col">Lake table (proposed)</th><th scope="col">Keys and fields worth keeping</th></tr></thead>
+<tbody>
+<tr><td><code>result.json</code> (job)</td><td><code>harbor_jobs</code>, <code>harbor_eval_stats</code></td><td><code>id</code>, timestamps, counters, tokens, <code>cost_usd</code>; one row per <code>evals</code> key with <code>pass_at_k</code> and <code>reward_stats</code> exploded<sup class="cite"><a href="#s37">37</a></sup></td></tr>
+<tr><td>trial <code>result.json</code></td><td><code>harbor_trials</code>, <code>trial_rewards</code>, <code>trial_errors</code>, <code>trial_model_usage</code></td><td><code>task_checksum</code>, <code>source</code>, <code>agent_info.model_info</code>, one row per reward key, <code>exception_info</code> with the three policy flags, <code>reward_valid</code>, per-model usage<sup class="cite"><a href="#s38">38</a>,<a href="#s14">14</a>,<a href="#s39">39</a></sup></td></tr>
+<tr><td><code>agent/trajectory.json</code></td><td><code>trajectories</code>, <code>steps</code>, <code>tool_calls</code></td><td><code>session_id</code>, <code>trajectory_id</code>, <code>step_id</code>, <code>source</code>, <code>tool_call_id</code> ↔ <code>source_call_id</code>, per-step and final metrics, subagent nesting<sup class="cite"><a href="#s9">9</a></sup></td></tr>
+<tr><td>ATIF v2 (RFC)</td><td><code>sessions</code>, <code>trajectories</code>, <code>steps</code>, <code>actions</code></td><td>the RFC's own informative projection, plus lineage edges and blob references<sup class="cite"><a href="#s11">11</a></sup></td></tr>
+<tr><td><code>registry.json</code>, task versions</td><td><code>eval_datasets</code>, <code>eval_tasks</code></td><td><code>name</code>, <code>version</code>, tasks pinned by git URL, full commit SHA and path; dataset <code>metrics</code><sup class="cite"><a href="#s53">53</a>,<a href="#s54">54</a></sup></td></tr>
+<tr><td><code>artifacts/manifest.json</code>, <code>workspace/</code></td><td><code>trial_artifacts</code> (pointers to GCS)</td><td>source, destination, status; step-indexed file versions<sup class="cite"><a href="#s40">40</a>,<a href="#s31">31</a></sup></td></tr>
+</tbody>
+</table>
+</div>
+</figure>
+
+<h3>Near term: weeks, schema-level, low risk</h3>
+<ol class="question-list takeaway-list">
+<li><strong>Treat ATIF as the interchange boundary for BQAA, both directions.</strong> Export a BQAA session as a valid <code>trajectory.json</code> and ingest ATIF into BigQuery. Either side alone buys compatibility with every ATIF-writing agent Harbor supports; together they let an ADK session be inspected in Harbor's viewer and a Harbor trial be queried next to production traffic. Keep BQAA-specific fields in <code>extra</code> today and in a namespaced extension under v2.<span class="why">Why: about 37 agents already write ATIF, and Harbor uses it for its viewer and for seeding new sessions.<sup class="cite"><a href="#s9">9</a>,<a href="#s10">10</a>,<a href="#s30">30</a></sup></span></li>
+<li><strong>Land Harbor job and trial results as typed tables, not a JSON blob.</strong> The schemas in Figure 2 are versioned in source (<code>schema_version</code>) and stable enough for a first loader: a Cloud Storage drop of the jobs directory plus a load job, or a Harbor job plugin using <code>on_trial_ended</code> and <code>on_job_end</code> to stream rows straight into BigQuery. A golden test that loads one job and checks BigQuery aggregates against Harbor's own <code>JobStats</code> (pass@k, tokens, cost) keeps the loader honest.<span class="why">Why: plugins run in-process with documented trial hooks; the official ones are LangSmith and an OTel converter, Braintrust ships its own, and no BigQuery sink exists.<sup class="cite"><a href="#s13">13</a>,<a href="#s12">12</a>,<a href="#s15">15</a>,<a href="#s37">37</a></sup></span></li>
+<li><strong>Adopt Harbor's reward-validity rule in every BQAA eval aggregate.</strong> Carry <code>reward_valid</code> and the retry/grade/valid triad as columns, and exclude invalid rewards from numerator and denominator. Otherwise a BigQuery dashboard and a Harbor leaderboard will disagree on the same runs.<span class="why">Why: Harbor treats a rate-limited trial very differently from a timed-out one, and says both 0 and 1 can be valid rewards.<sup class="cite"><a href="#s14">14</a></sup></span></li>
+<li><strong>Use <code>atif2otel</code> as the zero-code bridge first.</strong> It already converts trajectories into OpenTelemetry spans for model calls, tool calls and subagents and can write files or stream to an endpoint; the source also carries an undocumented <code>harbor traces export --format hf|otel</code> command. Pointing that at an OTel-to-BigQuery path gets Harbor runs into the lake before any custom converter exists, and doubles as the test fixture for a lossless OTel GenAI to BQAA mapping.<span class="why">Why: it is an official plugin; MLflow is its documented streaming target, BigQuery is not.<sup class="cite"><a href="#s12">12</a>,<a href="#s55">55</a>,<a href="#s56">56</a></sup></span></li>
+<li><strong>Model cost with cache and subagents from day one.</strong> Harbor separates input tokens (including cache), cache tokens and output tokens, attributes usage per model, and counts retries in usage but not in rewards. Mirroring that split avoids the usual undercount of subagent and retry spend.<span class="why">Why: these are literal fields in <code>AgentContext</code> and <code>JobStats</code>.<sup class="cite"><a href="#s39">39</a>,<a href="#s37">37</a></sup></span></li>
+<li><strong>Ship an ADK agent adapter for Harbor.</strong> No <code>adk</code> agent appears among about 45 pre-integrated agents, while LangGraph, Strands, DeerFlow and NeMo Agent do. A <code>BaseAgent</code> or ACP adapter that writes ATIF, with the BQAA plugin attached, would let ADK agents run on Terminal-Bench, Spider 2.0 and Harbor-Index and land their results in BigQuery in one move.<span class="why">Why: absence is confirmed from the agents page and an issue search; GKE is already a supported sandbox and the only one listed with TPUs, so the Google-native path is mostly the agent side.<sup class="cite"><a href="#s10">10</a>,<a href="#s23">23</a>,<a href="#s17">17</a></sup></span></li>
+</ol>
+
+<h3>Longer term: quarters, product direction</h3>
+<ol class="question-list takeaway-list" start="7">
+<li><strong>Turn the lake into an eval factory: production trace to Harbor task.</strong> Mine failed or low-scoring production sessions in BigQuery, materialize each as a Harbor task (instruction from the user turn, environment from logged context, verifier from the production success signal) and re-run candidate agents against it, optionally seeded with the logged trajectory.<span class="why">Why: Harbor can load ATIF or native trajectories into a new session, but that restores conversation only, not sandbox files, so the lake must also keep enough environment state to rebuild the task.<sup class="cite"><a href="#s30">30</a>,<a href="#s1">1</a></sup></span></li>
+<li><strong>Version eval datasets like Harbor versions tasks.</strong> A BigQuery eval-dataset registry with git-pinned tasks and Harbor's semantics: patch bumps reuse trials, minor bumps regrade, major bumps rerun. Store verifier versions so a regrade is a new row, not an overwrite. Going the other way, a BigQuery-curated dataset can be emitted as a <code>registry.json</code> that <code>harbor run --registry-url</code> runs directly.<span class="why">Why: Terminal-Bench 2.1 showed that repairing 30% of tasks moved accuracy by 10 points; benchmark maintenance is real and has to be queryable.<sup class="cite"><a href="#s53">53</a>,<a href="#s28">28</a>,<a href="#s27">27</a>,<a href="#s47">47</a></sup></span></li>
+<li><strong>Build a reward and verifier mart.</strong> Pre-build the questions Harbor users keep asking: reward variance per task (flaky tasks), judge cost against judge agreement, reward-hacking signals, and how time and budget limits move scores.<span class="why">Why: rewards are multi-key with per-key histograms and pass@k; RewardKit emits per-sample judge detail; resource budgets are part of the measurement spec.<sup class="cite"><a href="#s37">37</a>,<a href="#s26">26</a>,<a href="#s47">47</a></sup></span></li>
+<li><strong>Offer a semantic layer like <code>harbor serve</code>'s SQL views.</strong> Harbor exposes read-only SQL over documented public views so clients and agents never parse raw JSON. Its server schema defines public views named <code>job</code>, <code>rollout</code>, <code>rollout_reward</code>, <code>rollout_step</code>, <code>rollout_error</code> and <code>rollout_artifact</code>. The BigQuery equivalent is the same small set of stable views over raw event tables, which is also the safe surface for agent-authored analysis.<span class="why">Why: the query-schema and query-sql endpoints are documented, and the view definitions are in the open source; the backing store is SQLite.<sup class="cite"><a href="#s57">57</a>,<a href="#s58">58</a>,<a href="#s59">59</a></sup></span></li>
+<li><strong>Become the reference ATIF v2 warehouse projection.</strong> The open RFC defines a four-table SQL/Arrow/Parquet projection and blob offloading. A BigQuery implementation (native tables or BigLake over Parquet, with content-addressed blobs in Cloud Storage) and feedback on the RFC while it is open would put BigQuery in the spec rather than downstream of it.<span class="why">Why: the RFC is open with active discussion, so the warehouse mapping is still negotiable.<sup class="cite"><a href="#s11">11</a></sup></span></li>
+<li><strong>Join eval outcomes to training data.</strong> <code>rollout_details</code> (token IDs, loss masks, logprobs) sits next to rewards and <code>reward_valid</code> in every trial. Persisting them, in the same shape OpenEnv hands to TRL, makes BigQuery the join point between eval results and RL/SFT datasets, and Hub-style leaderboards with rows linked to trial IDs keep every ranked number auditable.<span class="why">Why: these fields exist in the trial context model; leaderboards deliberately link rows to trials; a December 2026 audit shows why auditable leaderboards matter.<sup class="cite"><a href="#s39">39</a>,<a href="#s34">34</a>,<a href="#s50">50</a>,<a href="#s60">60</a></sup></span></li>
+</ol>
+
+<div class="table-wrap" role="region" aria-label="Priority summary" tabindex="0">
+<table class="compare comfort" aria-labelledby="prio-caption">
+<caption id="prio-caption">Priority summary (our judgement)</caption>
+<thead><tr><th scope="col">#</th><th scope="col">Move</th><th scope="col">Effort</th><th scope="col">Payoff</th></tr></thead>
+<tbody>
+<tr><td>1–3</td><td>ATIF in/out, typed Harbor tables, reward-validity rule</td><td>Low</td><td>BigQuery reads any Harbor run; numbers match Harbor</td></tr>
+<tr><td>4–5</td><td><code>atif2otel</code> bridge, cost model with cache and subagents</td><td>Low</td><td>Data flowing before custom code; honest cost analytics</td></tr>
+<tr><td>6</td><td>ADK adapter for Harbor</td><td>Medium</td><td>ADK agents on public benchmarks, results in BigQuery</td></tr>
+<tr><td>7–9</td><td>Trace-to-task factory, versioned eval registry, reward mart</td><td>Medium–high</td><td>The lake produces evals, not just reports</td></tr>
+<tr><td>10–12</td><td>Semantic views, ATIF v2 projection, eval-to-training joins</td><td>High</td><td>BigQuery as the reference store for agent trajectories</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="caveats" class="chapter" aria-labelledby="caveats-h">
+<p class="chapter-number" aria-hidden="true">06 / Limits</p>
+<h2 id="caveats-h"><span class="visually-hidden">6. </span>What not to copy, and what to watch</h2>
+<ul>
+<li><strong>Harbor is outcome-graded and container-first.</strong> Terminal-Bench tests check final container state, not the agent's commands.<sup class="cite"><a href="#s45">45</a></sup> Production analytics needs step-level signals Harbor does not grade; ATIF carries them, the verifier does not.</li>
+<li><strong>Schema churn.</strong> The changelog flags breaking renames across releases, and ATIF v2 replaces <code>extra</code> with namespaced extensions.<sup class="cite"><a href="#s6">6</a>,<a href="#s11">11</a></sup> Build loaders against <code>schema_version</code> and keep raw JSON next to typed columns.</li>
+<li><strong>Trajectory loading is narrow.</strong> Loading prior ATIF context is listed for two agents only, and it does not restore sandbox files.<sup class="cite"><a href="#s10">10</a>,<a href="#s30">30</a></sup></li>
+<li><strong>Hosted Harbor is a separate product surface.</strong> Hub storage, hosted jobs and leaderboards overlap with what a lake offers; where BQAA should interoperate and where it competes is a positioning question this page does not settle.<sup class="cite"><a href="#s49">49</a>,<a href="#s51">51</a></sup></li>
+</ul>
+</section>
+
+<section id="unconfirmed" class="chapter" aria-labelledby="unconfirmed-h">
+<p class="chapter-number" aria-hidden="true">07 / Gaps</p>
+<h2 id="unconfirmed-h"><span class="visually-hidden">7. </span>Unconfirmed, and where we looked</h2>
+<div class="table-wrap" role="region" aria-label="Unconfirmed items and where we looked" tabindex="0">
+<table class="compare medium" aria-labelledby="unconfirmed-caption">
+<caption id="unconfirmed-caption">Items we could not settle</caption>
+<thead><tr><th scope="col">Item</th><th scope="col">Where we looked</th></tr></thead>
+<tbody>
+<tr><td>Funding and company structure behind Harbor beyond “creators of Terminal-Bench”, and why the repo moved from <code>laude-institute</code> to <code>harbor-framework</code></td><td>Home page, README, GitHub API redirects, Terminal-Bench site footer, Zenodo record</td></tr>
+<tr><td>Whether ATIF v2.0 will be accepted, and in what form; the four-table projection is labelled informative</td><td>Open RFC issue #4134 and its linked document map</td></tr>
+<tr><td>Column lists of the <code>harbor serve</code> public views; view names come from the source, not from a running server</td><td>Query-schema and query-sql API pages, <code>server/schema.py</code>; we did not run a server</td></tr>
+<tr><td><code>harbor traces export</code> is in the CLI source but not in the docs index, so its stability is unknown</td><td><code>cli/traces.py</code>, docs index (llms.txt)</td></tr>
+<tr><td>The complete list of 80+ adapted benchmarks; only Terminal-Bench, SWE-bench, SWE-bench Verified, Aider Polyglot and Spider 2.0 were seen by name</td><td>README, core concepts, Harbor Adapters paper abstract, merged adapter PR; we did not run <code>harbor datasets list</code></td></tr>
+<tr><td><code>harbor exec</code> (described in the news feed as map-reduce over sandboxes for trace analysis) has no docs page; the guessed URL returned 404</td><td>News index, docs index (llms.txt)</td></tr>
+<tr><td>Whether any ADK or BigQuery integration exists outside the main repo (community adapters, forks)</td><td>Pre-integrated agents page, plugins page, GitHub issue search for “adk” (0 results) and “bigquery” (2 hits: the ATIF v2 RFC and the Spider2 adapter, neither a BigQuery integration)</td></tr>
+<tr><td>Harbor Hub pricing, quotas and data-retention terms</td><td>Hub landing page only; pricing not opened, no account used</td></tr>
+<tr><td>The claim that Terminal-Bench is used by “virtually every frontier lab” is the project's own</td><td>Launch post and Terminal-Bench 2 README; no independent survey found</td></tr>
+<tr><td>Whether the on-disk job <code>result.json</code> embeds every trial result, and the exact <code>result.json</code> vs <code>results.json</code> trial filename (code and docs say the former, a docstring the latter)</td><td><code>job/result.py</code>, <code>trial/paths.py</code>, upload and regrade docs; no job was run</td></tr>
+<tr><td>Paper figures beyond the abstracts for the Harbor Adapters and continuous-benchmark papers</td><td>arXiv abstract pages; research packs read further, but we cite only abstract-level numbers here</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sources" class="chapter sources" aria-labelledby="sources-h">
+<p class="chapter-number" aria-hidden="true">08 / Sourcebook and method</p>
+<h2 id="sources-h"><span class="visually-hidden">8. </span>Sources and method</h2>
+<div class="method-note">
+<p><strong>Method.</strong> Parallel research packs were collected on 6 December 2026 PT, each written against the same brief and ending with <code>PACK_DONE</code>: DSH (docs and source-code crawl), Muse (docs, ecosystem and training integrations), Cursor CLI (repo, packaging and maturity), OpenCode GLM (docs cross-check), Agy (source code, competitors and training integrations) and Opus (source models, server views and integration design). Two other seats did not return packs (one hit a usage limit, one failed to start a prompt turn). The synthesis was written from those packs plus a direct read of the Harbor docs index, the ATIF, plugin, error-policy, registry and sandbox pages, the source models for job and trial results, the GitHub and PyPI APIs, the ATIF v2.0 RFC issue and the arXiv abstracts.</p>
+<p><strong>Scope.</strong> This is a documentation and artifact review, not an authenticated Hub test or our own benchmark run. Star, fork, release and contributor counts are point-in-time readings. Numbers from papers are cited at abstract level. Section 05 is our judgement about implications for BQAA; Harbor’s docs do not mention BQAA.</p>
+</div>
+
+<ol class="source-list">
+<li id="s1" value="1"><a href="https://docs.harborframework.com/tasks/overview">https://docs.harborframework.com/tasks/overview</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s2" value="2"><a href="https://docs.harborframework.com/core-concepts/index">https://docs.harborframework.com/core-concepts/index</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s3" value="3"><a href="https://docs.harborframework.com/">https://docs.harborframework.com/</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s4" value="4"><a href="https://api.github.com/repos/harbor-framework/harbor">https://api.github.com/repos/harbor-framework/harbor</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s5" value="5"><a href="https://pypi.org/pypi/harbor/json">https://pypi.org/pypi/harbor/json</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s6" value="6"><a href="https://docs.harborframework.com/changelog">https://docs.harborframework.com/changelog</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s7" value="7"><a href="https://github.com/harbor-framework/terminal-bench-2">https://github.com/harbor-framework/terminal-bench-2</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s8" value="8"><a href="https://arxiv.org/abs/2609.04298">https://arxiv.org/abs/2609.04298</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s9" value="9"><a href="https://docs.harborframework.com/agents/atif">https://docs.harborframework.com/agents/atif</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s10" value="10"><a href="https://docs.harborframework.com/agents/pre-integrated-agents">https://docs.harborframework.com/agents/pre-integrated-agents</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s11" value="11"><a href="https://github.com/harbor-framework/harbor/issues/4134">https://github.com/harbor-framework/harbor/issues/4134</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s12" value="12"><a href="https://docs.harborframework.com/plugins/existing-plugins">https://docs.harborframework.com/plugins/existing-plugins</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s13" value="13"><a href="https://docs.harborframework.com/plugins/custom-plugins">https://docs.harborframework.com/plugins/custom-plugins</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s14" value="14"><a href="https://docs.harborframework.com/jobs/error-classification">https://docs.harborframework.com/jobs/error-classification</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s15" value="15"><a href="https://docs.braintrust.dev/integrations/sdk-integrations/harbor">https://docs.braintrust.dev/integrations/sdk-integrations/harbor</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s16" value="16"><a href="https://docs.transluce.org/ingestion/integrations/harbor">https://docs.transluce.org/ingestion/integrations/harbor</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s17" value="17"><a href="https://docs.harborframework.com/sandboxes/pre-integrated-sandboxes">https://docs.harborframework.com/sandboxes/pre-integrated-sandboxes</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s18" value="18"><a href="https://github.com/harbor-framework/harbor-cookbook/tree/main/harbor_cookbook/cortex_rl">https://github.com/harbor-framework/harbor-cookbook/tree/main/harbor_cookbook/cortex_rl</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s19" value="19"><a href="https://www.harborframework.com/">https://www.harborframework.com/</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s20" value="20"><a href="https://www.tbench.ai/news/announcement-2-0">https://www.tbench.ai/news/announcement-2-0</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s21" value="21"><a href="https://docs.harborframework.com/tasks/multi-step">https://docs.harborframework.com/tasks/multi-step</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s22" value="22"><a href="https://docs.harborframework.com/llms.txt">https://docs.harborframework.com/llms.txt</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s23" value="23"><a href="https://docs.harborframework.com/agents/acp">https://docs.harborframework.com/agents/acp</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s24" value="24"><a href="https://docs.harborframework.com/sandboxes/asp">https://docs.harborframework.com/sandboxes/asp</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s25" value="25"><a href="https://docs.harborframework.com/rewardkit/motivation-and-design">https://docs.harborframework.com/rewardkit/motivation-and-design</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s26" value="26"><a href="https://docs.harborframework.com/rewardkit/judge-criteria">https://docs.harborframework.com/rewardkit/judge-criteria</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s27" value="27"><a href="https://docs.harborframework.com/jobs/regrade">https://docs.harborframework.com/jobs/regrade</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s28" value="28"><a href="https://docs.harborframework.com/news/reward-hacking">https://docs.harborframework.com/news/reward-hacking</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s29" value="29"><a href="https://docs.harborframework.com/jobs/simulate-a-user">https://docs.harborframework.com/jobs/simulate-a-user</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s30" value="30"><a href="https://docs.harborframework.com/jobs/loading-trajectories">https://docs.harborframework.com/jobs/loading-trajectories</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s31" value="31"><a href="https://docs.harborframework.com/jobs/record-and-replay">https://docs.harborframework.com/jobs/record-and-replay</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s32" value="32"><a href="https://docs.harborframework.com/news/harbor-cookbook">https://docs.harborframework.com/news/harbor-cookbook</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s33" value="33"><a href="https://github.com/harbor-framework/harbor-cookbook">https://github.com/harbor-framework/harbor-cookbook</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s34" value="34"><a href="https://huggingface.co/docs/openenv/tutorials/harbor-harness">https://huggingface.co/docs/openenv/tutorials/harbor-harness</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s35" value="35"><a href="https://docs.harborframework.com/jobs/run-a-job">https://docs.harborframework.com/jobs/run-a-job</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s36" value="36"><a href="https://docs.harborframework.com/harbor-hub/upload">https://docs.harborframework.com/harbor-hub/upload</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s37" value="37"><a href="https://raw.githubusercontent.com/harbor-framework/harbor/main/src/harbor/models/job/result.py">https://raw.githubusercontent.com/harbor-framework/harbor/main/src/harbor/models/job/result.py</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s38" value="38"><a href="https://raw.githubusercontent.com/harbor-framework/harbor/main/src/harbor/models/trial/result.py">https://raw.githubusercontent.com/harbor-framework/harbor/main/src/harbor/models/trial/result.py</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s39" value="39"><a href="https://raw.githubusercontent.com/harbor-framework/harbor/main/src/harbor/models/agent/context.py">https://raw.githubusercontent.com/harbor-framework/harbor/main/src/harbor/models/agent/context.py</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s40" value="40"><a href="https://raw.githubusercontent.com/harbor-framework/harbor/main/src/harbor/models/trial/paths.py">https://raw.githubusercontent.com/harbor-framework/harbor/main/src/harbor/models/trial/paths.py</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s41" value="41"><a href="https://github.com/harbor-framework/harbor/blob/main/rfcs/0001-trajectory-format.md">https://github.com/harbor-framework/harbor/blob/main/rfcs/0001-trajectory-format.md</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s42" value="42"><a href="https://github.com/harbor-framework/harbor">https://github.com/harbor-framework/harbor</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s43" value="43"><a href="https://www.tbench.ai/">https://www.tbench.ai/</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s44" value="44"><a href="https://docs.harborframework.com/contributing/release-policy">https://docs.harborframework.com/contributing/release-policy</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s45" value="45"><a href="https://arxiv.org/abs/2601.11868">https://arxiv.org/abs/2601.11868</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s46" value="46"><a href="https://github.com/harbor-framework/harbor/pull/452">https://github.com/harbor-framework/harbor/pull/452</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s47" value="47"><a href="https://arxiv.org/abs/2611.08417">https://arxiv.org/abs/2611.08417</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s48" value="48"><a href="https://docs.langchain.com/langsmith/harbor-integrations">https://docs.langchain.com/langsmith/harbor-integrations</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s49" value="49"><a href="https://hub.harborframework.com/">https://hub.harborframework.com/</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s50" value="50"><a href="https://docs.harborframework.com/harbor-hub/leaderboards">https://docs.harborframework.com/harbor-hub/leaderboards</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s51" value="51"><a href="https://docs.harborframework.com/hosted-harbor/index">https://docs.harborframework.com/hosted-harbor/index</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s52" value="52"><a href="https://docs.harborframework.com/telemetry/telemetry">https://docs.harborframework.com/telemetry/telemetry</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s53" value="53"><a href="https://docs.harborframework.com/datasets/registries">https://docs.harborframework.com/datasets/registries</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s54" value="54"><a href="https://docs.harborframework.com/datasets/metrics">https://docs.harborframework.com/datasets/metrics</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s55" value="55"><a href="https://github.com/harbor-framework/harbor/blob/main/src/harbor/cli/traces.py">https://github.com/harbor-framework/harbor/blob/main/src/harbor/cli/traces.py</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s56" value="56"><a href="https://opentelemetry.io/">https://opentelemetry.io/</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s57" value="57"><a href="https://docs.harborframework.com/api-sdk/queries/query-schema">https://docs.harborframework.com/api-sdk/queries/query-schema</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s58" value="58"><a href="https://docs.harborframework.com/api-sdk/queries/query-sql">https://docs.harborframework.com/api-sdk/queries/query-sql</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s59" value="59"><a href="https://github.com/harbor-framework/harbor/blob/main/src/harbor/server/schema.py">https://github.com/harbor-framework/harbor/blob/main/src/harbor/server/schema.py</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+<li id="s60" value="60"><a href="https://arxiv.org/abs/2612.00693">https://arxiv.org/abs/2612.00693</a> — <span class="source-date">fetched 2026-12-06 PT</span></li>
+</ol>
+</section>
+
+</div>
+</div>
+</main>
+<footer class="footer">
+<div class="footer-inner">
+<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6"/><path class="bm-a" d="M6 10h9M6 16h12M6 22h7"/><path class="bm-cut" d="M20 9l6 7-6 7"/></svg>
+<div><p class="footer-title">Harbor: what the Terminal-Bench harness teaches BQAA and the BigQuery agent lake</p><p>Independent synthesis on <a href="https://caohy1988.github.io/research/harbor/">caohy1988.github.io/research/harbor/</a>, not a publication of any vendor. Written from the BQAA side. Prepared and sources fetched <time datetime="2026-11-26">2026-11-26</time>, Pacific time.</p></div>
+<a class="back-top" href="#title">Back to top</a>
+</div>
+</footer>
+</body>
+</html>
+
