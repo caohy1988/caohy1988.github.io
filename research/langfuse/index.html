@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Langfuse: what the “Evals Wrapped 2026” threads teach BQAA and the BigQuery agent lake</title>
+<meta name="description" content="A sourced research page on two Langfuse posts with five rules for getting started with agent evals, the Langfuse product behind them (tracing, OTel, scores, LLM-as-a-judge, annotation queues, datasets, agent skill, MCP, CLI, ClickHouse architecture, exports), and twelve prioritized openings for BigQuery Agent Analytics and BigQuery as an agent lake.">
+<meta property="og:title" content="Langfuse: what the “Evals Wrapped 2026” threads teach BQAA and the BigQuery agent lake"><meta property="og:description" content="What the two Langfuse evals threads say, what Langfuse is, and how BQAA and BigQuery can take its trace, score and dataset loop into the lake."><meta property="og:type" content="article"><meta property="og:url" content="https://caohy1988.github.io/research/langfuse/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%231b2129'/%3E%3Cpath%20d='M6%2010h9M6%2016h12M6%2022h7'%20stroke='%2391c3e8'%20stroke-width='3'/%3E%3Cpath%20d='M20%209l6%207-6%207'%20fill='none'%20stroke='%23f2622e'%20stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://caohy1988.github.io/research/langfuse/">
+<meta name="theme-color" content="#1b2129">
+<link rel="stylesheet" href="../../assets/site-nav.css" data-site-nav>
+<script defer src="../../assets/site-nav.js" data-site-nav></script>
+<link rel="stylesheet" href="styles.css">
+<style>
+.deck { max-width: 46ch; }
+.stack-diagram { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr); gap: 18px; margin: 20px 0 26px; font-family: var(--sans); }
+.stack-main { display: grid; gap: 8px; }
+.stack-layer { border: 1px solid var(--line-2); border-left: 4px solid var(--steel); border-radius: 4px; padding: 12px 15px; background: var(--paper); }
+.stack-layer h3 { margin: 0 0 4px; font-size: 17px; }
+.stack-layer p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.stack-layer .layer-role { color: var(--steel); font-weight: 700; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 3px; }
+.stack-arrow { text-align: center; color: var(--muted); font: 15px/1 var(--sans); }
+.stack-side { display: grid; gap: 10px; align-content: start; }
+.stack-note { border: 1px dashed var(--line-2); border-radius: 4px; padding: 11px 13px; background: var(--wash); }
+.stack-note h3 { margin: 0 0 4px; font-size: 15px; }
+.stack-note p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.figure-cap { margin: 0 0 10px; font: 650 15px/1.45 var(--sans); color: var(--ink-2); }
+.evidence-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 12px 0 24px; }
+.evidence-card { border: 1px solid var(--line-2); border-radius: 4px; padding: 12px 15px; font-family: var(--sans); }
+.evidence-card h3 { margin: 0 0 5px; font-size: 17px; }
+.evidence-card p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.55; }
+.evidence-card p:last-child { margin-bottom: 0; }
+.status-word { display: inline-block; margin-bottom: 5px; }
+.compare.wide { min-width: 1880px; table-layout: auto; font-size: 13.5px; }
+.compare.wide .c-dim { width: 135px; }
+.compare.wide th, .compare.wide td { padding: 10px; }
+.compare.medium { min-width: 820px; }
+.compare.comfort { min-width: 700px; }
+.compare td .cell-note { display: block; margin-top: 4px; color: var(--muted); }
+.question-list > li { margin-bottom: 18px; }
+.question-list .why { display: block; margin-top: 3px; color: var(--ink-2); font-size: .92em; }
+.small-print { font: 14px/1.6 var(--sans); color: var(--muted); }
+blockquote { margin: 18px 0; padding: 12px 18px; border-left: 3px solid var(--steel); background: var(--wash); }
+blockquote p { margin: 0 0 8px; }
+blockquote p:last-child { margin-bottom: 0; }
+.method-note { border: 1px solid var(--line-2); background: var(--wash); padding: 16px 18px; border-radius: 4px; font-family: var(--sans); }
+.method-note p { font-size: 14.5px; }
+.pack-list li { margin-bottom: 7px; }
+.source-list li[id] { scroll-margin-top: 90px; }
+.source-list .source-date { color: var(--muted); }
+@media (max-width: 860px) { .stack-diagram { grid-template-columns: minmax(0, 1fr); } }
+@media print { .stack-layer, .stack-note, .evidence-card { break-inside: avoid; } .compare.wide { min-width: 0; font-size: 7pt; } }
+.highlight-chapter { border: 2px solid var(--steel); border-radius: 6px; padding: 22px 24px; background: var(--wash); }
+.callout-lede { border-left: 4px solid #f2622e; background: var(--paper); padding: 12px 16px; margin: 6px 0 18px; font-family: var(--sans); }
+.callout-lede p { margin: 0; font-size: 16px; line-height: 1.55; }
+.takeaway-list > li { margin-bottom: 14px; }
+.takeaway-list code, .evidence-card code { font-size: .9em; }
+@media (max-width: 700px) { .highlight-chapter { padding: 14px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#study">Skip to study</a>
+<!-- site-nav:start -->
+<div class="site-topbar" data-site-nav data-sticky="">
+  <div class="site-topbar-inner">
+    <a class="site-brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+    <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav-links site-nav" id="site-nav" aria-label="Primary">
+      <a href="/research/" aria-current="page">Research</a>
+      <a href="/research/stories/">BQAA</a>
+      <div class="site-nav-folder">
+        <button type="button" class="site-nav-folder-button" aria-haspopup="true" aria-expanded="false" aria-controls="site-nav-menu-bigquery">BigQuery</button>
+        <div class="site-nav-menu" id="site-nav-menu-bigquery">
+          <a href="/research/conversational-analytics/">Conversational Analytics</a>
+          <a href="/research/bqml-ai-operators/">BQ ML / AI Ops</a>
+          <a href="/research/bigquery-graph/">BQ Graph</a>
+          <a href="/research/bigquery-lakehouse/">BQ Lakehouse</a>
+          <a href="/research/bigquery-search/">BQ Search</a>
+        </div>
+      </div>
+      <a href="/research/usage/">Usage</a>
+      <a href="/research/harness/">Harness</a>
+      <a href="/research/harness-lab/">Lab</a>
+      <a href="/research/templates/">Templates</a>
+      <a href="/research/jev/">Jev</a>
+      <a href="/research/durable-agents/">Durable</a>
+      <a href="/research/tl-agent-era/">Leadership</a>
+      <a href="/research/profile/">Profile</a>
+      <div class="site-nav-folder">
+        <button type="button" class="site-nav-folder-button" aria-haspopup="true" aria-expanded="false" aria-controls="site-nav-menu-builds">Builds</button>
+        <div class="site-nav-menu" id="site-nav-menu-builds">
+          <a href="/rfc/">RFC</a>
+          <a href="/rfc/detailed-rfc/">Detailed RFC</a>
+          <a href="/evalbench/">EvalBench</a>
+          <a href="/research/builds/mcp-apps-feature-matrix/">MCP Apps matrix</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>
+<!-- site-nav:end -->
+<header class="topbar">
+<a class="brand" href="/research/" aria-label="Field notes, Langfuse and BQAA (Research home)"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6"/><path class="bm-a" d="M6 10h9M6 16h12M6 22h7"/><path class="bm-cut" d="M20 9l6 7-6 7"/></svg><span class="brand-name">Field notes</span> <span class="brand-sub">Langfuse and BQAA</span></a>
+<div class="top-actions"><a href="#sources">Sources <span class="source-count">45</span></a></div>
+</header>
+<main id="study">
+<section class="hero" aria-labelledby="title">
+<div class="hero-copy">
+<p class="eyebrow">A research page, prepared 8 December 2026</p>
+<h1 id="title">Langfuse: what the “Evals Wrapped 2026” threads teach BQAA and the BigQuery agent lake</h1>
+<p class="deck">Two Langfuse posts distilled 100+ customer conversations into five rules for getting started with agent evals. This page reads both threads in full, looks at the product behind them, and turns the lessons into concrete openings for BigQuery Agent Analytics (BQAA) and BigQuery as an agent lake.</p>
+<div class="tldr" role="note" aria-labelledby="tldr-h">
+<p class="tldr-title" id="tldr-h">01 / Read this first</p>
+<ul>
+<li><strong>The threads are a playbook, not a launch.</strong> Five rules: get the trace structure right; give your coding agent the Langfuse skill plus MCP or CLI access to real data; read traces before automating (30–50 to start); catch conversation signals such as frustration and disagreement on production traffic; turn production failures into datasets you re-run before every ship.<sup class="cite"><a href="#s1">1</a>,<a href="#s2">2</a>,<a href="#s3">3</a></sup></li>
+<li><strong>Every rule is backed by a product surface.</strong> Observation types and naming rules, an agent skill, an MCP server where nearly half the tools are for evaluation, an OpenAPI-generated CLI, annotation queues, LLM-as-a-judge evaluators with a “User Conversation Signal” template, and datasets with experiments.<sup class="cite"><a href="#s4">4</a>,<a href="#s5">5</a>,<a href="#s6">6</a>,<a href="#s7">7</a>,<a href="#s8">8</a>,<a href="#s9">9</a>,<a href="#s10">10</a>,<a href="#s11">11</a></sup></li>
+<li><strong>The architecture converged on what BigQuery already is.</strong> Langfuse moved traces from Postgres to ClickHouse (v3, December 2024), then in 2026 to one wide, mostly immutable observations table with trace attributes denormalized onto every row, OTLP as the main ingest path (about 60% of cloud observations by March 2026), and an S3-first queue in front of the database.<sup class="cite"><a href="#s12">12</a>,<a href="#s13">13</a>,<a href="#s14">14</a></sup></li>
+<li><strong>Langfuse is now part of ClickHouse</strong> (announced 16 January 2026), keeps its MIT core and self-hosting, and the repo shows about 38.4k stars with v4.94.0 released 4 December 2026.<sup class="cite"><a href="#s15">15</a>,<a href="#s16">16</a>,<a href="#s17">17</a>,<a href="#s18">18</a>,<a href="#s19">19</a></sup></li>
+<li><strong>Headline for BQAA:</strong> BigQuery is already the improvement-loop warehouse many Langfuse users bolt on, through scheduled Parquet exports to Cloud Storage that the changelog itself says load directly into BigQuery. The opening is to make that native: an OTLP-compatible ingest, first-class score and dataset tables next to agent events, and SQL-plus-agent workflows for the error-analysis loop the threads describe.<sup class="cite"><a href="#s20">20</a>,<a href="#s21">21</a>,<a href="#s22">22</a></sup></li>
+</ul>
+</div>
+</div>
+<div class="hero-notes">
+<p class="provenance">Prepared and sources fetched on 8 December 2026, Pacific time. Product-level only: we did not sign in to Langfuse or run a deployment. Written from the BQAA side, so weigh its recommendations accordingly.</p>
+<p class="citation-key">Evidence discipline: claims about Langfuse cite its public docs, blog, changelog, pricing page, GitHub, or the two posts. Section 05 is our judgement. Items we could not settle are listed in section 07 with where we looked.</p>
+<p class="hero-meta">Eight sections, a loop diagram, a concept-to-BigQuery map, twelve prioritized openings, an unconfirmed register and 45 numbered sources.</p>
+</div>
+</section>
+<div class="study-layout">
+<nav class="contents" aria-label="In this study">
+<p class="small-label" aria-hidden="true">In this study</p>
+<ol>
+<li><a href="#title"><span class="toc-num">01</span> Read this first</a></li>
+<li><a href="#threads"><span class="toc-num">02</span> What the two threads say</a></li>
+<li><a href="#what"><span class="toc-num">03</span> What Langfuse is</a></li>
+<li><a href="#learnings"><span class="toc-num">04</span> Key learnings</a></li>
+<li><a href="#lessons"><span class="toc-num">05</span> Openings for BQAA and the agent lake</a></li>
+<li><a href="#caveats"><span class="toc-num">06</span> What not to copy</a></li>
+<li><a href="#unconfirmed"><span class="toc-num">07</span> Unconfirmed</a></li>
+<li><a href="#sources"><span class="toc-num">08</span> Sources and method</a></li>
+</ol>
+</nav>
+<div class="study">
+
+<section id="threads" class="chapter" aria-labelledby="threads-h">
+<p class="chapter-number" aria-hidden="true">02 / The source</p>
+<h2 id="threads-h"><span class="visually-hidden">2. </span>What the two threads say</h2>
+<h3>Thread 1: “Getting started with evals 2026”</h3>
+<p>The root post, by a Langfuse team member, was published 7 December 2026 (6:58 AM PT). It says the author has talked to more than 100 teams about their evals setup this year, mostly when they were just starting, and had a coding agent mine meeting notes for the five pieces of advice given most often. It carries six image cards titled “Evals Wrapped 2026.”<sup class="cite"><a href="#s1">1</a></sup> The five rules, with each card's example:</p>
+<ol class="takeaway-list">
+<li><strong>Get your trace structure right.</strong> “It is the foundation for everything downstream.” Capture input and output, nest model and tool calls under the step that orchestrates them, group related turns. Card example: for a support chat, trace each turn separately, reuse the session ID, include tool inputs and outputs, and attach cost.</li>
+<li><strong>Install the agent skill and connect via MCP or CLI.</strong> Coding agents can instrument the app and work on the setup. Card example: ask the coding agent to instrument the app, then use MCP access to cluster failures, detect issues and run experiments.</li>
+<li><strong>Look at your data first.</strong> It is tempting to automate everything; early on the best move is to read what the agent does and learn how it fails. Card example: if support answers keep citing outdated policy, check each answer against the current policy for that customer's region.</li>
+<li><strong>Catch conversation signals on production.</strong> In chat use cases users almost always signal implicitly when things are off (frustration, disagreement). The card suggests a lightweight model for fast, low-cost screening and spot-checking its flags against human labels, with examples like “I told you 5 times already.”</li>
+<li><strong>Turn production failures into datasets.</strong> Build the eval set over time from real failures. Card example: an order cancellation that skipped the refund check is saved with the expected behavior, and the system must pass it alongside existing cases before shipping.</li>
+</ol>
+<p>In a reply the author put the starting sample at “at least 30–50” traces, depending on how broad the system is, and pointed to Langfuse's error-analysis guide.<sup class="cite"><a href="#s3">3</a></sup> That guide says to open-code your first 30–50 traces, keep going until there is no new category in the last 20, and that around 100 in total works for most apps.<sup class="cite"><a href="#s23">23</a></sup></p>
+
+<h3>Thread 2: the links post</h3>
+<p>Thirty-seven minutes later the author replied with “Links for all five Evals Wrapped 2026 recommendations”: the trace best-practices page for rule 1; the agent skill, MCP server and CLI pages for rule 2; the Academy error-analysis page for rule 3; a 23 September 2026 blog post on catching conversation signals for rule 4; and the Academy datasets page for rule 5.<sup class="cite"><a href="#s2">2</a></sup> We opened all seven and summarize them in sections 03 and 04.<sup class="cite"><a href="#s4">4</a>,<a href="#s5">5</a>,<a href="#s6">6</a>,<a href="#s7">7</a>,<a href="#s24">24</a>,<a href="#s10">10</a>,<a href="#s25">25</a></sup></p>
+
+<h3>What the replies added</h3>
+<p>We read the whole conversation on 8 December 2026 at about 1 AM PT: 27 posts, including the root, the links post and the author's other replies. Outside replies mostly agreed that rules 3 and 5 are the ones teams skip, and added practical refinements worth keeping:<sup class="cite"><a href="#s1">1</a></sup></p>
+<ul>
+<li>Snapshot tool results and retrieved context with each failing trace, so a saved case can be replayed after indexes and tools change.</li>
+<li>Store the system version (prompt, tools) next to each failure, so you can tell whether an old case still fails or just inflates the regression set.</li>
+<li>Dedupe before adding: one noisy failure type can take over the dataset and skew every score.</li>
+<li>Calibrate an LLM judge against a few dozen human labels before trusting its scores.</li>
+<li>Repeated questions are often a stronger failure signal than explicit ratings; one asked whether signals come from a judge or from behavior such as retries and edits.</li>
+<li>One reply showed why reading matters: failures that looked like model errors turned out to be an output-token limit.</li>
+</ul>
+<p class="small-print">Replies are community opinions, not Langfuse statements; we name no reply authors.</p>
+</section>
+
+<section id="what" class="chapter" aria-labelledby="what-h">
+<p class="chapter-number" aria-hidden="true">03 / Product</p>
+<h2 id="what-h"><span class="visually-hidden">3. </span>What Langfuse is</h2>
+<p>Langfuse is an open-source platform for LLM and agent observability, evaluation and prompt management, offered as Langfuse Cloud (EU, US, Japan and HIPAA regions on AWS) or self-hosted from the same codebase.<sup class="cite"><a href="#s26">26</a>,<a href="#s14">14</a></sup> Its Academy frames the product as one loop: trace, monitor, build datasets, experiment, evaluate, then ship and trace again.<sup class="cite"><a href="#s25">25</a></sup></p>
+
+<figure class="viz" aria-labelledby="loop-cap">
+<p class="figure-cap" id="loop-cap">Figure 1. Langfuse's AI engineering loop and the product surface behind each step (redrawn from the Academy and docs).<sup class="cite"><a href="#s25">25</a>,<a href="#s4">4</a>,<a href="#s9">9</a>,<a href="#s8">8</a>,<a href="#s11">11</a></sup></p>
+<div class="stack-diagram" role="img" aria-label="Trace and monitor in production, then build datasets, experiment and evaluate in development, then deploy and trace again.">
+<div class="stack-main">
+<div class="stack-layer"><p class="layer-role">Trace</p><h3>Observations → traces → sessions</h3><p>Typed observations (generation, tool, agent, retriever, evaluator, guardrail and more) nest into a trace per unit of work; a session ties turns together. SDKs and an OTLP endpoint feed it.</p></div>
+<div class="stack-arrow" aria-hidden="true">↓</div>
+<div class="stack-layer"><p class="layer-role">Monitor</p><h3>Scores, judges, signals, dashboards</h3><p>LLM-as-a-judge and code evaluators run on live traces by rule; annotation queues collect human scores; dashboards and alerts read scores, cost and latency.</p></div>
+<div class="stack-arrow" aria-hidden="true">↓</div>
+<div class="stack-layer"><p class="layer-role">Build datasets → experiment → evaluate</p><h3>Failures become test cases</h3><p>Dataset items (input, optional expected output, metadata) come from production traces or by hand; experiments run current and proposed versions on the same items and score both.</p></div>
+</div>
+<div class="stack-side">
+<div class="stack-note"><h3>Agent surfaces</h3><p>An open agent skill, an MCP server with read and write tools, an OpenAPI-generated CLI, and Halo, an in-app agent listed on every plan.</p></div>
+<div class="stack-note"><h3>Data out</h3><p>Public API with v2 observations and metrics endpoints; scheduled exports of observations and scores to S3, GCS or Azure as Parquet, CSV, JSON or JSONL; PostHog and Mixpanel integrations.</p></div>
+<div class="stack-note"><h3>Storage</h3><p>ClickHouse for traces, observations and scores; Postgres for transactional data; Redis or Valkey for queue and cache; S3 or blob storage for raw events and media.</p></div>
+</div>
+</div>
+</figure>
+
+<h3>Tracing data model and ingest</h3>
+<p>Observations group into traces by <code>trace_id</code> and traces into sessions by <code>session_id</code>. A trace is one self-contained unit of work: one chat turn, one agent run, one pipeline execution.<sup class="cite"><a href="#s4">4</a></sup> Ten observation types are documented: event, span, generation, agent, tool, chain, retriever, evaluator, embedding and guardrail.<sup class="cite"><a href="#s27">27</a></sup> Only generations carry model, token usage and cost, and only generations create the trace's messages.<sup class="cite"><a href="#s4">4</a></sup> Langfuse accepts OTLP over HTTP (JSON or protobuf, not gRPC) at <code>/api/public/otel</code>; direct OTLP senders should add an <code>x-langfuse-ingestion-version: 4</code> header, or data on the v4 model can lag by up to 10 minutes.<sup class="cite"><a href="#s28">28</a></sup> The Google ADK integration uses the OpenInference ADK instrumentor to send OTel spans, with examples for multi-agent pipelines and user-feedback scores.<sup class="cite"><a href="#s29">29</a></sup> The guide warns that synchronous <code>runner.run()</code> runs the agent on a worker thread, so trace attributes do not reach ADK spans; use <code>runner.run_async()</code>.<sup class="cite"><a href="#s29">29</a></sup> The backend also parses ADK's native <code>gcp.vertex.agent.*</code> span attributes, including cached-token counts,<sup class="cite"><a href="#s30">30</a></sup> but the Python SDK's default span filter does not list that scope, so the documented path is still OpenInference.<sup class="cite"><a href="#s31">31</a></sup> OTLP metrics are accepted and discarded, logs have no endpoint, and span links are dropped; Langfuse points those signals to ClickStack.<sup class="cite"><a href="#s32">32</a></sup> On Cloud, OTLP has been the only trace ingestion path since the v4-only cutover on November 16, 2026.<sup class="cite"><a href="#s33">33</a></sup></p>
+
+<h3>Evaluation</h3>
+<p>Scores can be numeric, categorical or boolean. LLM-as-a-judge evaluators target live production data or offline experiment data, at trace or observation scope, and the docs tell users to calibrate a judge against labeled examples and compare it with human annotation in Score Analytics (Cohen's kappa and a confusion matrix).<sup class="cite"><a href="#s9">9</a></sup> Annotation queues let domain experts score traces, observations or sessions against score configs, keyboard-driven and manageable through the API.<sup class="cite"><a href="#s8">8</a></sup> For conversation signals, the September blog post describes an evaluator template, “User Conversation Signal,” that asks several yes/no questions (follow-ups, frustration, disagreement, satisfaction) of the same conversation in one pass with a lightweight model, writes scores onto incoming traces, and can backfill history.<sup class="cite"><a href="#s10">10</a></sup> The engine behind it is a “decision model” evaluator: a yes/no question returns the probability that the statement is true, stored as a numeric score from 0 to 1 so calibration survives, and users pick a threshold such as 0.7 when filtering or alerting.<sup class="cite"><a href="#s34">34</a></sup> The Academy separates four kinds of user signal (explicit ratings, behavior, conversation, outcome), lists seven conversation signals from rephrasing and correcting the agent to asking for a human or saying thanks, and warns to separate steering (“play something calmer”) from correction (“I said calmer”).<sup class="cite"><a href="#s35">35</a></sup></p>
+
+<h3>Datasets and experiments</h3>
+<p>Dataset items have a required input, optional expected output (a JSON field that can hold exact answers, reference answers or must-mention criteria) and metadata. The Academy sizes them by purpose: about 10 items to explore one issue, 100–1,000 for CI checks on larger changes, and a growing set for guardrail testing. Experiments can run from the UI, the SDKs or OpenTelemetry.<sup class="cite"><a href="#s25">25</a>,<a href="#s11">11</a></sup> Every add, update, delete or archive of items creates a new dataset version keyed by timestamp (schemas are not versioned), and the CI GitHub Action can pin that timestamp for reproducible runs.<sup class="cite"><a href="#s11">11</a>,<a href="#s36">36</a></sup> The OpenTelemetry path is a plain attribute contract: experiment and item IDs travel as baggage, each item runs as exactly one trace with no enclosing experiment span, and scores attach to the root span.<sup class="cite"><a href="#s37">37</a></sup> For local and coding-agent sandboxes, langfuse-lite emulates the API as one process over one SQLite file, with no API compatibility guarantee.<sup class="cite"><a href="#s38">38</a></sup></p>
+
+<h3>Agent surfaces</h3>
+<p>The agent skill follows the open Agent Skills format, loads its instructions progressively, and ships reference docs for instrumentation, the CLI and prompt migration.<sup class="cite"><a href="#s5">5</a></sup> The MCP server is stateless with project-scoped keys, exposes read and write tools by default (read-only is a client-side allowlist, not a server-side key mode), covers evaluators, scores, datasets, experiments, annotation queues, prompts, observations and metrics, and bundles the skill for clients that support MCP skills.<sup class="cite"><a href="#s6">6</a></sup> Its generated reference lists more than 100 tool calls, including dashboards, comments and media storage settings.<sup class="cite"><a href="#s39">39</a></sup> A separate, unauthenticated docs MCP server answers documentation questions.<sup class="cite"><a href="#s40">40</a></sup> The CLI (<code>npx @langfuse/cli api &lt;resource&gt; &lt;action&gt;</code>) is generated from the OpenAPI spec and returns machine-readable exit codes for agents.<sup class="cite"><a href="#s7">7</a></sup> Every docs page is also served as plain Markdown (append <code>.md</code> or send <code>Accept: text/markdown</code>) and ends with an “Agent Instructions” block that tells AI agents to query a docs search API, install the agent skill and use the CLI.<sup class="cite"><a href="#s38">38</a></sup></p>
+
+<h3>Architecture and scale</h3>
+<p>The web container writes incoming batches to S3 first and queues only a reference in Redis; workers insert into ClickHouse in large batches, so traffic spikes become queue depth instead of database pressure, and events can be replayed.<sup class="cite"><a href="#s14">14</a>,<a href="#s12">12</a></sup> Tables are sorted by project and time, partitioned monthly, and the v2 APIs require time filters and token pagination so queries prune data. A materialized view keeps truncated input, output and metadata for table and dashboard reads, and full-text search uses ClickHouse text indexes, token-based rather than substring.<sup class="cite"><a href="#s12">12</a></sup> In 2026 Langfuse replaced its separate traces and observations tables with one wide, mostly immutable observations table, which it says cut large-project table loads from seconds to tens of milliseconds and sped up dashboards by at least 10x.<sup class="cite"><a href="#s13">13</a>,<a href="#s12">12</a></sup> The self-hosting page claims 110B+ observations processed per month.<sup class="cite"><a href="#s14">14</a></sup></p>
+
+<h3>2026 in five launches</h3>
+<p>Read from the changelog posts we could open: the observations-centric data model (10 March); Launch Week 5 in late May, which shipped experiments in CI/CD with GitHub Actions gates and the agent skill; Langfuse v4 generally available on Cloud and for self-hosting (17 August), bundling AI Gateway and Skill Management betas, Python or TypeScript code evaluators and decision models, combined full-text and score search, and alerts to Slack, PagerDuty, webhooks or GitHub Actions; Cloud going v4-only on 16 November; and the AI Gateway public beta (4 November), which traces every proxied model call and reports cost per user, key and model.<sup class="cite"><a href="#s13">13</a>,<a href="#s41">41</a>,<a href="#s42">42</a>,<a href="#s43">43</a></sup> Skill Management versions agent skills next to prompts and links skill versions to traces.<sup class="cite"><a href="#s42">42</a></sup></p>
+<h3>Business, licence and pricing</h3>
+<p>ClickHouse announced the acquisition on 16 January 2026, alongside its $400M Series D; both sides say the MIT-licensed core, self-hosting and Langfuse Cloud continue.<sup class="cite"><a href="#s17">17</a>,<a href="#s15">15</a>,<a href="#s16">16</a></sup> Self-hosted Enterprise is now bundled with ClickHouse Cloud, BYOC or Private deployments.<sup class="cite"><a href="#s44">44</a></sup> Cloud pricing is unit-based, where a unit is any trace, observation, score or facet result: Hobby free (50k units a month), Core $29 a month, Pro $199 a month, Enterprise $2,499 a month, with additional usage from $8 per 100k units, graduated down to $6. Scheduled blob-storage export needs Pro with the Teams add-on, Enterprise or self-hosting.<sup class="cite"><a href="#s26">26</a>,<a href="#s20">20</a></sup> GitHub showed about 38.4k stars and 4.4k forks on 8 December 2026, with v4.94.0 released 4 December 2026.<sup class="cite"><a href="#s18">18</a>,<a href="#s19">19</a></sup></p>
+</section>
+
+<section id="learnings" class="chapter" aria-labelledby="learnings-h">
+<p class="chapter-number" aria-hidden="true">04 / Learnings</p>
+<h2 id="learnings-h"><span class="visually-hidden">4. </span>Key learnings</h2>
+<div class="evidence-grid">
+<div class="evidence-card"><h3>1. Trace shape is a product API, not cosmetics</h3><p>Langfuse's judges target observations by name and type, dashboards group by names, experiments compare root input and output, and saved views reference names and attributes. So the guidance is strict: verb-first names (<code>retrieve-context</code>), no dynamic values or model names in names, one generation per model call (never one wrapper around an agent loop), thinking captured on each generation, tool calls nested under the orchestrating step, a clean root input and output, and raw payloads in metadata.<sup class="cite"><a href="#s4">4</a></sup></p></div>
+<div class="evidence-card"><h3>2. Evals start with people reading traces</h3><p>The error-analysis method is borrowed from qualitative research: sample traces (start with negative user signals), write a free-text note on the first thing that went wrong, cluster notes into a taxonomy (an LLM can draft it), label and compute failure rates, then decide per category: fix it, build an evaluator, or keep watching. It is rerun after prompt rewrites, model swaps and new features.<sup class="cite"><a href="#s24">24</a></sup> The runbook adds the numbers (30–50 traces to start, stop when 20 in a row add no new category, 5–10 named categories, one boolean score per category so its average is the failure rate) and a warning that matters for OTel apps: trace-level input and output can be empty, so “target the observation, not the trace.”<sup class="cite"><a href="#s23">23</a>,<a href="#s3">3</a></sup></p></div>
+<div class="evidence-card"><h3>3. Implicit signals scale review where judges are too expensive</h3><p>Langfuse separates explicit feedback, behavior, outcomes and conversation signals, and argues a lightweight model can scan all production conversations instead of sampling, asking several yes/no questions of one conversation at once. Its guidance and the thread both say to spot-check those flags against human labels, and the Academy says “signals measure perceived quality at the moment of use”: a triage tool, not a quality target.<sup class="cite"><a href="#s10">10</a>,<a href="#s1">1</a>,<a href="#s35">35</a></sup></p></div>
+<div class="evidence-card"><h3>4. Datasets grow from production, with a stated size per purpose</h3><p>Items come first from production traces, then hand-written edge cases, then synthetic data once the dimensions are known. The expected-output field is JSON so one item can serve several evaluator types.<sup class="cite"><a href="#s25">25</a></sup> The thread's refinements (snapshot tool results, record system version, dedupe) are exactly what a warehouse does well.<sup class="cite"><a href="#s1">1</a></sup></p></div>
+<div class="evidence-card"><h3>5. The coding agent is now a first-class user</h3><p>Langfuse ships its opinions as an agent skill, exposes eval setup through MCP, generates its CLI from OpenAPI with typed exit codes, serves every docs page as Markdown, and tells agents to read the trace guide before instrumenting.<sup class="cite"><a href="#s5">5</a>,<a href="#s6">6</a>,<a href="#s7">7</a>,<a href="#s4">4</a></sup> Rule 2 of the thread is about distribution as much as convenience: the product's best practices travel inside the agent that writes the instrumentation.</p></div>
+<div class="evidence-card"><h3>6. At agent scale, the warehouse shape wins</h3><p>Deep traces, heavy rows and analytical reads pushed Langfuse from Postgres to ClickHouse, then from two joined tables to one wide, immutable, denormalized observations table, with OTel's immutable spans as the enabler, plus compact derived tables for list views and read/write isolation.<sup class="cite"><a href="#s12">12</a>,<a href="#s13">13</a></sup> This is the shape a columnar warehouse such as BigQuery favours by default.</p></div>
+<div class="evidence-card"><h3>7. Users already send Langfuse data to BigQuery</h3><p>Scheduled exports write <code>observations_v2</code>, <code>scores</code> and manifests to GCS and other stores; the Parquet changelog names BigQuery as a direct load target.<sup class="cite"><a href="#s20">20</a>,<a href="#s21">21</a></sup> A September 2026 practitioner write-up describes pulling 15 Langfuse tables (traces, observations, scores, sessions, datasets, prompts and more) into BigQuery with dlt, dbt and Dagster, calling Langfuse “the mothership for observation” and BigQuery “the mothership for improvement loops and AI analysis.”<sup class="cite"><a href="#s22">22</a></sup> Langfuse's own internal business analytics also lands in BigQuery.<sup class="cite"><a href="#s45">45</a></sup></p></div>
+</div>
+</section>
+
+<section id="lessons" class="chapter highlight-chapter" aria-labelledby="lessons-h">
+<p class="chapter-number" aria-hidden="true">05 / For BQAA</p>
+<h2 id="lessons-h"><span class="visually-hidden">5. </span>How BQAA and the BigQuery agent lake can use these learnings</h2>
+<div class="callout-lede"><p>Langfuse is strongest where an engineer is looking at one trace. BigQuery is strongest where many traces meet business data, long histories and SQL-writing agents. The openings below are about taking the Langfuse loop into the lake, not about cloning its UI.</p></div>
+
+<div class="table-wrap" role="region" aria-label="Langfuse concepts mapped to BigQuery" tabindex="0">
+<table class="compare comfort" aria-labelledby="map-caption">
+<caption id="map-caption">Langfuse concept → BigQuery agent-lake equivalent (our mapping)</caption>
+<thead><tr><th scope="col">Langfuse</th><th scope="col">What it is</th><th scope="col">Agent-lake equivalent</th></tr></thead>
+<tbody>
+<tr><td>Wide observations table</td><td>One immutable row per step, trace and session attributes denormalized<sup class="cite"><a href="#s13">13</a></sup></td><td>An agent-events table partitioned by day, clustered by agent and session, with typed columns for observation type, model, tokens and cost</td></tr>
+<tr><td>OTLP endpoint</td><td>OTel spans in, with Langfuse attribute mapping<sup class="cite"><a href="#s28">28</a></sup></td><td>An OTel-to-BigQuery path that keeps GenAI and OpenInference attributes, so OpenInference-instrumented ADK apps land without a vendor SDK</td></tr>
+<tr><td>Scores</td><td>Numeric, categorical or boolean, from judges, people or the API<sup class="cite"><a href="#s9">9</a>,<a href="#s8">8</a></sup></td><td>A scores table keyed to event, trace or session, with source, judge version and annotator role</td></tr>
+<tr><td>Datasets and experiments</td><td>Items with input, expected output, metadata; runs compare versions<sup class="cite"><a href="#s25">25</a>,<a href="#s11">11</a></sup></td><td>Dataset-item and experiment-run tables, with item lineage back to the production trace and system version</td></tr>
+<tr><td>Blob export</td><td><code>observations_v2/</code>, <code>scores/</code>, manifests, Parquet on GCS<sup class="cite"><a href="#s20">20</a></sup></td><td>A documented BigLake or load-job recipe, then views that match BQAA's own tables</td></tr>
+<tr><td>Agent skill, MCP, CLI</td><td>Coding agents set up and run evals<sup class="cite"><a href="#s5">5</a>,<a href="#s6">6</a>,<a href="#s7">7</a></sup></td><td>A BQAA skill and MCP tools that write views, scores and datasets through SQL</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Near term (next one or two quarters)</h3>
+<ol class="question-list takeaway-list">
+<li><strong>Publish a “good agent trace” contract for ADK users.</strong> Adopt Langfuse's rules almost verbatim: stable verb-first names, one generation per model call, thinking captured, tool calls nested under their step, clean root input and output, session IDs per conversation, environment set.<span class="why">Why: those rules exist because judges, dashboards and experiments break when the trace shape is wrong; the same is true of SQL views over BQAA tables.<sup class="cite"><a href="#s4">4</a></sup></span></li>
+<li><strong>Load Langfuse exports into BigQuery in one step.</strong> Ship a recipe (BigLake external tables or scheduled load jobs over the GCS Parquet export) plus views that line up <code>observations_v2</code> and <code>scores</code> with BQAA's tables.<span class="why">Why: the export already targets GCS in Parquet, Langfuse names BigQuery as a destination, and users are writing their own dlt pipelines today.<sup class="cite"><a href="#s20">20</a>,<a href="#s21">21</a>,<a href="#s22">22</a></sup></span></li>
+<li><strong>Make scores first-class tables.</strong> Store judge, human and user-signal scores in one long, typed table in the shape of Langfuse's score export (name, value, string value, data type, source, plus the trace, observation, session, dataset-run, queue and evaluation-rule IDs), so new evaluators need no schema change and judge-versus-human calibration is a SQL query.<span class="why">Why: Langfuse ships Score Analytics with Cohen's kappa for exactly this, its export already defines the row, and both the docs and the replies call judge calibration essential.<sup class="cite"><a href="#s9">9</a>,<a href="#s20">20</a>,<a href="#s1">1</a></sup></span></li>
+<li><strong>Accept OTLP spans from ADK as-is.</strong> Make sure an ADK app instrumented with OpenInference can send spans to BigQuery without changing instrumentation, and test it against Langfuse's ADK cookbook. Also accept ADK's native <code>gcp.vertex.agent.*</code> attributes with no extra instrumentor, which Langfuse's backend parses but its default SDK filter skips.<span class="why">Why: Langfuse's own ADK path is OTel via OpenInference, and about 60% of its cloud observations arrive by OTLP.<sup class="cite"><a href="#s29">29</a>,<a href="#s13">13</a>,<a href="#s30">30</a>,<a href="#s31">31</a></sup></span></li>
+<li><strong>Ship a conversation-signal job.</strong> A scheduled BigQuery job (for example with AI functions over session text) that writes yes/no follow-up, frustration and disagreement flags as scores across all sessions, with probabilities kept as numbers and a weekly human spot-check sample. Present them as triage, next to outcome signals, not as a headline quality metric.<span class="why">Why: rule 4 is the most automatable rule; Langfuse keeps P(true) as the score for calibration and warns about signal bias; the warehouse can join signals to outcomes and revenue.<sup class="cite"><a href="#s10">10</a>,<a href="#s34">34</a>,<a href="#s35">35</a>,<a href="#s1">1</a></sup></span></li>
+<li><strong>Write an error-analysis notebook or skill for BigQuery.</strong> Sample 30–50 traces, starting with negative signals, record open-coding notes as rows against the content-bearing event (not an empty root), let an LLM draft the taxonomy, and compute failure rates by category.<span class="why">Why: Langfuse packages this method as a coding-agent prompt and a runbook; BigQuery can run it over months of data and keep the taxonomy history.<sup class="cite"><a href="#s24">24</a>,<a href="#s23">23</a></sup></span></li>
+</ol>
+
+<h3>Longer term</h3>
+<ol class="question-list takeaway-list" start="7">
+<li><strong>Grow a failure-to-dataset factory in the lake.</strong> A flagged trace becomes a dataset item that keeps both the source trace ID and the source observation ID, with the tool results and retrieved context snapshotted, the system version recorded, and near-duplicates merged.<span class="why">Why: these are the replies' three most useful refinements, and all three are warehouse operations.<sup class="cite"><a href="#s1">1</a>,<a href="#s25">25</a></sup></span></li>
+<li><strong>Record experiment runs in BigQuery.</strong> Current and proposed versions run on the same dataset, with per-item scores and cost, so “pass the new case and all old cases” becomes a CI query.<span class="why">Why: that is the card's rule 5 example, and Langfuse already defines experiments as OTel attributes (one trace per item, IDs in baggage), so an ADK app could emit the same contract to BigQuery.<sup class="cite"><a href="#s1">1</a>,<a href="#s11">11</a>,<a href="#s37">37</a></sup></span></li>
+<li><strong>Give coding agents a BQAA skill and MCP tools.</strong> Instrumentation guidance, safe read views, score writes and dataset creation, read-only by default.<span class="why">Why: Langfuse's distribution now runs through the coding agent; its MCP server is read and write by default, and we would choose the safer default.<sup class="cite"><a href="#s5">5</a>,<a href="#s6">6</a></sup></span></li>
+<li><strong>Borrow the storage lessons for BQAA's own tables.</strong> Immutable event rows, denormalized trace and session keys, compact derived tables for list views, mandatory time filters, and separate read and write capacity.<span class="why">Why: Langfuse reached each of these the hard way on ClickHouse; most are BigQuery defaults, so the job is mostly documentation and views.<sup class="cite"><a href="#s12">12</a>,<a href="#s13">13</a></sup></span></li>
+<li><strong>Join quality to the business.</strong> Pre-built joins from scores and signals to product, CRM and billing tables, and long-horizon judge-drift views.<span class="why">Why: that is why practitioners move Langfuse data into BigQuery in the first place.<sup class="cite"><a href="#s22">22</a></sup></span></li>
+<li><strong>Talk to ClickHouse-owned Langfuse as a partner and a competitor.</strong> Langfuse is now inside a database company promising “deeper integrations” with its own stack. A first-party GCS or BigQuery path keeps BigQuery from becoming the second destination.<span class="why">Why: the acquisition posts promise tighter ClickHouse integration over the coming months.<sup class="cite"><a href="#s15">15</a>,<a href="#s16">16</a></sup></span></li>
+</ol>
+
+<div class="table-wrap" role="region" aria-label="Priority summary" tabindex="0">
+<table class="compare comfort" aria-labelledby="prio-caption">
+<caption id="prio-caption">Priority summary (our judgement)</caption>
+<thead><tr><th scope="col">#</th><th scope="col">Move</th><th scope="col">Effort</th><th scope="col">Payoff</th></tr></thead>
+<tbody>
+<tr><td>1–2</td><td>Trace contract, Langfuse-export loader</td><td>Low</td><td>ADK and Langfuse users land clean data in BigQuery now</td></tr>
+<tr><td>3–4</td><td>Score tables, OTLP from ADK</td><td>Low–medium</td><td>Judge calibration and vendor-neutral ingest in SQL</td></tr>
+<tr><td>5–6</td><td>Conversation signals, error-analysis notebook</td><td>Medium</td><td>The threads' rules 3 and 4 run at warehouse scale</td></tr>
+<tr><td>7–9</td><td>Dataset factory, experiment runs, BQAA skill and MCP</td><td>Medium–high</td><td>The lake produces evals, not just reports</td></tr>
+<tr><td>10–12</td><td>Storage patterns, business joins, positioning</td><td>Medium</td><td>BigQuery as the improvement-loop warehouse</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="caveats" class="chapter" aria-labelledby="caveats-h">
+<p class="chapter-number" aria-hidden="true">06 / Limits</p>
+<h2 id="caveats-h"><span class="visually-hidden">6. </span>What not to copy, and what to watch</h2>
+<ul>
+<li><strong>The threads are vendor advice.</strong> “100+ teams” and the five rules come from a Langfuse team member and point at Langfuse features; the method is sound, but the evidence is anecdotal.<sup class="cite"><a href="#s1">1</a></sup></li>
+<li><strong>Write tools on by default.</strong> The MCP server ships read and write tools by default and uses project keys in a Basic auth header.<sup class="cite"><a href="#s6">6</a></sup> For BigQuery, read-only views and scoped write tools are the safer default.</li>
+<li><strong>Exports are gated and shaped.</strong> Scheduled blob export needs Pro with the Teams add-on, Enterprise or self-hosting; Parquet observation files omit the per-unit price columns, and changing the export mode re-scans from the new start point.<sup class="cite"><a href="#s20">20</a>,<a href="#s26">26</a></sup></li>
+<li><strong>OTLP limits.</strong> No gRPC, and direct OTLP senders need the v4 ingestion header for real-time data.<sup class="cite"><a href="#s28">28</a></sup></li>
+<li><strong>Docs that instruct agents.</strong> Langfuse's Markdown docs end with an “Agent Instructions” block, and at least one research seat flagged it as agent-directed text to ignore. Agent-readable docs help, but BQAA docs should inform, not instruct, a reader's agent.<sup class="cite"><a href="#s38">38</a></sup></li>
+<li><strong>Search is token-based.</strong> Full-text search matches whole words and phrases, not substrings, a deliberate trade-off for scale.<sup class="cite"><a href="#s12">12</a></sup></li>
+</ul>
+</section>
+
+<section id="unconfirmed" class="chapter" aria-labelledby="unconfirmed-h">
+<p class="chapter-number" aria-hidden="true">07 / Gaps</p>
+<h2 id="unconfirmed-h"><span class="visually-hidden">7. </span>Unconfirmed, and where we looked</h2>
+<div class="table-wrap" role="region" aria-label="Unconfirmed items and where we looked" tabindex="0">
+<table class="compare medium" aria-labelledby="unconfirmed-caption">
+<caption id="unconfirmed-caption">Items we could not settle</caption>
+<thead><tr><th scope="col">Item</th><th scope="col">Where we looked</th></tr></thead>
+<tbody>
+<tr><td>That the threads speak for the Langfuse team; we infer it from “our” skill and academy in the posts</td><td>Both posts and the author's replies in the same conversation (27 posts read on 8 December 2026 PT)</td></tr>
+<tr><td>“100+ teams” as the evidence base for the five rules</td><td>Root post and replies; no list, survey or write-up of those teams found</td></tr>
+<tr><td>That the conversation-signal model costs “a fraction” of a general LLM judge; no benchmark or price is published</td><td>Conversation-signals blog post, capturing-signals Academy page, pricing page</td></tr>
+<tr><td>Scale figures differ by source and date: star counts in January acquisition coverage, “35k+” on the homepage and about 38.4k on the live GitHub API; the 110B+ observations a month figure is vendor-stated</td><td>Langfuse homepage and self-hosting page, ClickHouse acquisition post, GitHub REST API</td></tr>
+<tr><td>Terms of the ClickHouse acquisition</td><td>ClickHouse and Langfuse announcements; no price disclosed</td></tr>
+<tr><td>A native BigQuery connector or sink; we found only scheduled blob export to GCS (Parquet, CSV, JSON, JSONL) that BigQuery can load</td><td>Docs indexes (llms.txt files), blob-export page, Parquet changelog, integrations pages, web search</td></tr>
+<tr><td>Whether an ADK app exporting only native <code>gcp.vertex.agent</code> spans, with no OpenInference instrumentor, shows up fully; the backend parses those attributes but the SDK's default filter does not list the scope</td><td><code>OtelIngestionProcessor.ts</code>, <code>span_filter.py</code>, ADK integration page; not run live</td></tr>
+<tr><td>The exact MCP tool count (our parse of the generated reference found 116 tool names, a research seat counted 101) and whether a server-side read-only key mode exists</td><td>MCP server docs, generated MCP reference page, pricing and RBAC pages; no server connected, no <code>tools/list</code> call made</td></tr>
+<tr><td>A complete 2026 changelog; the changelog index URL returned 404, so launches are taken from individual changelog posts</td><td><code>langfuse.com/changelog</code> (404), individual changelog pages, GitHub releases</td></tr>
+<tr><td>Self-hosted Enterprise pricing after the ClickHouse bundling</td><td>Pricing and self-host pricing pages; price is sales-led</td></tr>
+<tr><td>Facts that came only from research packs and were not re-checked are left out; packs were not independently re-run</td><td>Packs listed in section 08; every number on this page was re-checked against a cited page</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sources" class="chapter sources" aria-labelledby="sources-h">
+<p class="chapter-number" aria-hidden="true">08 / Sourcebook and method</p>
+<h2 id="sources-h"><span class="visually-hidden">8. </span>Sources and method</h2>
+<div class="method-note">
+<p><strong>Method.</strong> We read both posts in full on 8 December 2026 PT through the X API (long-form post text plus a search of the whole conversation, 27 posts), viewed the six “Evals Wrapped 2026” image cards, and opened all seven pages linked from the second post. Parallel research packs were then written against one shared brief, each ending with <code>PACK_DONE</code>: DSH (product overview and architecture), Agy (tracing data model, OpenTelemetry and integrations), Qwen (datasets, experiments and prompt management), Kimi (agent skill, MCP, CLI and coding-agent workflows, after one resume), Cursor CLI (repository, release and maturity facts). Three seats did not contribute: Opus (storage and export angle) was still running when this page was published, Muse hit its subscription quota, and OpenCode GLM exited after one step without a pack; a ninth seat was out of usage until 12 December. The synthesis re-checked every fact it uses against the Markdown copy of the cited Langfuse page, the GitHub API or source file, or the X API.</p>
+<p><strong>Scope.</strong> This is a documentation, source and post review, not a hands-on Langfuse deployment or a benchmark. Star, release and pricing figures are point-in-time readings. Replies are community opinion. Section 05 is our judgement about implications for BQAA and the BigQuery agent lake; Langfuse does not mention BQAA.</p>
+</div>
+
+<ol class="source-list">
+<li id="s1" value="1"><a href="https://x.com/annabellschfr/status/2129953756930269520">https://x.com/annabellschfr/status/2129953756930269520</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s2" value="2"><a href="https://x.com/annabellschfr/status/2129963069862236271">https://x.com/annabellschfr/status/2129963069862236271</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s3" value="3"><a href="https://x.com/annabellschfr/status/2129962369065369638">https://x.com/annabellschfr/status/2129962369065369638</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s4" value="4"><a href="https://langfuse.com/docs/observability/best-practices">https://langfuse.com/docs/observability/best-practices</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s5" value="5"><a href="https://langfuse.com/docs/api-and-data-platform/features/agent-skill">https://langfuse.com/docs/api-and-data-platform/features/agent-skill</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s6" value="6"><a href="https://langfuse.com/docs/api-and-data-platform/features/mcp-server">https://langfuse.com/docs/api-and-data-platform/features/mcp-server</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s7" value="7"><a href="https://langfuse.com/docs/api-and-data-platform/features/cli">https://langfuse.com/docs/api-and-data-platform/features/cli</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s8" value="8"><a href="https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues">https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s9" value="9"><a href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge">https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s10" value="10"><a href="https://langfuse.com/blog/2026-09-23-catching-conversation-signals-in-langfuse">https://langfuse.com/blog/2026-09-23-catching-conversation-signals-in-langfuse</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s11" value="11"><a href="https://langfuse.com/docs/evaluation/experiments/datasets">https://langfuse.com/docs/evaluation/experiments/datasets</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s12" value="12"><a href="https://langfuse.com/resources/engineering/clickhouse-at-agent-scale">https://langfuse.com/resources/engineering/clickhouse-at-agent-scale</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s13" value="13"><a href="https://langfuse.com/blog/2026-03-10-simplify-langfuse-for-scale">https://langfuse.com/blog/2026-03-10-simplify-langfuse-for-scale</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s14" value="14"><a href="https://langfuse.com/self-hosting">https://langfuse.com/self-hosting</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s15" value="15"><a href="https://clickhouse.com/blog/clickhouse-acquires-langfuse-open-source-llm-observability">https://clickhouse.com/blog/clickhouse-acquires-langfuse-open-source-llm-observability</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s16" value="16"><a href="https://langfuse.com/blog/joining-clickhouse">https://langfuse.com/blog/joining-clickhouse</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s17" value="17"><a href="https://clickhouse.com/blog/clickhouse-raises-400-million-series-d-acquires-langfuse-launches-postgres">https://clickhouse.com/blog/clickhouse-raises-400-million-series-d-acquires-langfuse-launches-postgres</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s18" value="18"><a href="https://github.com/langfuse/langfuse">https://github.com/langfuse/langfuse</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s19" value="19"><a href="https://github.com/langfuse/langfuse/releases">https://github.com/langfuse/langfuse/releases</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s20" value="20"><a href="https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage">https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s21" value="21"><a href="https://langfuse.com/changelog/2026-07-08-parquet-blob-storage-exports">https://langfuse.com/changelog/2026-07-08-parquet-blob-storage-exports</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s22" value="22"><a href="https://note.com/scenelive_massu/n/n522602126bc7">https://note.com/scenelive_massu/n/n522602126bc7</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s23" value="23"><a href="https://langfuse.com/guides/cookbook/error-analysis-llm-applications">https://langfuse.com/guides/cookbook/error-analysis-llm-applications</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s24" value="24"><a href="https://langfuse.com/academy/monitoring/error-analysis">https://langfuse.com/academy/monitoring/error-analysis</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s25" value="25"><a href="https://langfuse.com/academy/datasets">https://langfuse.com/academy/datasets</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s26" value="26"><a href="https://langfuse.com/pricing">https://langfuse.com/pricing</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s27" value="27"><a href="https://langfuse.com/docs/observability/features/observation-types">https://langfuse.com/docs/observability/features/observation-types</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s28" value="28"><a href="https://langfuse.com/docs/opentelemetry/get-started">https://langfuse.com/docs/opentelemetry/get-started</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s29" value="29"><a href="https://langfuse.com/integrations/frameworks/google-adk">https://langfuse.com/integrations/frameworks/google-adk</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s30" value="30"><a href="https://github.com/langfuse/langfuse/blob/main/packages/shared/src/server/otel/OtelIngestionProcessor.ts">https://github.com/langfuse/langfuse/blob/main/packages/shared/src/server/otel/OtelIngestionProcessor.ts</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s31" value="31"><a href="https://github.com/langfuse/langfuse-python/blob/main/langfuse/_client/span_filter.py">https://github.com/langfuse/langfuse-python/blob/main/langfuse/_client/span_filter.py</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s32" value="32"><a href="https://langfuse.com/faq/all/opentelemetry-logs-metrics-span-links">https://langfuse.com/faq/all/opentelemetry-logs-metrics-span-links</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s33" value="33"><a href="https://langfuse.com/docs/compatibility">https://langfuse.com/docs/compatibility</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s34" value="34"><a href="https://langfuse.com/docs/evaluation/evaluation-methods/decision-models">https://langfuse.com/docs/evaluation/evaluation-methods/decision-models</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s35" value="35"><a href="https://langfuse.com/academy/monitoring/capturing-signals">https://langfuse.com/academy/monitoring/capturing-signals</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s36" value="36"><a href="https://langfuse.com/docs/evaluation/experiments/experiments-ci-cd">https://langfuse.com/docs/evaluation/experiments/experiments-ci-cd</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s37" value="37"><a href="https://langfuse.com/integrations/native/opentelemetry/experiments">https://langfuse.com/integrations/native/opentelemetry/experiments</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s38" value="38"><a href="https://langfuse.com/docs/langfuse-lite">https://langfuse.com/docs/langfuse-lite</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s39" value="39"><a href="https://mcp.reference.langfuse.com">https://mcp.reference.langfuse.com</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s40" value="40"><a href="https://langfuse.com/docs/docs-mcp">https://langfuse.com/docs/docs-mcp</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s41" value="41"><a href="https://langfuse.com/changelog/2026-05-25-experiment-ci-cd-gates">https://langfuse.com/changelog/2026-05-25-experiment-ci-cd-gates</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s42" value="42"><a href="https://langfuse.com/changelog/2026-08-17-langfuse-v4">https://langfuse.com/changelog/2026-08-17-langfuse-v4</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s43" value="43"><a href="https://langfuse.com/changelog/2026-11-04-ai-gateway-public-beta">https://langfuse.com/changelog/2026-11-04-ai-gateway-public-beta</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s44" value="44"><a href="https://langfuse.com/pricing-self-host">https://langfuse.com/pricing-self-host</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+<li id="s45" value="45"><a href="https://langfuse.com/handbook/product-engineering/analytics">https://langfuse.com/handbook/product-engineering/analytics</a> — <span class="source-date">fetched 2026-12-08 PT</span></li>
+</ol>
+</section>
+
+</div>
+</div>
+</main>
+<footer class="footer">
+<div class="footer-inner">
+<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6"/><path class="bm-a" d="M6 10h9M6 16h12M6 22h7"/><path class="bm-cut" d="M20 9l6 7-6 7"/></svg>
+<div><p class="footer-title">Langfuse: what the “Evals Wrapped 2026” threads teach BQAA and the BigQuery agent lake</p><p>Independent synthesis on <a href="https://caohy1988.github.io/research/langfuse/">caohy1988.github.io/research/langfuse/</a>, not a publication of any vendor. Written from the BQAA side. Prepared and sources fetched <time datetime="2026-12-08">2026-12-08</time>, Pacific time.</p></div>
+<a class="back-top" href="#title">Back to top</a>
+</div>
+</footer>
+</body>
+</html>
+
