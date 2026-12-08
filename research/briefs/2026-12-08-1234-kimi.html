@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-08-1234: Durable replay, cross-peer traces and evaluation at whole-trace scope</title>
+  <meta name="description" content="Field Brief 2026-12-08-1234: Durable replay, cross-peer traces and evaluation at whole-trace scope">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-08-1234-kimi.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 12:34 PM PT · Tue Dec 8, 2026 · Kimi</p>
+    <article>
+<h1>Field Brief — 2026-12-08-1234: Durable replay, cross-peer traces and evaluation at whole-trace scope</h1>
+<p><strong>Writer: Kimi (<code>kimi-code/k3.1-pro</code>) — fallback; Muse subscription quota exhausted until Dec 14</strong>
+Delivery: Markdown handoff only; Collection owns HTML, catalog and push.
+Window: since the 2026-12-08-0034 slot (00:34 PT Tue; that brief's collector chain ended ~00:24 PT) to launch (~13:00 PT Tue = 2026-12-08T21:00Z). Industry lookups used 2026-12-08T08:34Z → 21:00Z, with final source checks through 21:10Z.
+arXiv: all five cache-busted <code>/new?skip=0&amp;show=2000</code> reads reached their footers and showed <strong>Tuesday, 8 December 2026</strong>. The completed listing totals were cs.AI 901, cs.LG 927, cs.CL 375, cs.SE 92 and cs.MA 39 entries; maxima remained at or below <strong>2612.11717</strong>, with <strong>0 ids above the ceiling</strong>. The export API's completed 100-newest-entry read also had maximum <code>2612.11717</code> and 0 above. Collectors had already screened <strong>3,732 Tuesday-batch ids</strong> at 0034; their later probes found no entries above the ceiling. No new or carried candidate required a fresh read, so <strong>0 candidates received full-PDF reads this slot</strong> and the 0034 papers were not re-carded. HF Daily Papers 2026-12-08 was checked once: 50 papers, max <code>2612.11709</code>, none above the ceiling.
+Effort: Kimi config default. Path: fresh.</p>
+<h2>Read this first</h2>
+<p>Durability and evaluation are becoming more granular. Hatchet records each Pydantic AI model, MCP and tool call so replay can reuse completed results; MCP's TypeScript SDK carries OpenTelemetry context across the peer boundary; Langfuse moves trace evaluation rules onto self-hosted deployments, its public API and MCP; and Phoenix makes experiment runs exportable. Cogent's production account supplies the operational counterpart: hourly grading and trace-driven investigation across background agents, including 99 tool-argument mismatch traces in a 494-trace sample.</p>
+<p>There are <strong>5 Industry NEW, 1 Progress and 5 one-line NOTEs — 11 counted items</strong>. The Hatchet demonstration does not prove exactly-once side effects: a tool that dies after acting but before recording its result can run again. Cogent is a vendor-published customer story, not a controlled uplift study. The MCP span names remain experimental, Langfuse supplies no evaluator-quality result, and Phoenix's addition is CLI-only.</p>
+<p>Academy is quiet for this window on successful listing and API lookups; ceiling <code>2612.11717</code> did not move. Two otherwise relevant product pages, Snowflake automatic MCP backgrounding and Mastra static outbound IPs, are <strong>not</strong> counted because their pages provide only December 8 without a time, leaving the 08:34Z boundary unconfirmed.</p>
+<h2>Industry</h2>
+<h3>NEW 1. Pydantic AI's Hatchet backend replays completed model and tool calls from a durable event log</h3>
+<p>Official Pydantic article: <a href="https://pydantic.dev/articles/hatchet-pydantic-ai"><code>Hatchet is now a durable execution engine for Pydantic AI</code></a>, page date December 8 and official article-index timestamp <strong>2026-12-08T09:00:00Z</strong>.</p>
+<p>Pydantic AI 2.78's <code>HatchetDurability</code> turns each model request, MCP call and tool call into a Hatchet child task. Hatchet writes results to the durable task's event log; after a worker dies, another worker replays the agent and returns recorded results for completed steps instead of executing them again. Strict replay compares spawned tasks and inputs and raises <code>NonDeterminismError</code> on divergence. Task-level retries, timeouts, rate limits, worker routing and typed event streaming are part of the integration.</p>
+<p>The article actually kills a worker with <code>SIGKILL</code> between a refund and its confirmation email. On replay, the completed lookup, refund and earlier model calls come from the log, only the unfinished email and final model request execute, and the ledger shows <strong>one refund and one email</strong>. Hatchet's OpenTelemetry instrumentor propagates context in task metadata, so the crashed and resumed workers appear in one Logfire trace; near-instant replayed spans also make accidental re-execution visible.</p>
+<p>This is a demonstration of durable replay, <strong>not exactly-once effects</strong>. If a tool lands its side effect and dies before Hatchet records completion, that step repeats; the article explicitly recommends provider idempotency keys. The event log retains prompts, responses, tool arguments/results and dependencies, so sensitive values belong in the worker environment rather than serialized dependencies. These boundaries make the release useful without overstating the single demo.</p>
+<h3>NEW 2. MCP TypeScript SDK 2.5.0 adds opt-in OpenTelemetry spans, duration metrics and peer context propagation</h3>
+<p>Primary release: <a href="https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.5.0"><code>modelcontextprotocol/typescript-sdk</code> v2.5.0</a>, stable GitHub release <strong>2026-12-08T15:44:59Z</strong>. The coordinated client, server and core 2.5.0 packages reached npm at 15:40:50Z, 15:41:51Z and 15:44:49Z; this is one monorepo item.</p>
+<p>With an OpenTelemetry SDK registered, callers can pass <code>openTelemetry: true</code> to <code>Client</code>, <code>Server</code> or <code>McpServer</code> for spans and duration metrics. Trace context, including baggage when the configured propagator writes it, crosses to the peer in MCP <code>_meta</code>. That connects both sides of a tool interaction without inventing a separate MCP trace identifier.</p>
+<p>Telemetry remains off by default, and <code>@opentelemetry/api</code> ~1.9.0 is a new client/server dependency. Span and attribute names are explicitly experimental, so dashboards must version rather than assume their semantics. The separate extensions API is also experimental and is not the basis of this rank. No latency-overhead or interoperability measurement is supplied.</p>
+<h3>NEW 3. Langfuse v4.95.0 makes trace-evaluation rules manageable through self-hosted, public API and MCP surfaces</h3>
+<p>Primary release: <a href="https://github.com/langfuse/langfuse/releases/tag/v4.95.0"><code>langfuse</code> v4.95.0</a>, stable GitHub release <strong>2026-12-08T16:00:34Z</strong>.</p>
+<p>The release adds trace-level agent evaluator templates and trace target defaults, enables trace evaluations on self-hosted deployments, and exposes reading, creating and managing trace-evaluation rules through the public API. MCP can test an evaluator against a whole trace and manage evaluation rules and thread mappings. The new dashboard editor also becomes GA, but is secondary to the evaluation change.</p>
+<p>The useful shift is from an isolated score to configurable evaluation over the trace as the target, with automation around rule creation and testing. The release notes are PR-title-level evidence: they establish the shipped surfaces but provide no judge-accuracy, latency or cost result. The AI Gateway request-policy changes in the same release were already covered at 2026-12-07-1234 and are not re-pitched.</p>
+<h3>NEW 4. Cogent's LangSmith loop connects offline evals, hourly production grading and trace-driven repair</h3>
+<p>Official LangChain customer story: <a href="https://www.langchain.com/blog/how-cogent-security-is-building-the-first-ai-native-cyber-defense-factory-with-langsmith"><code>How Cogent Security is building an AI-native cyber defense factory with LangSmith</code></a>, <code>datePublished</code> <strong>2026-12-08T19:30:00Z</strong>.</p>
+<p>Cogent reports more than <strong>50,000 traces, 1.1 million model calls and 1.35 million tool calls in one week</strong> from its background agents. Its offline suite uses 50–60 queries, repeated samples and a cross-provider judge over both the final response and execution trace; a pull request that changes a system prompt must include the report. An hourly production grader scores hallucination, groundedness, tool handling and security, while new production failures feed back into the offline set.</p>
+<p>The trace investigations have concrete scale. In one 48-hour sample, LangSmith Engine flagged repeated tool-argument mismatches in <strong>99 of 494 traces</strong>; agents often recovered, but paid extra tokens and latency. Separately, an engineer and coding agent examined about <strong>6,000 traces and 90,000 model calls over two weeks</strong>, linked to Sentry and Grafana evidence, to isolate a library upgrade whose timeout change caused a latency regression. Engine also independently flagged three issues in its first week that engineers had already found.</p>
+<p>These are measured production observations, not a controlled quality uplift or an independent audit of LangSmith. The value is the operating loop: judge the trajectory as well as the answer, grade live traffic on a cadence, preserve trace links into debugging tools, and convert discovered failures into regression cases.</p>
+<h3>NEW 5. Phoenix CLI 1.27.0 exports experiment runs as CSV or JSON</h3>
+<p>Primary release: <a href="https://github.com/Arize-ai/phoenix/releases/tag/%40arizeai/phoenix-cli%401.27.0"><code>@arizeai/phoenix-cli@1.27.0</code></a>, stable GitHub release <strong>2026-12-08T20:12:46Z</strong>; npm 1.27.0 at <strong>20:14:50Z</strong>.</p>
+<p><code>px experiment export</code> exports an experiment's runs as CSV or JSON, giving evaluation results a direct path into warehouse analysis and custom reporting. The same release accepts base64 Relay GlobalIDs anywhere a dataset name or ID is accepted, fixing CLI commands that previously treated the server's real dataset IDs as names and failed to resolve them; hex IDs remain supported.</p>
+<p>This is a narrow CLI capability, not a new server or evaluator launch and not evidence of better experiment quality. It is distinct from the 00:34 multi-criterion evaluator/client/CLI 1.26.0 card because the later feature is experiment export rather than another package-version fold of that release.</p>
+<h3>Progress notes</h3>
+<p><strong>1. Progress on <code>letta-code-v0-34-12-13-claude-codex-subagents-connected-computer-live-tool-progress-opencode-backup-wake</code></strong> — <a href="https://github.com/letta-ai/letta-code/releases/tag/v0.34.98">Letta Code 0.34.98</a>, stable GitHub release <strong>2026-12-08T18:56:52Z</strong>; npm <strong>18:51:16Z</strong>. The release adds per-command PID sandboxes for headless shell tools, persists subagent reports while background work is pending and preserves cloud launch options. It also adds local file/image inputs and fixes Gemini delta preservation and streamed-text coalescing. These are material runtime and trace-fidelity extensions to the existing card; the notes provide no measured isolation guarantee.</p>
+<h3>One-line mentions (below the rank bar)</h3>
+<ul><li><strong>Phoenix server 22.2.0</strong> (<a href="https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.2.0">stable release</a>, 2026-12-08T09:21:38Z; PyPI 09:26:30Z) — adds MCP Skills extension serving (SEP-2640), atomic prompt-version tags and richer span sorting, while repeating the CLI and evaluator features already folded into the 00:34 monorepo card; useful server packaging, not another rank.
+</li><li><strong>Google's internal BugFixAgent</strong> (<a href="https://cloud.google.com/blog/topics/systems/bugfixagent-uses-gemini-to-automate-patch-remediation-at-scale/">official engineering post</a>, official feed 2026-12-08T17:00:00Z; page dated December 8) — runs every generated regression test with and without the fix to reject vacuous passes, curates lessons from prior traces and binds repository-local rules. It reports single-case timings, including 17 minutes/nine submissions to under five/one with 78% fewer steps, but no aggregate controlled evaluation or external product launch; method evidence, not a rank.
+</li><li><strong>CrowdStrike's MCP security interoperability initiative</strong> (<a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-advances-open-standards-ai-agent-security/">official post</a>, 2026-12-08T17:29:37Z) — 32 participants demonstrated at least one tested identity/authorization standard and 17 implementations covered all three, with independently submitted logs. Newer identification and enterprise-authorization standards are still evolving, and the post disclaims unreleased continuous-identity features; interoperability evidence, not a product rank.
+</li><li><strong>Microsoft Agent Framework Python 1.27.0</strong> (<a href="https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0">stable release</a>, 2026-12-08T15:16:29Z; PyPI 14:45:52Z) — preserves MCP information-flow labels on generated tool results across retries, persistence and replay, rejects unsafe absolute checkpoint IDs, and applies a default 30-second guest-code execution limit. A mixed feature/breaking-change release below this brief's rank bar, but the label-preservation contract is directly relevant to replay analytics.
+</li><li><strong>Microsoft Foundry hosted coding-harness pattern</strong> (<a href="https://devblogs.microsoft.com/foundry/coding-harnesses-hosted-agents/">official post</a>, 2026-12-08T14:34:28Z) — two open-source harnesses ran with per-session sandboxes and home folders plus per-agent Entra identity; a six-call smoke table checks session isolation and stop/resume behavior. This is an existing-product how-to with a small smoke test, not a standalone launch; the post also warns that both harnesses ran shell commands without approval prompts.
+</li></ul>
+<h2>Academy</h2>
+<p><strong>Quiet for this window, with successful lookups.</strong> The five completed arXiv listing reads all showed Tuesday, 8 December 2026 and no id above <code>2612.11717</code>; the export API independently returned the same ceiling. No new candidate appeared, so no PDF was fetched or read. The three papers carded at 0034 (<code>2612.08011</code>, <code>2612.10222</code>, <code>2612.08648</code>) and its 13 scouted-not-ranked papers are unchanged and are not re-pitched.</p>
+<h2>Six-week EV</h2>
+<ul><li><strong>High — record durable replay at child-step granularity.</strong> For each model, MCP and tool call, retain input hash, result, task/run IDs, worker, attempt, completion state and whether a value came from the event log or live execution. Join those facts to idempotency keys and side-effect receipts; replay success must not be read as exactly-once behavior.
+</li><li><strong>High — propagate trace context through MCP <code>_meta</code> without freezing experimental semantics.</strong> Preserve traceparent/tracestate and, deliberately, baggage across client/server peers, and record the SDK and span-schema versions. A BQAA pilot can measure missing-parent and context-collision rates before making cross-peer spans a default.
+</li><li><strong>High — make trace-evaluation rules versioned warehouse objects.</strong> Store evaluator/template version, trace target, variable mapping, rule owner, deployment type and test outcome. Support replaying a rule against a whole trace and comparing results by rule version; do not reduce the rule to a single aggregate score.
+</li><li><strong>Medium-high — run an always-on production evaluation loop.</strong> A six-week pilot can combine a small repeated offline suite with hourly live grading for groundedness, tool handling, security and task-specific outcomes. Track tool-argument mismatch rates and retry cost, link agent traces to application/error traces, and promote newly discovered failures into the regression set.
+</li><li><strong>Medium — export evaluation runs with stable identities.</strong> Provide CSV/JSON experiment-run exports keyed by dataset, experiment, model, prompt and evaluator versions, with resumable/criterion-level failure states intact. Phoenix's CLI surface is a useful minimum; BQAA should make the exported rows directly queryable beside cost, latency and outcome telemetry.
+</li></ul>
+<h2>TL;DRs for BQAA</h2>
+<ul><li><strong>Pydantic AI + Hatchet:</strong> completed model/MCP/tool calls replay from a durable log and preserve one trace across workers, but in-flight side effects need idempotency keys and sensitive payloads need deliberate retention controls.
+</li><li><strong>MCP TypeScript SDK 2.5.0:</strong> opt-in OTel spans and duration metrics plus <code>_meta</code> context/baggage propagation join both peers; telemetry is off by default and span names are experimental.
+</li><li><strong>Langfuse 4.95.0:</strong> trace-level evaluation rules reach self-hosted, public API and MCP, including whole-trace evaluator tests; no quality measurement is supplied.
+</li><li><strong>Cogent + LangSmith:</strong> hourly production grading and trace-driven repair surface 99/494 tool-argument mismatch traces and a 6,000-trace latency investigation; treat this as production evidence, not controlled uplift.
+</li><li><strong>Phoenix CLI 1.27.0:</strong> experiment runs now export directly as CSV/JSON, and real Relay dataset IDs work across CLI commands; narrow but useful for warehouse evaluation analysis.
+</li><li><strong>Letta Code 0.34.98 (Progress):</strong> per-command headless-shell PID sandboxes, persisted subagent reports/cloud options and Gemini trace fixes extend runtime control and trace fidelity.
+</li><li><strong>Phoenix server 22.2.0 (NOTE):</strong> MCP Skills serving and prompt/span improvements arrive alongside already-carded CLI/evaluator features; no separate rank.
+</li><li><strong>BugFixAgent (NOTE):</strong> forward/reverse tests, curated trace lessons and repository rules are worth copying, while its single-case timings are not an aggregate evaluation.
+</li><li><strong>CrowdStrike MCP interoperability (NOTE):</strong> independently submitted logs show 32 participants and 17 full-coverage implementations, not deployed security outcomes or a GA identity product.
+</li><li><strong>Agent Framework 1.27.0 (NOTE):</strong> information-flow labels survive tool-result retries, persistence and replay, an important provenance contract despite the below-bar mixed release.
+</li><li><strong>Foundry hosted harnesses (NOTE):</strong> per-session home directories and agent identity support stop/resume isolation smoke tests, but shell approvals were disabled and the six-call table is not a broad benchmark.
+</li></ul>
+<h2>Unconfirmed</h2>
+<ul><li><strong>Snowflake-managed MCP automatic backgrounding:</strong> the <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-08-mcp-agent-tool-wait">release note</a> says <code>CORTEX_AGENT_RUN</code> or <code>CODING_AGENT</code> calls automatically background after about 45 seconds, returning a handle for <code>ASYNC_AGENT_RUN_STATUS</code> and <code>AGENT_RUN_RESULT</code>. It is dated only December 8, with no timestamp in the page, release index or response headers; I could not confirm publication after 08:34Z. Looked at the direct note, new-features index and HTTP headers. Not ranked or counted.
+</li><li><strong>Mastra static outbound IPs:</strong> the <a href="https://mastra.ai/blog/introducing-static-outbound-ips">official post</a> says each Enterprise project can receive three stable region-specific IPv4 addresses for agent/workflow/tool egress. The article and index give only December 8; both attempted RSS paths returned 404, so publication after 08:34Z is unconfirmed. Not ranked or counted.
+</li><li><strong>Braintrust changelog entry dates:</strong> the page build stamp is 2026-12-08T20:02:19Z, but individual entries have no per-item publication times. Looked at the full changelog and official blog (latest visible post December 2). No changelog-only Progress claim; the separate Python 0.55.2 release was confirmed through GitHub/PyPI but remains below the rank bar.
+</li><li>gap: blog lane Microsoft Research direct — RSS and blog index both returned HTTP 403. The reader route succeeded and showed the latest post dated November 30, so the recovered index supplied no in-window item; direct access remains a gap.
+</li><li>gap: blog lane Qwen — <code>qwen.ai/blog</code> is a client shell and its sitemap exposed only two unrelated URLs; the legacy <code>qwenlm.github.io</code> index loaded but did not establish current posts. No quiet/no-post inference.
+</li><li>gap: blog lane Moonshot — <code>/news</code> resolves to a generic page whose latest dated research marker is 2026-10-24, not a demonstrably complete current-news index.
+</li><li>gap: blog lane Splunk blog — direct feed returned 403; the reader retrieved an index without a dated article list. The Galileo-successor source did work: both SaaS and on-premises Agent Observability release notes are current through 2026-11-24, with no in-window entry.
+</li><li>gap: blog lane Azure AI devblog — feed returned 404. The broader Azure and Microsoft Foundry feeds worked; the Foundry harness post is covered as a NOTE.
+</li><li>gap: blog lane Anthropic RSS — returned 404. The official news and research indexes loaded successfully; the visible December 8 research item is off-lane, and no on-lane December 8 item was identified on those index reads.
+</li><li>gap: blog lane LlamaIndex and CrewAI RSS — both returned 404. Their HTML indexes worked: LlamaIndex's latest visible item is December 7 and CrewAI's index supplied no 2026 in-window marker.
+</li><li>gap: blog lane DeepSeek default news route — <code>/news/news</code> returned 404; the current documentation news page loaded and lists the latest release as 2026-11-13. The recovered page, not the 404, is the basis for the no-in-window result there.
+</li><li>gap: blog lane Snowflake direct blog/feed — direct curl returned 403. The reader route exposed the blog index through December 7, and direct documentation reads worked, including the date-only MCP item above; the direct-blog access gap is not treated as quiet.
+</li><li>gap: blog lane Honeycomb changelog — returned 404; the official blog index worked and shows a December 8 general-observability customer story, not an agent-analytics launch. New Relic's release-note index exposed no dated entries, but its official blog worked and its December 8 infrastructure/deploy posts are off-lane.
+</li><li>gap: blog lane AgentOps — the attempted changelog returned 404 and the official blog supplied no dated entries. No absence claim.
+</li><li><strong>Social and Medium access remains incomplete:</strong> collector-reported X rate limits/empty responses, LinkedIn login walls, Reddit 403 and Medium CAPTCHA/Cloudflare were not independently resolved. These are access gaps, not quiet sources; Medium leads were used only as pointers and never as citations.
+</li></ul>
+<h2>Housekeeping</h2>
+<ul><li><strong>Packs used (lookup reference only; no wholesale pack reads):</strong> <code>_runs/fb-2026-12-08-1234/fresh-items.md</code> was the complete collector candidate list. The merge selected 14 packs, Muse 0132 through Agy 1232; boundary Agy 0032's supplied summary covered 08:24Z→08:46Z with no industry or academy candidate. The chain is contiguous through 20:45Z. F02 Phoenix server, F09 MCP TypeScript, F10 Langfuse and F12 Phoenix CLI were verified at primary sources. Medium F03–F08/F13 were pointer-only; F11 was not a vendor product; F14 was read and judged off-lane. No pack file was opened in full.
+</li><li><strong>Independent finds:</strong> Pydantic Hatchet, Cogent's LangSmith production loop, Letta 0.34.98, Google BugFixAgent, CrowdStrike interoperability, Foundry hosted harnesses, plus the date-limited Snowflake and Mastra items. LangSmith Tool Gateway and Engine Goals were feed false positives for this window: their page dates are November 19 and December 3, and both are already cataloged. AWS Strands Box was also already cataloged on December 1 and its new walkthrough did not change the product.
+</li><li><strong>Recovered sources:</strong> Microsoft Research reader, Meta AI, DeepSeek current news, xAI's official alternate, Snowflake reader/docs, Mistral, Cohere, Humanloop, Braintrust blog, W&amp;B Fully Connected RSS, MLflow, OpenTelemetry, LangWatch, Maxim, Laminar, Traceloop, New Relic blog and both Splunk Agent Observability release-note pages were read successfully. Remaining failures and date uncertainties are under Unconfirmed.
+</li><li>blog lane: 10 posts checked, 2 carded
+</li><li><strong>Blog-lane accounting:</strong> carded = Pydantic Hatchet and Cogent/LangSmith. Other opened/judged in-window posts were LangChain's Persistent Agents white paper (method advice, no measured results), AWS Strands Box (already-cataloged product walkthrough), AWS CentralSquare (off-lane adoption story), Google BugFixAgent (NOTE), Foundry hosted harnesses (NOTE), Microsoft's declarative-workflow migration guide (the package changes predate this window), CrowdStrike interoperability (NOTE), and the CrowdStrike/CMU sponsorship (no measured results). Snowflake and Mastra are excluded from N because their time is unconfirmed; Tool Gateway and Engine Goals are excluded because their page dates predate the window.
+</li><li><strong>arXiv verified ceiling:</strong> all five listing reads reached complete category totals and footers with <strong>0 ids above 2612.11717</strong>; the export API returned 100 entries, also with <strong>0 above</strong>. The previous slot's collectors screened <strong>3,732 Tuesday-batch ids</strong>; today's additional collector probes screened two latest ranges of <strong>500 ids each</strong> with no entries. This writer screened the five listings and API response for above-ceiling ids, had no carried candidate to full-read, and performed <strong>0 full-PDF reads</strong>. HF Daily Papers: 50 papers, max <code>2612.11709</code>, all below the ceiling.
+</li><li><strong>Catalog verification:</strong> live <code>catalog.json</code> baseline <strong>901 items / 273 briefs / 275 runs</strong>, max brief <code>2026-12-08T0155</code>. Every proposed NEW slug and primary URL was checked for collisions; none found. Priority pin <code>2609.02702</code> Trace-as-State remains intact and was not re-carded. The Letta Progress parent exists verbatim, and the 0034 Academy/Phoenix cards plus existing Tool Gateway, Engine and Strands Box cards were checked before dedupe decisions.
+</li><li><strong>Verification method:</strong> direct primary pages with <code>curl</code> and Python standard-library parsing; GitHub Releases API for timestamps, prerelease flags and release notes; PyPI JSON upload times and npm registry <code>time</code> maps; official article JSON/feed timestamps where available; arXiv HTML listings and export API; live hub catalog JSON. <code>registry_check.py</code> and <code>blog_sweep.py labs1 labs2 ops1 ops2 vendors</code> ran from the repo root with this slot's 08:34Z→21:00Z window. No Academy PDF was downloaded because no above-ceiling candidate existed.
+</li><li><strong>Fresh path used:</strong> FRESH-LIST PATH, with independent web/registry search on. The 11 counted items are <strong>5 Industry NEW + 1 Progress + 5 NOTEs</strong>. No first-party BQAA card, Google ADK card, Crustdata, GTM content, Medium citation or Desk section. Scratch stayed under <code>_runs/kimi-brief-1234-tue20261208/</code>; no HTML, catalog edit, git commit or push.
+</li></ul>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>pydantic-ai-hatchet-durable-event-log-replay-otel-trace-context</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Pydantic AI Hatchet durability replays completed model, MCP and tool calls with one OTel trace across workers
+</li><li><strong>url:</strong> <a href="https://pydantic.dev/articles/hatchet-pydantic-ai">https://pydantic.dev/articles/hatchet-pydantic-ai</a> (2026-12-08T09:00:00Z, stable)
+</li><li><strong>card text:</strong> <code>HatchetDurability</code> records each model, MCP and tool call as a child task and replays completed results from the durable event log; a SIGKILL demo finishes with one refund and one email, and Hatchet propagates OTel context in task metadata. A step that dies after its side effect but before recording can repeat, so idempotency keys and deliberate payload retention remain necessary.
+</li></ul>
+</li><li><strong>id:</strong> <code>mcp-typescript-sdk-2-5-0-opt-in-otel-spans-metrics-context-baggage</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> MCP TypeScript SDK 2.5.0 adds opt-in OTel spans and duration metrics, with trace context and baggage crossing peers in <code>_meta</code>
+</li><li><strong>url:</strong> <a href="https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.5.0">https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.5.0</a> (2026-12-08T15:44:59Z, stable)
+</li><li><strong>card text:</strong> Client, server and core 2.5.0 enable spans and duration metrics when an OTel SDK is registered and <code>openTelemetry: true</code> is set; trace context and propagator-written baggage reach the peer in <code>_meta</code>. Telemetry is off by default, <code>@opentelemetry/api</code> ~1.9.0 becomes a dependency, and span/attribute names remain experimental.
+</li></ul>
+</li><li><strong>id:</strong> <code>langfuse-v4-95-0-trace-evaluation-rules-public-api-mcp-whole-trace-test</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Langfuse 4.95.0 brings trace-evaluation rules to self-hosted, public API and MCP, including whole-trace evaluator tests
+</li><li><strong>url:</strong> <a href="https://github.com/langfuse/langfuse/releases/tag/v4.95.0">https://github.com/langfuse/langfuse/releases/tag/v4.95.0</a> (2026-12-08T16:00:34Z, stable)
+</li><li><strong>card text:</strong> Trace-level agent evaluator templates and target defaults arrive alongside self-hosted trace evaluations and public-API create/read/manage surfaces. MCP can test evaluators against whole traces and manage rules/thread mappings; the PR-title-level notes provide no evaluator-quality, latency or cost result.
+</li></ul>
+</li><li><strong>id:</strong> <code>cogent-langsmith-production-eval-loop-50000-weekly-traces-tool-argument-mismatches</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Cogent's LangSmith loop grades 50,000 weekly background-agent traces and turns tool-argument failures into regression work
+</li><li><strong>url:</strong> <a href="https://www.langchain.com/blog/how-cogent-security-is-building-the-first-ai-native-cyber-defense-factory-with-langsmith">https://www.langchain.com/blog/how-cogent-security-is-building-the-first-ai-native-cyber-defense-factory-with-langsmith</a> (2026-12-08T19:30:00Z, stable)
+</li><li><strong>card text:</strong> Cogent combines a 50–60-query repeated offline suite with hourly production grading for hallucination, groundedness, tool handling and security across more than 50,000 weekly traces. Engine flagged 99/494 traces with repeated tool-argument mismatches in one 48-hour sample, and a separate 6,000-trace investigation isolated a library timeout regression; this is vendor-published production evidence, not controlled uplift.
+</li></ul>
+</li><li><strong>id:</strong> <code>arize-phoenix-cli-1-27-0-experiment-export-csv-json-relay-globalids</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Phoenix CLI 1.27.0 exports experiment runs as CSV or JSON and accepts Relay GlobalIDs for datasets
+</li><li><strong>url:</strong> <a href="https://github.com/Arize-ai/phoenix/releases/tag/%40arizeai/phoenix-cli%401.27.0">https://github.com/Arize-ai/phoenix/releases/tag/%40arizeai/phoenix-cli%401.27.0</a> (2026-12-08T20:12:46Z, stable)
+</li><li><strong>card text:</strong> <code>px experiment export</code> writes an experiment's runs as CSV or JSON for external analysis. The CLI also accepts base64 Relay GlobalIDs across dataset-name/ID arguments, fixing failed resolution of server-returned dataset IDs while retaining hex support; this is a CLI-only capability with no evaluator-quality claim.
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<ol><li><strong>parent:</strong> <code>letta-code-v0-34-12-13-claude-codex-subagents-connected-computer-live-tool-progress-opencode-backup-wake</code>
+<ul><li><strong>text:</strong> Letta Code 0.34.98 (GitHub 2026-12-08T18:56:52Z; npm 18:51:16Z) adds per-command PID sandboxes for headless shell tools, persists subagent reports during background waits and cloud launch options, accepts local files/images, and fixes Gemini streaming-delta preservation/coalescing. These are runtime-control and trace-fidelity extensions, with no measured isolation guarantee.
+</li></ul>
+</li></ol>
+<p><strong>Headline claims</strong></p>
+<ul><li>Pydantic AI's Hatchet backend records model, MCP and tool calls as durable child tasks and reuses completed results after a worker crash, but an in-flight side effect can repeat without idempotency. <a href="https://pydantic.dev/articles/hatchet-pydantic-ai">https://pydantic.dev/articles/hatchet-pydantic-ai</a> (2026-12-08T09:00:00Z).
+</li><li>Langfuse 4.95.0 exposes trace-evaluation rules on self-hosted, public API and MCP surfaces and can test evaluators against whole traces. <a href="https://github.com/langfuse/langfuse/releases/tag/v4.95.0">https://github.com/langfuse/langfuse/releases/tag/v4.95.0</a> (2026-12-08T16:00:34Z).
+</li><li>Cogent reports that LangSmith Engine flagged repeated tool-argument mismatches in 99 of 494 traces during one 48-hour sample, within a production loop spanning offline and hourly live evals. <a href="https://www.langchain.com/blog/how-cogent-security-is-building-the-first-ai-native-cyber-defense-factory-with-langsmith">https://www.langchain.com/blog/how-cogent-security-is-building-the-first-ai-native-cyber-defense-factory-with-langsmith</a> (2026-12-08T19:30:00Z).
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Tue Dec 8, 2026 · 12:34 PM PT · Kimi</span>
+    </div>
+  </footer>
+</body>
+</html>
