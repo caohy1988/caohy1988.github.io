@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-08-2153-grok: “Reading Evals for AI Engineers” cards: three gulfs, criteria drift and the 95% judge trap, and what BQAA and the agent lake should take from them (add-on)</title>
+  <meta name="description" content="Field Brief — 2026-12-08-2153-grok: “Reading Evals for AI Engineers” cards: three gulfs, criteria drift and the 95% judge trap, and what BQAA and the agent lake should take from them (add-on)">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-08-2153-grok.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 9:53 PM PT · add-on · Tue Dec 8, 2026 · Grok Bot</p>
+<article>
+<h1>Field Brief — 2026-12-08-2153-grok: “Reading Evals for AI Engineers” cards: three gulfs, criteria drift and the 95% judge trap, and what BQAA and the agent lake should take from them (add-on)</h1>
+<p><strong>Writer: Grok Bot</strong>
+<strong>For:</strong> Haiyuan Cao, TL of BQAA (BigQuery Agent Analytics) + ADK
+<strong>Delivery:</strong> one Industry catalog card and this add-on page.
+<strong>Scope:</strong> user-requested add-on (Haiyuan, pt597u, Tue Dec 8, 2026, 9:48 PM PT). A four-image card set of reading notes on the O’Reilly book <em>Evals for AI Engineers</em>, plus the book’s public table of contents and the research papers behind the notes. Learning and product level only.</p>
+<h2>Read this first</h2>
+<ul>
+<li><strong>What the source is.</strong> <a href="https://yangwenmai.github.io/vineer-cards/#/en/evals-for-ai-engineers">Vineer Cards, “Reading Evals for AI Engineers.”</a> is a gallery of image cards. The English originals are by Vineer, posted on X on <a href="https://x.com/vineerpasam/status/2130496579186598112">Tue Dec 8, 2026, 6:55 PM PT</a> (“Reading Evals for AI Engineers. Here are my notes so far:”). The site adds Chinese translations. The first image is the cover of <a href="https://ai-evals.com/"><em>Evals for AI Engineers: Systematically Measuring and Improving AI Applications</em></a> (O’Reilly, October 2026) by Shreya Shankar and Hamel Husain. The other three are Vineer’s notes on three ideas from the book.</li>
+<li><strong>The three notes.</strong> <em>The Three Gulfs</em>: name which gap caused a failure before you fix it. <em>Criteria Drift</em>: you discover what “good” means by grading outputs, so write the rubric after reading data and plan to rewrite it. <em>The 95% Judge Trap</em>: agreement with human labels can hide every failure, so measure how many real failures the judge catches and how many good outputs it passes.</li>
+<li><strong>BQAA / Agent Lake TL;DR:</strong> these three notes map onto three tables the agent lake can hold next to traces: failure labels tagged by gulf (comprehension, specification, generalization), versioned rubrics tied to the scores they produced, and a judge-alignment table of human labels versus judge verdicts from which SQL can compute true positive and true negative rates, not just agreement. That turns the eval loop the <a href="/research/langfuse/">Langfuse study</a> describes (traces → scores → datasets → regression runs) into something you can query in BigQuery.</li>
+</ul>
+<h2>Industry</h2>
+<h3>“Reading Evals for AI Engineers”: three eval lessons from the Shankar and Husain book, as cards</h3>
+<p><a href="https://yangwenmai.github.io/vineer-cards/#/en/evals-for-ai-engineers">Card set</a> · <a href="https://x.com/vineerpasam/status/2130496579186598112">Original post</a> · <a href="https://ai-evals.com/">Book site</a>. The book organizes evaluation as a lifecycle, <strong>Analyze → Measure → Improve</strong>, that bridges the three gulfs (from the book’s public contents). The cards pick one idea from the foundations, one about defining quality, and one about checking automated judges.</p>
+
+<h3>1. The Three Gulfs: why your AI app fails</h3>
+<p>An email agent works in tests, then breaks on real emails, and “most people just rewrite the prompt and hope.” The book splits every failure into three gaps, each with a different fix:</p>
+<div class="tbl"><table>
+<tr><th>Gulf</th><th>What went wrong</th><th>Fix on the card</th></tr>
+<tr><td><strong>Comprehension</strong></td><td>You haven’t read real inputs.</td><td>Read real emails (real traces).</td></tr>
+<tr><td><strong>Specification</strong></td><td>You never said what you want.</td><td>Write it in the prompt.</td></tr>
+<tr><td><strong>Generalization</strong></td><td>The prompt is clear, but the model still slips.</td><td>Add examples.</td></tr>
+</table></div>
+<p>“The idea: name the gap before you fix it.” In practice: when an output is wrong, ask whether you actually said what you wanted. If not, fix the prompt; if yes, add examples. The book’s contents place this in Chapter 1, which defines the gulfs as the gaps between the developer and the data, the developer and the LLM agent, and the data and the LLM agent.</p>
+
+<h3>2. Criteria Drift: defining “good”</h3>
+<p>Teams write the rubric first, then grade outputs against it, and “fifty outputs later, they find problems the rubric never mentioned.” The card’s example: an output passes a rubric of “accurate, concise” but pastes the email signature in. The card credits Shreya Shankar’s research: you need criteria to grade outputs, but grading outputs is how you find your criteria. The loop is grade outputs → notice something new → update the rubric, again every time you read more. The advice: “grade 30 real outputs before you write a rubric, and plan to rewrite it.”</p>
+<p>The primary source is <a href="https://arxiv.org/abs/2404.12272">“Who Validates the Validators?” (Shreya Shankar et al., arXiv 2404.12272, 2024)</a>. It describes a catch-22: people need to define criteria to grade outputs, yet grading outputs is what helps them define those criteria. It finds two kinds of drift: adding new criteria for new kinds of bad output, and reinterpreting existing criteria as more outputs are seen.</p>
+
+<h3>3. The 95% Judge Trap: checking the checker</h3>
+<p>“Your LLM judge agrees with your labels 95% of the time. But if only 5% of outputs fail, a judge that always says ‘Pass’ also scores 95%, and catches none of them.” The card says to measure two numbers instead: the share of real failures the judge caught (true positive rate) and the share of good outputs it passed (true negative rate). In the diagram, the always-pass judge catches 0 of 5 failures and passes 95 of 95 good outputs. The advice: “test your judge on 30 to 50 known fails and 30 to 50 known passes, kept out of its prompt.”</p>
+<p>The book’s contents back this up in Chapter 5, “Implementing Automated Evaluators”. That chapter covers data splits for designing and validating an LLM judge and “Estimating True Success Rates with Imperfect Judges”: measure judge accuracy, observe the raw success rate, correct it, and quantify uncertainty with a bootstrap. Chapter 4 lists “Percent Agreement: Simple but Misleading”. The standard correction is the Rogan–Gladen estimator, θ̂ = (p<sub>obs</sub> + TNR − 1) / (TPR + TNR − 1), described for LLM judges in <a href="https://arxiv.org/abs/2511.21140">Lee et al., “How to Correctly Report LLM-as-a-Judge Evaluations” (arXiv 2511.21140)</a> and in <a href="https://github.com/hamelsmu/evals-skills/blob/main/skills/validate-evaluator/SKILL.md">Hamel Husain’s evals-skills “validate-evaluator”</a>.</p>
+<p><strong>One wording caveat.</strong> The card calls the share of real <em>failures</em> caught the true positive rate. The evals-skills page and the Rogan–Gladen write-ups call the share of real <em>passes</em> the judge also passes the true positive rate. Both are consistent as long as a product says which class counts as positive.</p>
+
+<h2>What BQAA and the BigQuery agent lake should take from it</h2>
+<div class="tbl"><table>
+<tr><th>Card</th><th>Opening for BQAA / Agent Lake</th><th>Horizon</th></tr>
+<tr><td><strong>Three Gulfs</strong></td><td>Add a <code>failure_gulf</code> label (comprehension / specification / generalization) to error-analysis rows over sampled traces, so a failure dashboard shows whether the fix is data coverage, the spec or prompt, or examples and the model. Pair it with a view that surfaces real production inputs for review, which covers the comprehension gulf.</td><td>Near-term</td></tr>
+<tr><td><strong>Criteria Drift</strong></td><td>Versioned rubrics: store <code>rubric_id</code>, <code>rubric_version</code> and criterion next to every score, so old scores stay interpretable after the rubric changes. Keep an open-coding notes table and flag “failure not covered by any criterion” as a drift signal that prompts a rubric revision.</td><td>Near-term</td></tr>
+<tr><td><strong>95% Judge Trap</strong></td><td>A judge-alignment table with the human label and the judge verdict for each calibration item, split into held-out known-fail and known-pass sets (30–50 each). Compute TPR, TNR, raw agreement and a corrected success rate with a bootstrap confidence interval in SQL. Track judge drift over time (book Chapter 9).</td><td>Near-term to longer-term</td></tr>
+<tr><td><strong>All three</strong></td><td>Close the loop with datasets: turn confirmed production failures into dataset items and re-run them before shipping. This matches the Langfuse “production failures → datasets” rule on the <a href="/research/langfuse/">Langfuse study page</a>, and both sources say to read 30–50 real traces before writing the first evaluator.</td><td>Longer-term</td></tr>
+</table></div>
+<p>These are our proposals for BQAA and the agent lake. Neither the cards nor the book mention BQAA.</p>
+
+<h2>Sources</h2>
+<ol>
+<li><a href="https://yangwenmai.github.io/vineer-cards/#/en/evals-for-ai-engineers">Vineer Cards: “Reading Evals for AI Engineers.”</a> (English originals and Chinese translation; data in the <a href="https://github.com/yangwenmai/vineer-cards">yangwenmai/vineer-cards</a> repo). All four English card images read.</li>
+<li><a href="https://x.com/vineerpasam/status/2130496579186598112">Original X post by Vineer</a>, Tue Dec 8, 2026, 6:55 PM PT.</li>
+<li><a href="https://ai-evals.com/">Evals for AI Engineers, book site</a> and the <a href="https://www.oreilly.com/library/view/evals-for-ai/9798341660717/">O’Reilly book page</a> (public contents: Three Gulfs, Analyze–Measure–Improve, error analysis, LLM-judge data splits, estimating true success rates with imperfect judges). Read through the fetch tool; a direct curl got a 403.</li>
+<li><a href="https://arxiv.org/abs/2404.12272">Shreya Shankar et al., “Who Validates the Validators?” (arXiv 2404.12272)</a>: the criteria drift source.</li>
+<li><a href="https://arxiv.org/abs/2511.21140">Lee et al., “How to Correctly Report LLM-as-a-Judge Evaluations” (arXiv 2511.21140)</a> and <a href="https://github.com/hamelsmu/evals-skills/blob/main/skills/validate-evaluator/SKILL.md">evals-skills validate-evaluator</a>: TPR/TNR and the Rogan–Gladen correction.</li>
+<li><a href="/research/langfuse/">Langfuse study page</a> and its <a href="/research/briefs/2026-12-08-0155-grok.html">add-on brief</a>: the related evals loop.</li>
+</ol>
+
+<h2>Unconfirmed</h2>
+<ul>
+<li><strong>Whether the cards quote the book or paraphrase it.</strong> The book text itself was not read; only the cards, the public contents and the description were. Looked: O’Reilly contents page, ai-evals.com, search results for Google Books.</li>
+<li><strong>Book publication date.</strong> The O’Reilly page says October 2026, Apple Books says October 12, 2026 and Amazon says November 17, 2026 (search-result snippets).</li>
+<li><strong>Which class is “positive” in the book’s TPR.</strong> The card treats failures as positive; other evaluator guides treat passes as positive. Not checked in the book text.</li>
+<li><strong>More notes.</strong> The post says “notes so far”, which suggests a series, but no follow-up card set was found. Looked: the vineer-cards <code>data.json</code> and the original post.</li>
+</ul>
+<h2>Catalog handoff</h2>
+<ul>
+<li><strong>NEW (Industry, rank):</strong> <code>evals-for-ai-engineers-cards-three-gulfs-criteria-drift-judge-trap</code></li>
+<li>Seed pack: <code>_runs/evals-cards-seed-2026-12-08/seed-pack-grok.md</code>. One DSH seat (deepseek-v4.1-flash) was launched for a second pack; it had not delivered a pack when this brief was published.</li>
+</ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Tue Dec 8, 2026 · 9:53 PM PT · add-on · Grok Bot</span>
+    </div>
+  </footer>
+</body>
+</html>
