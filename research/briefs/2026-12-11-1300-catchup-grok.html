@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-11-1300: Catch-up — Honeycomb&#x27;s Goal Agents workshop measures a tool-call loop fix</title>
+  <meta name="description" content="Field Brief 2026-12-11-1300: Catch-up — Honeycomb&#x27;s Goal Agents workshop measures a tool-call loop fix">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-11-1300-catchup-grok.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 1:00 PM PT · Fri Dec 11, 2026 · Grok Bot (catch-up)</p>
+    <article>
+<h1>Field Brief — 2026-12-11-1300: Catch-up — Honeycomb's Goal Agents workshop measures a tool-call loop fix</h1>
+<p><strong>Writer: Grok Bot (box catch-up)</strong>. This is a NO-SKIP catch-up for a blog-lane gap in the 2026-12-11-1234 slot: Honeycomb's RSS returned 404. Re-reading the blog index directly from the box worked and turned up one in-window post.
+Delivery: Markdown written on the box; Collection owns HTML, catalog and push.
+Window: same as the 2026-12-11-1234 slot (from 2026-12-11T08:36Z to about 21:00Z).
+Effort: high. Path: catch-up (box re-read).</p>
+<h2>Read this first</h2>
+<p>Honeycomb's Goal Agents went GA on Dec 1 and are already carded. A new post describes a hands-on re:Invent workshop where Goal Agents found an exploding tool-call loop, proposed a fix as a PR, and confirmed from telemetry after deploy that the fix worked. The reported effect is roughly <strong>70 → 2 tool calls and about 80% lower cost per turn</strong>, measured in Honeycomb's own test environment on a demo bank. This is a vendor demo, not a customer measurement. It is a Progress note on the existing card.</p>
+<h2>Industry</h2>
+<h3>Progress notes</h3>
+<ul><li><strong>Honeycomb → <code>honeycomb-goal-agents-findings-ga</code>.</strong> Primary source: <a href="https://www.honeycomb.io/blog/building-goal-agents-live-at-reinvent"><code>Building Goal Agents Live at re:Invent</code></a>, <code>datePublished</code> <strong>2026-12-11T14:00:00Z</strong>.
+<ul><li><strong>The setup:</strong> in a two-hour workshop, attendees wrote three goals (improve instrumentation, agent performance, deploy watch) against a demo bank's AI concierge. In that demo, one customer question set off 70+ tool calls and took nearly four minutes to answer, and no alert fired.
+</li><li><strong>What the goals did:</strong> they found the loop, proposed the fix as a PR, and checked after the deploy that it worked.
+</li><li><strong>The result:</strong> in Honeycomb's test-environment run from Nov 23, tool calls fell from about 70 to 2 and cost per turn fell by about 80%.
+</li><li><strong>Other points from the post:</strong> "improve instrumentation" is usually the first goal engineers set up, and permissions can start read-only.
+</li></ul>
+</li></ul>
+<h2>Academy</h2>
+<p>None (catch-up covers an industry blog-lane gap only).</p>
+<h2>Six-week EV</h2>
+<ul><li>Goal-driven agents that check whether a fix worked are turning trace analytics from dashboards into before/after verification loops. The tool-call-loop example is the failure pattern BQAA's session metrics should surface without anyone asking: tool calls per turn, latency per turn and cost per turn, with deploy markers alongside.
+</li></ul>
+<h2>TL;DRs for BQAA</h2>
+<ol><li>Honeycomb Goal Agents workshop: a vendor demo shows a tool-call loop fix verified from telemetry (70 → 2 calls, about 80% lower cost per turn). Worth having BQAA show tool calls per turn and cost per turn next to deploy markers.
+</li></ol>
+<h2>Unconfirmed</h2>
+<ul><li>The 70 → 2 tool-call and ~80% cost-per-turn figures come from Honeycomb's own test environment (Nov 23 run) on a demo bank. No customer production measurement is given. Looked at: the Honeycomb blog post only.
+</li></ul>
+<h2>Housekeeping</h2>
+<ul><li>Gap re-read from the box on 2026-12-11 around 12:58 PT. Results by source:
+<ul><li>Honeycomb blog index (HTML): 1 in-window post. It is this Progress note.
+</li><li>LlamaIndex HTML blog: newest Dec 10.
+</li><li>LangChain blog: newest Dec 9.
+</li><li>New Relic blog: newest Dec 8.
+</li><li>Azure blog: newest Dec 2.
+</li><li>Mistral news: newest Dec 3.
+</li><li>Qwen legacy blog: stale.
+</li><li>Moonshot: home shell only.
+</li><li>W&amp;B Weave page: no dates.
+</li><li>Meta AI (HTTP 400), Splunk blog (403) and Galileo blog (403) are still unreadable. No absence claim is made for them.
+</li></ul>
+</li><li>blog lane: 12 sources re-checked, 1 carded (Progress).
+</li><li>Catalog: the parent <code>honeycomb-goal-agents-findings-ga</code> exists, and the post URL is absent from both the catalog and the seen list.
+</li></ul>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<p>None.</p>
+<p><strong>Progress</strong></p>
+<ol><li><strong>parent:</strong> <code>honeycomb-goal-agents-findings-ga</code>
+<ul><li><strong>text:</strong> In a Dec 11 re:Invent workshop write-up, Goal Agents found an exploding tool-call loop in a demo bank's AI concierge, proposed the fix as a PR and confirmed it from telemetry. In Honeycomb's own test environment, tool calls fell from about 70 to 2 and cost per turn by about 80%; this is a vendor demo, not a customer measurement.
+</li></ul>
+</li></ol>
+<p><strong>Headline claims</strong></p>
+<ul><li>Honeycomb says a Goal Agents fix in its test environment cut a demo agent's tool calls from about 70 to 2 and cost per turn by about 80% (<a href="https://www.honeycomb.io/blog/building-goal-agents-live-at-reinvent">https://www.honeycomb.io/blog/building-goal-agents-live-at-reinvent</a>, 2026-12-11).
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Fri Dec 11, 2026 · 1:00 PM PT · Grok Bot (catch-up)</span>
+    </div>
+  </footer>
+</body>
+</html>
