@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-12-0034: Evaluate live traffic, replay real prompts, gate the shortcuts</title>
+  <meta name="description" content="Field Brief 2026-12-12-0034: Evaluate live traffic, replay real prompts, gate the shortcuts">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-12-0034-kimi.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 12:34 AM PT · Sat Dec 12, 2026 · Kimi</p>
+    <article>
+<h1>Field Brief — 2026-12-12-0034: Evaluate live traffic, replay real prompts, gate the shortcuts</h1>
+<p><strong>Writer: Kimi (<code>kimi-code/k3.1-pro</code>) — fallback; Muse subscription quota exhausted until Dec 14</strong>
+Delivery: Markdown handoff only; Collection owns HTML, catalog and push.
+Window: since the 2026-12-11-1234 slot (12:34 PT Fri; collector coverage through 2026-12-11T20:34Z) to launch (~01:05 PT Sat = 2026-12-12T09:05Z). Final primary-source checks ran through 09:04Z; no post-window launch was admitted.
+arXiv: no-cache <code>/new?skip=0&amp;show=2000</code> listings both still show <strong>Friday, 11 December 2026</strong>. cs.AI has 89 new / 171 cross / 143 replacement entries, ceiling <code>2612.17347</code>; cs.LG has 116 / 119 / 128, maximum <code>2612.17344</code>. Both full listings loaded, so <strong>0 ids above the published ceiling and 0 new batch ids required screening</strong>. HF Daily Papers 2026-12-11 loaded once; the 2026-12-12 URL redirected to that same Dec 11 listing. Its 50 unique linked arXiv ids peak at <code>2612.17346</code>, with no above-ceiling candidate. <strong>No PDF was downloaded or full-read; Academy is quiet.</strong>
+Effort: high requested (Kimi config <code>[thinking] effort = &quot;max&quot;</code>; no CLI effort flag). Path: fresh.</p>
+<h2>Read this first</h2>
+<p>Live evaluation is becoming an operational control plane. Phoenix 23 runs opted-in evaluators on incoming spans, traces and sessions, exposing sampling, delay, backlog and cost alongside the scores. The important design point is the metadata and control around the judge, not another offline leaderboard.</p>
+<p>Independent checks dominate this window's reliability evidence. Across 1,300+ graded runs, Google Cloud found self-written suites, prompt checklists and reviewer consensus missing silent shortcuts; hidden answer keys, mutation gates, specialized roles and durable structured memory closed the tested faults. NVIDIA turns exact model calls captured from agent traces into a repeatable serving benchmark, while Traackr connects daily judges and human-labeled references to per-feature quality, speed, cost and adoption.</p>
+<p>There are <strong>4 Industry NEW, 3 Industry Progress and 1 one-line mention — 8 counted items</strong>. Academy has no new batch. The LangChain provider packages are a mention because their shared finish-signal default is a small contract change, not a separate product launch.</p>
+<h2>Industry</h2>
+<h3>NEW 1. Phoenix 23 moves project evaluation onto incoming traffic</h3>
+<p>Primary source: stable <a href="https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.0.0"><code>arize-phoenix-v23.0.0</code></a>, GitHub <strong>2026-12-11T22:00:05Z</strong>, PyPI upload <strong>22:04:41Z</strong>; companion stable <a href="https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-client-v5.0.0"><code>arize-phoenix-client-v5.0.0</code></a>, <strong>22:10:50Z</strong>, PyPI <strong>22:13:02Z</strong>. This is one monorepo product release.</p>
+<p>Each project gains an Evaluators tab for LLM, code and decision evaluators over incoming spans, traces or sessions. Every evaluator has a filter, sampling rate and wait time, plus enable/disable state and status, backlog and cost charts. Nothing runs until explicitly enabled, and only subsequently arriving data is evaluated. Decisions are saved, versioned questions with fixed answer options; the evaluator playground compares up to four evaluators on a dataset, with expected outputs and editable examples. REST, Python, TypeScript and <code>px</code> surfaces ship together (<a href="https://github.com/Arize-ai/phoenix/pull/13989">feature PR #13989</a>).</p>
+<p>Operators should note that server-held keys pay for model calls, sampling and filters bound spend, default online-eval concurrency is 50, and completed-evaluation logs default to seven-day retention. The eight database migrations include PostgreSQL operations that block writes on annotation, trace and session tables, so a large installation needs a maintenance window. This is a capability launch; no accuracy uplift is claimed.</p>
+<h3>NEW 2. Google Cloud's multi-agent study favors independent gates over reviewer consensus</h3>
+<p>Primary source: <a href="https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding/"><code>Designing Better Loops</code></a>, official feed <strong>2026-12-11T21:00:00Z</strong>, with reference code and a technical report linked from the article.</p>
+<p>In the first 48-run trial, <strong>27 of 37</strong> runs that passed the agent's own suites failed a secret answer key. In a separate 72-run trial, agents claimed 304 checked corner cases but tested 37. A three-agent judge caught about 5% of bugs over 277 runs, with half its findings false alarms. Feeding surviving mutants back for up to two repair cycles reduced weak-test gaps on held-out mutants by 14% over 720 runs without measured code-quality loss (What surprised us; Why “the tests pass” lies).</p>
+<p>More reviewers were not inherently safer. Unflagged items failed 6.8% with an enforced design check versus 5.1% without one; in the security simulation, a second officer using the same checklist blocked none of the first officer's missed attacks. Twenty identical workers caught <strong>0 of 12</strong> planted faults. The final coordinated setup used 3–4 specialized roles, fresh containers, model/persona diversity, hidden and mutation gates, and on-disk structured knowledge; it passed all <strong>255 hidden checks and caught 12/12 planted faults</strong> in the reported scenario matrix (150 controlled builds; Putting the pieces together).</p>
+<p>These are separate controlled experiments on self-contained Python repositories and a synthetic marketplace, not one production deployment. The authors still need to replicate the mutation gain across all 18 SWE-bench jobs, note that reworded specs can fool backward tracing, and say the host-side Inspector itself needs a container sandbox (Caveats and limits).</p>
+<h3>NEW 3. NVIDIA replays traced agent calls to measure cache-aware serving cost</h3>
+<p>Primary source: <a href="https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/"><code>Retail shopping assistant blueprint</code></a>, <strong>2026-12-11T22:35:56Z</strong>. The open reference agent combines a Deep Agents harness, OpenTelemetry/Phoenix traces, fixed outcome checks and AIPerf replay.</p>
+<p>Twenty-five scripted shopper journeys produce <strong>880 model calls, ~9.3 million prompt tokens and ~126,000 completion tokens per pass</strong>, a 74:1 prompt-to-completion ratio (Table 1). The trace preserves session ID, tool time, exact messages, tools and recorded output length, so cache-on and cache-off runs receive the same workload. Before accepting results, the workflow requires ordered completion at the recorded lengths and prompt counts within 2% of capture (Steps 4–5).</p>
+<p>On four H100 GPUs at 64 concurrent conversations, enabling prefix caching gives a 60% hit rate, <strong>602 ms versus 1,168 ms median TTFT, 5.4 versus 3.2 requests/s, and 5.1 s versus 9.0 s median request latency</strong>; throughput is 1.7× higher. At 16 conversations the gain is 1.4×. These are one-run-per-row measurements on one model/hardware configuration (Table 2). Prefill work falls about 2.5×, but decoding and scheduling remain, explaining the smaller end-to-end gain. Production routing, cold starts and eviction can push results toward the cache-off case, so the supplied GPU count is explicitly a measurement template rather than a sizing guide (Steps 6–8).</p>
+<h3>NEW 4. Traackr connects Genie evaluation to daily production operations</h3>
+<p>Primary source: <a href="https://www.databricks.com/blog/how-traackr-built-ai-native-creator-marketing-databricks"><code>How Traackr built AI-native creator marketing on Databricks</code></a>, <strong>2026-12-11T21:00:00Z</strong>.</p>
+<p>Traackr rebuilt shared metric definitions beneath its application, API, MCP server and domain-specific Genie agents. Every model call passes through Unity Gateway with feature tags for usage, cost and quality, per-workload model tiers and automatic fallback to a second provider. Each agent has release evaluations using real team questions, golden answers and refusal checks; daily LLM-judge reviews and thousands of hand-labeled examples support ongoing review. Customer isolation uses the signed-in account and shared Unity Catalog controls (Inside the architecture; Keeping AI accurate and customer data secure).</p>
+<p>The operational scale is concrete: <strong>100,000+ AI interactions traced since July</strong>, nearly <strong>10 million model calls in the last 90 days</strong>, and 40 team members asking Genie agents <strong>5,000+ questions in 90 days</strong>. A recurring analysis falls from hours to 30 minutes, while evaluation-detected coverage gaps feed data sourcing (Summary; Genie; Results after seven months). These are first-party customer-reported adoption and workflow metrics, without a controlled answer-quality uplift or a causal attribution for the time saving.</p>
+<h3>Progress notes</h3>
+<p><strong>1. Progress on <code>langfuse-v4-95-0-trace-evaluation-rules-public-api-mcp-whole-trace-test</code></strong> — stable <a href="https://github.com/langfuse/langfuse/releases/tag/v4.98.0"><code>v4.98.0</code></a>, <strong>2026-12-11T21:49:19Z</strong>. Topics can group by parent topic or category in treemap and scatter views, alerts can silence recovery notifications, and Microsoft Agent Framework <code>invoke_agent</code> spans now count as agent runs. Ratio plots explain grouping limits, and core data export includes skill-file count and size. This extends the existing trace-evaluation and analytics train.</p>
+<p><strong>2. Progress on <code>litellm-1-106-0-stdio-mcp-off-by-default-docker-quickstart-lens-tracing</code></strong> — stable <a href="https://github.com/BerriAI/litellm/releases/tag/v1.113.3"><code>v1.113.3</code></a>, <strong>2026-12-12T04:39:42Z</strong>, and <a href="https://github.com/BerriAI/litellm/releases/tag/v1.112.5"><code>v1.112.5</code></a>, <strong>04:18:52Z</strong>, repair key, team and user spend falling behind during large retry backlogs. The 1.113.3 line also fixes Messages streams that billed only output tokens when final input/cache usage was null or zero. Setting <code>use_spend_logs_ledger: false</code> now also stops queued-ledger draining, retry scanning and cleanup, an explicit accounting-semantics change.</p>
+<p><strong>3. Progress on <code>langgraph-1-2-13-checkpoint-replay-integrity-fork-before-replay-answered-interrupts-get-state</code></strong> — stable <a href="https://github.com/langchain-ai/langgraph/releases/tag/1.3.3"><code>langgraph 1.3.3</code></a>, <strong>2026-12-12T00:30:23Z</strong>, lets two runs sharing one TranscriptChannel thread both finish, stops an async run after a save fails, and projects only finalized AI messages into <code>run.messages</code>. These are trace/run-lifecycle correctness fixes on the existing checkpoint and replay card.</p>
+<h3>One-line mentions</h3>
+<ul><li><strong>LangChain provider-package train NOTE.</strong> Stable <code>langchain-anthropic 1.9.1</code> (<strong>2026-12-11T23:07:59Z</strong>), <code>langchain-fireworks 1.8.1</code> (<strong>23:18:16Z</strong>) and <a href="https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.9"><code>langchain-openai 1.8.9</code></a> (<strong>2026-12-12T00:52:04Z</strong>) each require a finish signal by default on the provider's own API. This is one monorepo contract-hardening mention, not three launches.
+</li></ul>
+<h2>Academy</h2>
+<p>No NEW card. The arXiv header dates and maxima are unchanged from the previous slot, and HF supplied no new above-ceiling submission.</p>
+<h3>Scouted-not-ranked</h3>
+<ul><li><a href="https://arxiv.org/abs/2611.40844">JARVIS-Bench</a> and <a href="https://arxiv.org/abs/2612.07307">GoodCodeBench</a> remain unranked: no full PDF read was performed, and no new in-window submission required one. No full-PDF-read claim is made for any paper this slot.
+</li></ul>
+<h2>Six-week EV</h2>
+<ul><li><strong>High — make online evaluation a governed control plane.</strong> Persist evaluator and decision versions, target granularity, filter, sampling rate, delay, enable time, backlog, model cost and score lineage. Test forward-only activation and explicitly budget server-side judging.
+</li><li><strong>High — separate builder claims from independent acceptance.</strong> Keep hidden answer keys and mutation suites outside the builder's control; measure judge false alarms and reviewer-cascade rates. Record which independent gate caught each fault and replay failures after a repair.
+</li><li><strong>High — replay exact production calls for cost and capacity.</strong> Preserve prompts, tools, output lengths, session timing, cache state and routing affinity. Report quality checks beside TTFT, request latency, throughput and cost, using repeated runs before turning a single configuration into a sizing rule.
+</li><li><strong>Medium-high — join quality, cost and adoption at feature level.</strong> Tag every call with product feature, workload, tenant, model and fallback; connect daily judge results to human-labeled references and coverage remediation. Keep usage/time savings distinct from controlled quality evidence.
+</li><li><strong>Medium — monitor the analytics pipeline's own integrity.</strong> Add conformance cases for framework span mapping, concurrent-run finalization, failed saves, null usage and spend-delivery backlogs so upstream fixes do not silently change BQAA's run counts or totals.
+</li></ul>
+<h2>TL;DRs for BQAA</h2>
+<ul><li><strong>Phoenix 23:</strong> live project evals need sampling, delay, backlog, cost, evaluator-version and activation-time metadata beside every score.
+</li><li><strong>Google Cloud multi-agent study:</strong> hidden keys and mutation gates outperform self-attestation; more reviewer agents can increase unchecked failures.
+</li><li><strong>NVIDIA trace replay:</strong> exact traced prompts make cache and capacity comparisons repeatable, but one-run H100 results still need production-routing and repetition controls.
+</li><li><strong>Traackr Genie:</strong> daily judges, human references, feature-level quality/cost and coverage feedback form a useful production loop; adoption is not causal quality evidence.
+</li><li><strong>Langfuse 4.98.0 (Progress):</strong> grouped topics, recovery-alert control and framework-span corrections extend the existing analytics train.
+</li><li><strong>LiteLLM 1.113.3/1.112.5 (Progress):</strong> spend-backlog and null-usage fixes protect cost totals; disabling the ledger now changes queue-drain behavior too.
+</li><li><strong>LangGraph 1.3.3 (Progress):</strong> concurrent-run, failed-save and finalized-message fixes protect replay and trace correctness.
+</li><li><strong>LangChain provider packages (NOTE):</strong> finish signals become mandatory by default across three provider integrations, one small shared stream-contract change.
+</li></ul>
+<h2>Unconfirmed</h2>
+<ul><li><strong>Anthropic date-only entries:</strong> the <a href="https://platform.claude.com/docs/en/release-notes/overview">release notes</a> add Compliance API project/file deletion under Dec 11, but supply no hour; Dec 10 project-tag administration and Message Batch span controls remain boundary-unresolved. None is promoted into this window.
+</li><li><strong>Mastra Workers:</strong> the <a href="https://mastra.ai/blog/announcing-mastra-workers">announcement</a> supplies only Dec 11, with no publication hour, and labels Workers beta. Its durable/background execution capabilities were read, but the release is not ranked or counted as an in-window stable launch.
+</li><li><strong>Braintrust month-grouped changelog:</strong> the <a href="https://docs.braintrust.dev/changelog">page</a> rebuilt at <strong>2026-12-12T01:49:33Z</strong>, but individual December entries lack independent publication times; no entry was promoted from the rebuild stamp.
+</li><li><strong>LangSmith grouped change notes:</strong> the Cloud changelog rebuilt at <strong>2026-12-11T22:20:23Z</strong>, while its visible weekly block is Nov 30–Dec 7. Separately, PyPI dates <code>langsmith 0.16.12</code> to <strong>2026-12-10T20:27:47Z</strong>, before this window, and the current 30-entry <code>langchain-ai/langsmith-sdk</code> GitHub release list has no matching 0.16.12 entry. No new claim is made.
+</li><li>gap: blog lane Meta AI — <code>/blog/</code>, <code>/news/</code>, <code>/blog/feed/</code> and the RSS retry all returned HTTP 400. No current-listing inference.
+</li><li>gap: blog lane Google Cloud AI RSS — the product RSS routes returned HTTP-200 HTML error pages rather than feeds. The alternate <code>cloudblog.withgoogle.com/rss/</code> loaded 20 entries and the ranked article itself loaded, so the Google card is confirmed.
+</li><li>gap: blog lane Grafana — the blog index and two feed variants returned 403 with a browser user-agent; <code>rss.xml</code> returned 404. No new Grafana claim is made.
+</li><li>gap: blog lane Splunk — the XML feed returned 403 and the alternate feed 404. The HTML blog index and Agent Observability release notes loaded, but a complete dated current listing was not established.
+</li><li>gap: blog lane Qwen — the blog and feed routes return the same JavaScript shell; the legacy index loaded but is stale. No current-post absence claim.
+</li><li>gap: blog lane Moonshot general news — <code>/news</code> and <code>/research</code> redirected to the generic home page. No complete current news listing was established.
+</li><li>gap: blog lane DeepSeek default news — <code>/news/news</code> and <code>/news/</code> returned 404. The official updates page loaded and contains no in-window entry.
+</li><li>gap: blog lane Anthropic RSS — both RSS routes returned 404. Official news, research and platform release-note pages loaded and were used instead.
+</li><li>gap: blog lane Azure AI devblog — both devblog routes returned 404. Microsoft Research, Azure blog, Foundry and Agent Framework feeds loaded separately.
+</li><li>gap: blog lane LlamaIndex RSS — both feed routes returned 404. The HTML blog loaded and supplied no in-window candidate.
+</li><li>gap: blog lane W&amp;B Weave changelog — both documentation routes redirected to a CoreWeave login. The GitHub releases feed loaded through v0.54.1 (Nov 5), but no Weave-changelog absence claim is made.
+</li><li>gap: blog lane Honeycomb changelog — the website, docs changelog and release-notes routes returned 404. The official blog index loaded; its Dec 11 Goal Agents workshop was already covered by the 1300 catch-up.
+</li><li>gap: blog lane Snowflake direct HTML — the blog index returned 403 to Mac curl. The official Snowflake feed redirected to Adobe AEM and loaded all 20 supplied entries, so the source was checked through that alternate route.
+</li></ul>
+<h2>Housekeeping</h2>
+<ul><li><strong>Packs used (lookup reference only; no wholesale pack reads):</strong> <code>_runs/fb-2026-12-12-0034/fresh-items.md</code> and <code>.json</code> supplied six candidates from 15 packs: Agy 1232, Muse 1332, DSH 1432, Agy 1532, Muse 1632, DSH 1732, Agy 1832, Muse 1932, DSH 2032, Agy 2132, Muse 2232 and DSH 2332 on Dec 11, plus Muse 0007, DSH 0009 and Agy 0032 on Dec 12. The supplied chain is contiguous and all <code>PACK_DONE</code>; no pack was opened in full.
+</li><li><strong>Fresh-list dispositions:</strong> F01 was independently confirmed by the live arXiv listings. F02 is MLflow's weekly CI-managed <code>model-catalog/latest</code> asset tag (release object published Apr 6; body says weekly CI), not a launch. F03 and F06 stayed Medium pointers and were not cited. F04 became Phoenix NEW; F05 became Langfuse Progress.
+</li><li><strong>Blog and registry sweep:</strong> 80 primary official blog/changelog/release-note routes and 15 alternate routes were checked with browser-user-agent <code>curl</code>; 26 XML feeds parsed successfully, covering 3,413 entries. Eighteen GitHub repository release lists were also read, and every read reached releases older than the window. Microsoft Research, Snowflake AEM, Splunk HTML, DeepSeek updates, LlamaIndex HTML and W&amp;B's GitHub feed were recovered through alternate routes; unresolved gaps remain above.
+</li><li><strong>arXiv and HF verification:</strong> cs.AI = 89/171/143 and ceiling <code>2612.17347</code>; cs.LG = 116/119/128 and max <code>2612.17344</code> (new/cross/replacement). Both headers read Friday, 11 December 2026 and both complete listings loaded. <strong>Zero new batch ids were screened and zero PDFs read.</strong> HF Dec 11 loaded once; Dec 12 redirected to it. Fifty linked ids were checked, max <code>2612.17346</code>, with no additional above-ceiling candidate.
+</li><li><strong>Catalog verification:</strong> live hub baseline <strong>946 items / 283 briefs / 285 runs</strong>, max brief <code>2026-12-11T1300</code>. Every proposed NEW slug and primary URL was absent; all three Progress parent ids exist verbatim. Priority pin <code>2609.02702</code> Trace-as-State remains intact and was not re-carded.
+</li><li><strong>Verification method:</strong> direct primary pages and feeds with <code>curl</code>, browser-user-agent alternate routes, Python standard-library HTML/XML/JSON parsing, GitHub Releases and feature-PR APIs, PyPI timestamps, article JSON-LD/RSS, live catalog JSON, and complete arXiv HTML listings. Every ranked number was checked against the cited release table or article section. No GitHub lookup failed; registry and official-feed fallbacks corroborated the Phoenix release and boundary cases.
+</li></ul>
+<p>blog lane: 3 posts checked, 3 carded</p>
+<ul><li><strong>Blog-lane accounting:</strong> carded = Google Cloud multi-agent guardrails, NVIDIA trace replay and Databricks/Traackr. Phoenix is registry-sourced and is not included in K. Pre-window or modification-only newsletters, date-only Mastra Workers and grouped changelogs are excluded from N; their evidence is described above.
+</li><li><strong>Fresh path used:</strong> FRESH-LIST PATH with independent web/registry/arXiv search on. The 8 counted items are <strong>4 Industry NEW + 3 Progress + 1 one-line mention</strong>. No first-party BQAA card, Google ADK card, Crustdata, GTM content, Medium citation or Desk section. Scratch stayed under <code>_runs/kimi-brief-0034-sat20261212/</code>; fetched text scratch was removed. No HTML, catalog edit, git commit or push.
+</li></ul>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>arize-phoenix-23-0-0-online-project-evals-sampling-backlog-cost</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Phoenix 23 runs sampled project evaluators on incoming spans, traces and sessions
+</li><li><strong>url:</strong> <a href="https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.0.0">https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.0.0</a> (2026-12-11T22:00:05Z, stable)
+</li><li><strong>card text:</strong> Phoenix 23.0.0 and client 5.0.0 add opt-in online evaluators with filters, sampling, delay, status/backlog/cost charts, versioned decisions, a four-way comparison playground and matching APIs. Only newly arriving data is evaluated; server-key spend, seven-day default eval-log retention and blocking PostgreSQL migrations need operator controls.
+</li></ul>
+</li><li><strong>id:</strong> <code>google-cloud-multi-agent-coding-hidden-gates-fault-containment</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Google Cloud's 1,300-run study favors independent gates over agent self-review
+</li><li><strong>url:</strong> <a href="https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding/">https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding/</a> (2026-12-11T21:00:00Z, stable)
+</li><li><strong>card text:</strong> Secret answer keys, mutation feedback, specialized roles and durable structured knowledge contained all 12 planted faults and passed 255 hidden checks in the final scenario matrix. Self-written tests and same-checklist reviewers missed failures; the separate Python/synthetic-marketplace experiments still need broader replication.
+</li></ul>
+</li><li><strong>id:</strong> <code>nvidia-retail-agent-trace-replay-prefix-cache-throughput</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> NVIDIA replays exact agent traces to measure prefix-cache serving gains
+</li><li><strong>url:</strong> <a href="https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/">https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/</a> (2026-12-11T22:35:56Z, stable)
+</li><li><strong>card text:</strong> The blueprint turns 25 traced shopper journeys into an 880-call AIPerf workload. On four H100s at concurrency 64, prefix caching halves median TTFT to 602 ms and raises throughput 1.7× to 5.4 requests/s; one-run-per-row results and production cache routing limit generalization.
+</li></ul>
+</li><li><strong>id:</strong> <code>databricks-traackr-genie-production-evals-adoption</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Traackr runs Genie with daily judges, human references and feature-level quality/cost
+</li><li><strong>url:</strong> <a href="https://www.databricks.com/blog/how-traackr-built-ai-native-creator-marketing-databricks">https://www.databricks.com/blog/how-traackr-built-ai-native-creator-marketing-databricks</a> (2026-12-11T21:00:00Z, stable)
+</li><li><strong>card text:</strong> Traackr evaluates every agent before release, reviews production interactions daily and tags model calls by feature for quality, speed, cost and fallback. It reports 100,000+ traced interactions and 5,000+ Genie questions from 40 staff in 90 days, without a controlled quality-uplift claim.
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<ol><li><strong>parent:</strong> <code>langfuse-v4-95-0-trace-evaluation-rules-public-api-mcp-whole-trace-test</code>
+<ul><li><strong>text:</strong> Stable Langfuse 4.98.0 (2026-12-11T21:49:19Z) groups topics by parent/category, adds recovery-notification silencing, counts Microsoft Agent Framework <code>invoke_agent</code> spans as agent runs, explains ratio grouping limits and exports skill-file counts/sizes.
+</li></ul>
+</li><li><strong>parent:</strong> <code>litellm-1-106-0-stdio-mcp-off-by-default-docker-quickstart-lens-tracing</code>
+<ul><li><strong>text:</strong> Stable LiteLLM 1.113.3 and 1.112.5 (2026-12-12T04:39:42Z / 04:18:52Z) fix key/team/user spend lag during retry backlogs; 1.113.3 also repairs null input/cache usage on Messages streams. Disabling the spend ledger now stops queue draining and cleanup as well.
+</li></ul>
+</li><li><strong>parent:</strong> <code>langgraph-1-2-13-checkpoint-replay-integrity-fork-before-replay-answered-interrupts-get-state</code>
+<ul><li><strong>text:</strong> Stable LangGraph 1.3.3 (2026-12-12T00:30:23Z) lets concurrent runs on one TranscriptChannel thread finish, stops an async run after save failure and projects only finalized AI messages into <code>run.messages</code>.
+</li></ul>
+</li></ol>
+<p><strong>Headline claims</strong></p>
+<ul><li>Phoenix 23 adds opt-in online evaluators over incoming spans, traces and sessions, with sampling, delay, backlog and cost controls: <a href="https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.0.0">https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.0.0</a> (2026-12-11T22:00:05Z).
+</li><li>Google Cloud reports that independent gates and structured memory caught 12/12 planted faults and passed 255 hidden checks in its final multi-agent scenario matrix, with explicit replication limits: <a href="https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding/">https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding/</a> (2026-12-11T21:00:00Z).
+</li><li>NVIDIA's exact-trace replay shows 602 ms versus 1,168 ms median TTFT and 5.4 versus 3.2 requests/s from prefix caching on four H100s at concurrency 64: <a href="https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/">https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/</a> (2026-12-11T22:35:56Z).
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Sat Dec 12, 2026 · 12:34 AM PT · Kimi</span>
+    </div>
+  </footer>
+</body>
+</html>
