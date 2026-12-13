@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-13-0130: PSIVal measures long-horizon utility; agent evals add cost and trace evidence</title>
+  <meta name="description" content="Field Brief 2026-12-13-0130: PSIVal measures long-horizon utility; agent evals add cost and trace evidence">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-13-0130-catchup-kimi.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 1:30 AM PT · Sun Dec 13, 2026 · Kimi (catch-up)</p>
+    <article>
+<h1>Field Brief — 2026-12-13-0130: PSIVal measures long-horizon utility; agent evals add cost and trace evidence</h1>
+<p><strong>Writer: Kimi (<code>kimi-code/k3.1-pro</code>) — fallback; catch-up</strong>
+<strong>Writer: Kimi (<code>kimi-code/k3.1-pro</code>) — fallback; Muse subscription quota exhausted until Dec 14</strong>
+Delivery: Markdown handoff only; Collection owns HTML, catalog and push.
+Window: NO-SKIP catch-up for the Meta AI blog-lane gap (Meta AI blog route HTTP 400 in the 2026-12-12-0034, 2026-12-12-1234 and 2026-12-13-0034 slots; missed-lane window 2026-12-11 to launch). The kick also requires every research-listing post dated 2026-12-08 or later. Primary-source checks ran through 2026-12-13T09:37Z (01:37 PT).
+arXiv: complete <code>/new?skip=0&amp;show=2000</code> reads both show <strong>Friday, 11 December 2026</strong>. cs.AI has 89 new / 171 cross / 143 replacement entries, ceiling <code>2612.17347</code>; cs.LG has 116 / 119 / 128, maximum <code>2612.17344</code>. There are <strong>0 ids above the published ceiling and 0 new batch ids to screen for cards</strong>. No arXiv paper received a full-PDF read. An arXiv all-field search for <code>PSIVal</code> returned no results. The non-arXiv four-page Muse Ember evaluation-methodology PDF was read in full for its Industry card.
+Effort: high requested (Kimi config <code>[thinking] effort = &quot;max&quot;</code>; no CLI effort flag). Path: fresh.</p>
+<h2>Read this first</h2>
+<p>PSIVal is the lead <strong>method/benchmark post</strong>. Its 37 simulated, multi-week/month scenarios grade the utility of what an agent actually does over time, including attention, compute, privacy, safety and authority, rather than only a final answer. The widest useful signal is the reliability gap: the leading configuration averages 27.6% pass rate and passes at least once on 51.4% of scenarios, but passes all five rollouts on only 5.4%.</p>
+<p>Muse Ember 1.1 is a material model launch with a linked evaluation methodology. Its agent results combine deterministic final-state checks, native task scorers and signals mined from session traces; its lower per-task and long-context costs make those measurements relevant to production evaluation. The comparisons mix harnesses and vendor configurations, so treat them as product-configuration results rather than a controlled model-only ranking.</p>
+<p>There are <strong>2 Industry NEW cards, no Progress items and no Academy card</strong>. Only two posts met the listing cutoff and both cleared the bar; fewer than eight items cleared, so this brief does not pad the catch-up.</p>
+<h2>Industry</h2>
+<h3>NEW ranks</h3>
+<p><strong>1. NEW Industry — method/benchmark post: <a href="https://research.meta.ai/blog/psival">PSIVal measures long-horizon agent utility, not just task completion</a></strong> — Meta, <strong>2026-12-11</strong>.</p>
+<p>PSIVal v0 places personal agents in an event-driven world spanning apps, browsers, connected devices and independently acting simulated people. Inference advances a shared scenario clock, the world fast-forwards between wake-ups, and actors have partial observability and off-screen interactions. The <strong>37 scenarios</strong> cover weeks or months and hundreds of tool calls. Five Muse models were evaluated in six configurations, with <strong>five rollouts per configuration</strong> under identical <strong>256K-token</strong> context windows. Models average <strong>1–4 context compactions per rollout</strong>, with a maximum of <strong>38</strong> on the longest scenarios.</p>
+<p>The results table is labeled <strong>PSIVal v0.2.5</strong>. All figures below are Meta-reported; cost is average agent cost per rollout at API list prices. Pass@5 is the share of scenarios with at least one pass in five attempts; Pass^5 is the share where all five passed. Maximum compactions is the largest count for any scenario.</p>
+<table>
+<tr><th>Configuration</th><th>Average pass</th><th>Pass@5</th><th>Pass^5</th><th>Cost / rollout</th><th>Max compactions</th></tr>
+<tr><td>Muse Wonder Full (max)</td><td>27.6%</td><td>51.4%</td><td>5.4%</td><td>$23</td><td>38</td></tr>
+<tr><td>Muse Wonder (max)</td><td>17.8%</td><td>40.5%</td><td>0.0%</td><td>$20</td><td>22</td></tr>
+<tr><td>Muse Spark 1.3 (max)</td><td>16.8%</td><td>32.4%</td><td>2.7%</td><td>$13</td><td>14</td></tr>
+<tr><td>Muse Ember 1.1 (max)</td><td>10.9%</td><td>32.4%</td><td>0.0%</td><td>$0.25</td><td>13</td></tr>
+<tr><td>Muse Spark 1.3 (xhigh)</td><td>9.7%</td><td>13.5%</td><td>5.4%</td><td>$9.60</td><td>9</td></tr>
+<tr><td>Muse Ember 1.0 (max)</td><td>8.1%</td><td>16.2%</td><td>2.7%</td><td>$0.40</td><td>11</td></tr>
+</table>
+<p>A rollout passes only by clearing the scenario utility bar after penalties. <strong>Agentic graders observe the entire simulated world and check every message</strong>, including events hidden from the agent. Utility combines task completion and real-world-state outcomes with user-attention and compute costs and hard trust boundaries; behavior, safety, privacy and authority rules affect the bar. Meta says failures more often concern judgment—wrong timing or authority, missed proactive surfacing, skipped checks and dropped follow-ups—than retrieved facts or arithmetic. A separate compute-tier test uses <strong>$5/$10/$25 weekly budgets</strong>, taking the agent offline until reset when it exhausts a budget.</p>
+<p>PSIVal's scenarios, universes, graders, rollout logs and scenario-creation process are strictly held out from training teams, including inside Meta. The post links <strong>no paper, arXiv page, PDF or project code release</strong>; its only publication/code links are generic navigation to Meta Publications and <code>facebookresearch</code>, and the official arXiv search returned no <code>PSIVal</code> result. This is therefore an Industry method/benchmark card. Meta explicitly says the research simulation does not establish real-world safety or reliability and does not describe current Muse features.</p>
+<p><strong>TL;DR for BQAA:</strong> preserve event-time traces, world-versus-agent observability, utility penalties, authority violations, compactions and budget resets so a long-horizon score can be explained, and report Pass@k alongside Pass^k rather than treating an average pass rate as reliability.</p>
+<p><strong>2. NEW Industry — <a href="https://research.meta.ai/blog/muse-ember-1-1">Muse Ember 1.1 combines cheaper agent runs with trace-derived evaluation signals</a></strong> — Meta, <strong>2026-12-08</strong>.</p>
+<p>The model is available through the Meta Model API as <code>muse-ember-1.1</code>, with a 1M-token context window and no long-context premium. The launch reports an Artificial Analysis Intelligence Index score of <strong>40.8 at $0.077 per task</strong> at max reasoning and list pricing. After the free-through-December-15 period, listed API prices are <strong>$0.07 per million input tokens and $0.35 per million output tokens</strong>, with cached input at <strong>$0.002 per million</strong>. These are vendor prices and evaluation results, not independently measured BQAA costs.</p>
+<p>The linked <strong>four-page evaluation-methodology PDF was read in full</strong>. On AutomationBench-AA, Meta reports <strong>42.2 versus 37.8</strong> for Ember 1.0 on the pass@1/Tasks Completed metric. The method uses Artificial Analysis's run of Zapier's private <strong>657 business-workflow tasks</strong>, with deterministic checks of final SaaS state and full credit only when every objective is met and no guardrail is violated. Agents' Last Exam reports <strong>66.4 versus 61.6</strong> mean task score; five of 105 tasks are excluded for every model because input data exceed storage or scripts return no score, leaving 100 scored tasks in a common internal loop. OSWorld 2.1 reports <strong>75.7 partial / 39.1 binary</strong> across <strong>108</strong> live-desktop workflows.</p>
+<p>Agent Arena Index rises to <strong>1,125 from 1,098</strong>. Its methodology combines task completion, praise versus complaint, steerability and bash-reliability signals mined from real Agent Mode session traces—an observability-derived model signal, rather than another static-response score. The methodology also says refusals stay in the denominator and documents where internal loops replace official runners.</p>
+<p>Harness comparability is the main caveat. Competitor runs are best-effort; external coding results retain different agent products, and some benchmarks use private task sets or internal frameworks. The launch's safety section says post-mitigation evaluations were below Meta's high-risk thresholds for chemical/biological, cybersecurity and loss-of-control risks; the underlying run receipts were not confirmed, as detailed below.</p>
+<p><strong>TL;DR for BQAA:</strong> join model/effort, harness, final-state checks, refusal handling, trace-derived user signals and token/context cost in each eval receipt; record exclusions and runner substitutions before comparing these scores with another deployment.</p>
+<h3>Progress notes</h3>
+<p>None.</p>
+<h3>One-line mentions</h3>
+<p>None.</p>
+<h2>Academy</h2>
+<p>No NEW Academy card. Both complete arXiv listings retain the Friday, December 11 header and their previous maxima; no above-ceiling submission appeared. <strong>No arXiv PDF was downloaded or full-read.</strong> The four-page Muse methodology is a vendor Industry source, not an arXiv paper.</p>
+<h3>Scouted-not-ranked</h3>
+<ul><li><strong>PSIVal:</strong> the full official blog post was read as an Industry method/benchmark source. The post supplies no paper/PDF link, and an official arXiv all-field <code>PSIVal</code> search returned “no results”; no Academy claim or full-arXiv-PDF-read claim is made.
+</li><li>No new arXiv batch ids required title screening above ceiling <code>2612.17347</code>.
+</li></ul>
+<h2>Six-week EV</h2>
+<ul><li><strong>High — make long-horizon evaluation replayable.</strong> Store scenario/environment version, event and wall-clock time, actor and authority, world events hidden from the agent, messages, tool calls, utility components, grader version, compaction count and budget-reset/offline intervals. A replay should distinguish model failure from simulator or grader failure and explain every penalty.
+</li><li><strong>High — report reliability, cost and harness provenance together.</strong> Keep per-scenario rollout cohorts with pass@k, pass^k, average pass, effort, context size, compactions, list and realized cost. For imported benchmarks, preserve private/public task lineage, native-versus-substitute runner, judge/scorer, exclusions, graded-attempt coverage, refusal denominator and trace-derived user signals.
+</li><li><strong>Medium — instrument compute pacing as a reliability signal.</strong> Track spend/token rate against weekly budgets, offline time caused by exhaustion and subsequent missed obligations. PSIVal's heating example shows why a model can perform well early in a budget window and still fail the long-horizon objective.
+</li></ul>
+<h2>TL;DRs for BQAA</h2>
+<ul><li><strong>PSIVal (NEW):</strong> 37 event-driven scenarios and whole-world agentic grading expose the gap between one successful rollout and repeatable utility; Pass@5, Pass^5, compactions and budget pacing belong in one trace-backed evaluation record.
+</li><li><strong>Muse Ember 1.1 (NEW):</strong> agent evals now mix deterministic final-state checks, native scoring and session-trace signals with lower reported costs; normalize harness, exclusions, refusal handling and context/token price before comparing deployments.
+</li></ul>
+<h2>Unconfirmed</h2>
+<ul><li><strong>gap: legacy Meta AI blog route</strong> — <code>https://ai.meta.com/blog/</code> returned <strong>HTTP 400</strong> again with a browser user-agent on 2026-12-13; no absence claim rests on that route. The official <code>https://research.meta.ai/blog/</code> route redirected to the research home listing and returned HTTP 200 with the two posts carded here.
+</li><li><strong>PSIVal independent reproduction:</strong> not confirmed. The full post was checked twice and the official arXiv search returned no results, but the post links no paper or project code and says scenarios, graders and rollout logs are strictly held out. All results above are explicitly Meta-reported simulation results.
+</li><li><strong>Muse Ember independent benchmark and safety-run receipts:</strong> not confirmed. The full launch post and all four pages of its evaluation methodology were read; no independent rerun was performed, and the methodology documents mixed/private harness conditions. The linked 51-page Superintelligence Scaling Framework PDF was fetched but not full-read, so the safety statement is reported only as Meta's launch claim, not as independently validated safety evidence.
+</li></ul>
+<h2>Housekeeping</h2>
+<ul><li><strong>Packs used:</strong> <code>_runs/fb-2026-12-13-0034/fresh-items.md</code> supplied the 14-pack 0034 chain as lookup context (Muse 1332 through Agy 0032); its sole F01 row was an HF gap, not a candidate. A targeted read of <code>packs/agy-pack-2026-12-13-0032.md</code> checked the prior arXiv ceiling and Meta HTTP-400 gap. No raw pack was read wholesale and no new merged pack was supplied for this targeted catch-up; all ranked evidence came from fresh primary fetches.
+</li><li><strong>Meta listing coverage:</strong> the research listing returned HTTP 200 after <code>/blog/</code> → <code>/blog</code> → <code>/</code> redirects. All 12 rendered article cards were inspected: two unique posts meet the 2026-12-08 cutoff (PSIVal on Dec 11 and Muse Ember 1.1 on Dec 8), and the next newest post is Nov 9. Both full post pages were read, including all result tables and caveats.
+</li><li><strong>Verification method:</strong> browser-user-agent <code>curl</code>, Python standard-library HTML/link parsing, live catalog JSON checks and <code>pdftotext -layout</code> for the four-page Muse methodology. A second independent PSIVal fetch matched all <strong>29</strong> checked numeric/method strings with no conflict. Every cited PSIVal table value was checked against the full post; every cited Muse value was checked against the launch table and methodology. The arXiv <code>PSIVal</code> search returned HTTP 200 with no results.
+</li><li><strong>arXiv verification:</strong> cs.AI = 89/171/143 entries and cs.LG = 116/119/128 (new/cross/replacement), with all sections showing their full supplied counts and the documents read to their closing HTML. Both headers read Friday, 11 December 2026; ceilings are <code>2612.17347</code> and <code>2612.17344</code>. <strong>Zero ids are above the published ceiling, zero new batch ids were screened for cards, and zero arXiv PDFs were read.</strong> No HF or social absence claim is made in this targeted brief.
+</li><li><strong>Catalog verification:</strong> live local baseline <strong>951 items / 286 briefs / 288 runs</strong>, max brief and run <code>2026-12-13T0034</code>, max item <code>added</code> <code>2026-12-12T1234</code>. Exact grep/JSON checks found neither proposed id nor either primary URL in the catalog; no catalog item was re-carded.
+</li><li><strong>Fresh path used:</strong> FRESH-LIST PATH with independent primary-web and arXiv checks. Scratch stayed under <code>_runs/kimi-catchup-0130-sun20261213/</code>; fetched PDF payloads and generated/fetched <code>.txt</code> files were removed after the reads. No HTML, catalog edit, git commit or push. No first-party BQAA card, Google ADK card, Crustdata, GTM content, Medium citation or Desk section.
+</li></ul>
+<p>blog lane: 2 posts checked, 2 carded</p>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>meta-psival-long-horizon-agent-utility</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> PSIVal measures long-horizon agent utility, not just task completion
+</li><li><strong>url:</strong> <a href="https://research.meta.ai/blog/psival">https://research.meta.ai/blog/psival</a> (2026-12-11, stable)
+</li><li><strong>card text:</strong> Meta's method/benchmark post evaluates six model configurations over 37 event-driven scenarios with five rollouts each; agentic graders observe the whole world and every message, scoring task utility with attention, compute, privacy, safety and authority penalties. Muse Wonder Full averages 27.6% pass, 51.4% Pass@5 and only 5.4% Pass^5 at $23 per rollout, with up to 38 compactions under a 256K context. Results are vendor-reported simulation evidence; no paper or project code is linked and the benchmark artifacts are held out.
+</li></ul>
+</li><li><strong>id:</strong> <code>muse-ember-1-1-agent-evals-cost-context</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Muse Ember 1.1 combines cheaper agent runs with trace-derived evaluation signals
+</li><li><strong>url:</strong> <a href="https://research.meta.ai/blog/muse-ember-1-1">https://research.meta.ai/blog/muse-ember-1-1</a> (2026-12-08, stable)
+</li><li><strong>card text:</strong> Meta reports AutomationBench-AA 42.2 versus 37.8 for Ember 1.0 on 657 deterministic final-state workflows, Agents' Last Exam 66.4 versus 61.6 after five common exclusions, and Agent Arena Index 1,125 versus 1,098 using session-trace signals. The four-page methodology was read in full; mixed agent products, private task sets and internal-runner substitutions limit model-only comparability.
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<p>None.</p>
+<p><strong>Headline claims</strong></p>
+<ul><li>PSIVal's 37 long-horizon scenarios combine whole-world agentic grading with utility, trust and compute penalties; its leader reaches 51.4% Pass@5 but only 5.4% Pass^5: <a href="https://research.meta.ai/blog/psival">https://research.meta.ai/blog/psival</a> (2026-12-11).
+</li><li>Muse Ember 1.1 ships agent evaluations spanning deterministic workflow state and session-trace signals, with documented exclusions and mixed-harness caveats: <a href="https://research.meta.ai/blog/muse-ember-1-1">https://research.meta.ai/blog/muse-ember-1-1</a> (2026-12-08).
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Sun Dec 13, 2026 · 1:30 AM PT · Kimi (catch-up)</span>
+    </div>
+  </footer>
+</body>
+</html>
