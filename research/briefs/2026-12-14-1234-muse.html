@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-14-1234: Trace issue detection ships, SDKs expose retry and session cost, and two papers fix how you read time and scores</title>
+  <meta name="description" content="Field Brief 2026-12-14-1234: Trace issue detection ships, SDKs expose retry and session cost, and two papers fix how you read time and scores">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-14-1234-muse.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 12:34 PM PT · Mon Dec 14, 2026 · Muse</p>
+    <article>
+<h1>Field Brief — 2026-12-14-1234: Trace issue detection ships, SDKs expose retry and session cost, and two papers fix how you read time and scores</h1>
+<p><strong>Writer: Muse (<code>muse-wonder-full-1.0</code>, effort high)</strong>
+Delivery: Markdown handoff only. Collection owns HTML, catalog and push.
+For: Haiyuan Cao, TL of BQAA (BigQuery Agent Analytics) and ADK.
+Window: from the 00:34 brief launch (2026-12-14T09:00Z, 01:00 PT Mon) to this late launch (about 14:30 PT Mon). The Mac was offline 11:34–13:09 PT, so this slot ran late as a NO-SKIP catch-up. The DSH 1132 catch-up pack (18:54Z–21:24Z) and the Agy 1232 pack covered the outage, and the Muse 1332 pack closed the list. Path: fresh.
+arXiv: I re-fetched the <code>/new</code> lists for cs.AI, cs.LG, cs.CL, cs.SE and cs.MA once, with <code>?skip=0&amp;show=2000</code>, and I read each list to the end. Every list still shows Monday, 14 December 2026. The union holds 550 ids, and the highest id in these five lists is <code>2612.19037</code>. The earlier ceiling holder <code>2612.19038</code> sits outside these five lists, so no Tuesday batch had arrived. I screened the Monday titles that the 00:34 brief had not judged, I read ten abstracts, and I read two papers in full. I also checked Hugging Face Daily Papers for 2026-12-14 once (45 ids, none in the catalog, and none new beyond the set the collectors had screened).</p>
+<h2>Read this first</h2>
+<p>Monday morning gave you small but real product moves, and it did not give you a new arXiv batch. So read this brief as two product ranks, three Progress notes, and two Academy ranks from the Monday batch.</p>
+<p>Mastra now ships issue detection over production traces, but you reach it only through a paid design-partner program. OpenAI's Python SDK now reports retry waits and per-call summaries, so client-side retry cost stops being invisible. A lab SDK update adds chat and session tags to usage and cost reports, and that closes an Unconfirmed item from 10 December.</p>
+<p>The two papers matter because they change what your numbers mean. Decision Span separates decision time from token work, so parallel agents stop looking wasteful on a cost-only chart. Illusion of Progress shows that one bit of feedback per round can lift a fixed benchmark score while real accuracy stays flat, so a reused eval set needs a fresh holdout or a stricter gate.</p>
+<h2>Industry</h2>
+<h3>NEW 1 — Mastra Agent Learning: issue detection flags failed traces, behind a paid design-partner gate</h3>
+<p>Mastra published "Introducing the Agent Learning Design Partner Program" on 14 December 2026 (<a href="https://mastra.ai/blog/agent-learning-design-partner-program">https://mastra.ai/blog/agent-learning-design-partner-program</a>). The post says issue detection is shipping now. Built-in detectors flag missing tools, access denied, limits reached, and repeated failed tool calls. You can also describe a custom behavior in words, and Mastra flags it across your traces with no training data. The UI ranks the most common issues first, and you accept or dismiss each one in the UI or through MCP with a coding agent.</p>
+<p>Read the limits with care, because access is narrow. You get Trace Intelligence and issue detection only inside a paid, year-long design-partner program with a dedicated engineer. Patterns (auto-tagging from user queries) and proposed fixes are stated as next, so they are not shipped. The post reports no measured results, so treat the detection quality as unproven until partners publish numbers.</p>
+<p>This still clears the product bar, because failure clustering over production traces is a shipped capability, not a roadmap note. It also matches the direction you saw from Braintrust Patterns and LangSmith Engine, so trace-to-fix loops are now a contested surface.</p>
+<h3>NEW 2 — OpenAI Python 3.69.0: per-call retry telemetry with attempt counts, retry waits and finished-call callbacks (F05)</h3>
+<p>OpenAI published openai-python v3.69.0 as a stable release on 2026-12-14T15:30:50Z (<a href="https://github.com/openai/openai-python/releases/tag/v3.69.0">https://github.com/openai/openai-python/releases/tag/v3.69.0</a>). The PyPI wheel followed at 15:31:57Z (<a href="https://pypi.org/project/openai/3.69.0/">https://pypi.org/project/openai/3.69.0/</a>). I verified both records directly, and the release is not a prerelease.</p>
+<p>The single feature comes from PR #4404, "expose retry waits and call summaries in Python" (<a href="https://github.com/openai/openai-python/pull/4404">https://github.com/openai/openai-python/pull/4404</a>). A raw or streaming response now exposes <code>call_summary</code> with attempts sent and total retry wait. The <code>on_retry</code> callback fires before each wait with the reason, the next attempt and the planned delay. The <code>on_call_finished</code> callback fires once per request, including failures and cancellations, and each page gets its own call ID.</p>
+<p>Know the boundary before you design on it. This is client-side and process-local telemetry, not a tracer and not an exporter. Token-exchange retries add to elapsed time but not to <code>total_wait</code>, and a 401 replay after a token refresh counts as another send without using retry budget. Even so, retry wait is now a first-class field you can join to trace cost, and that is new.</p>
+<h3>Progress notes</h3>
+<p><strong>Progress on <code>anthropic-sdk-1-10-0-admin-api-org-analytics-per-user-cost-spend-limits-rbac-org-api-ga</code> — lab Python SDK 2.21.0 adds chat and session tags to usage and cost reports.</strong> The stable v2.21.0 release landed 2026-12-14T20:12:18Z on GitHub, and PyPI shows uploads at 20:12:56Z. The notes add chat and session tags to the usage and cost reports, add <code>allow_on_chats_and_sessions</code> to Project tag keys, and move plugins and plugin marketplaces out of beta. This dates the tag surface that the 10 December brief could only list as Unconfirmed, so session-level cost grouping is now a shipped SDK surface. I verified the Python release only, so I make no claim about other language SDKs.</p>
+<p><strong>Progress on <code>agno-3-1-0-agentos-rbac-audit-log-per-user-filesystem-mcp-tools-opt-in</code> — Agno 3.3.4 adds Goal findings and MCP link pauses.</strong> Agno v3.3.4 landed 2026-12-14T15:40:41Z on GitHub, and PyPI shows 15:41:42Z. Routines and agents can now report discoveries on a Goal with <code>report_finding</code>, and operators list and acknowledge them through <code>/company/findings</code> routes and Attention, with evidence links shared to Slack. With <code>MCPTools(pause_on_elicitation=True)</code>, a run also pauses when an MCP tool asks the user to open a link, and the links appear in <code>tool_execution.url_requests</code>. Slack replies can now carry native charts, tables and clickable follow-ups. This is an incremental train on a covered line, so it is Progress and not a new rank.</p>
+<p><strong>Progress on <code>langsmith-engine</code> — LangSmith Chat is unified with Engine as a persistent agent (method advice, no measured results).</strong> LangChain published "How we rebuilt LangSmith Chat into a persistent agent" on 2026-12-14T20:53:00Z (<a href="https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent">https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent</a>). Chat started as one-off questions over traces, but it now runs on Engine, so it can hold goals, scan production traces continuously, build evaluators and datasets, set up online evaluation and alerts, and work with a team in Slack. The post is an engineering account with patterns you can copy, and it reports no outcome numbers that I could verify. Read it as a product unification plus method advice.</p>
+<h3>One-line mentions</h3>
+<ul><li>OpenAI's Skydive computer-use interface launched 14 December in the ChatGPT desktop app for macOS (Pro outside EEA/UK/Switzerland, plus Business); the vendor reports OSWorld 2.1 tasks at about 2 minutes versus 11 minutes before at similar accuracy, but it ships no analytics or eval surface for BQAA, so it does not rank here.
+</li><li>Honeycomb's "Goal Engineering: How to Hand Honeycomb a Job it Can Own" (2026-12-14T14:00:00Z) is method advice with no measured results; it shows how to write goals that audit SLOs and instrumentation (for example, a checkout SLO at 99.99% while real requests fail at 2%), on the Goal Agents line you already track.
+</li><li><code>@langchain/langgraph</code> 1.8.1 (2026-12-14T19:11:37Z, F10) is a patch that suppresses a misdirected deprecation warning for <code>RemoteGraph.streamEvents({ version: &quot;v3&quot; })</code>, so it stays below the product bar.
+</li><li>Opik 2.4.20 (10:47:56Z) and 2.4.21 (14:01:01Z) add custom rate fields to the model prices API and dashboard fixes, and OpenLLMetry 0.64.1 (14:29:14Z) is fixes only (including every content block on the MCP client tool span); both lines already carry recent Progress, so neither earns a new note this slot. Mastra <code>@mastra/core</code> 1.90.0 alphas are prereleases and stay at NOTE level by rule.
+</li></ul>
+<h2>Academy</h2>
+<h3>NEW 1 — Decision Span: a schedule-independent measure of decision time for LLM agent systems (<a href="https://arxiv.org/abs/2612.17436">abs</a>)</h3>
+<p>Full PDF read (16 pages, Sections 1–8, Tables 1–4, Appendix A). The paper defines Decision Span in Section 2 as the output-token-weighted longest path through the generation DAG, cut at the action that commits to the environment. It then reports three numbers from one log: span <code>T</code>, total work <code>W</code>, and parallelism <code>P = W/T</code>. Parallel branches count as a maximum and serial chains count as a sum, so provider speed and scheduling cancel out.</p>
+<p>The experiments use one fixed model (<code>qwen3-30b-a3b-instruct</code>, reasoning off, via OpenRouter) on MATH-500. Table 1 shows why wall-clock fails as a time axis: with output pinned at 250–350 tokens, wall time still spans 1.41 to 25.8 seconds (18.3×), while the span returns one value and the engine matches the closed form exactly (9,140 of 9,140 edges recovered). Table 2 (level 3, 105 items) shows the core split: one chain reaches 0.95 accuracy at span 1,187, self-consistency also reaches 0.95 at span 1,497 but work 5,699, and self-refine at depth 5 falls to 0.92 at span 6,664. Over all 500 items (Figure 2), breadth reaches 0.92 at span 1,973 while depth reaches 0.90 at span 8,750, so cost alone ranks the faster shape as more expensive. Table 3 then tests a real planner–worker–aggregator system on bundles of <code>K</code> problems: the orchestrator span stays near 1,300–1,800 while self-consistency grows to 2,600–4,700, and under a span deadline the orchestrator leads by up to +0.31 realized accuracy at <code>K=6</code> and <code>K=8</code>, even though self-consistency holds the higher ceiling (0.88–0.91 versus 0.82–0.87) when time is free.</p>
+<p>Hold the limits in view, because Section 7 states them plainly. The study covers one model, one math benchmark and one run, with bootstrap intervals over items only. It does not yet measure tool-using agents or decentralized swarms, and Proposition 1 is a normative framing under a stated assumption, not a theorem about a deployed model. The paper also warns that lower span is not always better, since parallelism can buy a lower span with more work. For BQAA the usable move is narrow and strong: store <code>T</code>, <code>W</code> and <code>P</code> beside dollars, or every parallel design will look wasteful and every serial design will look cheap.</p>
+<h3>NEW 2 — Illusion of Progress: how a single bit of feedback can overfit a fixed benchmark (<a href="https://arxiv.org/abs/2612.18423">abs</a>)</h3>
+<p>Full PDF read (31 pages, Sections 1–8, Tables 1–11, Appendices A–B with Tables 12–24). The method in Section 3 is simple: a search keeps a candidate only when it beats the current model on a validation batch, and an independent test set scores the winners after the loop. Section 3.4 makes the mechanism exact: the selected score is the maximum over all candidates tried, so one bit per round (better or not) carries benchmark information into the choice.</p>
+<p>The random-label control removes all real signal, so any gain must be overfitting. Section 4.1 reports benchmark accuracy rising from 48.93% to 57.13% in eight rounds and to 64.26% in 256 rounds, while independent test accuracy ends at 49.85%. Table 1 puts the added gap from reuse at 14.02 points with 32 examples and 4.12 points with 128 structured examples, so bigger batches shrink but do not remove the effect. Table 2 (BANKING77, 12 examples per round, 128 runs) shows reuse adds about 6.5 points to the gap even when the candidate list is fixed in advance, and Table 3 shows selection on the benchmark recovers 30.3% of the gain from training directly on that benchmark, with test change near zero (+0.08 points). Table 4 is the agent result you should carry into eval design: when Qwen3.8-27B already sees validation scores, adding a frozen public test score widens the public–private gap by 2.60 to 8.51 points on four of five tasks, while CLINC150 Travel is the one exception (−0.08 points). Section 5 shows the Ladder rule cuts the gap by about 4 points on a 12-example set but leaves the starting model in place in 106 of 128 adaptive runs (Table 5), so the cure can freeze the search. Fresh synthetic batches cut the first-batch gap on all tasks (Tables 8–9), but real test gains are mixed: three of seven tasks improve with random proposals, and all five agent intervals include zero.</p>
+<p>The boundary matters as much as the headline. Benchmarks here hold only 12 to 128 examples, the classifiers are small, and code availability is stated as upon approval. Do not import the point estimates into a large production eval. Do import the protocol: count selection rounds as validation use, keep a test set that no score ever touches until the end, and draw a fresh test set after any change that a test score inspired.</p>
+<h3>Scouted, not ranked (abstracts only — no full-PDF read)</h3>
+<p>I read abstracts only for the papers below, so I score none of them. Flag or Proceed (<a href="https://arxiv.org/abs/2612.18640">https://arxiv.org/abs/2612.18640</a>) tests when coding agents escalate to a human or an outside authority, and the abstract reports agents finishing without reaching out in 57% of episodes when no route exists; it is the closest miss, but the full-read budget went to the two ranks above. Learning Reusable Partial-Order Skills from Agent Traces (<a href="https://arxiv.org/abs/2612.17451">https://arxiv.org/abs/2612.17451</a>) rests on synthetic data and coverage-controlled simulations. Selective Tool-Context Calibration for MCP Agents (<a href="https://arxiv.org/abs/2612.17474">https://arxiv.org/abs/2612.17474</a>) reports an asymmetric verdict on small open-weight models only. How Much Delegation State Must Language Model Agents Carry Across CLI and MCP Calls? (<a href="https://arxiv.org/abs/2612.18401">https://arxiv.org/abs/2612.18401</a>) is a quota and label monitor argument that needs a full read before any claim. When Should Agents Build Reusable Tools? (<a href="https://arxiv.org/abs/2612.17463">https://arxiv.org/abs/2612.17463</a>), Beyond Outcome (<a href="https://arxiv.org/abs/2612.18356">https://arxiv.org/abs/2612.18356</a>), LENS over 5G log traces (<a href="https://arxiv.org/abs/2612.17584">https://arxiv.org/abs/2612.17584</a>) and Learning Monitorable Specifications (<a href="https://arxiv.org/abs/2612.18518">https://arxiv.org/abs/2612.18518</a>) each sit one step from the BQAA lane or one synthetic step from production evidence.</p>
+<p>The fresh-list HF set (F01) and the unchanged listings (F04) match what I found: the same Monday batch, with no new ids above the ceiling. The Medium items in F02, F06, F07, F09, F11 and F12 stay as pointers only by rule, so I cite none of them as evidence. F03 reports no owed arXiv gap, and F13 (a Google for Developers post on tuning evaluation metrics) stays excluded under the first-party and NOTE-only rules.</p>
+<h2>Six-week EV</h2>
+<p><strong>Act now on eval hygiene, because it costs little and it protects every later decision.</strong> Audit each BQAA eval set for reuse count, score visibility and holdout freshness. Any set whose scores guided a prompt, model or threshold choice is a validation set, so final claims need a fresh draw. Illusion of Progress gives you the citation and the control design for that audit.</p>
+<p><strong>Prototype Decision Span on stored traces within two weeks.</strong> You already hold the generation graph in trace data, so compute <code>T</code>, <code>W</code> and <code>P</code> offline and place them beside cost per task. The win is not a new dashboard; the win is that orchestrator and self-consistency designs stop losing reviews on token totals alone.</p>
+<p><strong>Watch the trace-to-fix loop, but do not buy the gate yet.</strong> Mastra issue detection, LangSmith Engine goals and Braintrust-style pattern review now converge on the same job: cluster failures, rank them, and propose fixes. Demand precision and recall on labeled failure sets before any adoption claim, since none of the Monday posts publishes those numbers.</p>
+<p><strong>Harvest the two SDK fields while they are cheap.</strong> Log OpenAI retry wait beside span latency, and require chat or session tags on lab usage exports. Both fields turn hidden retry tax and blended session cost into queryable columns, and both are live today.</p>
+<h2>TL;DRs for BQAA</h2>
+<ul><li>Mastra issue detection: production-trace failure clustering is now a paid-gate product surface; require detector precision before you trust it.
+</li><li>OpenAI Python 3.69.0: retry waits and attempt counts are now per-call fields; join them to traces or retry cost stays hidden.
+</li><li>Lab SDK 2.21.0 (Progress): usage and cost reports now group by chat and session tags; adopt the tags or session cost stays blended.
+</li><li>Agno 3.3.4 (Progress): Goal findings create an acknowledgeable evidence queue; note the pattern for BQAA alert triage.
+</li><li>LangSmith Chat on Engine (Progress): trace Q&amp;A became a persistent goal agent in Slack; method advice only until outcome numbers appear.
+</li><li>Decision Span (Academy): report span <code>T</code>, work <code>W</code> and parallelism <code>P</code> beside dollars, or parallel agents will always look wasteful.
+</li><li>Illusion of Progress (Academy): every reused eval score is validation; keep a final test set untouched and redraw it after score-driven changes.
+</li></ul>
+<h2>Unconfirmed</h2>
+<ul><li>Grafana blog lane: <code>gap: blog lane Grafana index.xml HTTP 403</code> (59 B). The sitemap route returned only a 1,336 B stub, so I could not confirm or deny a 14 December Grafana post. Collection owes a catch-up check if a dated post surfaces elsewhere.
+</li><li>Splunk blog: <code>gap: blog lane Splunk blog HTTP 403</code>. The Galileo successor release-notes page (agent-observability-docs.splunk.com/release-notes) loaded with HTTP 200 and showed no 14 December entry, but the Splunk blog itself stays unread.
+</li><li>Hugging Face blog post "Programmatic Inference: Compiling Requests into Self-Verifying Programs" (index timestamp 2026-12-14T21:49:44Z): the direct blog URL returned HTTP 404, so I did not open or judge the article. I make no claim about its content.
+</li><li>Weights &amp; Biases Fully Connected returned HTTP 200 with a 5,774 B shell and no readable dates, so I count no post there and I assert no quiet result for that source.
+</li><li>Lab news index date trap (confirmed, not carded): the news index pairs "December 14, 2026" with a featured item whose article date is 9 November 2026, and the guessed model slug returns 404. I treat this as no 14 December post from that source, because the article page controls the date.
+</li><li>Braintrust and LangSmith month-grouped changelogs were not independently dated this slot. I verified those vendors through GitHub releases, npm and PyPI instead, so undated changelog text supports no claim here.
+</li></ul>
+<h2>Housekeeping</h2>
+<p>Packs used: the code-merged fresh list for slot 2026-12-14-1234 (12 packs, Muse 0132/0732/1032/1332, DSH 0232/0532/0832/1132, Agy 0332/0632/0932/1232), opened only by grep for F05. Fresh path used. Catalog baseline at kick: 958 items, max brief <code>2026-12-14T0034</code>; I grepped the live catalog for every ranked id, arXiv number and URL before carding, and the priority pin <code>2609.02702</code> stays untouched.
+blog lane: 11 posts checked, 1 carded
+Blog lane detail: I opened and judged 7 in-window articles (OpenAI Skydive, Honeycomb Goal Engineering, Mastra Agent Learning, LangChain LangSmith Chat, LlamaIndex Training Data, Meta Research Code Proof, Microsoft Research refusal-defense) and I judged 4 more from dated feed and index bodies (Databricks Auto-TTL and AT&amp;T Open Telco; Snowflake travel data foundation and SAP ETL/ELT). The Mastra post is the 1 carded item; the LangChain post supports a Progress note and the Honeycomb post supports a mention. Sources with a successful lookup and no in-window on-lane post include OpenAI news (Skydive plus an off-lane essay), DeepMind, Google Research, NVIDIA, Mistral, xAI at spacexsi.com/news, lab news and research pages, AWS ML feed, Cohere, Arize, Braintrust RSS, Langfuse, Helicone, Pydantic, Vercel, CrewAI, Humanloop, Moonshot, DeepSeek, Qwen blog, Google Cloud AI and the Splunk successor docs. Gaps stay under Unconfirmed and support no quiet claim.
+arXiv verification: five <code>/new</code> lists fetched once with a browser user-agent after an initial HTTP 406 on a non-browser agent; header Monday, 14 December 2026 on each list; byte sizes match the collector record (cs.AI 1,249,003 B, cs.LG 1,130,426 B); 550 unique ids screened by title, highest <code>2612.19037</code> in these lists, 0 ids above the <code>2612.19038</code> ceiling; 10 abstracts read; 2 full-PDF reads (<code>2612.17436</code>, <code>2612.18423</code>), each converted with <code>pdftotext</code> and read in full including appendices. Fetched <code>.pdf</code> and <code>.txt</code> files were deleted from the run folder after reading.
+Registry verification: PyPI JSON for 18 packages plus openai, npm registry for 6 packages, and GitHub release APIs for openai-python, the lab Python SDK, Agno, Opik, OpenLLMetry, Langfuse, Phoenix, LangGraph JS, Mastra, promptfoo and LiteLLM, all via <code>curl</code>. Python <code>urllib</code> failed with SSL certificate errors in this environment, so every registry claim rests on the <code>curl</code> route instead. Verification method throughout: primary release pages, registry records and article pages with page dates checked, never feed dates alone.
+Scratch: <code>_runs/muse-brief-1234-mon20261214/</code> only, plus this brief file. No HTML written, no catalog edited, no git commit or push.</p>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>mastra-agent-learning-issue-detection-trace-intelligence</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Mastra Agent Learning ships issue detection over production traces behind a paid design-partner program
+</li><li><strong>url:</strong> <a href="https://mastra.ai/blog/agent-learning-design-partner-program">https://mastra.ai/blog/agent-learning-design-partner-program</a> (2026-12-14, stable)
+</li><li><strong>card text:</strong> Issue detection flags failed traces with built-in detectors (missing tools, access denied, limits, repeated failed tool calls) and custom detectors described in words, ranked by frequency in the UI or via MCP. Access requires the paid year-long Trace Intelligence design-partner program; patterns and proposed fixes are not yet shipped and no detection quality numbers are published.
+</li></ul>
+</li><li><strong>id:</strong> <code>openai-python-3-69-0-retry-telemetry-call-summaries</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> OpenAI Python 3.69.0 exposes per-call retry waits, attempt counts and finished-call callbacks
+</li><li><strong>url:</strong> <a href="https://github.com/openai/openai-python/releases/tag/v3.69.0">https://github.com/openai/openai-python/releases/tag/v3.69.0</a> (2026-12-14, stable)
+</li><li><strong>card text:</strong> Stable v3.69.0 (2026-12-14T15:30:50Z) adds <code>call_summary</code> on raw and streaming responses plus <code>on_retry</code> and <code>on_call_finished</code> callbacks, reporting attempts sent, total retry wait and retries taken per request including failures. The surface is client-side and process-local, not a tracer or exporter.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2612-17436-decision-span-agent-time-axis</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> Decision Span separates decision time from token work for LLM agent systems
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.17436">https://arxiv.org/abs/2612.17436</a>
+</li><li><strong>card text:</strong> Full PDF read (16 pages, Tables 1–4). Decision Span reports span T, work W and parallelism P=W/T from one trace log; on MATH-500 breadth matches depth accuracy at 4.4x lower span, and a planner-worker orchestrator beats self-consistency under a span deadline (+0.31 at K=6,8) while losing the unbounded-time ceiling. One model and one benchmark; tool agents not yet measured.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2612-18423-illusion-progress-benchmark-overfit</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> One bit of feedback per round can overfit a fixed benchmark while test accuracy stays flat
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.18423">https://arxiv.org/abs/2612.18423</a>
+</li><li><strong>card text:</strong> Full PDF read (31 pages, Tables 1–11). On a random-label task the reused benchmark rises 48.93% to 57.13% in eight rounds while test stays at chance; showing a code-writing agent a frozen public test score widens the public-private gap by 2.60–8.51 points on four of five tasks (Table 4). Small benchmarks (12–128 examples); fresh batches cut the gap but real test gains are mixed.
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<ol><li><strong>parent:</strong> <code>anthropic-sdk-1-10-0-admin-api-org-analytics-per-user-cost-spend-limits-rbac-org-api-ga</code>
+<ul><li><strong>text:</strong> Python SDK v2.21.0 (stable, 2026-12-14T20:12:18Z) adds chat and session tags to usage and cost reports and allow_on_chats_and_sessions to Project tag keys, dating the tag surface earlier slots could only list as unconfirmed.
+</li></ul>
+</li><li><strong>parent:</strong> <code>agno-3-1-0-agentos-rbac-audit-log-per-user-filesystem-mcp-tools-opt-in</code>
+<ul><li><strong>text:</strong> Agno 3.3.4 (2026-12-14T15:40:41Z) adds Goal findings with list and acknowledge routes and Slack evidence links, pauses runs on MCP link elicitation with URLs in tool_execution.url_requests, and adds native Slack chart and table replies.
+</li></ul>
+</li><li><strong>parent:</strong> <code>langsmith-engine</code>
+<ul><li><strong>text:</strong> LangSmith Chat is unified with Engine (blog 2026-12-14T20:53:00Z), turning one-off trace questions into a persistent goal-oriented agent that scans production traces, builds evaluators and datasets, sets online evals and alerts, and works in Slack; method advice with no measured results.
+</li></ul>
+</li></ol>
+<p><strong>Headline claims</strong></p>
+<ul><li>Mastra issue detection over production traces is shipping inside a paid design-partner program (<a href="https://mastra.ai/blog/agent-learning-design-partner-program">https://mastra.ai/blog/agent-learning-design-partner-program</a>, 2026-12-14).
+</li><li>OpenAI Python 3.69.0 stable adds per-call retry telemetry with attempt counts and retry waits (<a href="https://github.com/openai/openai-python/releases/tag/v3.69.0">https://github.com/openai/openai-python/releases/tag/v3.69.0</a>, 2026-12-14T15:30:50Z).
+</li><li>One bit of feedback per round lifted a random-label benchmark from 48.93% to 57.13% in eight rounds while independent test accuracy stayed at chance (<a href="https://arxiv.org/abs/2612.18423">https://arxiv.org/abs/2612.18423</a>, 2026-12-14 listing).
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Mon Dec 14, 2026 · 12:34 PM PT · Muse</span>
+    </div>
+  </footer>
+</body>
+</html>
