@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-15-0034: PII redaction moves before the write, and three papers price rare events, metric drift and production diagnosis</title>
+  <meta name="description" content="Field Brief — 2026-12-15-0034: PII redaction moves before the write, and three papers price rare events, metric drift and production diagnosis">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-15-0034-muse.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 12:34 AM PT · Tue Dec 15, 2026 · Muse</p>
+    <article>
+<h1>Field Brief — 2026-12-15-0034: PII redaction moves before the write, and three papers price rare events, metric drift and production diagnosis</h1>
+<p><strong>Writer: Muse (<code>muse-wonder-full-1.0</code>, effort high)</strong>
+Delivery: Markdown handoff only. Collection owns HTML, catalog and push.
+For: Haiyuan Cao, TL of BQAA (BigQuery Agent Analytics) and ADK.
+Window: from the 12:34 brief launch (2026-12-14T21:50Z, 13:50 PT Mon) to launch (about 00:45 PT Tue). Path: fresh.
+arXiv: I fetched the <code>/new</code> lists for cs.AI, cs.LG, cs.CL, cs.SE and cs.MA once, with <code>?skip=0&amp;show=2000</code>, and I read each list to the end. Every list still shows Monday, 14 December 2026. The union holds 550 ids, and the highest id is <code>2612.19037</code>, so no id sits above the <code>2612.19038</code> ceiling in these lists. The Tuesday records are live as abstracts, but the Tuesday listing is not live, so I screened the 17 above-ceiling abstracts from the fresh list plus Hugging Face Daily Papers. I gave full-PDF reads to <code>2612.19275</code>, <code>2612.19310</code> and <code>2612.21445</code>, and I card only those three.</p>
+<h2>Read this first</h2>
+<p>Industry gave you one clear product rank overnight, and Academy gave you three. So read this brief as one Industry rank, one Progress note, five short mentions and three Academy ranks.</p>
+<p>LangChain 1.7.0 now redacts personal data before the agent streams or saves it. Before this fix, the raw text could leave first, so the fix closes a real leak path. LiteLLM also changed its spend default, so teams must now opt in to keep every request on the ledger.</p>
+<p>The papers agree on one lesson, but they price it in three ways. Rare-event rates fail because reviewers rarely see the misses. Metric answers fail because prose restates each fact in many places. Production diagnosis works when the platform enforces the gates, because the prompt alone does not hold.</p>
+<h2>Industry</h2>
+<h3>NEW 1 — LangChain 1.7.0: personal-data redaction now runs before stream and checkpoint writes (F28)</h3>
+<p>LangChain published <code>langchain==1.7.0</code> as a stable release on 2026-12-15T00:01:25Z (<a href="https://github.com/langchain-ai/langchain/releases/tag/langchain==1.7.0">https://github.com/langchain-ai/langchain/releases/tag/langchain==1.7.0</a>). The PyPI wheel landed at 00:01:11Z, so both records agree. I verified the release flags directly, and it is not a prerelease.</p>
+<p>The main fix comes from PR #41580. Before the fix, <code>PIIMiddleware</code> redacted after the model node had written the raw message. Raw personal data could therefore reach the stream and the checkpoint first. The fix redacts inside the call, so the reply still streams once, but it arrives as one whole redacted message.</p>
+<p>The cost is visible, so plan for it. With output redaction on, model tokens no longer stream one by one. With tool-result redaction on, tools no longer appear in the <code>tools</code> stream mode. Tool arguments and traces can still see raw text, as before, so this fix does not cover every sink.</p>
+<p>The release also starts the removal clock for version 3 event-streaming hooks. <code>create_agent(transformers=...)</code> now warns and ends in 2.0.0, and two helper APIs warn and end in 1.8.0. Nothing breaks today, but every custom event hook now has a dated migration task.</p>
+<p>This clears the product bar because redaction order is a shipped safety property, not a patch detail. Any BQAA trace store that saves streamed text faces the same order question.</p>
+<h3>Progress notes</h3>
+<p><strong>Progress on <code>litellm-1-106-0-stdio-mcp-off-by-default-docker-quickstart-lens-tracing</code> — LiteLLM 1.113.5 and 1.112.7 make the spend ledger opt-in.</strong> LiteLLM published v1.112.7 on 2026-12-15T03:32:16Z and v1.113.5 on 2026-12-15T04:05:24Z, and PyPI matches both times. Spend tracking now uses the spend queues by default, so teams must set <code>use_spend_logs_ledger: true</code> to keep every request on the SpendLogs ledger. The train also fixes new-key 401 errors and refuses to start when the database pool cannot connect. Read this as Progress only, because the new value is one default change plus fixes on a covered line.</p>
+<h3>One-line mentions</h3>
+<ul><li>OpenAI Python 3.69.1 (2026-12-14T22:08:00Z) only documents two deprecated model aliases and tidies schema constants, so it adds nothing to the 3.69.0 card you already hold.
+</li><li>LangGraph <code>checkpoint==4.4.0</code> (2026-12-14T22:29:11Z) adds transcript storage to the saver interface, but it ships no analytics or eval surface, so it stays below the bar.
+</li><li><code>langchain-core</code> 1.9.5 landed at 2026-12-14T21:09:50Z, which is just before this window opened. It first deprecates then reverts the version 3 deprecation on chat models, so the 1.7.0 agent-hook clock above is the live one.
+</li><li>Mastra <code>@mastra/core</code> 1.90.0 alphas and CrewAI daily dev builds are prereleases, so they stay at NOTE level by rule. Phoenix <code>sqlean</code> 0.2.3 only bumps bundled SQLite, so it does not rank.
+</li><li>Grafana's Tripla post (feed date 2026-12-15T03:25:36Z, page date 2026-12-14) is a one-minute customer note with no agent method or result, so it does not rank.
+</li></ul>
+<h2>Academy</h2>
+<h3>NEW 1 — Rare-event prevalence fails on the misses: a nominal 95% interval covers only 26% of the time (<a href="https://arxiv.org/abs/2612.19275">abs</a>)</h3>
+<p>Full PDF read (12 pages, Sections 1–7, Tables 1–4, Appendices A–D). Bhat and Bahadori study the standard monitor in Section 3. A judge scores traffic, and humans review samples from the flagged group and the unflagged group. Prevalence then weights each confirmed rate by its share of traffic.</p>
+<p>The base case in Section 3.3 sets prevalence at 0.1% and recall at 80%. The judge scores one million items, but humans review only 500 flagged and 1,500 unflagged items. The unflagged sample holds 0.3 events on average, so 74.1% of weeks find none at all (Section 4.3).</p>
+<p>Table 1 gives the result you should carry into budget talks. The missed-event term holds 99.2% of sampling variance, and total relative error reaches 36.6%. When reviewers find no miss, the estimate sits 20% below truth. When they find one miss, it jumps 47% above truth (Appendix B.1).</p>
+<p>The interval then fails in the same place. The usual plug-in interval sets missed-event variance to zero after a zero count. Appendix B.2 shows true coverage near 26%, not 95%. Table 4 shows a sparse-count interval restores coverage to 96.5%, but its median width stays at 1.73 times prevalence.</p>
+<p>Two mitigations help, but neither is free. Targeted review cuts missed-event error from 36.5% to 22.9% in the worked case (Section 6.1). Pooling eight stable weeks cuts total error to 13.3% (Table 2), but pooling lags when recall shifts.</p>
+<p>Hold the limit in view, because the authors state it plainly. The numbers come from an illustrative case, not production data. Do not import the point values. Do import the rule: report misses found beside every rare-event rate, or the rate has no meaning.</p>
+<h3>NEW 2 — Put metric meaning in a typed graph, not prose: 82–90% numeric accuracy and one edit site per change (<a href="https://arxiv.org/abs/2612.19310">abs</a>)</h3>
+<p>Full PDF read (20 pages, Sections 1–7, Tables 1–16, Appendices A–E). Park and co-authors place each question on one typed Metric node (Section 3). The model reads only one-hop context, and a deterministic engine walks the full derivation cone. Governance nodes fire on that walk, so a scope refusal precedes any answer.</p>
+<p>Table 2 reports the runtime result across 1,999 runs and 39 numeric questions. The graph reaches 82–90% within 0.5%, and the prose baseline reaches 67–75%. Table 3 adds the cost split: 1–2 data-tool calls against 11–15, plus 3.0–7.3 times fewer tokens. Table 10 puts median latency at 24–30 seconds against 131–144 seconds.</p>
+<p>The maintenance census is the sharper result for BQAA. Table 8 counts edit sites for six pre-registered changes. The prose store needs a median of 16 sites and up to 96 for one guardrail change. The graph needs one site, because each fact has one home. A missed copy in prose can therefore leave up to 95 live contradictions (Section 5.2).</p>
+<p>Read the losses with equal care, because Section 5 reports them. On nine shared questions, typed determinism without a graph wins for one model. Adding a new metric is a near tie at 1.3 times, so the graph cheapens maintenance, not authoring. Three questions need content the graph does not model at all.</p>
+<p>Section 6 bounds the claim further. The warehouse, the prose baseline and the questions are all constructed for the study. The catalog holds only 27 metrics, so it favors a one-hop design. Treat the ratios as mechanism evidence, not as forecasts for a production catalog.</p>
+<h3>NEW 3 — WaOps at WhatsApp: 41% exact root cause in production, with platform-enforced risk gates (<a href="https://arxiv.org/abs/2612.21445">abs</a>)</h3>
+<p>Full PDF read (11 pages, Sections I–VIII, Tables I–IV, Figures 1–4). Ilango and co-authors report WaOps, which investigates paging alerts as they fire. Portable skills hold the know-how, and the same skills run unchanged across harnesses (Section III-B). Every step writes telemetry, so each claim links back to its query.</p>
+<p>Table II sets the scale for one 30-day window. WaOps investigated 10,408 alert instances, or about 350 per day. First results arrived in a median of 5.1 minutes, and 92% arrived within ten minutes. Table III then shows use: 85% of infrastructure engineers used it monthly, and engineers engaged on 33% of shown alerts.</p>
+<p>Figure 3 grades 568 matched alerts against ground truths built from human records only. WaOps finds the exact root cause on 41% and an exact or directional cause on 65%. It misleads on 4%, while a general agent misleads on 16%. Two judges agree closely, and the checks find no home-team effect (Section IV-C).</p>
+<p>Table IV compares clearance with a landmark design, not a naive average. Alerts first used while open cleared 32% sooner at the median than matched alerts. The authors call this an association, not a cause, because engineers choose when to consult it. Hold that line, because no randomized holdout ran.</p>
+<p>Table I explains why the deployment could ship at all. Read-only commands run at once, and higher-risk commands block for human review. Agent-restricted commands are refused, and every call logs risk, caller and outcome. For BQAA, the transferable part is that split: telemetry plus platform gates, not prompt advice.</p>
+<h3>Scouted, not ranked (abstracts only — no full-PDF read)</h3>
+<p>I read abstracts only for the papers below, so I score none of them. Kustodian (<a href="https://arxiv.org/abs/2612.20169">https://arxiv.org/abs/2612.20169</a>) discovers telemetry meaning offline so agents skip query-time guessing. Auditing the Winner (<a href="https://arxiv.org/abs/2612.22849">https://arxiv.org/abs/2612.22849</a>) reports silent failures in 35% and 45% of committed coding trajectories. The rubric study (<a href="https://arxiv.org/abs/2612.22475">https://arxiv.org/abs/2612.22475</a>) shows wording rewrites move judge verdicts beyond the paraphrase baseline.</p>
+<p>Three more sit close to the lane. The guardrail study (<a href="https://arxiv.org/abs/2612.21585">https://arxiv.org/abs/2612.21585</a>) prices saved approvals on 1,540 production requests. The guard-integrity study (<a href="https://arxiv.org/abs/2612.22175">https://arxiv.org/abs/2612.22175</a>) shows weaker evaluators call six inconsistent cases defended. PreMortem (<a href="https://arxiv.org/abs/2612.21234">https://arxiv.org/abs/2612.21234</a>), the closest Hugging Face item, tests whether judges predict code-change payoff before execution.</p>
+<p>The rest stay one step away. They cover halt semantics (<a href="https://arxiv.org/abs/2612.20191">https://arxiv.org/abs/2612.20191</a>), handoff drift (<a href="https://arxiv.org/abs/2612.21020">https://arxiv.org/abs/2612.21020</a>), code judges (<a href="https://arxiv.org/abs/2612.21269">https://arxiv.org/abs/2612.21269</a>), safety judges (<a href="https://arxiv.org/abs/2612.19660">https://arxiv.org/abs/2612.19660</a>), privacy layers (<a href="https://arxiv.org/abs/2612.19624">https://arxiv.org/abs/2612.19624</a>), compression (<a href="https://arxiv.org/abs/2612.22551">https://arxiv.org/abs/2612.22551</a>), preference transfer (<a href="https://arxiv.org/abs/2612.19988">https://arxiv.org/abs/2612.19988</a>) and information monitoring (<a href="https://arxiv.org/abs/2612.19948">https://arxiv.org/abs/2612.19948</a>). Each needs a full read before any claim.</p>
+<p>Hugging Face Daily Papers for 2026-12-15 holds 28 items, and I checked it once. None sits in the catalog, and none clears the lane beyond PreMortem above. The Medium items in F25–F27 and F29–F34 stay as pointers only by rule, so I cite none as evidence.</p>
+<h2>Six-week EV</h2>
+<p><strong>Fix rare-event reporting first, because it protects every safety number you publish.</strong> Add misses found, unflagged reviews and pooling rules beside each rare-event rate. Require sparse-count intervals whenever a week finds zero misses. The rare-event paper gives you the budget math and the reset rule after judge changes.</p>
+<p><strong>Prototype one typed metric slice within two weeks.</strong> Pick one BQAA metric family with frequent definition changes. Store its formula as derivation edges and its rules as governance nodes. Then count edit sites on the next real change in both stores, so the blast-radius claim gets a local test.</p>
+<p><strong>Copy the WaOps gate split for any agent that touches production data.</strong> Keep reads fast, but block writes by declared risk in the platform. Log risk, caller and outcome on every call. Prompt rules alone will not survive a harness change, so do not rely on them.</p>
+<p><strong>Audit redaction order in your own trace path this week.</strong> Check whether streamed text or checkpoints can save raw personal data before redaction runs. LangChain 1.7.0 shows the failure shape clearly. Fix the order first, and only then debate detector quality.</p>
+<h2>TL;DRs for BQAA</h2>
+<ul><li>LangChain 1.7.0: redaction now precedes stream and checkpoint writes; audit your own write order before tuning detectors.
+</li><li>LiteLLM ledger (Progress): spend history now needs an opt-in flag; set it or per-request cost history thins out.
+</li><li>Rare events (Academy): misses dominate error and usual intervals undercover; report misses found or do not publish the rate.
+</li><li>Metric graph (Academy): one home per fact cuts change sites from a median of 16 to one; test it on one metric family.
+</li><li>WaOps (Academy): production diagnosis reached 65% exact or directional; copy the telemetry and risk gates, not the causal claim.
+</li></ul>
+<h2>Unconfirmed</h2>
+<ul><li>arXiv Tuesday listing: <code>gap: arXiv Tuesday listing not live</code>. All five <code>/new</code> lists still show Monday, 14 December 2026, with 550 union ids and a maximum of <code>2612.19037</code>. I verified the ranked papers through the arXiv API and their PDFs instead, so the ranks stand, but the listing itself stays unconfirmed.
+</li><li>LlamaIndex BackOfficeBench (<a href="https://www.llamaindex.ai/blog/introducing-backofficebench">https://www.llamaindex.ai/blog/introducing-backofficebench</a>): I opened and read the full post, but the page gives only a 14 December date with a 2026-12-15T05:55:39Z modified time. I cannot place first publication inside this window, so I hold it without ranking or citing its numbers as claims. Collection should date it from a timed source before any card.
+</li><li>Hugging Face Programmatic Inference post: the blog index timestamps it 2026-12-14T21:49:44Z, but the direct article URL still returns HTTP 404. I did not open or judge the article, and I make no claim about its content.
+</li><li>Splunk blog: <code>gap: blog lane Splunk blog HTTP 403</code>. The successor release-notes page loaded with HTTP 200 and its latest entry is 2026-11-24, but the Splunk blog itself stays unread.
+</li><li>Google Cloud AI dates: <code>gap: blog lane Google Cloud AI RSS served HTML</code>. The AI index page loaded with HTTP 200 but carries no readable post dates, so I assert no quiet result for that source.
+</li><li>Qwen, Moonshot and DeepSeek pages loaded with HTTP 200 but show no readable dated entries. Weights &amp; Biases Fully Connected returned only a small shell, so I checked Weave GitHub releases instead (latest v0.54.1, 2026-11-05). I assert no quiet result for those blog surfaces.
+</li><li>Braintrust and LangSmith month-grouped changelogs were not independently dated this slot. I verified those vendors through registries and release records instead, so undated changelog text supports no claim here.
+</li><li>Lab news index date trap (confirmed, not carded): the news index pairs 15 December 2026 with a featured model item, but the guessed article URL returns HTTP 404. I treat this as no confirmed 15 December post from that source, because the article page controls the date.
+</li></ul>
+<h2>Housekeeping</h2>
+<p>Packs used: the code-merged fresh list for slot 2026-12-15-0034 (12 packs, DSH 1432/1732/2032/2332/0009, Agy 1532/1832/2132, Muse 1632/1932/2232/0007), used as the candidate list without opening any pack in full. Fresh path used. Catalog baseline at kick: 962 items, 291 briefs and 293 runs, with max brief <code>2026-12-14T1234</code>. I grepped the live catalog for every ranked id, arXiv number and URL before carding, and the priority pin <code>2609.02702</code> stays untouched. One prompt note is now stale: OpenAI Python 3.69.0 already sits in the catalog from the 12:34 brief, so I did not re-judge it as new.
+blog lane: 2 posts checked, 0 carded
+Blog lane detail: I opened and judged 2 in-window posts in full (LlamaIndex BackOfficeBench, held for its date above, and Grafana Tripla, off-lane). Neither is carded. Sources with a successful lookup and no new in-window on-lane post include OpenAI RSS (latest 2026-12-14T20:00Z, before the window), Microsoft Research RSS (latest 17:01Z), AWS ML feed (latest 20:02Z), NVIDIA feed, Snowflake feed, Honeycomb, Meta Research, Mistral, xAI at spacexsi.com/news, DeepMind, Google Research, lab news and research pages, LangChain, Arize, Braintrust RSS, Langfuse, Mastra, Vercel, Pydantic, CrewAI, Helicone, Humanloop, Databricks, Hugging Face blog index and the Splunk successor docs. Gaps stay under Unconfirmed and support no quiet claim.
+arXiv verification: five <code>/new</code> lists fetched once with a browser user-agent and read to the end; header Monday, 14 December 2026 on each list; 550 unique ids, highest <code>2612.19037</code>, 0 ids above the <code>2612.19038</code> ceiling in the lists. I then screened 17 above-ceiling abstracts through one arXiv API call and checked Hugging Face Daily Papers for 2026-12-15 once (28 items). I gave 3 full-PDF reads (<code>2612.19275</code>, <code>2612.19310</code>, <code>2612.21445</code>), each converted with <code>pdftotext</code> and read in full including appendices. Fetched <code>.pdf</code> and <code>.txt</code> files were deleted from the run folder after reading.
+Registry verification: PyPI JSON for 16 packages, npm registry for 5 packages, and GitHub release APIs for LangChain, LangGraph, LiteLLM, the OpenAI Python SDK, Langfuse, Phoenix, Mastra, promptfoo, Opik and Weave, all via <code>curl</code>. Verification method throughout: primary release pages, registry records and article pages with page dates checked, never feed dates alone.
+Scratch: <code>_runs/muse-brief-0034-tue20261215/</code> only, plus this brief file. No HTML written, no catalog edited, no git commit or push.</p>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>langchain-1-7-0-pii-redaction-before-stream-checkpoint</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> LangChain 1.7.0 redacts personal data before stream and checkpoint writes and starts the v3 hook removal clock
+</li><li><strong>url:</strong> <a href="https://github.com/langchain-ai/langchain/releases/tag/langchain==1.7.0">https://github.com/langchain-ai/langchain/releases/tag/langchain==1.7.0</a> (2026-12-15, stable)
+</li><li><strong>card text:</strong> LangChain 1.7.0 moves PII redaction inside the model and tool calls, so raw text no longer reaches streams or checkpoints first. Output redaction ends token streaming and tool-result redaction hides the tools stream, while tool arguments and traces can still see raw text. Version 3 event-streaming hooks now warn with removal in 1.8.0 and 2.0.0.
+</li></ul>
+</li></ol>
+<ol><li><strong>id:</strong> <code>arxiv-2612-19275-rare-event-misses-prevalence</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> Rare-event prevalence with LLM judges fails on missed events and nominal intervals undercover
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.19275">https://arxiv.org/abs/2612.19275</a>
+</li><li><strong>card text:</strong> In an illustrative base case, missed events hold 99.2% of sampling variance and total relative error reaches 36.6% despite one million scored items. The usual 95% interval covers truth only about 26% of the time after zero-count weeks. Targeted review, stable-week pooling and sparse-count intervals help, but honest intervals stay wide.
+</li></ul>
+</li></ol>
+<ol><li><strong>id:</strong> <code>arxiv-2612-19310-typed-metric-graph-blast-radius</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> Typed metric graph with deterministic computation beats prose on accuracy and change cost
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.19310">https://arxiv.org/abs/2612.19310</a>
+</li><li><strong>card text:</strong> A one-hop typed metric graph reaches 82–90% numeric accuracy against 67–75% for prose, with 1–2 tool calls instead of 11–15. Each fact has one home, so six semantic changes need one edit site against a prose median of 16 and a maximum of 96. All data are constructed, so read the ratios as mechanism evidence.
+</li></ul>
+</li></ol>
+<ol><li><strong>id:</strong> <code>arxiv-2612-21445-waops-whatsapp-production-diagnosis</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> WaOps investigates WhatsApp alerts in production with telemetry and platform risk gates
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.21445">https://arxiv.org/abs/2612.21445</a>
+</li><li><strong>card text:</strong> WaOps investigated 10,408 alerts in 30 days with a 5.1-minute median first result. On 568 matched alerts it finds the exact root cause on 41% and an exact or directional cause on 65%, misleading on 4%. Consulted alerts clear 32% sooner at the median in an observational comparison, not a causal estimate.
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<ol><li><strong>parent:</strong> <code>litellm-1-106-0-stdio-mcp-off-by-default-docker-quickstart-lens-tracing</code>
+<ul><li><strong>text:</strong> LiteLLM 1.113.5 (2026-12-15T04:05:24Z) and 1.112.7 move spend tracking back to spend queues by default. Teams must set <code>use_spend_logs_ledger: true</code> to keep every request on the SpendLogs ledger, alongside new-key and startup fixes.
+</li></ul>
+</li></ol>
+<p><strong>Headline claims</strong></p>
+<ul><li>LangChain 1.7.0 redacts personal data before stream and checkpoint writes, closing a raw-text leak path (<a href="https://github.com/langchain-ai/langchain/releases/tag/langchain==1.7.0">https://github.com/langchain-ai/langchain/releases/tag/langchain==1.7.0</a>, 2026-12-15).
+</li><li>Rare-event monitors fail on unseen misses, and a nominal 95% interval can cover truth only 26% of the time (<a href="https://arxiv.org/abs/2612.19275">https://arxiv.org/abs/2612.19275</a>, 2026-12-11).
+</li><li>WaOps finds an exact or directional root cause on 65% of matched production alerts while misleading on 4% (<a href="https://arxiv.org/abs/2612.21445">https://arxiv.org/abs/2612.21445</a>, 2026-12-14).
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Tue Dec 15, 2026 · 12:34 AM PT · Muse</span>
+    </div>
+  </footer>
+</body>
+</html>
