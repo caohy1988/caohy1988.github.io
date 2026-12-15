@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-15-1310 catch-up: SageMaker scores live traces, and two papers test whether checks verify anything</title>
+  <meta name="description" content="Field Brief — 2026-12-15-1310 catch-up: SageMaker scores live traces, and two papers test whether checks verify anything">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-15-1310-catchup-muse.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 1:10 PM PT · Tue Dec 15, 2026 · Muse (catch-up)</p>
+    <article>
+<h1>Field Brief — 2026-12-15-1310 catch-up: SageMaker scores live traces, and two papers test whether checks verify anything</h1>
+<p><strong>Writer: Muse (<code>muse-wonder-full-1.0</code>, effort high), catch-up</strong>
+Delivery: Markdown handoff only; Collection owns HTML, catalog and push.
+Window: catch-up for 2026-12-14T21:50Z (13:50 PT Mon) to about 13:10 PT Tue. This is a CATCH-UP brief for the blog lane and the arXiv remainder, because the 00:34 and 12:34 slots left sources unchecked.
+arXiv: I checked the cs.AI recent listing. It showed the header "Tue, 15 Dec 2026", with 453 entries and 2612.22935 as the first id on that page. I read the four abstracts Collection kept, and I read two papers in full from the PDF (2612.22284 and 2612.20932).
+Path: fresh.</p>
+<h2>Read this first</h2>
+<p>Three items clear the bar, so this brief is PUBLISH. One is an industry product, and two are academy papers.</p>
+<p>The product matters because it scores live production traces on a schedule. The 12:34 slot set it aside as model monitoring, but the page shows per-trace judging, so I re-judged it.</p>
+<p>The rest of the blog lane did not clear the bar. Most posts teach a workflow or sell a model, but they add no agent evaluation or analytics measure. One NVIDIA post also fails on date, because the article page says 1 December even though the feed time said 15 December.</p>
+<h2>Industry</h2>
+<h3>NEW 1 — Amazon SageMaker AI: online judging of live traces, with a shadow model on the same requests</h3>
+<p>Source: AWS Machine Learning Blog, 15 December 2026 (page time 2026-12-15T11:22:56-08:00). URL: <a href="https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer">https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer</a></p>
+<p>The endpoint writes each request and response as OpenTelemetry spans, and a run can start every five minutes. An evaluator then scores a sample of those traces. The evaluator can be a built-in judge, a custom judge prompt, or a Lambda scorer.</p>
+<p>Each trace gets a pass, fail, or unevaluable mark, and the judge reasoning is kept. Pass rates go to CloudWatch, so a team can alarm on them. Criteria are versioned, so each result points back to the rule that made it.</p>
+<p>A cheaper model can run as a shadow on copies of the same live requests, and both models use the same criteria. In the worked example, helpfulness fell from 80 percent to 36 percent in one five-minute window after a retrieval bug, but tone stayed at 100 percent. The team then exported the shadow model's failed traces as training data, and they judged the fix on 234 held-out questions.</p>
+<p>This is a worked example on one support assistant, so it is not field evidence at scale. But the shipped shape is the point for BQAA, because it turns live traces into a judged, alarmable, exportable record.</p>
+<p><strong>TL;DR for BQAA:</strong> Judge sampled live traces on a short cadence, version the criteria, alarm on pass rate, and compare candidates on the same requests.</p>
+<h3>Progress notes</h3>
+<p>None.</p>
+<h3>One-line mentions</h3>
+<ul><li>AWS AgentCore policy authoring adds new Bedrock Guardrails effects (15 December 2026): policy control, not evaluation or analytics, so mention only.
+</li><li>AWS Deep Insight harness engineering, part 3 (15 December 2026): useful production architecture, but no new evaluation measure, so mention only.
+</li><li>AWS human-in-the-loop multi-agent workflows on AgentCore (15 December 2026): an approval workflow story, but no trace evaluation or adoption measure is shown, so mention only.
+</li><li>NVIDIA Nemotron 3.5 Decision (15 December 2026): a small model returns a probability for each option instead of text, which may suit routing and rubric checks, but it is a model launch with vendor benchmarks, so mention only.
+</li><li>Google Agents CLI runs LangGraph and another vendor's agent SDK (15 December 2026): it can grade traces against rubrics, but it is Google and ADK-adjacent, so NOTE only at most.
+</li><li>Google semantic caching with Memorystore for Valkey (15 December 2026): it reports speed and token savings on 1,000 test queries, but it is a caching pattern and not agent analytics, so mention only.
+</li><li>OpenAI customer story on Meesho code review (15 December 2026): the system clears low-risk pull requests and sends harder ones to people, but the page gives no evaluation or outcome measure, so mention only.
+</li></ul>
+<p>Judged and excluded: the NVIDIA data-processing reference architecture post, because the article page is dated 1 December 2026 and so it sits outside this window; and the Vercel scheduled security deep-scans changelog (15 December 2026), because it is a security-scan feature and not agent evaluation or observability.</p>
+<h2>Academy</h2>
+<h3>NEW 1 — <a href="https://arxiv.org/abs/2612.22284">Do AI-Generated Tests Verify Anything?</a></h3>
+<p>Full PDF read: yes. I read all 16 pages, including the method, results, limitations, and references.</p>
+<p>The study covers eight agent-assisted repositories inside one payments company, and it measures 20,532 test cases. In the weakest Python project, 30.1 percent of tests check only that a value is present (Section 4.1, Table 2). Some files reach 100 percent line coverage and still kill zero mutants (Table 9), so the suite runs every line but detects no fault.</p>
+<p>One project's full mutation score is 60.9 percent, which sits below its own 70 percent gate, and boundary mutants survive at 74.2 percent there (Table 8). Full mutation runs took about 35 to 88 minutes, but scoped CI runs take only a few minutes, so cost explains why gates stay narrow.</p>
+<p>The authors found no explicit case where an agent weakened a test to pass, because deleted tests left with dead features. The risk is earlier, since a weak test can be written weak and coverage will accept it.</p>
+<p>Read the limits before you reuse the numbers. The corpus is one company, and the paper cannot say which test an agent wrote, so the title is shorthand for agent-assisted suites (Section 7). Mutation was measured in only five of eight projects.</p>
+<p><strong>TL;DR for BQAA:</strong> A green or well-covered check can verify nothing, so BQAA should ask what a check can catch, not only whether it ran.</p>
+<h3>NEW 2 — <a href="https://arxiv.org/abs/2612.20932">Predicting and Detecting RLVR Reward Hacking from the Verifier-Truth Gap</a></h3>
+<p>Full PDF read: yes. I read all 15 pages, including the method, the five studies, the limitations, and the appendix.</p>
+<p>The paper says a verifier gets hacked when a wrong but accepted answer is easier to reach than a correct one. A static screen compares that reachability with how often the policy solves the task. On one code verifier, the same unit tests resisted easy problems but were hacked on hard ones, with a paired gain of +0.134 (Table 8 in the appendix).</p>
+<p>The online monitor, called AWE, watches how much rewarded mass sits outside the verifier's trusted region. It fired 15 to 28 steps before the midpoint of hacking on one competent judge (Figure 6), but policy-side signals such as KL often stayed silent or late.</p>
+<p>The caveats are material, so I state them here. The frozen screen was proven in advance only on the code verifier, and it missed both runs with a new judge (Appendix A8). AWE also flagged 5 of 9 long honest judge runs (Appendix A9), and all policies were 4B or smaller with judges at 7B or smaller.</p>
+<p><strong>TL;DR for BQAA:</strong> Judge trust moves with task difficulty, so re-screen a judge when the task or policy changes, and monitor accepted-but-wrong mass.</p>
+<h3>Scouted, not ranked</h3>
+<ul><li><a href="https://arxiv.org/abs/2612.20287">2612.20287</a> — How Much of the Validation Gain of an LLM Machine-Learning Loop Is Real? Abstract only. It builds tasks with a known truth, and it finds that most validation gain was real even with 200 rows. Useful, but I did not read the full PDF, so no rank.
+</li><li><a href="https://arxiv.org/abs/2612.21522">2612.21522</a> — The Cost of Selective Reporting under Limited Verification. Abstract only. It is a theory result on consultation cost, and the transfer to BQAA is weak, so no rank.
+</li></ul>
+<h2>Six-week EV</h2>
+<p>SageMaker sets a clear shape to match or beat within six weeks, because live traces become judged records with alarms. BQAA can win on the analytics side, since pass rate by agent, version, and criteria version is a natural warehouse question.</p>
+<p>The two papers point the same way. A check earns trust only if it can catch a wrong result, and a judge earns trust only inside the difficulty range where it was screened. Both claims are cheap to test on BQAA's own traces.</p>
+<h2>TL;DRs for BQAA</h2>
+<ul><li>SageMaker online trace judging: sample live traces, judge them fast, version the rules, and alarm on pass rate.
+</li><li>arXiv 2612.22284: coverage proves that code ran, but mutation shows whether a check can catch a fault.
+</li><li>arXiv 2612.20932: a judge is safe only where wrong accepts are hard to reach, so screen again as tasks get harder.
+</li><li>AgentCore guardrails effects: policy control grew, but no new analytics signal came with it.
+</li><li>Deep Insight harness post: good production design, but nothing to measure yet.
+</li><li>AgentCore human-in-the-loop post: approvals scale the work, but the page shows no outcome measure.
+</li><li>Nemotron 3.5 Decision: scored choices may cheapen routing, but vendor benchmarks need local proof first.
+</li><li>Google Agents CLI: trace grading across frameworks is close to home, so watch it as a NOTE only.
+</li><li>Google semantic caching: repeat questions get cheaper, but that is serving cost and not agent quality.
+</li><li>Meesho code review story: low-risk changes clear themselves, but no quality measure is published.
+</li></ul>
+<h2>Unconfirmed</h2>
+<ul><li>NVIDIA data-processing post date: the kick and feed time said 2026-12-15T00:07Z, but the article page displays 1 December 2026. I treated the article date as true and excluded it, and I looked on the article page itself.
+</li><li>Google Cloud post times: both pages were live when I fetched them at about 13:03 PT and both display 15 December 2026, but the page metadata hour differs from the kick hour. I confirmed the day on each article page, and I did not confirm the exact hour.
+</li><li>gap: Microsoft Research blog — curl returned no response (code 000) within 25 seconds from the Mac.
+</li><li>gap: Splunk blog feed — the RSS path returned 404, and the release-notes page returned 403.
+</li><li>gap: Galileo blog — one fetch returned a page, but a second fetch returned only a 427-byte shell, so no dated entry could be read.
+</li></ul>
+<h2>Housekeeping</h2>
+<p>Packs used: the candidate list in this catch-up kick only. I opened each candidate page myself with curl, and I checked the date on the article page.</p>
+<p>blog lane: 10 posts checked, 1 carded.</p>
+<p>arXiv: the cs.AI recent listing showed "Tue, 15 Dec 2026" with 453 entries, and the first id on that page was 2612.22935. I screened the four abstracts Collection kept. I did not re-screen the full batch myself, because Collection already screened those titles.</p>
+<p>Verification method: curl for every web page, arXiv abstract pages for all four papers, and pdftotext plus a chunked full read for the two carded papers. I also grepped research/catalog.json for the carded ids, titles, and URLs before carding, and I found no match.</p>
+<p>Fresh path used: yes.</p>
+<p>Catch-up lines:</p>
+<ul><li>catch-up Microsoft Research: gap curl 000 (no response in 25s)
+</li><li>catch-up Splunk blog: gap RSS 404; release notes 403
+</li><li>catch-up Galileo blog: gap not parseable (427-byte shell on re-fetch)
+</li><li>catch-up DeepSeek news: covered (0) by date sniff of the live news page
+</li><li>catch-up Qwen blog: covered (0) by date sniff of the blog index
+</li><li>catch-up Moonshot news: covered (0) by date sniff of the news index
+</li><li>catch-up Meta AI blog: covered (0) by date sniff of the blog index
+</li><li>catch-up Mistral news: covered (0) by date sniff of the news index
+</li><li>catch-up Cohere blog: covered (0); the one 14 December hit was an event date inside a post, not a post date
+</li><li>catch-up arXiv Tue 15 Dec remainder: covered (4 abstracts read, 2 full-PDF reads, 2 carded)
+</li></ul>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>aws-sagemaker-online-trace-eval-shadow-variants-cloudwatch</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> SageMaker AI online monitoring judges sampled live traces and compares a shadow model on the same requests
+</li><li><strong>url:</strong> <a href="https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer">https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer</a> (2026-12-15, stable)
+</li><li><strong>card text:</strong> The endpoint records requests and responses as OpenTelemetry spans, and scheduled runs judge sampled traces against versioned criteria. Per-trace pass or fail marks and judge reasoning are kept, pass rates alarm in CloudWatch, and a shadow variant is judged on the same live requests.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2612-22284-ai-tests-mutation-vs-coverage</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> Do AI-Generated Tests Verify Anything?
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.22284">https://arxiv.org/abs/2612.22284</a>
+</li><li><strong>card text:</strong> Across eight agent-assisted industrial repositories, up to 30.1 percent of tests check only that a value is present, and some fully covered files kill zero mutants. Coverage proves execution, not verification, so the paper argues for mutation and assertion-strength checks as the gate.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2612-20932-verifier-truth-gap-reachability-awe</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> Predicting and Detecting RLVR Reward Hacking from the Verifier-Truth Gap
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.20932">https://arxiv.org/abs/2612.20932</a>
+</li><li><strong>card text:</strong> A verifier is hacked when a wrong accepted answer is easier to reach than a correct one, so a static reachability screen predicts risk before training. The AWE monitor then watches accepted-but-wrong mass online, but its advance proof covers only a code verifier and it also flags some honest runs.
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<p>None.</p>
+<p><strong>Headline claims</strong></p>
+<ul><li>SageMaker AI online monitoring judges sampled live traces on a schedule as short as five minutes and alarms on pass rates in CloudWatch (<a href="https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer">https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer</a>, 2026-12-15).
+</li><li>In eight agent-assisted repositories, files with full line coverage can kill zero mutants, so coverage does not prove verification (<a href="https://arxiv.org/abs/2612.22284">https://arxiv.org/abs/2612.22284</a>, 2026-12-14).
+</li><li>The same code unit tests resist hacking on solvable problems and are hacked on hard ones, so verifier trust depends on policy competence (<a href="https://arxiv.org/abs/2612.20932">https://arxiv.org/abs/2612.20932</a>, 2026-12-13).
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Tue Dec 15, 2026 · 1:10 PM PT · Muse (catch-up)</span>
+    </div>
+  </footer>
+</body>
+</html>
