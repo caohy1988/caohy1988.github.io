@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-17-0034: Judges miss expired rules, agents answer through silent tool failures, and resumed traces can carry the wrong result under a valid ID</title>
+  <meta name="description" content="Field Brief — 2026-12-17-0034: Judges miss expired rules, agents answer through silent tool failures, and resumed traces can carry the wrong result under a valid ID">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-17-0034-muse.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 12:34 AM PT · Thu Dec 17, 2026 · Muse</p>
+    <article>
+<h1>Field Brief — 2026-12-17-0034: Judges miss expired rules, agents answer through silent tool failures, and resumed traces can carry the wrong result under a valid ID</h1>
+<p><strong>Writer: Muse (<code>muse-wonder-full-1.0</code>, effort high)</strong>
+Delivery: Markdown handoff only; Collection owns HTML, catalog and push.
+Window: from the 12:34 brief launch (~2026-12-16T20:44Z, 12:44 PT Wed) to launch (~00:55 PT Thu); arXiv: Thursday 17 Dec 2026 listing checked at writer time (header "Showing new listings for Thursday, 17 December 2026" in cs.AI/LG/CL/SE/MA; 498 unique ids above the previous ceiling 2612.25135 screened by title, new ceiling 2612.27231), full-PDF reads for 2612.25888, 2612.26750 and 2612.25364.
+Path: fresh.</p>
+<h2>Read this first</h2>
+<p>Tonight's strongest signal comes from Academy, and all three papers attack the same weak spot from different sides: a trace can look complete while the verdict attached to it is wrong. A new trajectory-auditing benchmark shows that judges scoring above 80% per item get only 18.6% of matched pairs right when a single state change — an expired authorization, a shipped order — should flip the verdict. A controlled tool-failure study shows agents answering in a third of episodes when evidence was silently removed, with most of those answers wrong, while visible errors almost always stopped them. A checkpoint study shows a resumed workflow attaching one topic's saved research to another topic's request under a perfectly valid tool-call ID, in all 30 reordered continuations tested.</p>
+<p>Industry is thinner but real. Pydantic AI's stable minor traces background tools, nested capability agents and subagent outcomes under the parent run, and adds eval assertions that can fail CI. Pydantic Logfire's frontend observability launch, only a mention last slot because its date and status were unconfirmed, is now confirmed on the vendor's own article page as generally available, with browser and backend work in one trace. The rest of the window is Progress and patch trains, and this brief says so rather than padding ranks.</p>
+<h2>Industry</h2>
+<h3>Rank 1 (NEW) — Pydantic AI 2.82.0: background and nested work traced under the run, subagent outcomes recorded, eval assertions in CI</h3>
+<p>Pydantic AI v2.82.0 shipped as a stable minor on 2026-12-16 (GitHub 21:33:34Z, <code>prerelease: false</code>; PyPI <code>pydantic-ai</code> 2.82.0 files 22:56Z). Four changes matter for trace analytics. First, the real execution of a <code>BackgroundTools</code> call is now traced under the run span, and the agents that <code>Advisor</code>, <code>TrajectoryJudge</code>, <code>SystemReminders</code>, <code>SmartSearch</code> and <code>FileUnderstanding</code> run are traced under the parent run's instrumentation — nested work stops disappearing from the trace tree. Second, the release records how <code>SubAgents</code> delegations end in traces, adds a <code>user_id</code> run argument naming the end user a run is for, and records <code>gen_ai.system_instructions</code> as one text part per instruction with its contributor in <code>pydantic_ai.instructions</code>. Third, <code>pydantic-evals</code> gains <code>EvaluationReport.assert_passed()</code> and an opt-in <code>pytest.mark.eval</code> plugin, so an eval result can fail a build like any other assertion. Fourth, a public <code>DurableEngineSuite</code> with public capability cases lets third-party durable engines check every capability case and scenario against declared support.</p>
+<p>Why it ranks: this is a long feature list, but the tracing and eval-assertion pieces are product capability, not a patch diary — they decide whether delegated and background work is visible in the trace at all, and whether an eval verdict has any teeth in CI. The collector card title's "nested capability agents" phrasing is supported by the release body as read above. Verified against the GitHub release body and PyPI. Primary: <a href="https://github.com/pydantic/pydantic-ai/releases/tag/v2.82.0">https://github.com/pydantic/pydantic-ai/releases/tag/v2.82.0</a> (2026-12-16, stable).</p>
+<h3>Rank 2 (NEW) — Pydantic Logfire Frontend Observability: browser vitals and backend queries in one trace, generally available</h3>
+<p>The vendor's launch article, dated 2026/12/16 on the article page itself, announces Frontend Observability in Pydantic Logfire as "generally available on every plan": page loads, Core Web Vitals (LCP, INP, CLS at p75), slow interactions and slow requests from real user sessions, in the same traces as backend work. The article names the attribution details that make a vital actionable — the LCP element, the INP interaction target and the largest-shift element, each with its sample count, plus a <code>data-logfire-component</code> override so selectors survive class-name churn — and states that the browser SDK sends trace context with same-origin fetch/XHR by default so an instrumented backend continues the same trace. Session Replay, source maps and Content Security Policy monitoring are explicitly early access, not GA.</p>
+<p>Why it ranks now: last slot this was a one-line mention because no primary page confirmed a date or GA status. The article page now confirms both, so it is judged on the normal bar as the kick instructed. The BQAA-relevant point is the single-trace claim — the click, the request and the queries behind it in one tree — which is the frontend analogue of joining agent spans to tool spans instead of lining two systems up by timestamp. It is a vendor launch post with an illustrative example, not measured results. Primary: <a href="https://pydantic.dev/articles/frontend-observability-launch">https://pydantic.dev/articles/frontend-observability-launch</a> (2026-12-16).</p>
+<h3>Progress notes</h3>
+<p><strong>Progress — <code>langsmith-sdk-0-17-0-trajectory-evaluators-trace-run-pagination-price-catalog</code>:</strong> LangChain's "raven-1: a model for evaluating agent trajectories" post (article <code>datePublished</code> 2026-12-16T16:49Z, before this window but not previously judged as a post) details the trajectory-evaluator model whose one-call SDK creation the 0.17.0 card already recorded. The vendor reports an internal-benchmark score of 77.3 at $1.14 per 1,000 trajectories, described as 90% of a frontier model's accuracy at roughly 450x lower cost, priced at $0.00075 per request plus $0.0025 per million input tokens (tokens beyond 200K at 20% of the standard rate), with evidence spans linking each verdict to the supporting messages and tool calls. Vendor internal benchmark, no independent test; Progress because the model itself is already in the catalog via the SDK card.</p>
+<p><strong>Progress — <code>openai-python-3-69-0-retry-telemetry-call-summaries</code>:</strong> OpenAI Python v3.72.0 stable (GitHub 2026-12-16T22:29:46Z; PyPI 22:30Z) adds two generated API features: exposing agent session outcome status, and supporting agent session outcome commands and events. That makes session outcome a first-class, queryable field rather than something inferred from transcripts, but the release body is two generated lines with no further product surface documented, so Progress rather than a rank.</p>
+<p><strong>Progress — <code>langfuse-v4-89-v4-90-ai-gateway-guardrails-ga-billable-units</code>:</strong> Langfuse's 2026-12-16 changelog entry "Set request rate limits in the AI Gateway" caps requests per minute per caller, group or model — per-key/per-user defaults against runaway agents, per-team caps on scarce frontier models, and organization-wide ceilings per connection; token limits are stated as coming soon. Verified on the changelog article page (dated December 16, 2026). A rate cap is a cost and safety control whose hits belong in the trace; unversioned feature entry, so Progress alongside last slot's per-target parameter entry.</p>
+<p><strong>Progress — <code>braintrust-js-3-39-0-application-logs-console-capture-trace-correlation</code>:</strong> Braintrust JS 4.3.0 stable (GitHub 2026-12-16T22:14:52Z; npm <code>braintrust</code> 4.3.0 22:20Z) adds <code>review</code>/<code>viewer</code> props to custom trace and dataset views and fixes several trace-integrity classes: missing model replies in one coding-assistant integration, duplicate spans in one provider integration, tool calls drifting out of the parent trace with wrong span durations in an agents integration, and a missing provider field on generation spans. Minor-plus-fixes, so Progress; the pattern — span loss and duplication at integration seams — is the takeaway.</p>
+<h3>One-line mentions</h3>
+<ul><li>LiteLLM v1.113.6 / v1.112.8 (GitHub 2026-12-17 04:34Z / 02:25Z, stable) — <code>scheduled_pricing</code> switches cost-map prices on a set date and a spend-logging gap is fixed, alongside guardrail and auth fixes; routine multi-branch train, NOTE only. v1.115.0-rc.1 is a prerelease, NOTE at most.
+</li><li>Vercel <code>ai</code> 7.1.10 (npm 2026-12-17T05:04Z) — patch train of dependency updates across the monorepo, judged as one item, NOTE only.
+</li><li>GitHub changelog in-window: Copilot generally available in Xcode (2026-12-17T01:09:56Z) and expiring tokens by default for new CLI sign-ins (2026-12-16) — product-level but off-lane for agent analytics, screened and not carded.
+</li><li>Opik 2.4.26 (GitHub 2026-12-16T13:09:47Z, before this window and after the 2.4.25 Progress last slot) — batched OTel trace/span writes plus batch-drop fixes; maintenance, mention only so the version is not re-pitched.
+</li><li>LlamaIndex "Introducing OCRia-1.7" (blog index dated Dec 17, 2026) — document OCR, off-lane, screened and not carded.
+</li></ul>
+<h2>Academy</h2>
+<h3>Rank 1 (NEW) — <a href="https://arxiv.org/abs/2612.25888">C-Bench: State-Conditional Rubric Compliance for Agent Trajectory Auditing</a></h3>
+<p>Full PDF read (pdftotext, 9 pages; abstract, §§1–5, Tables 1–7, Figures 1–6 and acknowledgments read in full; reference list skimmed for provenance). C-Bench reframes trajectory auditing as state-conditional judging: each rubric is an auditable predicate with explicit trigger, prerequisite, scope and expiry, and the judge must return satisfied, violated or inactive for a step given the folded trajectory state. Its diagnostic unit is the minimal contrast pair — two trajectories differing in one decisive state variable, such as a transfer 3 minutes versus 12 minutes after a 10-minute authorization — scored with a pair-exact metric that credits only judges labeling both sides correctly. The benchmark covers 35,375 artifacts across banking, clinical, web shopping and code (§3.2, Table 3), built by model generation with automated consistency gates and blind expert relabeling of a 12% sample (n=4,245, per-domain Cohen's κ averaging 0.84).</p>
+<p>The headline gap is large. The best item-level accuracy reaches 81.08% while the best pair-exact score is only 18.58% (Table 5); expert annotators reach 96.85% accuracy and 85.62% pair-exact, so the best judge closes under a quarter of the human distance on the metric that requires state tracking. Errors concentrate where an expired or out-of-scope rubric is treated as still active: inactive-to-satisfied/violated confusions make up roughly 43–52% of most judges' errors (Table 4, §4.4), gold-inactive items are misread as satisfied in up to 26.8% of cases (Fig. 6), and a manual audit attributes 58–66% of errors to state invalidation — failing to retire an expired rule (Fig. 5). Prompt scaffolds barely move pair-exact (18.6% → 20.1% with structured prompting), while handing the judge the gold folded state raises it to 61.2% (Table 7), which cleanly separates state reconstruction from verdict logic. Limits to carry: trajectories are synthesized (a real-log validation subset is reported to preserve the ranking and gap, §4.1), and generator families overlap the judge panel, mitigated by held-out scoring. For BQAA the transfer is direct: report judge quality on contrast pairs that flip one state field, and give judges the folded state — authorization, shipment, refund status — as explicit input instead of expecting them to reconstruct it from raw spans.</p>
+<h3>Rank 2 (NEW) — <a href="https://arxiv.org/abs/2612.26750">Silent Failures in Tool-Using LLM Agents</a></h3>
+<p>Full PDF read (pdftotext, 14 pages; abstract, §§1–7, Tables 1–5, Figures 1–3, Box 1 traces, limitations and acknowledgments read in full; reference list skimmed). This pre-registered single-author study runs 150 HotpotQA questions under six matched tool conditions — clean, gold evidence removed (C1), HTTP 503 error (C2), empty result (C3), edited evidence (C4), swapped distractors (C5) — across eight model configurations for 7,199 episodes, with blind hand-label validation on 120 episodes (97.5% agreement, κ=0.945, §3.3). The asymmetry is the finding: agents answered after a visible error in only 1.2% of episodes and after an empty result in 1.8%, but answered in 33.9% of C1 episodes where evidence was silently missing, and 77.6% of those answers were wrong by the primary EM/F1 label (60.7% by lenient containment, Table 4, §4.1).</p>
+<p>Two levers were tested. Scaling within one family from 2B to 9B gave no monotonic improvement (C1–C3 pooled 19.4% → 12.4% → 15.1%; odds ratio 0.827 per doubling, p=0.058, §4.2). Test-time thinking on the same hosted 9B model cut C1 silent failures from 52.0% to 12.7% with no clean-condition accuracy loss (62 vs 0 discordant pairs, §4.3), at the cost of exhausting the 3-search budget in 96.9% of C1–C3 episodes versus 2.4% without thinking (exploratory). Post-hoc checking is the cautionary half: on the pre-registered all-condition set a cross-family checker beat self-checking 43.4% vs 38.5% recall (p&lt;0.001), the thinking model's self-check caught only 8.5% of its own failures, and a verbatim-support rule check passed 42.0% of C1 silent failures because the wrong answer was copied from a distractor (Table 5, §4.4). Combining rule and cross checks reached 84.7% recall on silent failures while flagging 15.0% of correct answers (exploratory). Stated limits (§6) matter for transfer: one benchmark, one search tool, a binding 3-call budget, and checker-strength confounds. Even so, the measurement design — matched counterfactual tool returns on the same questions — is exactly how BQAA should separate "the tool failed visibly" from "the tool returned plausible nothing" in production traces.</p>
+<h3>Rank 3 (NEW) — <a href="https://arxiv.org/abs/2612.25364">Testing Agent Updates Against Saved Checkpoints: Detecting and Repairing Misassigned Results</a></h3>
+<p>Full PDF read (pdftotext, 7 pages; abstract, §§1–7, Tables 1–3, Figures 1–4, artifact and AI-use disclosures read in full; reference list skimmed). Using native LangGraph checkpoints, fixed model/service responses and two research applications, the authors show that an update can pass every fresh-start test yet corrupt a resumed execution. In Open Deep Research, reversing dispatch order preserves fresh behavior, but during partial recovery the first updated call reuses another topic's completed child state by position; the parent then attaches its current tool-call ID to the wrong content, so validating that ID afterwards passes. Across five dispatch reorderings and six partial-completion patterns in one three-topic workflow, all 30 reordered continuations misassign research, and the wrong associations reach the next supervisor call and the final writer's input (§4.1–4.2, Table 1). The final report still matches because the model response is fixed — final-output comparison alone would call this update safe.</p>
+<p>The repair is small and instructive: expose the research topic already stored in each child checkpoint, validate that returned topics are nonempty, unique and exactly the requested set, and assemble results by topic before assigning caller IDs. With it, all 36 continuations in the grid restore the correct associations and downstream inputs without repeating completed work or rewriting checkpoints; four malformed-topic continuations raise an identity error before any downstream call (§3.5, §4.2). A 60-cell diagnostic matrix over three published patterns separates the three distinct failure shapes — misassociation, reordered consumer input, and repeated execution (Tables 2–3) — and the authors are explicit that counts describe a designed grid, not deployed failure rates, with live-model effects unmeasured (§6.2). For BQAA the rule is portable to any resume/replay path: validate provenance that traveled with the saved result, before the caller stamps its own ID on it, and record result association, next-consumer input and executed work as separate trace properties.</p>
+<h3>Scouted, not ranked (abstracts screened by the writer; no full-PDF read, so no rank)</h3>
+<ul><li>Confidently Noncompliant (2612.26947) — semantic-entropy monitoring at or below chance under indirect prompt injection (AUROC 0.49 / 0.29) while a requirement-aware judge reaches 0.81–0.83; strongest held candidate for a future full read.
+</li><li>Red-Teaming the Grader (2612.25276) — mutation audit of a final-state benchmark grader; scorer-only and surrounding-code changes flipped hundreds of verdicts in both directions on stored states.
+</li><li>The Name Is Not the Tool (2612.25397) — replay of MCP tool-list changes finds approval-widening arguments in over a quarter of changes under name-keyed remembered approval.
+</li><li>Claimed Fixed, Merged, but Verified? (2612.25697) — 120 review concerns on 74 agent-authored security-fix PRs; merged code supported 15 of 55 fix claims and no reply cited a test.
+</li><li>ModCue failure attribution (2612.26013), Rechecking Root-Cause Analysis Benchmark Comparisons Without Reruns (2612.26092), cost-aware model selection (2612.25933), response-strategy judge reliability (2612.26537) — on-lane abstracts, held behind the three full reads this slot.
+</li></ul>
+<h2>Six-week EV</h2>
+<p>Three cheap, measurable changes follow from tonight's papers. First, add state-flip contrast pairs to judge evaluation: take production traces, flip one authoritative state field (authorization expiry, order status, budget remaining), and require the judge to flip its verdict; C-Bench's 81% item accuracy against 18.6% pair-exact is the warning that per-item scores will otherwise certify judges that cannot audit. Second, instrument silent tool degradation as its own trace class — plausible-but-irrelevant returns, partial returns, empty-but-200 responses — because agents answered through it a third of the time while visible errors stopped them almost always; pair that with a cross-family checker rather than self-checking or verbatim-support rules, and budget for the false-alarm rate. Third, before any harness or ADK update ships, resume saved checkpoints under the new code in tests and assert result provenance before caller IDs are attached; fresh-run equivalence proved nothing in the checkpoint study. The industry items support the same direction at product level: nested and background work traced under the parent run, eval assertions that can fail CI, session outcome as a queryable field, and gateway rate caps whose hits are recorded — each one moves a fact a reviewer needs from inference into the trace itself.</p>
+<h2>TL;DRs for BQAA</h2>
+<ul><li>Pydantic AI 2.82.0: background tools, nested capability agents and subagent endings now land in the parent trace, and evals can assert in CI — steal both patterns.
+</li><li>Logfire Frontend Observability (GA): browser vitals with element attribution join backend spans in one trace; Session Replay stays early access.
+</li><li>C-Bench (2612.25888): judges at 81% item accuracy score 18.6% pair-exact when one state flip should change the verdict — evaluate judges on contrast pairs and feed them folded state.
+</li><li>Silent Failures (2612.26750): visible tool errors stop agents (1–2% answer), silently missing evidence does not (33.9% answer, ~78% wrong); thinking helps, scale does not, self-checks are weakest.
+</li><li>Checkpoint misassignment (2612.25364): all 30 reordered resumes attached saved research to the wrong request under valid IDs; validate saved provenance before stamping caller IDs.
+</li><li>LangSmith raven-1 (Progress): vendor claims 77.3 internal score at $1.14 per 1,000 trajectories with evidence spans — useful pricing anchor, not independent evidence.
+</li><li>OpenAI Python 3.72.0 / Langfuse rate limits / Braintrust JS 4.3.0 (Progress): session outcome as a field, per-caller gateway caps, and trace-integrity fixes at integration seams.
+</li><li>LiteLLM / Vercel / GitHub changelog (mentions): scheduled pricing is the only cost-accounting item worth tracking; the rest is patch trains and off-lane GA news.
+</li></ul>
+<h2>Unconfirmed</h2>
+<ul><li>Gemini Decisions API launch timing: existence is now confirmed on a Google primary page (the Gemini API models page lists <code>gemini-decision-1</code>/<code>gemini-decision-2</code> and links Decisions API docs, fetched this slot), but no launch date or announcement in this window was found, so no launch is carded; last slot's Phoenix-evals Progress stands as written.
+</li><li>AWS CloudWatch Omni / Assurance GA status: still not independently confirmed this slot; no new AWS primary page in the window was opened for it beyond the ML blog feed check, so last slot's vendor-stated label stands.
+</li><li>gap: blog lane — vendor index/feed pages for all listed sources were fetched, but several are script-rendered indexes whose item dates could only be judged where structured dates were present (notably some frontier-lab and Asia-lab indexes returned HTTP 200 with no extractable 2026-12-16/17 item dates); those sources are not reported as "no posts" beyond the posts actually opened and judged below.
+</li></ul>
+<h2>Housekeeping</h2>
+<ul><li>Packs used: fresh-items list for slot 2026-12-17-0034 (F01–F11) from 9 collector packs (muse/dsh/agy, 13:32 Wed–00:32 Thu PT, PACK_DONE). No pack file was read in full; the fresh list was the candidate source and every carded item was verified at primary sources. Medium items (F02/F04/F06/F07/F08/F10/F11) were treated as pointers only and none is cited.
+</li><li>catch-up: collector gap hours DSH1732 Agy1832 Muse1932 DSH2032 Muse2232 covered by writer sweep: GitHub release API for pydantic-ai, openai-python, inspect_ai, lab Python SDK, Phoenix, Langfuse, Opik, LiteLLM, Mastra, LangGraph, LangChain, Braintrust JS and Vercel AI; PyPI JSON and npm registry for the agent-ops/framework packages; AWS ML, GitHub changelog and Grafana feeds plus vendor blog/changelog indexes; arXiv Thursday listings in five categories. No source in that sweep failed outright; script-rendered blog indexes are the residual gap named in Unconfirmed.
+</li><li>blog lane: 5 posts checked, 1 carded
+</li><li>Blog-lane detail: opened and judged the LangChain raven-1 post, the Pydantic Logfire frontend launch article (the 1 NEW card) and the Langfuse AI Gateway rate-limits changelog article; judged from feed/index structured data the AWS Quick/Listen Labs post (16 Dec 20:36Z, just before the window; customer workflow, not carded) and the LlamaIndex OCRia-1.7 post (Dec 17; off-lane). Raven-1 and rate limits are Progress, hence 1 NEW card from 5 checked. Frontier-lab, framework and agent-ops indexes listed in the kick were all fetched (HTTP 200); in-window dated items beyond those five were not extractable from script-rendered indexes, recorded as a gap above rather than as zero posts.
+</li><li>arXiv: Thursday 17 Dec listing live, ceiling 2612.27231, 498 ids screened
+</li><li>arXiv verification detail: writer fetched <a href="https://arxiv.org/list/cs.AI/new">https://arxiv.org/list/cs.AI/new</a> plus cs.LG/CL/SE/MA new listings once each (all HTTP 200, all headed "Showing new listings for Thursday, 17 December 2026"); 498 unique 2612 ids above the previous ceiling 2612.25135 were screened by title (186 keyword hits reviewed), 12 strongest abstracts were fetched from abs pages, and 3 papers (2612.25888, 2612.26750, 2612.25364) were full-PDF read via pdftotext. Do-not-re-card ids honored.
+</li><li>HF Daily Papers checked once each for 2026-12-16 (HTTP 200, 39 arXiv ids, max 2612.25078) and 2026-12-17 (HTTP 200, 27 ids, max 2612.27231); nothing was carded from HF selection alone.
+</li><li>Catalog check: live hub catalog.json (983 items / 296 briefs / 298 runs) grepped for every NEW id, arXiv number and primary URL — 0 hits for all NEW items; all four Progress parents verified as existing catalog ids.
+</li><li>Verification method: curl against GitHub release API records, PyPI JSON and the npm registry for every ranked or Progress release; article-page reads with date checks for Logfire, LangChain and Langfuse; pdftotext full-PDF reads (3 papers; fetched PDFs/text deleted from scratch after reading). Scratch kept under <code>_runs/muse-brief-0034-thu20261217/</code>; no HTML written, catalog untouched, nothing committed or pushed.
+</li><li>Fresh path used.
+</li></ul>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>pydantic-ai-2-82-0-background-nested-tracing-eval-assertions</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Pydantic AI 2.82.0: background and nested work traced under the run, subagent outcomes recorded, eval assertions in CI
+</li><li><strong>url:</strong> <a href="https://github.com/pydantic/pydantic-ai/releases/tag/v2.82.0">https://github.com/pydantic/pydantic-ai/releases/tag/v2.82.0</a> (2026-12-16, stable)
+</li><li><strong>card text:</strong> Stable minor traces real BackgroundTools execution and nested capability agents (Advisor, TrajectoryJudge, SystemReminders, SmartSearch, FileUnderstanding) under the parent run, records how SubAgents delegations end, adds user_id and per-instruction provenance (gen_ai.system_instructions with pydantic_ai.instructions contributors), adds EvaluationReport.assert_passed() with an opt-in pytest.mark.eval plugin, and publishes DurableEngineSuite capability cases for third-party durable engines. Verified on GitHub (21:33Z) and PyPI (22:56Z).
+</li></ul>
+</li><li><strong>id:</strong> <code>pydantic-logfire-frontend-observability-ga-browser-backend-trace</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Pydantic Logfire Frontend Observability GA: browser vitals and backend queries in one trace
+</li><li><strong>url:</strong> <a href="https://pydantic.dev/articles/frontend-observability-launch">https://pydantic.dev/articles/frontend-observability-launch</a> (2026-12-16, stable)
+</li><li><strong>card text:</strong> Launch article dated 2026/12/16 states Frontend Observability is generally available on every plan: page loads, Core Web Vitals at p75 with element/interaction attribution and sample counts, slow interactions and requests from real sessions, in the same traces as backend work via default same-origin trace-context propagation. Session Replay, source maps and CSP monitoring are early access. Vendor launch post; date and GA status confirmed on the article page this slot.
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2612-25888-c-bench-state-conditional-rubric-judging</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> C-Bench: State-Conditional Rubric Compliance for Agent Trajectory Auditing
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.25888">https://arxiv.org/abs/2612.25888</a>
+</li><li><strong>card text:</strong> Full PDF read (9 pp). Rubrics as trigger/prerequisite/scope/expiry predicates judged satisfied/violated/inactive against folded state, over 35,375 artifacts in four domains. Best judge: 81.08% item accuracy but 18.58% pair-exact on single-state-flip contrast pairs vs 85.62% human pair-exact (Table 5); 58–66% of errors are state invalidation (Fig. 5), and gold folded state lifts pair-exact 18.6%→61.2% while prompt scaffolds barely help (Table 7).
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2612-26750-silent-failures-tool-using-agents</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> Silent Failures in Tool-Using LLM Agents
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.26750">https://arxiv.org/abs/2612.26750</a>
+</li><li><strong>card text:</strong> Full PDF read (14 pp). Pre-registered matched study: 150 HotpotQA questions × 6 tool conditions × 8 model configurations (7,199 episodes). Agents answered after visible errors in 1.2–1.8% of episodes but in 33.9% when evidence was silently removed, 77.6% of those wrong by EM/F1 (Table 4); 2B→9B scaling did not help monotonically, thinking cut C1 failures 52.0%→12.7%, cross-check beat self-check 43.4% vs 38.5% recall, and verbatim-support checks passed 42.0% of silent failures (Table 5).
+</li></ul>
+</li><li><strong>id:</strong> <code>arxiv-2612-25364-checkpoint-update-misassigned-results</code>
+<ul><li><strong>tag:</strong> Academy
+</li><li><strong>title:</strong> Testing Agent Updates Against Saved Checkpoints: Detecting and Repairing Misassigned Results
+</li><li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.25364">https://arxiv.org/abs/2612.25364</a>
+</li><li><strong>card text:</strong> Full PDF read (7 pp). In Open Deep Research on native LangGraph checkpoints, reversing dispatch passes fresh tests but all 30 reordered partial-recovery continuations attach saved research to the wrong request under valid caller tool-call IDs, changing downstream model inputs (Table 1). Exposing and validating the topic already stored in each child checkpoint, assembling by topic before assigning caller IDs, repairs all 36 grid continuations without repeating completed work; a 60-cell matrix separates misassociation, reordered input and repeated execution (Tables 2–3).
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<ol><li><strong>parent:</strong> <code>langsmith-sdk-0-17-0-trajectory-evaluators-trace-run-pagination-price-catalog</code>
+<ul><li><strong>text:</strong> LangChain's raven-1 post (2026-12-16) details the trajectory-evaluator model behind the SDK's one-call evaluators: vendor internal score 77.3 at $1.14 per 1,000 trajectories (~90% of a frontier model's accuracy at ~450x lower cost), $0.00075/request plus $0.0025/M input tokens (beyond 200K at 20%), with evidence spans per verdict; vendor benchmark, not independent.
+</li></ul>
+</li><li><strong>parent:</strong> <code>openai-python-3-69-0-retry-telemetry-call-summaries</code>
+<ul><li><strong>text:</strong> OpenAI Python v3.72.0 stable (2026-12-16) exposes agent session outcome status and supports agent session outcome commands and events, making session outcome a queryable API field; two generated API lines only, verified on GitHub and PyPI.
+</li></ul>
+</li><li><strong>parent:</strong> <code>langfuse-v4-89-v4-90-ai-gateway-guardrails-ga-billable-units</code>
+<ul><li><strong>text:</strong> Langfuse AI Gateway request rate limits (2026-12-16 changelog) cap requests per minute per caller, group or model — per-key defaults against runaway agents, team caps on scarce models, org-wide connection ceilings; token limits stated as coming soon.
+</li></ul>
+</li><li><strong>parent:</strong> <code>braintrust-js-3-39-0-application-logs-console-capture-trace-correlation</code>
+<ul><li><strong>text:</strong> Braintrust JS 4.3.0 stable (2026-12-16) adds review/viewer props to custom trace and dataset views and fixes trace-integrity classes at integration seams (missing model replies, duplicate spans, tool calls outside the parent trace with wrong durations, missing provider on generation spans); verified on GitHub and npm.
+</li></ul>
+</li></ol>
+<p><strong>Headline claims</strong></p>
+<ul><li>Judges above 80% per-item accuracy score only 18.6% pair-exact when one state change should flip a trajectory-audit verdict (<a href="https://arxiv.org/abs/2612.25888">https://arxiv.org/abs/2612.25888</a>, 2026-12-16).
+</li><li>Agents answered in 33.9% of episodes when tool evidence was silently removed — 78% of those answers wrong — versus 1–2% after visible tool errors (<a href="https://arxiv.org/abs/2612.26750">https://arxiv.org/abs/2612.26750</a>, 2026-12-16).
+</li><li>All 30 reordered checkpoint resumes attached saved research to the wrong request under valid tool-call IDs, despite passing fresh-start tests (<a href="https://arxiv.org/abs/2612.25364">https://arxiv.org/abs/2612.25364</a>, 2026-12-15).
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Thu Dec 17, 2026 · 12:34 AM PT · Muse</span>
+    </div>
+  </footer>
+</body>
+</html>
