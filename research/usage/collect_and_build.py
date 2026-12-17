@@ -47,6 +47,10 @@ DSH_BIN = Path.home() / ".local/bin/dsh"
 DSH_DIR = Path.home() / ".dsh"
 QWEN_BIN = Path("/usr/local/bin/qwen")
 OPENCODE_BIN = Path("/usr/local/bin/opencode")
+# The last check of the Cursor CLI outside a build. A build reads only the version and never tests the
+# login, so the card dates the login line with this, and shows this version only when it cannot read one.
+CURSOR_CHECKED_AT = "2026-12-16 10:54 PT"
+CURSOR_CHECKED_VERSION = "2026.12.15-99da7c2"
 GROK_CACHE = HERE / "grok_box_activity.json"
 
 # Pacing (report-only): each quota window's published used % next to the share of the window
@@ -1495,15 +1499,11 @@ def sync_manage_bot_transcript_from_client() -> Path | None:
     return local
 
 
-def _counts_from_role_jsonl(path: Path) -> tuple[Counter, int, str | None]:
+def _counts_from_role_jsonl(path: Path) -> tuple[Counter, int]:
     counts: Counter = Counter()
-    size = 0
-    mtime = None
     if not path.exists():
-        return counts, size, mtime
-    st = path.stat()
-    size = st.st_size
-    mtime = datetime.fromtimestamp(st.st_mtime, tz=timezone.utc).astimezone(PT).strftime("%Y-%m-%d %H:%M %Z")
+        return counts, 0
+    size = path.stat().st_size
     with path.open() as f:
         for line in f:
             try:
@@ -1513,14 +1513,17 @@ def _counts_from_role_jsonl(path: Path) -> tuple[Counter, int, str | None]:
             r = o.get("role")
             if r in ("user", "assistant", "tool"):
                 counts[r] += 1
-    return counts, size, mtime
+    return counts, size
 
 
 def _apply_manage_bot_client_counts(bots: list[dict]) -> list[dict]:
-    """Fill Agent Manage Bot zeros from the synced client replica jsonl."""
+    """Agent Manage Bot message counts from the synced client replica jsonl, when it shows more of the chat
+    than the box and no fewer messages of any kind (the app shows no tool calls). Counts only: the sync
+    rewrites the jsonl on every build, so its file time is the build's, never Manage activity; the real chat
+    time comes from overlay_client_replicas()."""
     sync_manage_bot_transcript_from_client()
     local = HERE / "_manage_bot_transcript.jsonl"
-    counts, size, mtime = _counts_from_role_jsonl(local)
+    counts, size = _counts_from_role_jsonl(local)
     if not sum(counts.values()):
         return bots
     at = counts["assistant"] + counts["tool"]
@@ -1528,18 +1531,9 @@ def _apply_manage_bot_client_counts(bots: list[dict]) -> list[dict]:
     for b in bots:
         if b.get("name") != "Agent Manage Bot":
             continue
-        cur = (b.get("messages") or {}).get("assistant_tool") or 0
-        # Always refresh last-activity from the client replica mtime when present.
-        if mtime:
-            b["last_transcript_activity_pt"] = mtime
-            b["activity_source"] = "mac-client-replica:6a85c81a-8c66-4169-ae76-60d743932802"
-            try:
-                # mtime string is PT display; keep epoch from file
-                b["source_mtime_epoch"] = local.stat().st_mtime
-            except Exception:
-                pass
-        if cur > 0:
-            patched = True
+        on_box = {r: (b.get("messages") or {}).get(r) or 0 for r in ("user", "assistant", "tool")}
+        if sum(counts.values()) <= sum(on_box.values()) or any(counts[r] < n for r, n in on_box.items()):
+            patched = True  # keep the box counts
             break
         b["id"] = b.get("id") or "6a85c81a-8c66-4169-ae76-60d743932802"
         b["role"] = GROK_ROLES.get("Agent Manage Bot", b.get("role") or "")
@@ -1552,7 +1546,6 @@ def _apply_manage_bot_client_counts(bots: list[dict]) -> list[dict]:
         }
         b["transcript_bytes"] = size
         b["transcript_mb"] = round(size / (1024 * 1024), 2)
-        b["last_transcript_activity_pt"] = mtime
         b["source_note"] = "client transcript replica (UI turns; tool calls undercounted)"
         patched = True
         break
@@ -1572,7 +1565,7 @@ def _apply_manage_bot_client_counts(bots: list[dict]) -> list[dict]:
                 },
                 "transcript_bytes": size,
                 "transcript_mb": round(size / (1024 * 1024), 2),
-                "last_transcript_activity_pt": mtime,
+                "last_transcript_activity_pt": None,
                 "automation_runs": 0,
                 "last_automation_started_pt": None,
                 "source_note": "client transcript replica (UI turns; tool calls undercounted)",
@@ -1592,7 +1585,7 @@ def _collect_grok_from_box() -> dict | None:
     if bots is None:
         return None
     bots = _apply_manage_bot_client_counts(bots)
-    bots = apply_manage_receipts(bots)  # Manage: max(chat signals, routine receipts)
+    bots = apply_manage_receipts(bots)  # Manage: its newest routine receipt, else chat signals
     bots = overlay_client_replicas(bots)
     problems = []
     for b in bots:
@@ -2304,7 +2297,7 @@ def _dsh_overlay_model(path: Path) -> tuple:
     return tuple(v if v and _DSH_ID.fullmatch(v) else None for v in vals)
 
 
-# Default small model seats (Haiyuan 2026-10-24): OpenCode GLM-5.3 first, DSH DeepSeek v4.1 Flash the
+# Default small model seats (Haiyuan 2026-10-24): OpenCode GLM-5.4 first, DSH DeepSeek v4.1 Flash the
 # alternate + fallback; advisory jobs only. Both cards carry this label.
 SMALL_SEAT = "default small"
 SMALL_TRIAL = "two-week trial from 10/28"
@@ -2976,7 +2969,7 @@ def summarize_opencode_usage(db: Path, now: datetime) -> dict:
 
 
 def collect_opencode() -> dict:
-    """OpenCode · GLM-5.3, the first-choice default small model seat — CLI version, configured model,
+    """OpenCode · GLM-5.4, the first-choice default small model seat — CLI version, configured model,
     OpenRouter key presence, and usage + recorded cost from opencode.db (read-only). OpenRouter PAYG: no
     plan bars. Publishes no paths, session ids or prompts."""
     out: dict = {
@@ -3038,10 +3031,39 @@ def collect_opencode() -> dict:
     return out
 
 
-# ── OpenRouter spend (one key, shared by DSH, Qwen Code and OpenCode (GLM-5.3)) ────────────────
+_CURSOR_VERSION = re.compile(r"(?:cursor-agent\s+)?v?(\d{4}\.\d{2}\.\d{2}(?:-[0-9A-Za-z]+)*)")
+
+
+def collect_cursor() -> dict:
+    """Cursor CLI reviewer seat — the installed version only; a build does not test the login. Errors are
+    fixed phrases: an exception's own text can name a local path."""
+    out: dict = {"ok": False, "source": "cursor-agent --version", "cli_version": None}
+    cli = Path.home() / ".local/bin/cursor-agent"  # resolved per call, like collect_opencode
+    try:
+        if not cli.exists():
+            out["error"] = "cursor-agent binary not found"
+            return out
+        proc = subprocess.run(
+            [str(cli), "--version"], capture_output=True, text=True, timeout=20, stdin=subprocess.DEVNULL
+        )
+        lines = (proc.stdout or "").strip().splitlines()
+        m = _CURSOR_VERSION.fullmatch(lines[0].strip()) if proc.returncode == 0 and lines else None
+        if m:
+            out["cli_version"] = m.group(1)
+            out["ok"] = True
+        else:  # never echo unexpected output into the public page
+            out["error"] = f"cursor-agent --version printed no version (exit {proc.returncode})"
+    except subprocess.TimeoutExpired:
+        out["error"] = "cursor-agent version check timed out"
+    except Exception:
+        out["error"] = "cursor-agent version check failed"
+    return out
+
+
+# ── OpenRouter spend (one key, shared by DSH, Qwen Code and OpenCode (GLM-5.4)) ────────────────
 
 OPENROUTER_KEY_URL = "https://openrouter.ai/api/v1/key"
-OPENROUTER_SEATS = ["DSH", "Qwen Code", "OpenCode (GLM-5.3)"]
+OPENROUTER_SEATS = ["DSH", "Qwen Code", "OpenCode (GLM-5.4)"]
 # (published name, /api/v1/key field): OpenRouter counts UTC days and UTC weeks starting Monday
 _OPENROUTER_WINDOWS = (("today_utc", "usage_daily"), ("week_utc", "usage_weekly"), ("month_utc", "usage_monthly"),
                        ("all_time", "usage"))
@@ -3111,7 +3133,7 @@ def _openrouter_window_labels(now_utc: datetime) -> dict:
 
 
 def collect_openrouter(now: datetime | None = None, *, clock=None) -> dict:
-    """OpenRouter spend of the shared key used by DSH, Qwen Code and OpenCode (GLM-5.3) (GET /api/v1/key), in USD. The key's own
+    """OpenRouter spend of the shared key used by DSH, Qwen Code and OpenCode (GLM-5.4) (GET /api/v1/key), in USD. The key's own
     counters cover all three seats, so these are shared-key totals, not split per seat. On any failure every figure
     stays None, which the card shows as "unavailable" (never $0); errors are fixed phrases, never exception
     text."""
@@ -3121,7 +3143,7 @@ def collect_openrouter(now: datetime | None = None, *, clock=None) -> dict:
     out: dict = {
         "ok": False,
         "source": "GET https://openrouter.ai/api/v1/key with OPENROUTER_API_KEY from ~/.dsh/.env (read per build, never stored)",
-        "scope": "shared-key totals: DSH, Qwen Code and OpenCode (GLM-5.3), not split per seat",
+        "scope": "shared-key totals: DSH, Qwen Code and OpenCode (GLM-5.4), not split per seat",
         "seats": list(OPENROUTER_SEATS),
         "unit": "USD (OpenRouter credits are US dollars)",
         "windows": {"today_utc": "Day (UTC)", "week_utc": "Week from Monday (UTC)", "month_utc": "Month (UTC)",
@@ -3442,10 +3464,10 @@ def collect_grok() -> dict:
             data = json.loads(GROK_CACHE.read_text())
             data["ok"] = True
             data.setdefault("source", "grok_box_activity.json (cached from box)")
-            data.setdefault("note", GROK_NOTE)
+            data["note"] = GROK_NOTE  # the cached note describes the collector version on the box
             data["links"] = dict(GROK_LINKS)
             bots = _apply_manage_bot_client_counts(normalize_bots(data.get("bots") or []))
-            bots = apply_manage_receipts(bots)  # Manage: max(chat signals, routine receipts)
+            bots = apply_manage_receipts(bots)  # Manage: its newest routine receipt, else chat signals
             bots = overlay_client_replicas(bots)
             data["bots"] = bots
             data["freshness"] = {
@@ -3592,8 +3614,9 @@ def _render_jev_calls(bots: list[dict]) -> str:
         c = b.get("jev_calls")
         if not isinstance(c, dict):
             continue
+        by_gate = c.get("by_gate") if isinstance(c.get("by_gate"), dict) else {}  # anything else has no gates to list
         gates = " · ".join(
-            f"{esc(g)} <strong>{esc(n)}</strong>" for g, n in (c.get("by_gate") or {}).items()
+            f"{esc(g)} <strong>{esc(n)}</strong>" for g, n in by_gate.items()
         ) or "—"
         newest = esc(c.get("newest_log_pt") or "—")
         return f"""
@@ -3683,6 +3706,7 @@ def render_grok_body(grok: dict) -> str:
         </table>
       </div>
       {_render_jev_calls(bots)}
+      <p class="muted">Official per-bot usage: <strong>gap: usage page not read</strong>. The shares above count messages, not usage.</p>
       <p class="link-pills">
         <a class="link-pill" href="{esc(ub)}">Usage &amp; Billing</a>
         <a class="link-pill" href="{esc(od)}">On-demand</a>
@@ -3811,7 +3835,7 @@ def _small_seat_html(card: dict) -> str:
 
 
 def render_opencode_body(oc: dict) -> str:
-    """OpenCode · GLM-5.3 card — install/auth chip, default-small seat label, data-quality banner and the
+    """OpenCode · GLM-5.4 card — install/auth chip, default-small seat label, data-quality banner and the
     usage table (24h / 7d / all time), "no requests yet" or "usage unavailable"."""
     usage = oc.get("usage") if isinstance(oc.get("usage"), dict) else {}
     state = usage.get("state")
@@ -3883,12 +3907,46 @@ def render_opencode_body(oc: dict) -> str:
       {_small_seat_html(oc)}
       {quality}
       {usage_html}
-      <p class="muted">* Cost is what OpenCode recorded for each request; it is not an OpenRouter invoice. OpenRouter list price for z-ai/glm-5.3 on 10/24: $0.079/M input, $1.40/M output. Input tokens include cached input; reasoning tokens are counted apart from output. Source: opencode.db, read-only; inherited fork history is counted once using original execution metadata.</p>
+      <p class="muted">* Cost is what OpenCode recorded for each request; it is not an OpenRouter invoice. OpenRouter list price for z-ai/glm-5.4 on 12/04: $1.40/M input, $4.40/M output (lowest listed provider $1.20/$4.00). Prior default z-ai/glm-5.3 on 10/24: $0.079/M input, $1.40/M output. Input tokens include cached input; reasoning tokens are counted apart from output. Source: opencode.db, read-only; inherited fork history is counted once using original execution metadata.</p>
+    """
+
+
+def render_cursor_body(cursor: dict) -> str:
+    """Cursor CLI card — the version this build read, else the last checked one with its date. The login
+    and the smoke review keep their own dates: a build repeats neither."""
+    version = f"CLI <strong>{esc(cursor.get('cli_version') or CURSOR_CHECKED_VERSION)}</strong>"
+    err = ""
+    if not cursor.get("cli_version"):
+        version += f" (last checked {esc(CURSOR_CHECKED_AT)}; not read at this build)"
+        if cursor.get("error"):
+            err = f'<p class="err">{esc(cursor["error"])}</p>'
+    return f"""
+      <p class="pill">{version} · auth <strong>login</strong> · seat setup: no API key (Haiyuan's decision) · model <strong>Auto</strong></p>
+      {err}
+      <div class="metric">
+        <div class="metric-label">Cursor CLI status</div>
+        <div class="status-chip ok">LOGGED IN</div>
+        <div class="metric-reset">login last checked {esc(CURSOR_CHECKED_AT)}, not by this build · account raincoatrun@gmail.com as checked 2026-11-02 · runs on Haiyuan's Cursor CLI usage (no plan bars)</div>
+      </div>
+
+      <div class="metric">
+        <div class="metric-label">Full reviewer seat (2026-10-31) · active since 2026-11-02</div>
+        <div class="status-chip ok">ACTIVE REVIEWER</div>
+        <div class="metric-reset">smoke review passed 2026-11-02: found the planted bug (High) and a pre-existing one (Low) in 20.6 s, edited nothing</div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="bots">
+          <thead><tr><th>Seat</th><th>Detail</th></tr></thead>
+          <tbody><tr><td>Launch</td><td><code>grok-tmux-run &lt;session&gt; -- cursor-agent -p --output-format stream-json --mode plan --trust "&lt;review prompt&gt;"</code></td></tr><tr><td>Plan-mode caveat</td><td>The findings arrive in the <code>createPlanToolCall</code> event's <code>args.plan</code>; the final <code>result</code> text is only a one-line preface, so a reviewer launch must read the plan / assistant text, not just <code>result</code>.</td></tr><tr><td>Model</td><td>Auto: Cursor's auto router; the concrete model is not disclosed.</td></tr></tbody>
+        </table>
+      </div>
+      <p class="muted">The version comes from <code>cursor-agent --version</code> at each build; the login and the smoke review are separate checks with their own dates. This dashboard does not collect Cursor CLI usage yet, so the card has no quota bars.</p>
     """
 
 
 OPENROUTER_POINTER = (
-    '<p class="muted">OpenRouter spend: DSH, Qwen Code and OpenCode (GLM-5.3) use one key; shared-key totals are on the '
+    '<p class="muted">OpenRouter spend: DSH, Qwen Code and OpenCode (GLM-5.4) use one key; shared-key totals are on the '
     "OpenRouter spend card.</p>"
 )
 
@@ -3913,7 +3971,7 @@ def render_openrouter_body(orr: dict) -> str:
                  f'{esc(_fmt_usd(orr.get("limit_remaining_usd")))}{reset}</div>')
     fetched = f" Fetched {esc(orr['fetched_at'])}." if ok and orr.get("fetched_at") else ""
     return f"""
-      <p class="pill"><strong>Shared-key totals: DSH, Qwen Code and OpenCode (GLM-5.3)</strong> · not split per seat</p>
+      <p class="pill"><strong>Shared-key totals: DSH, Qwen Code and OpenCode (GLM-5.4)</strong> · not split per seat</p>
       {err}
       <div class="table-wrap">
         <table class="bots">
@@ -3922,7 +3980,7 @@ def render_openrouter_body(orr: dict) -> str:
         </table>
       </div>
       {limit}
-      <p class="muted">From OpenRouter's own usage counters for the key in <code>~/.dsh/.env</code> (USD: OpenRouter credits are US dollars).{fetched} DSH, Qwen Code and OpenCode (GLM-5.3) send requests with this key; these are shared-key totals, not a per-seat split. DSH keeps no per-request ids. The Qwen card's est. cost is a separate list-price estimate from its local usage log.</p>
+      <p class="muted">From OpenRouter's own usage counters for the key in <code>~/.dsh/.env</code> (USD: OpenRouter credits are US dollars).{fetched} DSH, Qwen Code and OpenCode (GLM-5.4) send requests with this key; these are shared-key totals, not a per-seat split. DSH keeps no per-request ids. The Qwen card's est. cost is a separate list-price estimate from its local usage log.</p>
     """
 
 
@@ -3936,6 +3994,7 @@ def render_html(snap: dict) -> str:
     dsh = snap.get("dsh") or {}
     qwen = snap.get("qwen") or {}
     opencode = snap.get("opencode") or {}
+    cursor_body = render_cursor_body(snap.get("cursor") or {})
     openrouter = snap.get("openrouter") or {}
     routine_proxy = snap.get("routine_proxy") or {}
     grok = snap["grok"]
@@ -4528,7 +4587,7 @@ def render_html(snap: dict) -> str:
     <header class="hero">
       <p class="kicker">Mac CLIs · Grok activity</p>
       <h1>Agent model usage</h1>
-      <p class="lede">At-a-glance quotas for the Opus 5.5 seat, Codex/Astra, Kimi, Agy, Muse Spark, DSH (default small), OpenCode · GLM-5.3 (default small), Qwen Code (backup only), Cursor CLI (reviewer seat, no quota bars), OpenRouter spend (shared-key totals: DSH, Qwen Code and OpenCode GLM-5.3), Grok activity share, plus a routine fires/week proxy (not dollars).</p>
+      <p class="lede">At-a-glance quotas for the Opus 5.5 seat, Codex/Astra, Kimi, Agy, Muse Spark, DSH (default small), OpenCode · GLM-5.4 (default small), Qwen Code (backup only), Cursor CLI (reviewer seat, no quota bars), OpenRouter spend (shared-key totals: DSH, Qwen Code and OpenCode GLM-5.4), Grok activity share, plus a routine fires/week proxy (not dollars).</p>
       <div class="meta">
         <span>Last refreshed <strong>{esc(refreshed)}</strong></span>
         <span>Timezone <strong>America/Los_Angeles</strong></span>
@@ -4586,8 +4645,8 @@ def render_html(snap: dict) -> str:
       </section>
 
       <section class="card" id="opencode">
-        <h2>OpenCode · GLM-5.3</h2>
-        <p class="sub">opencode --version · OpenRouter GLM-5.3</p>
+        <h2>OpenCode · GLM-5.4</h2>
+        <p class="sub">opencode --version · OpenRouter GLM-5.4</p>
         {opencode_body}
       </section>
 
@@ -4599,33 +4658,13 @@ def render_html(snap: dict) -> str:
 
       <section class="card" id="cursor">
         <h2>Cursor CLI</h2>
-        <p class="sub">cursor-agent status · Haiyuan's Cursor CLI usage</p>
-
-      <p class="pill">CLI <strong>2026.10.22-27dcf5f</strong> · auth <strong>login</strong> · seat setup: no API key (Haiyuan's decision) · model <strong>Auto</strong></p>
-      <div class="metric">
-        <div class="metric-label">Cursor CLI status</div>
-        <div class="status-chip ok">LOGGED IN</div>
-        <div class="metric-reset">logged in as raincoatrun@gmail.com (checked 2026-11-02 ~23:33 PT) · runs on Haiyuan's Cursor CLI usage (no plan bars)</div>
-      </div>
-
-      <div class="metric">
-        <div class="metric-label">Full reviewer seat (2026-10-31) · active since 2026-11-02</div>
-        <div class="status-chip ok">ACTIVE REVIEWER</div>
-        <div class="metric-reset">smoke review passed 2026-11-02: found the planted bug (High) and a pre-existing one (Low) in 20.6 s, edited nothing</div>
-      </div>
-
-      <div class="table-wrap">
-        <table class="bots">
-          <thead><tr><th>Seat</th><th>Detail</th></tr></thead>
-          <tbody><tr><td>Launch</td><td><code>grok-tmux-run &lt;session&gt; -- cursor-agent -p --output-format stream-json --mode plan --trust "&lt;review prompt&gt;"</code></td></tr><tr><td>Plan-mode caveat</td><td>The findings arrive in the <code>createPlanToolCall</code> event's <code>args.plan</code>; the final <code>result</code> text is only a one-line preface, so a reviewer launch must read the plan / assistant text, not just <code>result</code>.</td></tr><tr><td>Model</td><td>Auto: Cursor's auto router; the concrete model is not disclosed.</td></tr></tbody>
-        </table>
-      </div>
-      <p class="muted">Status as checked 2026-11-02 ~23:33 PT (<code>cursor-agent status</code> and a smoke review). This dashboard does not collect Cursor CLI usage yet, so the card has no quota bars.</p>
+        <p class="sub">cursor-agent --version · login checked separately · Haiyuan's Cursor CLI usage</p>
+        {cursor_body}
       </section>
 
       <section class="card" id="openrouter">
         <h2>OpenRouter spend</h2>
-        <p class="sub">GET /api/v1/key · shared by DSH, Qwen Code and OpenCode (GLM-5.3)</p>
+        <p class="sub">GET /api/v1/key · shared by DSH, Qwen Code and OpenCode (GLM-5.4)</p>
         {openrouter_body}
       </section>
 
@@ -4670,6 +4709,7 @@ def main() -> None:
         "dsh": add_pacing(collect_dsh()),
         "opencode": collect_opencode(),
         "qwen": collect_qwen(),
+        "cursor": collect_cursor(),
         "openrouter": collect_openrouter(),
         "routine_proxy": collect_routine_proxy(),
         "grok": collect_grok(),
@@ -4736,7 +4776,7 @@ def main() -> None:
     o = snap.get("openrouter") or {}
     osp = o.get("spend_usd") or {}
     print(
-        f"OpenRouter: ok={o.get('ok')} (shared-key totals: DSH, Qwen Code and OpenCode GLM-5.3) today={osp.get('today_utc')} week={osp.get('week_utc')} "
+        f"OpenRouter: ok={o.get('ok')} (shared-key totals: DSH, Qwen Code and OpenCode GLM-5.4) today={osp.get('today_utc')} week={osp.get('week_utc')} "
         f"month={osp.get('month_utc')} all_time={osp.get('all_time')} error={o.get('error')}"
     )
     g = snap["grok"]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for the OpenCode · GLM-5.3 card (opencode.db reader: missing / empty db, cost sum, windows,
+"""Checks for the OpenCode · GLM-5.4 card (opencode.db reader: missing / empty db, cost sum, windows,
 skipped rows, privacy), the opencode.json model reader, and the "default small" label on the OpenCode
 and DSH cards.
 
@@ -376,13 +376,13 @@ html = (cab.HERE / "index.html").read_text()
 assert snap["opencode"]["usage"]["windows"]["all_time"]["cost_usd"] == 0.092014, snap["opencode"]
 assert snap["opencode"]["seat"] == "default small" and snap["dsh"]["seat"] == "default small", snap["dsh"]
 assert snap["dsh"]["model"] == "deepseek/deepseek-v4.1-flash-1017"
-assert '<section class="card" id="opencode">' in html and "<h2>OpenCode · GLM-5.3</h2>" in html
+assert '<section class="card" id="opencode">' in html and "<h2>OpenCode · GLM-5.4</h2>" in html
 dsh_card = html.split('<section class="card" id="dsh">', 1)[1].split("</section>", 1)[0]
 assert "Default small seat · alternate + fallback" in dsh_card and "DEFAULT SMALL" in dsh_card, dsh_card
 assert "model <strong>deepseek/deepseek-v4.1-flash-1017</strong>" in dsh_card, dsh_card
 oc_card = html.split('<section class="card" id="opencode">', 1)[1].split("</section>", 1)[0]
 assert "Default small seat · first choice" in oc_card and "148,592" in oc_card, oc_card
-assert "DSH (default small), OpenCode · GLM-5.3 (default small), Qwen Code (backup only), Cursor CLI (reviewer seat, no quota bars)" in html
+assert "DSH (default small), OpenCode · GLM-5.4 (default small), Qwen Code (backup only), Cursor CLI (reviewer seat, no quota bars)" in html
 assert_private("snapshot.json opencode", snap["opencode"])
 assert_private("index.html opencode card", oc_card)
 assert_private("snapshot.json", snap_text, paths=False)

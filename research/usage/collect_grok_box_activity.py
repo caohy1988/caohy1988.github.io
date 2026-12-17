@@ -8,11 +8,14 @@ transcript replicas under Application Support when those are newer.
 
 Freshness: any roster bot whose source is >24h old while peers are fresh gets
 stale:true. Missing agent dirs fail loudly. Collector prints STALE_SOURCES and
-exits 1 when any roster bot is stale or missing.
+exits 1 when any roster bot is stale or missing. A time that cannot be real
+(milliseconds read as seconds, ahead of the clock, NaN) is dropped before anything
+is ranked or shown, so it never reads as fresh or stops the build.
 
-Every bot under agents/ is listed: the GROK_ORDER roster first, then the rest
-by name (rooms/placeholders in GROK_SKIP_NAMES are dropped). Bots outside the
-roster carry no stale mark and never fail the collector.
+Only the GROK_ORDER roster is listed (Haiyuan 2026-09-20), one row per bot. Rows
+are matched by agent id, so a bot renamed on the box keeps its numbers and never
+shows up twice, and another bot never counts as a roster bot because of its name.
+Rooms, placeholders and every other bot are dropped.
 """
 
 from __future__ import annotations
@@ -30,6 +33,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 PT = ZoneInfo("America/Los_Angeles")
+# The box paths below are read when a function runs, never as a default bound at import: tests redirect them.
 BOX_AGENTS = Path("/home/box/agent-data/agents")
 BOX_TRANS = Path("/home/box/agent-data/agent-transcripts")
 
@@ -58,9 +62,9 @@ NAME_TO_ID = {v: k for k, v in ROSTER_IDS.items()}
 GROK_SKIP_NAMES = {"New Bot", "Field Brief", "Coding EM"}
 GROK_NOTE = (
     "Activity share from local Grok Bot transcripts — not Cursor plan dollars. "
-    "Last-activity from agents/<id>/ (live) + Mac client replicas when newer; "
-    "Manage also from its routine receipts log; "
-    "roster bots get stale:true when their source is >24h old while peers are fresh."
+    "Last-activity from the box (agents/<id>/ or routine receipts) + Mac client replicas when newer; "
+    "Manage from its routine receipts log; Jev from its jev-route logs or chat folder; "
+    "roster bots get stale:true when their source is >24h old while peers are fresh, Jev only at >7 days."
 )
 GROK_LINKS = {
     "usage_billing": "grokbot://app/v1/settings?id=plan",
@@ -68,6 +72,7 @@ GROK_LINKS = {
 }
 STALE_AFTER_HOURS = 36  # cache-level banner (collected_at age)
 SOURCE_STALE_AFTER_HOURS = 24.0  # per-bot relative source staleness
+CLOCK_SLACK_S = 300  # the clocks of two machines can differ a little; a time further ahead than this is wrong
 # Jev is called on demand via /home/box/bin/jev-route; real usage = router logs.
 JEV_ID = "2ef4d2bc-4750-4633-9ea7-20b3b5015689"
 JEV_LOG_DIR = Path("/home/box/agent-data/jev/logs")
@@ -81,7 +86,7 @@ _JEV_LOG_RE = re.compile(r"^(\d{8}T\d{6})(\d{3})?Z(?:-(.+))?\.json$")
 # (PT local; Z/UTC/offset stamps also accepted). Other bots write there too, so
 # only Manage's routine folders count unless a line carries agent=<...>.
 # On the Mac the box log is not visible: the box collector embeds the summary as
-# bots[Manage].manage_receipts in grok_box_activity.json and we reuse it.
+# bots[Manage].manage_receipts (and .receipts) in grok_box_activity.json and we reuse the newest.
 MANAGE_ID = "6a85c81a-8c66-4169-ae76-60d743932802"
 RECEIPTS_LOG = Path("/home/box/agent-data/receipts/routine-receipts.log")
 MANAGE_RECEIPTS_LABEL = "routine receipts"
@@ -103,6 +108,13 @@ _RECEIPT_TS_RE = re.compile(
     r"^(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2})?)\s*(PT|PDT|PST|UTC|Z|[+-]\d{2}:?\d{2})?$"
 )
 _RECEIPT_AGENT_RE = re.compile(r"^agent\s*[=:]\s*(.+)$", re.I)
+# What "last activity" is made of; when two rows for one bot are merged, all of it comes from one row, except that the
+# newest chat time is kept behind a receipt.
+ACTIVITY_KEYS = ("last_transcript_activity_pt", "activity_source", "activity_source_detail", "source_mtime_epoch",
+                 "chat_folder_last_pt", "chat_folder_source")
+# Summaries a row carries of a log outside the chat, with the field that says how recent each one is and its text form.
+LOG_SUMMARIES = {"manage_receipts": ("newest_epoch", "newest_pt"), "receipts": ("newest_epoch", "newest_pt"),
+                 "jev_calls": ("newest_log_epoch", "newest_log_pt")}
 SKIP_BASENAMES = {
     "store.db-shm",
     "conversation-blobs.db-shm",
@@ -124,6 +136,14 @@ def finite_tree(obj):
 
 def _mtime_pt(ts: float) -> str:
     return datetime.fromtimestamp(ts, tz=timezone.utc).astimezone(PT).strftime("%Y-%m-%d %H:%M %Z")
+
+
+def usable_epoch(v, now_ts: float | None = None) -> float | None:
+    """v as seconds since 1970, or None when nothing can have happened then: not a number (true is none), NaN,
+    infinite, before 2001, or ahead of the clock, which is also where milliseconds read as seconds land."""
+    if now_ts is None:
+        now_ts = datetime.now(timezone.utc).timestamp()
+    return float(v) if type(v) in (int, float) and 1e9 < v <= now_ts + CLOCK_SLACK_S else None
 
 
 def ms_to_pt(ms: int | float | None) -> str | None:
@@ -157,11 +177,12 @@ def empty_bot(name: str) -> dict:
     }
 
 
-def _consider(ts, path, best):
+def _consider(ts, path, best, now_ts=None):
+    ts = usable_epoch(ts, now_ts)  # one file or entry with a wrong time must not hide the good ones
     if ts is None:
         return best
     if best is None or ts > best[0]:
-        return (float(ts), path)
+        return (ts, path)
     return best
 
 
@@ -348,8 +369,9 @@ def _collect_one(d: Path, trans_dir: Path) -> dict:
     }
 
 
-def jev_route_stats(now: datetime | None = None, log_dir: Path = JEV_LOG_DIR) -> dict | None:
+def jev_route_stats(now: datetime | None = None, log_dir: Path | None = None) -> dict | None:
     """Count jev-route calls from log filenames (UTC stamp + gate). None if dir absent."""
+    log_dir = log_dir or JEV_LOG_DIR
     if not log_dir.is_dir():
         return None
     now_ts = (now or datetime.now(timezone.utc)).timestamp()
@@ -364,14 +386,16 @@ def jev_route_stats(now: datetime | None = None, log_dir: Path = JEV_LOG_DIR) ->
             dt = datetime.strptime(m.group(1), "%Y%m%dT%H%M%S").replace(tzinfo=timezone.utc)
         except ValueError:
             continue
-        ts = dt.timestamp() + (int(m.group(2)) / 1000.0 if m.group(2) else 0.0)
+        ts = usable_epoch(dt.timestamp() + (int(m.group(2)) / 1000.0 if m.group(2) else 0.0), now_ts)
+        if ts is None:  # future-dated, skipped like a receipt
+            continue
         gate = m.group(3) or "untagged"
         total += 1
         by_gate[gate] = by_gate.get(gate, 0) + 1
         age_h = (now_ts - ts) / 3600.0
         last_24h += age_h <= 24.0
         last_7d += age_h <= 24.0 * 7
-        newest = _consider(ts, f"jev/logs/{p.name}", newest)
+        newest = _consider(ts, f"jev/logs/{p.name}", newest, now_ts)
     return {
         "source": JEV_SOURCE_LABEL,
         "log_dir": str(log_dir),
@@ -440,8 +464,9 @@ def _receipt_is_manage(routine: str, extra: list[str]) -> bool:
     return routine in MANAGE_RECEIPT_ROUTINES
 
 
-def manage_receipt_stats(now: datetime | None = None, log: Path = RECEIPTS_LOG) -> dict | None:
+def manage_receipt_stats(now: datetime | None = None, log: Path | None = None) -> dict | None:
     """Manage routine runs from the receipts log. None if the log is absent (e.g. Mac)."""
+    log = log or RECEIPTS_LOG
     if not log.is_file():
         return None
     now_ts = (now or datetime.now(timezone.utc)).timestamp()
@@ -458,8 +483,8 @@ def manage_receipt_stats(now: datetime | None = None, log: Path = RECEIPTS_LOG) 
         parts = [x.strip() for x in line.split(" | ")]
         if len(parts) < 3:
             continue
-        ts = parse_receipt_ts(parts[0])
-        if ts is None or ts > now_ts + 300:  # unparseable or future-dated
+        ts = usable_epoch(parse_receipt_ts(parts[0]), now_ts)
+        if ts is None:  # unparseable or future-dated
             continue
         routine, outcome = parts[1], parts[2]
         if not _receipt_is_manage(routine, parts[2:]):
@@ -485,19 +510,22 @@ def manage_receipt_stats(now: datetime | None = None, log: Path = RECEIPTS_LOG) 
     }
 
 
-def apply_manage_receipts(bots: list[dict], now: datetime | None = None, log: Path = RECEIPTS_LOG) -> list[dict]:
-    """Manage last-activity = max(existing signals, newest Manage routine receipt).
+def apply_manage_receipts(bots: list[dict], now: datetime | None = None, log: Path | None = None) -> list[dict]:
+    """Manage last-activity = its newest routine receipt; chat signals only when it has none.
 
-    Uses the live box log when visible; otherwise the summary the box collector
-    embedded in grok_box_activity.json (bots[Manage].manage_receipts).
+    The newest receipt counts wherever it stands: in the live box log when visible, in a
+    summary the box collector embedded in grok_box_activity.json (bots[Manage].manage_receipts
+    or .receipts), or as the last activity the row already has.
     Staleness threshold is unchanged (apply_source_freshness decides).
     """
+    now_ts = (now or datetime.now(timezone.utc)).timestamp()
     live = manage_receipt_stats(now, log)
     for b in bots:
         if (b.get("id") or NAME_TO_ID.get(b.get("name") or "")) != MANAGE_ID:
             continue
-        stats = live if live is not None else b.get("manage_receipts")
-        if not isinstance(stats, dict):
+        b.update(usable_times(b, now_ts))
+        stats = newest_summary("newest_epoch", live, b.get("manage_receipts"), b.get("receipts"))
+        if stats is None:
             continue
         cur_ts, cur_src = b.get("source_mtime_epoch"), b.get("activity_source")
         if live is not None or "chat_folder_source" not in b:
@@ -506,19 +534,26 @@ def apply_manage_receipts(bots: list[dict], now: datetime | None = None, log: Pa
                 b["chat_folder_source"] = cur_src
         b["manage_receipts"] = stats
         r_ts = stats.get("newest_epoch")
-        if isinstance(r_ts, (int, float)) and (cur_ts is None or float(r_ts) > float(cur_ts)):
-            b["source_mtime_epoch"] = float(r_ts)
-            b["last_transcript_activity_pt"] = _mtime_pt(float(r_ts))
-            b["activity_source"] = MANAGE_RECEIPTS_LABEL
-            b["activity_source_detail"] = (
-                f"receipts/routine-receipts.log#{stats.get('newest_routine')} @ {stats.get('newest_pt')}"
-            )
-            b["missing_transcript"] = False
+        if r_ts is None or (_shows_receipt(b) and cur_ts > r_ts):
+            continue
+        b["source_mtime_epoch"] = float(r_ts)
+        b["last_transcript_activity_pt"] = _mtime_pt(float(r_ts))
+        b["activity_source"] = MANAGE_RECEIPTS_LABEL
+        b["activity_source_detail"] = (
+            f"receipts/routine-receipts.log#{stats.get('newest_routine')} @ {stats.get('newest_pt')}"
+        )
+        b["missing_transcript"] = False
     return bots
 
 
 def _is_jev(b: dict) -> bool:
     return (b.get("id") or NAME_TO_ID.get(b.get("name") or "")) == JEV_ID
+
+
+def _shows_receipt(b: dict) -> bool:
+    """A Manage row whose own last activity is a routine receipt: no chat time may replace it."""
+    return ((b.get("id") or NAME_TO_ID.get(b.get("name") or "")) == MANAGE_ID
+            and b.get("activity_source") == MANAGE_RECEIPTS_LABEL and b.get("source_mtime_epoch") is not None)
 
 
 def _is_roster(b: dict) -> bool:
@@ -528,19 +563,23 @@ def _is_roster(b: dict) -> bool:
 def apply_source_freshness(bots: list[dict], now: datetime | None = None) -> list[str]:
     """Stale marks + problem labels for roster bots. A bot outside the roster gets its source age but
     no stale mark: an idle side bot is not a broken source, and it must not fail the collector."""
-    now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
-    now_ts = now.timestamp()
+    now_ts = (now or datetime.now(timezone.utc)).timestamp()
+
+    def age_hours(b):
+        """Hours since the row's source time, never below zero; None without a usable time."""
+        ts = usable_epoch(b.get("source_mtime_epoch"), now_ts)
+        return None if ts is None else max(0.0, (now_ts - ts) / 3600.0)
+
     fresh_exists = any(
-        isinstance(b.get("source_mtime_epoch"), (int, float))
-        and (now_ts - float(b["source_mtime_epoch"])) / 3600.0 <= SOURCE_STALE_AFTER_HOURS
-        for b in bots if _is_roster(b)
+        age is not None and age <= SOURCE_STALE_AFTER_HOURS for age in (age_hours(b) for b in bots if _is_roster(b))
     )
     problems = []
     for b in bots:
+        age_h = age_hours(b)
+        b.pop("source_age_hours", None)  # worked out here, never kept from the box file
+        if age_h is not None:
+            b["source_age_hours"] = round(age_h, 1)
         if not _is_roster(b):
-            age = b.get("source_mtime_epoch")
-            if isinstance(age, (int, float)):
-                b["source_age_hours"] = round((now_ts - float(age)) / 3600.0, 1)
             b["stale"] = False
             b["stale_reason"] = None
             continue
@@ -549,14 +588,11 @@ def apply_source_freshness(bots: list[dict], now: datetime | None = None) -> lis
             b["stale_reason"] = f"roster agent dir missing: agents/{b.get('id')}"
             problems.append(f"{b.get('name')}(missing_dir)")
             continue
-        age = b.get("source_mtime_epoch")
-        if age is None:
+        if age_h is None:
             b["stale"] = True
             b["stale_reason"] = "no activity source under agents/<id>/ (or client replica)"
             problems.append(f"{b.get('name')}(no_source)")
             continue
-        age_h = (now_ts - float(age)) / 3600.0
-        b["source_age_hours"] = round(age_h, 1)
         if _is_jev(b):
             # On-demand: source_mtime_epoch = max(jev-route log, chat folder) → both >7d.
             if age_h > JEV_STALE_AFTER_HOURS:
@@ -583,17 +619,152 @@ def apply_source_freshness(bots: list[dict], now: datetime | None = None) -> lis
     return problems
 
 
+def roster_name(b: dict) -> str | None:
+    """The roster bot a row belongs to: by agent id, because the box can rename a bot and any other bot can
+    carry a roster name. Only a row without an id is matched by its exact name."""
+    if b.get("id"):
+        return ROSTER_IDS.get(b["id"])
+    return b.get("name") if b.get("name") in GROK_ORDER else None
+
+
+def _rank(v) -> float:
+    """v as a number to compare; missing or unusable values (text, true, NaN, infinity) rank below every real one."""
+    return v if type(v) in (int, float) and -math.inf < v < math.inf else -math.inf
+
+
+def usable_times(b: dict, now_ts: float | None = None) -> dict:
+    """A copy of a row without the times nothing can have happened at (usable_epoch), their text form included.
+    Every row goes through this before its times are ranked or shown: a wrong one would win over a good one, read
+    as fresh, or fail the step that counts all five bots. The counts of a summary stay."""
+    b = dict(b)
+    for key, (stamp, text) in LOG_SUMMARIES.items():
+        s = b.get(key)
+        if isinstance(s, dict) and s.get(stamp) is not None and usable_epoch(s[stamp], now_ts) is None:
+            b[key] = {**s, stamp: None, text: None}
+    own = b.get("source_mtime_epoch")
+    if own is not None and usable_epoch(own, now_ts) is None:
+        b.update(source_mtime_epoch=None, last_transcript_activity_pt=None, activity_source=None,
+                 activity_source_detail=None)
+    return b
+
+
+def _count(v) -> int | None:
+    """v as a whole number, 120.0 as 120, when it can be a number of messages or log entries; else None (text, true, a
+    fraction, below zero, absurd)."""
+    return int(v) if type(v) in (int, float) and 0 <= v < 10 ** 12 and v == int(v) else None
+
+
+def message_counts(b: dict) -> tuple[int, dict]:
+    """(how complete, the five message counts) of a row. Each count comes out as a whole number, because one without
+    would stop the step that adds up all five bots. 2: the row states all five; 1: what it lacks is worked out from the
+    others (tool = assistant_tool - assistant); 0: they do not say how many of a kind there were, so it counts as zero."""
+    given = b.get("messages") if isinstance(b.get("messages"), dict) else {}
+    stated = [_count(given.get(k)) for k in ("user", "assistant", "tool", "assistant_tool", "total")]
+    user, assistant, tool, both, total = stated
+
+    def rest(whole, part):
+        return None if None in (whole, part) else _count(whole - part)
+
+    if both is None:
+        both = rest(total, user) if None in (assistant, tool) else assistant + tool
+    if assistant is None:
+        assistant = rest(both, tool)
+    if tool is None:
+        tool = rest(both, assistant)
+    if user is None:
+        user = rest(total, both)
+    complete = (None not in (user, assistant, tool)) + (None not in stated)
+    user, assistant, tool = user or 0, assistant or 0, tool or 0
+    both = assistant + tool if both is None else both
+    total = user + both if total is None else total
+    return complete, {"user": user, "assistant": assistant, "tool": tool, "total": total, "assistant_tool": both}
+
+
+def newest_summary(stamp: str, *found) -> dict | None:
+    """The log summary with the newest time; of two equally new the one with more entries, and then the one that lacks
+    fewer figures. If those are equal too, nothing was logged in between, so the counts over 24 hours and 7 days can
+    only have fallen and the smaller one is the later reading. A figure the chosen one lacks comes from the next best
+    that has it: the page would show a missing one as zero. None when there is none."""
+    def figures(s):
+        counts = {k: _count(s.get(k)) for k in ("total", "last_24h", "last_7d")}
+        parts = {k: s[k] for k in ("by_gate", "by_routine") if isinstance(s.get(k), dict)}
+        return {**{k: n for k, n in counts.items() if n is not None}, **parts}
+
+    def rank(s):
+        has = figures(s)
+        return (_rank(s.get(stamp)), has.get("total", -1), len(has),
+                -has.get("last_24h", math.inf), -has.get("last_7d", math.inf))
+
+    found = sorted((s for s in found if isinstance(s, dict)), key=rank, reverse=True)
+    if not found:
+        return None
+    best = dict(found[0])
+    for s in reversed(found):  # the best one last, so that its own figures stand
+        best.update(figures(s))
+    return best
+
+
+def merge_roster_rows(name: str, rows: list[dict]) -> dict:
+    """One row for a roster bot. Several rows for one bot are views of the same chat, so counts are never
+    added up: the row with the most messages is kept, and a field only another row has is filled in. How
+    recent something is does not depend on who saw the most messages: the last activity comes whole from the
+    row with the newest source (for Manage the newest receipt, a chat only when no row shows a receipt), and
+    each log summary from the row with the newest one. Router calls count for Jev alone, and only here at the
+    end: its last activity is the newest call when no chat is newer, but a call says nothing about messages."""
+    def newest(b):
+        return _rank(b.get("source_mtime_epoch"))
+
+    def fullest(b):
+        """The most messages go first; being complete does not outweigh them, because an empty placeholder is complete
+        too. Of equals: the row that states more counts itself, the newer one, and last the text of the row, so that
+        the order they come in never decides."""
+        complete, counts = message_counts(b)
+        return counts["total"], complete, newest(b), json.dumps(b, sort_keys=True, default=str)
+
+    rows = sorted(rows, key=fullest, reverse=True)
+    out = dict(rows[0], messages=message_counts(rows[0])[1])
+    if len(rows) > 1:
+        for other in rows[1:]:
+            out.update({k: v for k, v in other.items() if out.get(k) is None})
+        latest = max(rows, key=lambda b: (_shows_receipt(b), newest(b)))
+        for k in ACTIVITY_KEYS:
+            out.pop(k, None)
+            if k in latest:
+                out[k] = latest[k]
+        if _shows_receipt(latest):  # the chat behind the receipt is no part of it: keep the newest any row knows
+            chats = [(b.get("chat_folder_last_pt"), b.get("chat_folder_source")) if _shows_receipt(b) else
+                     (b.get("last_transcript_activity_pt"), b.get("activity_source")) for b in (latest, *rows)]
+            out["chat_folder_last_pt"], out["chat_folder_source"] = max(
+                chats, key=lambda chat: _rank(usable_epoch(parse_receipt_ts(str(chat[0])))))
+        for key, (stamp, _) in LOG_SUMMARIES.items():
+            summary = newest_summary(stamp, *(b.get(key) for b in rows))
+            if summary is not None:
+                out[key] = summary
+        out["automation_runs"] = max((b.get("automation_runs") or 0 for b in rows), key=_rank)
+        out["missing_transcript"] = all(b.get("missing_transcript") for b in rows)
+        out["missing_agent_dir"] = any(b.get("missing_agent_dir") for b in rows)  # never hidden by another row
+    out["id"] = NAME_TO_ID[name]  # a row matched by name came without one
+    if out.get("name") != name:
+        out["name"], out["role"] = name, GROK_ROLES[name]
+    calls = out.get("jev_calls")
+    if not _is_jev(out):
+        out.pop("jev_calls", None)
+    elif isinstance(calls, dict) and _rank(calls.get("newest_log_epoch")) > newest(out):
+        called = calls["newest_log_epoch"]
+        out.update(source_mtime_epoch=called, last_transcript_activity_pt=_mtime_pt(called),
+                   activity_source=JEV_SOURCE_LABEL, activity_source_detail=calls.get("newest_log"))
+    return out
+
+
 def normalize_bots(bots: list[dict]) -> list[dict]:
-    """Roster rows first (zero rows for missing roster names), then every other bot by name; rooms and
-    placeholders in GROK_SKIP_NAMES are dropped. Bots outside GROK_ORDER are kept, never filtered out."""
-    bots = list(bots)
-    have = {b.get("name") for b in bots}
-    for name in GROK_ORDER:
-        if name not in have:
-            bots.append(empty_bot(name))
-    bots = [b for b in bots if b.get("name") not in GROK_SKIP_NAMES]
-    rank = {n: i for i, n in enumerate(GROK_ORDER)}
-    bots.sort(key=lambda b: (rank.get(b.get("name"), 99), b.get("name") or ""))
+    """Exactly one row per GROK_ORDER bot, in that order; a zero row when the source has none. Rooms,
+    placeholders and bots outside the roster are dropped."""
+    found: dict[str, list[dict]] = {n: [] for n in GROK_ORDER}
+    for b in bots:
+        name = roster_name(b)
+        if name:
+            found[name].append(usable_times(b))
+    bots = [merge_roster_rows(n, rows) if rows else empty_bot(n) for n, rows in found.items()]
     fleet_at = sum((b.get("messages") or {}).get("assistant_tool") or 0 for b in bots)
     for b in bots:
         at = (b.get("messages") or {}).get("assistant_tool") or 0
@@ -626,7 +797,8 @@ def build_payload(bots: list[dict], source: str, now: datetime | None = None, pr
     }
 
 
-def collect_box_bots(agents_dir: Path = BOX_AGENTS, trans_dir: Path = BOX_TRANS) -> list[dict] | None:
+def collect_box_bots(agents_dir: Path | None = None, trans_dir: Path | None = None) -> list[dict] | None:
+    agents_dir, trans_dir = agents_dir or BOX_AGENTS, trans_dir or BOX_TRANS
     if not agents_dir.exists():
         return None
     bots = []
@@ -693,17 +865,17 @@ def read_client_replica_activity(agent_id: str) -> tuple[float | None, str | Non
                     continue
                 for kk in ("timestampMs", "createdAt", "at", "persistedAt"):
                     v = e.get(kk)
-                    if isinstance(v, (int, float)) and v > 1e11:
-                        ts = v / 1000.0
-                        break
-                    if isinstance(v, (int, float)) and v > 1e9:
-                        ts = float(v)
+                    if isinstance(v, (int, float)) and v > 1e9:  # seconds, or milliseconds from 1e11 up
+                        ts = usable_epoch(v / 1000.0 if 1e11 < v < 1e14 else v)
+                    if ts:
                         break
                 if ts:
                     break
         if ts is None:
             # fall back to blob mtime
-            ts = blob.stat().st_mtime
+            ts = usable_epoch(blob.stat().st_mtime)
+        if ts is None:
+            continue
         label = f"mac-client-replica:{agent_id}"
         if best_ts is None or ts > best_ts:
             best_ts, best_label = ts, label
@@ -715,6 +887,8 @@ def overlay_client_replicas(bots: list[dict]) -> list[dict]:
     for b in bots:
         aid = b.get("id") or NAME_TO_ID.get(b.get("name") or "")
         if not aid:
+            continue
+        if _shows_receipt(b):
             continue
         ts, label = read_client_replica_activity(aid)
         if ts is None:

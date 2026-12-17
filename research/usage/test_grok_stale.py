@@ -27,6 +27,9 @@ cab.collect_box_bots = lambda: None  # force the cache path even when run on the
 FMT = "%Y-%m-%dT%H:%M:%SZ"
 NOW = datetime.now(timezone.utc)
 TMP = Path(tempfile.mkdtemp())
+# every box path goes to the temp folder: a mounted box is neither read nor written
+cab.BOX_TRANS = box.BOX_TRANS = TMP / "box-transcripts"
+box.BOX_AGENTS, box.RECEIPTS_LOG, box.JEV_LOG_DIR = TMP / "box-agents", TMP / "receipts.log", TMP / "jev-logs"
 box.client_persistence_root = lambda: TMP / "no-client-replicas"  # never read this Mac's Grok client data
 BOT_KEYS = {
     "id", "name", "title", "role", "messages", "transcript_bytes", "transcript_mb",
@@ -106,19 +109,17 @@ assert g["stale"] is True and g["ok"] is True and ">STALE<" in h
 g = cab.collect_grok()
 assert g["stale"] is True and g["ok"] is False and ">STALE<" in cab.render_grok_body(g)
 
-# a cached bot outside the five-name roster is kept (it used to be dropped), after the roster rows
+# a cached bot outside the five-name roster is dropped (Haiyuan 2026-09-20)
 EXTRA = dict(box.empty_bot("Extra Bot"), id="extra-1", title="Side project", role="Side project",
              missing_transcript=False, last_transcript_activity_pt="2026-09-01 10:00 PDT",
              source_mtime_epoch=(NOW - timedelta(days=30)).timestamp())
 g, h = run(lambda d: d["bots"].append(copy.deepcopy(EXTRA)))
-assert [b["name"] for b in g["bots"]] == box.GROK_ORDER + ["Extra Bot"], [b["name"] for b in g["bots"]]
-extra = g["bots"][-1]
-assert extra["stale"] is False and extra["stale_reason"] is None  # idle, not a broken roster source
+assert [b["name"] for b in g["bots"]] == box.GROK_ORDER, [b["name"] for b in g["bots"]]
 assert not any(s.startswith("Extra Bot") for s in g["freshness"]["stale_or_missing"])
-assert "<strong>Extra Bot</strong>" in h and "Side project" in h
+assert "Extra Bot" not in h and "Side project" not in h
 g, h = run(lambda d: d["bots"].append(dict(box.empty_bot("Field Brief"), id="room-1")))
 assert "Field Brief" not in [b["name"] for b in g["bots"]]  # rooms stay out
-# with the extra bots listed, every bot in the share bar still gets its own colour
+# every bot in the share bar gets its own colour, however many rows there are
 many = {"bots": [dict(box.empty_bot(f"Bot {i}"), share_assistant_tool_pct=5.0) for i in range(20)]}
 many_html = cab.render_grok_body(many)
 seg_colors = re.findall(r'class="stack-seg" style="width:[^;]+;background:(#[0-9a-f]{6})"', many_html)
@@ -157,16 +158,16 @@ assert rc == 0, said.getvalue()  # an idle bot outside the roster is not a stale
 p = json.loads(out.read_text())
 assert TOP_KEYS <= set(p), TOP_KEYS - set(p)
 assert all(BOT_KEYS <= set(b) for b in p["bots"])
-assert [b["name"] for b in p["bots"]] == box.GROK_ORDER + ["Extra Bot"], [b["name"] for b in p["bots"]]
+assert [b["name"] for b in p["bots"]] == box.GROK_ORDER, [b["name"] for b in p["bots"]]
 assert p["ok"] is True and p["freshness"]["stale_or_missing"] == []
-extra = p["bots"][-1]
-assert extra["id"] == "extra-1" and extra["role"] == "Side project" and extra["stale"] is False
-assert extra["last_transcript_activity_pt"] is not None and extra["source_age_hours"] >= 239
 mb = next(b for b in p["bots"] if b["name"] == "Medium Bot")
 assert mb["messages"] == {"user": 1, "assistant": 1, "tool": 1, "total": 3, "assistant_tool": 2}
 assert mb["share_assistant_tool_pct"] == 100.0 and mb["missing_transcript"] is False
 jev = next(b for b in p["bots"] if b["name"] == "Jev")
 assert jev["messages"]["total"] == 0  # no transcript: no counts invented
+assert jev["activity_source"] == f"agents/{box.JEV_ID}/profile.json"  # its folder is the only sign of activity
+assert jev["last_transcript_activity_pt"] is not None and jev["source_age_hours"] < 1
+assert jev["missing_transcript"] is False and jev["missing_agent_dir"] is False and "jev_calls" not in jev
 assert box.staleness(p) == (False, None)
 # a missing roster dir still fails loudly
 shutil.rmtree(agents / box.NAME_TO_ID["Github Bot CHY1988"])
