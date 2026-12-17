@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T03:41:34Z",
+  "updatedAt": "2026-12-17T19:19:13Z",
   "title": "Harness Lab",
   "blurb": "Curated tips and methods that make this Field Brief / EM fleet stronger — Grok bots, Mac CLIs, Obsidian vault, routines, and launch standards. Keep only what we can apply; not generic AI news.",
   "entries": [
@@ -10922,6 +10922,73 @@
       "whyItMatters": "Reviewing assertion strength and mock scope could complement our tamper checks and report-only mutation testing on one analytics SDK repository. This is only a proposed review check, with nothing installed or run, and any change needs Haiyuan.",
       "status": "not-adopted",
       "statusNote": "Review of hollow tests is proposed; test-tamper review on code changes is manual and mutation testing is report-only on one analytics SDK repository (#claim-vs-record; #mutation-testing; #controls-inventory)."
+    },
+    {
+      "id": "longest-wait-bottleneck-2026-12-17",
+      "date": "2026-12-17",
+      "displayDate": "Dec 17, 2026",
+      "title": "Longest-wait bottleneck: time each SDLC stage, fix the slowest one with one owner, then re-measure",
+      "href": "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start",
+      "why": "A vendor's getting-started article for an AI-native software lifecycle. It says speeding up one stage is not enough: faster coding backs up at review and release evidence. Its Step 2 maps the path from idea to production and measures the wait at each stage over the last one to three months: plan (request created to requirements approved), design (requirements approved to spec approved), build and test (ready to build to PR ready for review), CI (triggered to final result, including queue time and reruns), review (PR ready for review to required approvals complete), release (merged to live) and maintain (problem detected to fix live). Pick the stage with the longest wait, give it a willing owner with time reserved each week, and record a baseline. Each stage is placed on crawl (people prompt), walk (people approve) or run (people set limits or policies). Step 3 applies one change to one real piece of work, compares the result with the baseline, and expands only if the speed target is met while reverts stay flat. After one bottleneck is fixed a new one often appears; the article's deputy security officer is quoted saying test and CI is usually the most painful next one. Why it matters here: we track misses and owed runs, but we have no per-stage wait measurement that says where fleet work waits longest (for example kick to PR ready, PR ready to review verdict, verdict to Haiyuan's merge). We already have: receipts per routine run and owed-run tracking, and code-decides-done (#code-decides-done). What would be adopted (a proposal, not approved): a deterministic report that computes stage waits from existing timestamps (routine receipts, PR and review times) and names the longest stage, run weekly or before a harness change. Stop/kill condition: none supplied by the article. Caveats: enterprise method article with no measured results of its own; transfer to a small agent fleet is proposed, not established. Fetched in full 2026-12-17 about 10:39 AM PT; the page states no publication date. Lab card; appliedToPlaybook false.",
+      "source": "Hunt/agent-manage · 2026-12-17 AI-native SDLC article (Haiyuan ask)",
+      "tags": [
+        "bottleneck",
+        "stage waits",
+        "baseline",
+        "ownership",
+        "backlog"
+      ],
+      "appliedToPlaybook": false,
+      "plainTitle": "Find the stage where work waits longest and fix that one first",
+      "whatItIs": "Measure wait time at each lifecycle stage, pick the longest, assign one owner and a baseline, fix it on one real change, then compare and move to the next bottleneck.",
+      "whyItMatters": "Would point harness effort at the stage that actually holds work up instead of the stage that is easiest to speed up. Proposed only; any change needs Haiyuan.",
+      "status": "not-adopted",
+      "statusNote": "No stage-wait report exists yet; proposal only."
+    },
+    {
+      "id": "speed-quality-pair-risk-tiers-2026-12-17",
+      "date": "2026-12-17",
+      "displayDate": "Dec 17, 2026",
+      "title": "One speed target plus one quality target; sort changes into exploration, routine and critical before lightening review",
+      "href": "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start",
+      "why": "A vendor's getting-started article, Step 1. Pick one number for speed and one for quality, so extra speed does not come from weaker output. Its example: in 30 days, median days from ticket to deploy fall from 20 to 15 with no rise in regression rate (reverted PRs divided by total merged PRs). It notes PR counts are easy to get but imperfect, and some organizations track value-weighted output instead. Then set risk levels: a senior engineer and the control owner sort recent changes into exploration, routine and critical, with reasons drawn from regulations, impact, and past incidents, reverts and fix-forwards. If every change gets the same review, the bottleneck stays; the goal is to focus reviewers on the riskiest changes and lighten review on lower-risk ones only as data supports it, after stronger guardrails and AI review are in place. A person can still approve every change; the lists tell that person how closely to look, and the same migration can be low risk in one codebase and high risk in another. Merges to main and production deploys can stay with people. Why it matters here: our review depth is set by tiers and P0/P1 rules, but we do not pair a speed measure with a revert or regression measure, and we do not classify past changes by risk from evidence. We already have: tiered review depth (#review-depth-tiers), blind dual review, merge only by Haiyuan, and RED actions gated on Haiyuan. What would be adopted (a proposal, not approved): report a weekly speed-and-quality pair for coding work (for example median time from kick to merged, and reverted or fix-forwarded PRs over merged PRs), and a read-only risk-tier list of recent changes for Haiyuan to review before any review is lightened. Stop/kill condition: none supplied. Caveats: enterprise framing; nothing here reduces any approval. Lab card; appliedToPlaybook false.",
+      "source": "Hunt/agent-manage · 2026-12-17 AI-native SDLC article (Haiyuan ask)",
+      "tags": [
+        "targets",
+        "quality guardrail",
+        "risk tiers",
+        "review depth",
+        "backlog"
+      ],
+      "appliedToPlaybook": false,
+      "plainTitle": "Measure speed and quality together, and focus review on the riskiest changes",
+      "whatItIs": "Set one speed and one quality target, and sort recent changes into exploration, routine and critical so review effort follows risk.",
+      "whyItMatters": "Keeps faster throughput from hiding regressions and keeps human review where it matters. Proposed only; any change needs Haiyuan.",
+      "status": "not-adopted",
+      "statusNote": "No paired speed/quality report or risk-tier list exists; proposal only."
+    },
+    {
+      "id": "skill-before-hook-shadow-first-2026-12-17",
+      "date": "2026-12-17",
+      "displayDate": "Dec 17, 2026",
+      "title": "Prompt by hand, then automate; write a policy as a skill before enforcing it, hook only no-exception rules, and shadow new agents first",
+      "href": "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start",
+      "why": "A vendor's getting-started article, Step 3. Run the change: prompt each step by hand, then automate the steps that work reliably. Write a policy as a skill before you enforce it, and use a hook for each rule that has no exceptions. Run a new agent in shadow mode first: grade it on the eval set, let it assess live changes without taking action, and compare its output with the team's decisions. At the vendor, new AI reviewers start in shadow mode and people approve their comments until the reviewer is trusted. Re-run the eval set when a rule, a skill or the model changes. Build the first small eval set from incidents, reverts and fix-forwards, bugs that review missed, and review comments that found real problems; saved session transcripts show where engineers corrected the agent, and those corrections make good cases. Afterwards, share one standard: the same intent format, review policy and approval gates for all teams, with shared plugins owned by two or three engineers from different teams. Prerequisites named: tests and builds run with one command so the agent can check its own work, repeated manual checks become a verification skill, sessions export telemetry for usage, cost and tool failures, and limits on what agents can reach are set before more autonomy. Addendum: if the test command takes more than about two minutes, find a faster subset for the area being changed; agents need context about the code plus deterministic checks. Why it matters here: this matches our preference for deterministic checks and shadow gates, and adds an order of operations (manual, skill, hook) plus re-running evals after model changes. We already have: Jev gates run in shadow and log only; replay before promoting skill or prompt changes or switching gate modes (the saved set is proposed, not built); a repeated finding gets a proposed deterministic check first; routines use versioned skills. The model-change rule did not adopt re-running the shadow report and replay set after every model change. What would be adopted (a proposal, not approved): record for each new enforced hook that the rule first ran as a skill or report-only check, and reconsider re-running the replay set after model or seat changes. Stop/kill condition: none supplied. Caveats: enterprise method article; nothing installed or run. Lab card; appliedToPlaybook false.",
+      "source": "Hunt/agent-manage · 2026-12-17 AI-native SDLC article (Haiyuan ask)",
+      "tags": [
+        "skills",
+        "hooks",
+        "shadow mode",
+        "evals",
+        "model change",
+        "backlog"
+      ],
+      "appliedToPlaybook": false,
+      "plainTitle": "Try a rule as guidance first, enforce only rules with no exceptions, and trial new agents in shadow",
+      "whatItIs": "Prompt steps by hand, automate what works, write a policy as a skill before enforcing it, use hooks only for rules with no exceptions, and run new agents in shadow before they act.",
+      "whyItMatters": "Gives an order for turning lessons into enforcement and keeps new agents from acting before they are graded. Proposed only; any change needs Haiyuan.",
+      "status": "not-adopted",
+      "statusNote": "Shadow gates and replay-before-promotion already exist in narrower form; the skill-before-hook order and eval re-runs after model changes are proposals only."
     }
   ]
 }
