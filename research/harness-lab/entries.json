@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T19:19:13Z",
+  "updatedAt": "2026-12-18T01:58:17Z",
   "title": "Harness Lab",
   "blurb": "Curated tips and methods that make this Field Brief / EM fleet stronger — Grok bots, Mac CLIs, Obsidian vault, routines, and launch standards. Keep only what we can apply; not generic AI news.",
   "entries": [
@@ -10989,6 +10989,77 @@
       "whyItMatters": "Gives an order for turning lessons into enforcement and keeps new agents from acting before they are graded. Proposed only; any change needs Haiyuan.",
       "status": "not-adopted",
       "statusNote": "Shadow gates and replay-before-promotion already exist in narrower form; the skill-before-hook order and eval re-runs after model changes are proposals only."
+    },
+    {
+      "id": "undo-test-for-hard-rules-2026-12-17",
+      "date": "2026-12-17",
+      "displayDate": "Dec 17, 2026",
+      "title": "Undo test for hard rules: enforce only what one mistake can't take back, and remember a Bash deny rule matches command text, not effect",
+      "href": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+      "why": "A vendor's playbook on setting up long-running coding sessions (published Dec 16, 2026), parts 1 and 2. Thesis: best practices moved from the prompt to the setup, so wherever a person steps out of the loop, the model, the harness or the environment has to take over steering, approving and checking. Steering: project instructions should hold only what the agent cannot see from the code, such as a legacy dependency nothing references or the exact test command; IMPORTANT/NEVER shouting written for older models can push newer ones off track; kept rules should say why. A never or always in a prose file is still up to the model, so a rule that really cannot be broken should become a deny rule, a hook or a CI check, while one plain sentence stays in the instructions because approval modes and project threads read it. Saying no: decide what needs a rule with one question, if the agent gets this wrong once, can you take it back? Wrong code can be reverted, so leave it to the model; thrown-away uncommitted changes or a key that is now in the transcript cannot, so those get a rule. Example repo deny list: Read(/.env), Read(/.env.local), Bash(git * --hard*), Bash(git checkout -- *), Bash(git stash drop *), Bash(git clean *), Bash(git restore *), Bash(gh pr merge *), Bash(gh api *merge*); home-folder keys get Read(~/.ssh/**) and Read(~/.aws/**) in user settings. Limits the article states: the settings file is read only from the folder the session starts in; a Bash rule matches the text of the command, so Bash(git checkout -- *) blocks git checkout -- . but not git checkout . or sh -c 'git checkout -- .'; a Read rule covers cat, head and sed only when they name the file, so grep -r, a script, cat .env* or source .env can get past it; a conversational 'don't push until I've seen it' can be lost after compaction. It also warns that old saved allow rules still count, so Bash(git push *) also matches git push --force and skips the approval classifier, while broad ones like Bash(*) are ignored. Approving by a model lowers risk but does not remove it: in the vendor's August study with 1,053 paid testers, people caught about 14% of planted dangerous commands and its auto mode blocked 89%; the article says these numbers compare who catches a planted command, not how often one occurs. Why it matters here: our RED list already gates send, publish, spend, merge, delete and permissions on Haiyuan, but it is prose plus bot gating, and we have no written test for which rules deserve a deterministic block. We already have: a repeated finding gets a proposed deterministic check first (Haiyuan 2026-12-07), RED actions gated on Haiyuan, code decides done (#code-decides-done). What would be adopted (a proposal, not approved): a read-only inventory that lists every never/always/must/don't line in vault rules, skills and launch prompts, tags each as undoable or not, and checks whether an existing deny rule, hook or check covers it; plus a bypass probe that feeds equivalent command spellings (git checkout ., sh -c '...') to any deny rule we rely on. Stop/kill condition: none supplied. Caveats: vendor playbook with product-specific settings; the study is the vendor's own; nothing installed or changed. Lab card; appliedToPlaybook false.",
+      "source": "Hunt/agent-manage · 2026-12-17 rethinking Claude Code best practices article (Haiyuan ask)",
+      "tags": [
+        "deny rules",
+        "irreversible actions",
+        "hard rules",
+        "permissions",
+        "bypass",
+        "backlog"
+      ],
+      "appliedToPlaybook": false,
+      "plainTitle": "Make a rule a real block only when one mistake can't be undone, and test the block against other spellings",
+      "whatItIs": "Keep prose instructions short and reasoned; turn a hard rule into a deny rule, hook or CI check only when breaking it once cannot be taken back; probe deny rules with equivalent command spellings because they match text.",
+      "whyItMatters": "Gives a clear test for which of our prose rules deserve enforcement and shows where a text-matching block can be sidestepped. Proposed only; any change needs Haiyuan.",
+      "status": "not-adopted",
+      "statusNote": "No hard-rule inventory or deny-rule bypass probe exists; proposal only."
+    },
+    {
+      "id": "protect-what-decides-pass-2026-12-17",
+      "date": "2026-12-17",
+      "displayDate": "Dec 17, 2026",
+      "title": "Protect what decides pass: lock acceptance tests, hooks, settings and the check script from the agent, review changes to them through owners, and require the CI job by name",
+      "href": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+      "why": "A vendor's playbook (published Dec 16, 2026), part 3 on checking. Write acceptance tests before any code changes, review them (they are shorter to review than the final diff), commit them, then add an edit deny rule such as Edit(/tests/acceptance/**) so the agent cannot edit the tests to make them pass; prefer end-to-end, property and differential tests, which are harder to fool than unit tests. A Stop hook runs the checks when the agent wants to stop: exit 0 lets it stop, exit 2 sends it back with stderr, and exit 1 or anything else is treated as a broken hook, so the agent finishes without retrying; a failing test usually exits 1, so the script must turn that into exit 2. The sample hook gives up after three tries, which means failing code can still get past it, so run the checks again before merging; a hook is cancelled after ten minutes; keep the final echo, because empty stdout with 'no such file' on stderr makes the tool think the script is missing. Protect the checks themselves with edit deny rules on Edit(/.claude/hooks/**), Edit(/.claude/settings*.json) and Edit(/scripts/check.sh), and at merge time with a CODEOWNERS file listing /.github/, /.claude/, /scripts/check.sh, /tests/acceptance/, /package.json and /tsconfig.json, which blocks a merge only once branch rules require code-owner review. CI should run the same check script on every pull request with no condition, because a skipped job counts as passed; require the job by name and pin it to the CI provider, because anyone with write access can set a status. Also: require an up-to-date branch, dismiss approvals on new commits, include admins, and move deploy keys to an environment only the default branch can use. Verify by opening a pull request with a failing test and seeing that it cannot be merged, and by running the hook once as is and once with a test broken on purpose (expected exit 0, then 2). Caveat in the article: sandbox settings do not carry to cloud sessions, and cloud project threads do not load the repo's deny rules or hooks, so CI and review have to catch those. Why it matters here: our reviewers and checks live in repos the coding seats can edit, and we already saw a check-can-fail concern; tamper-proofing at the hook level is carded, but protecting the gate files at merge time through owners and a required named job is not. We already have: code decides done (#code-decides-done), check-can-fail (#check-can-fail), checks a change cannot edit (adopted 11-16..21), nothing merged without Haiyuan. What would be adopted (a proposal, not approved): a report-only audit per coding repo that lists the files deciding what passes (CI workflows, test config, acceptance tests, hook and settings files, check scripts), checks whether each is owner-protected and whether the required status is a named job with no skip condition, and reports gaps; repo settings changes stay with Haiyuan. Stop/kill condition: none supplied. Caveats: vendor playbook; hooks and deny rules are specific to one coding CLI; nothing installed or changed. Lab card; appliedToPlaybook false.",
+      "source": "Hunt/agent-manage · 2026-12-17 rethinking Claude Code best practices article (Haiyuan ask)",
+      "tags": [
+        "test tamper",
+        "protected checks",
+        "code owners",
+        "CI",
+        "stop hook",
+        "exit codes",
+        "backlog"
+      ],
+      "appliedToPlaybook": false,
+      "plainTitle": "Keep the agent away from the files that decide whether its work passes, and make CI require them",
+      "whatItIs": "Commit reviewed acceptance tests first, deny edits to tests, hooks, settings and check scripts, guard those files with code owners, and require the CI job by name with no skip condition.",
+      "whyItMatters": "Stops a passing result from coming from edited checks rather than working code. Proposed only; any change needs Haiyuan.",
+      "status": "not-adopted",
+      "statusNote": "No per-repo audit of gate files and required checks exists; proposal only. Overlaps tamperproof-test-files-2026-10-10 at the hook level."
+    },
+    {
+      "id": "review-instructions-nit-cap-repeated-bugs-2026-12-17",
+      "date": "2026-12-17",
+      "displayDate": "Dec 17, 2026",
+      "title": "Review instructions file: say what failure means here, require file-and-line evidence, cap nits at five, and turn bugs seen twice into a test or lint",
+      "href": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+      "why": "A vendor's playbook (published Dec 16, 2026), part 3 on review. CI only catches what someone wrote a check for, so on the vendor's team every pull request is reviewed first by a separate session with fresh context, and a separate group of agents double-checks every bug it finds. The reviewer is told what matters in a short REVIEW.md written by whoever owns the code: what failure means in this repo (always Important); a claim about behavior needs a file and a line as evidence; if a bug is part of a pattern, say so, so every case gets fixed; when a named part changes, check what broke there last time; skip lockfiles, generated code and anything CI already checks; style and naming are a Nit, report five of those at most. Keep the nit cap: a person can ignore a nit, but the agent goes and fixes it, which brings another commit and another review; one of the vendor's pull requests went through more than fifty rounds of review and fixes overnight. Re-reviews should focus on what changed, and custom reviewers should limit the number of rounds. Split a pull request into three jobs: a fresh agent finds problems, the agent working on the pull request fixes them, and rules written before the pull request decide whether it can merge; the author should not review or approve its own work. Review depth follows risk: smaller changes such as docs or copy need no person once automated review and security checks are green, ordinary changes one person, the riskiest two; the author should not pick the tier, so list risky paths in CODEOWNERS. Some reviewers read the merged REVIEW.md from the default branch, so a pull request cannot loosen its own rules. Every few weeks, go through review comments and reverts on the last 50 merged pull requests, find problems that came up in at least two, and for each one not yet covered propose a test or lint rule, or one line for REVIEW.md if those cannot catch it. A review does not block a merge by itself, so require every conversation to be resolved, and read conversations closed without a fix, because the agent can resolve them as you. Why it matters here: our blind reviewers already cite file:line for P0/P1 and re-review only the new diff, and a repeated finding gets a proposed deterministic check first, but we have no per-repo review instructions file, no nit cap, and no scheduled pass over past review comments for bugs seen twice. We already have: blind dual review, implementer never reviews its own work, converging re-reviews, P0/P1 cite file:line, repeated finding to deterministic check (2026-12-07). What would be adopted (a proposal, not approved): a short review instructions file per coding repo with the nit cap and evidence rule, plus a report-only script that groups review comments and reverts from the last 50 merged pull requests and lists problems seen at least twice with the test, lint or review line that would catch them. Stop/kill condition: limit review rounds (the article's advice). Caveats: vendor playbook; product-specific review features; the fifty-round anecdote is the vendor's. Lab card; appliedToPlaybook false.",
+      "source": "Hunt/agent-manage · 2026-12-17 rethinking Claude Code best practices article (Haiyuan ask)",
+      "tags": [
+        "review",
+        "review instructions",
+        "nit cap",
+        "review rounds",
+        "repeated bugs",
+        "lint",
+        "backlog"
+      ],
+      "appliedToPlaybook": false,
+      "plainTitle": "Tell reviewers what matters, cap style nits, and turn bugs that recur into automatic checks",
+      "whatItIs": "A short review instructions file sets what counts as important, asks for file-and-line evidence and caps nits; a periodic pass turns bugs seen in two or more merged pull requests into a test or lint.",
+      "whyItMatters": "Cuts review-fix loops driven by nits and turns repeated review findings into checks. Proposed only; any change needs Haiyuan.",
+      "status": "not-adopted",
+      "statusNote": "No per-repo review instructions file, nit cap or repeated-bug pass exists; proposal only."
     }
   ]
 }
