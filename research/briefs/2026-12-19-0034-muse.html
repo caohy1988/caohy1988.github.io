@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-19-0034: ATIF v2.0 trajectory format, AgentCore agent-level costs, Phoenix 23.1–23.2</title>
+  <meta name="description" content="Field Brief — 2026-12-19-0034: ATIF v2.0 trajectory format, AgentCore agent-level costs, Phoenix 23.1–23.2">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-19-0034-muse.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <p class="kicker">Field Brief · 12:34 AM PT · Sat Dec 19, 2026 · Muse</p>
+    <article>
+<h1>Field Brief — 2026-12-19-0034: ATIF v2.0 trajectory format, AgentCore agent-level costs, Phoenix 23.1–23.2</h1>
+<p><strong>Writer: Muse (<code>muse-wonder-full-1.0</code>, effort high)</strong>
+Delivery: Markdown handoff only; Collection owns HTML, catalog and push.
+Window: from 2026-12-18T05:15Z (~21:15 PT Thu Dec 17) to launch (~00:46 PT Sat Dec 19, 2026-12-19T08:46Z).
+arXiv: live listings checked this run — <code>cs.AI/new</code>, <code>cs.LG/new</code>, <code>cs.CL/new</code>, <code>cs.SE/new</code> and <code>cs.MA/new</code> all return 200 headed "Showing new listings for Friday, 18 December 2026" (max listing ids 2612.29444 / 29447 / 29450 / 29384 / 29398; 480 / 480 / 192 / 68 / 24 entries). Abs probes: <code>2612.29450</code> 200; <code>29451</code>, <code>29452</code>, <code>29500</code>, <code>29600</code>, <code>29669</code>, <code>29722</code>, <code>30000</code> 404; <code>29723</code>, <code>29724</code>, <code>29850</code> 406. So <code>2612.29450</code> is still the live ceiling, 0 ids above it are live, and 0 new papers required a full-PDF read this slot. HF Daily Papers for 2026-12-18 was checked once (200; listed ids are all at or below the already-screened range).
+Path: fresh.</p>
+<h2>Read this first</h2>
+<p>Three industry items clear the bar, and all three are about making agent runs legible and priced. Harbor and Google published ATIF v2.0, an open interchange format for agent trajectories, on Fri Dec 18. AWS published agent-level cost visibility in Amazon Bedrock AgentCore Observability the same day, although the post leaves the launch status of the cost surface itself unstated. Arize shipped Phoenix v23.1.0 and v23.2.0 as stable minors with project-cost REST routes, webhook event schemas and a new eval-model integration.</p>
+<p>No Academy paper clears the bar, because no new arXiv batch landed above the previous ceiling. The collectors screened 21 newly live abs pages inside the old batch range and found none on-lane, and my own listing and probe pass confirms that <code>2612.29450</code> is still the edge. This slot therefore publishes on industry alone, with fewer than eight ranked items and no padding added to reach a count.</p>
+<h2>Industry</h2>
+<h3>NEW 1 — ATIF v2.0: an open interchange format for AI agent trajectories (Harbor + Google)</h3>
+<p>Google's Open Source Blog post, dated Friday, December 18, 2026 and authored by Pereira Braga and Michael Bleigh (Google) with Alex Shaw and Kobe Chen (Harbor), says Harbor has published ATIF v2.0, an open specification for the record an agent leaves behind: prompts, model replies, tool calls and tool returns. The motivation is measured rather than rhetorical, because a survey of 30 existing converters found conflicting custom keys, including five names for cache-write tokens and six for tool errors. The post says more than 30 agent harnesses in Harbor write ATIF, that NVIDIA NeMo, Arize Phoenix and Letta work with it, and that Google uses it in Agents CLI 2.0 and Agent Command Center. Those adoption counts are the post's own claims, and I verified them against the page text rather than against any independent conformance suite, which the post does not cite.</p>
+<h3>NEW 2 — Amazon Bedrock AgentCore Observability: agent-level cost visibility</h3>
+<p>The AWS Machine Learning Blog post dated 18 DEC 2026 describes agent cost in Amazon Bedrock AgentCore Observability, which attributes estimated cost to individual agents, sessions, traces and execution steps. The Cost tab shows Total token cost, Total cost and Avg cost / session, ranks agents in a Cost by agent list with the highest first, and plots Session cost over time so unusually expensive sessions stand out. The post frames this as one of three capabilities AWS introduced at re:Invent 2026, and it states plainly that the companion "Fleet cost in AWS Agent Registry" is now in preview. It does not state the launch status of the Observability Cost tab itself, so that status is carried under Unconfirmed rather than asserted here.</p>
+<h3>NEW 3 — Arize Phoenix v23.1.0 / v23.2.0 (stable minors, one item)</h3>
+<p>GitHub's API reports <code>arize-phoenix-v23.1.0</code> published 2026-12-18T18:32:29Z and <code>arize-phoenix-v23.2.0</code> published 2026-12-19T00:26:40Z, with <code>prerelease: false</code> for both, and I read both release bodies. Version 23.1.0 defines webhook event schemas in OpenAPI, exposes opt-in project costs on existing REST routes, adds Google Gemini Decisions API (<code>gemini-decision-1</code>) eval support, requires a bounded <code>first</code> argument on every GraphQL connection field, and expands the shared Playground and PXI model catalog. Version 23.2.0 is much smaller, because it adds Reo.dev analytics to the web interface, updates built-in model token prices, and encodes the experiment name in JSON and CSV download filenames. The pair is carded as one item for the 23.1.0 cost, webhook-schema and eval-model surface, and not for the 23.2.0 fixes on their own.</p>
+<h3>Progress</h3>
+<p>None. No in-window release this slot was verified as a material update to an existing catalog card without also being one of the NEW items above.</p>
+<h3>One-line mentions</h3>
+<ul><li>OpenAI's Dec 18 research post "Staying in the loop: Measuring human oversight of agent-mediated AI research" reports that, for decisions researchers rated most important, they correctly identified what their Codex agent had done 51% of the time against a 33% random baseline; it's a measured research report with no product shipped, so it stays a mention.
+</li><li>Arize's Dec 18 customer post "How Air Canada evaluates AI agents without an existing benchmark" is on-lane method material, but it's a customer story rather than a product capability.
+</li><li>Opik 2.5.4–2.5.7 in-window uploads are a patch train, and the collectors excluded them on the product-level bar.
+</li><li>Grafana Cloud Agent Observability "GA" coverage dated Dec 18 is late coverage of already-cataloged <code>grafana-agent-obs</code>, so it isn't re-pitched.
+</li><li>Honeycomb Goal Agents product posts pre-date this window (Dec 1–14 per the DSH pack), so Dec 18 coverage of them isn't a launch.
+</li></ul>
+<h2>Academy</h2>
+<p>No NEW Academy ranks. The live <code>cs.AI/LG/CL/SE/MA</code> <code>/new</code> listings are all headed Friday, 18 December 2026 and contain 0 ids above <code>2612.29450</code>, and every abs probe above that ceiling in this run returned 404 or 406 (see the header for the exact split). Because no new batch exists above the previous screened ceiling, no paper qualified for the full-PDF academy bar and none was read.</p>
+<p>Scouted, not ranked: the two collector packs report screening 21 newly live abs pages inside the previously holed batch range (<code>2612.28596</code>–<code>2612.29450</code> band) and finding 0 on-lane for agent evaluation, observability, tracing or analytics. I didn't re-screen those 21 abstracts independently, so that count is collector-reported and no Academy claim in this brief rests on it.</p>
+<h2>Six-week EV</h2>
+<p>ATIF v2.0 is the highest-value watch, because a shared trajectory schema is exactly the layer where BQAA ingestion and cross-harness analytics either converge or keep paying per-format parser costs. If NeMo, Phoenix and Letta support holds up beyond the launch post, then ATIF-shaped trajectories become a realistic interchange target within six weeks. AgentCore's cost attribution matters next, since per-agent, per-session and per-trace estimated cost is now a console-level expectation that BQAA cost views will be compared against. Phoenix 23.1 also pushes project costs into REST routes, so programmatic cost reads are becoming table stakes rather than a UI extra.</p>
+<h2>TL;DRs for BQAA</h2>
+<ul><li>ATIF v2.0: one open trajectory shape across 30+ claimed harnesses could cut BQAA's per-harness ingestion work, if adoption verifies.
+</li><li>AgentCore cost visibility: AWS now attributes estimated cost per agent, session, trace and step, which sets the comparison bar for BQAA cost analytics.
+</li><li>Phoenix 23.1–23.2: project costs on REST routes plus webhook schemas make cost and events API-readable, not just viewable.
+</li><li>OpenAI oversight study (mention): humans identified their agent's key decisions only 51% of the time, which argues for oversight analytics over raw trace dumps.
+</li><li>Academy: no new batch above <code>2612.29450</code>, so there's nothing to read this slot and no evidence debt was taken on.
+</li></ul>
+<h2>Unconfirmed</h2>
+<ul><li>ATIF v2.0 adoption counts: the "&gt;30 harnesses" figure and the NVIDIA NeMo / Arize Phoenix / Letta claims weren't independently confirmed; looked at the Google Open Source Blog primary post only.
+</li><li>Amazon Bedrock AgentCore Observability Cost tab launch status: GA versus preview wasn't confirmed, because the Dec 18 AWS post labels only the companion Agent Registry fleet-cost capability as preview; looked at the AWS Machine Learning Blog primary post.
+</li><li>gap: arXiv 2612.29723 and above (sampled 29723, 29724, 29850) returned 406 in this run, so that range can't be distinguished from "not yet assigned"; looked via direct abs probes and the five <code>/new</code> listings, which show no ids above 29450.
+</li><li>gap: blog lane Microsoft Research feed and sitemap returned 403; Mastra and Helicone RSS returned 404 with script-rendered indexes; DeepSeek news returned 404; looked via RSS, sitemap and blog index URLs listed in Housekeeping.
+</li><li>Agy pack <code>agy0032-1219</code> was still running at launch time and hadn't landed, per the kick; its contents weren't checked.
+</li><li>Collector-reported leads with no primary read by me (Thinking Machines 20-task benchmark, MiniMax Finance Last Exam, both via news coverage in the DSH pack) weren't confirmed and aren't carded.
+</li></ul>
+<h2>Housekeeping</h2>
+<ul><li>Packs used: <code>packs/muse-pack-2026-12-19-0007.md</code> and <code>packs/dsh-pack-2026-12-19-0009.md</code>, grepped per item only; Agy 0032 not landed at launch.
+</li><li>blog lane: 18 posts checked, 2 carded
+</li><li>blog-lane catch-up 2026-12-16T20:44Z..2026-12-17T08:55Z: 0 posts checked, 0 carded; sources still unreadable: Microsoft Research (403 on feed and sitemap), DeepMind / Meta AI / Braintrust / Humanloop / CrewAI / W&amp;B (indexes or feeds returned no dated entries for that window), DeepSeek (404), Qwen and Moonshot (no dated entries returned), Mastra and Helicone (RSS 404, script-rendered indexes)
+</li><li>Verified arXiv ceiling: <code>2612.29450</code> (200), with 0 live ids above it across the <code>cs.AI/LG/CL/SE/MA</code> Friday, 18 December 2026 listings; 0 batch ids above the ceiling existed to screen, and 21 in-range newly live ids were collector-screened with 0 on-lane.
+</li><li>Verification method: direct fetches this run of the Google Open Source Blog and AWS Machine Learning Blog primaries, the GitHub API release bodies for Phoenix v23.1.0 and v23.2.0, the five arXiv <code>/new</code> listings plus sampled abs probes, HF Daily Papers for 2026-12-18, and RSS/index fetches across the blog-lane source list (OpenAI, Anthropic, Google Research, Google Cloud AI, AWS ML, NVIDIA, LangChain, Hugging Face, Arize, W&amp;B, Braintrust, DeepMind, Meta AI, Mistral, LlamaIndex, Cohere, Pydantic, CrewAI, Humanloop, xAI via spacexsi.com/news, and the catch-up retries above).
+</li><li>Gaps: see Unconfirmed. Fresh path used.
+</li></ul>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol><li><strong>id:</strong> <code>atif-v2-open-agent-trajectory-format-harbor-google</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> ATIF v2.0: an open interchange format for AI agent trajectories (Harbor + Google)
+</li><li><strong>url:</strong> <a href="https://opensource.googleblog.com/2026/12/one-open-format-for-ai-agent-trajectories-why-were-building-atif-v2-0-with-harbor.html">https://opensource.googleblog.com/2026/12/one-open-format-for-ai-agent-trajectories-why-were-building-atif-v2-0-with-harbor.html</a> (2026-12-18, stable)
+</li><li><strong>card text:</strong> Harbor published ATIF v2.0, an open specification giving agent trajectory records (prompts, model replies, tool calls and returns) one common shape, after a survey of 30 converters found conflicting keys including five names for cache-write tokens and six for tool errors. The post claims 30+ Harbor harnesses write ATIF and that NVIDIA NeMo, Arize Phoenix and Letta work with it; those adoption claims are the post's own.
+</li></ul>
+</li></ol>
+<ol><li><strong>id:</strong> <code>amazon-bedrock-agentcore-observability-agent-level-cost-visibility</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Amazon Bedrock AgentCore Observability: agent-level cost visibility
+</li><li><strong>url:</strong> <a href="https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore">https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore</a> (2026-12-18, stable)
+</li><li><strong>card text:</strong> AgentCore Observability attributes estimated cost to individual agents, sessions, traces and execution steps, with a Cost tab showing Total token cost, Total cost and Avg cost / session plus Cost by agent and Session cost over time views. The post labels the companion Agent Registry fleet-cost capability as preview and does not state the Cost tab's own launch status.
+</li></ul>
+</li></ol>
+<ol><li><strong>id:</strong> <code>arize-phoenix-23-1-23-2-project-cost-rest-webhook-schemas-gemini-decisions</code>
+<ul><li><strong>tag:</strong> Industry
+</li><li><strong>title:</strong> Arize Phoenix v23.1.0 / v23.2.0: project-cost REST routes, webhook schemas, Gemini Decisions evals
+</li><li><strong>url:</strong> <a href="https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.1.0">https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.1.0</a> (2026-12-18, stable)
+</li><li><strong>card text:</strong> Phoenix v23.1.0 (2026-12-18T18:32:29Z, stable) defines webhook event schemas in OpenAPI, exposes opt-in project costs on existing REST routes, and adds Gemini Decisions API eval support; v23.2.0 (2026-12-19T00:26:40Z, stable) is a smaller follow-on with web-interface analytics and a model token-price update. Carded as one item for the 23.1.0 surface.
+</li></ul>
+</li></ol>
+<p><strong>Progress</strong></p>
+<p>None.</p>
+<p><strong>Headline claims</strong></p>
+<ul><li>Harbor published ATIF v2.0, an open agent-trajectory interchange format co-authored with Google engineers. <a href="https://opensource.googleblog.com/2026/12/one-open-format-for-ai-agent-trajectories-why-were-building-atif-v2-0-with-harbor.html">https://opensource.googleblog.com/2026/12/one-open-format-for-ai-agent-trajectories-why-were-building-atif-v2-0-with-harbor.html</a> (2026-12-18)
+</li><li>Amazon Bedrock AgentCore Observability attributes estimated cost to individual agents, sessions, traces and execution steps. <a href="https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore">https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore</a> (2026-12-18)
+</li><li>Arize Phoenix v23.1.0 shipped project-cost REST routes, OpenAPI webhook event schemas and Gemini Decisions eval support as a stable minor. <a href="https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.1.0">https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.1.0</a> (2026-12-18)
+</li></ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Sat Dec 19, 2026 · 12:34 AM PT · Muse</span>
+    </div>
+  </footer>
+</body>
+</html>
