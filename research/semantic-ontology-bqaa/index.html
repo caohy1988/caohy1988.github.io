@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Semantic Model, Unity Ontology, and BigQuery Agent Analytics — Field Brief</title>
+<meta name="description" content="On December 16, 2026, Google Cloud and Databricks both named Open Knowledge Framework (OKF) and Apache Ossie (actions still in community draft; Databricks Ossie import/export coming soon). An architectural evaluation and unweighted 13-capability scorecard of what BigQuery Agent Analytics (BQAA) can adopt (4/13), adapt (4/13), and build (5/13).">
+<meta property="og:title" content="One Semantic Model, Unity Ontology, and BigQuery Agent Analytics"><meta property="og:description" content="Two same-day announcements named OKF and Apache Ossie (Google actions in draft; Databricks Ossie coming soon). Where source provenance stops and BQAA’s deterministic historical context replay begins."><meta property="og:type" content="article"><meta property="og:url" content="https://caohy1988.github.io/research/semantic-ontology-bqaa/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%231b2129'/%3E%3Cpath%20d='M6%2010h9M6%2016h12M6%2022h7'%20stroke='%2391c3e8'%20stroke-width='3'/%3E%3Cpath%20d='M20%209l6%207-6%207'%20fill='none'%20stroke='%23f2622e'%20stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://caohy1988.github.io/research/semantic-ontology-bqaa/">
+<meta name="theme-color" content="#1b2129">
+<link rel="stylesheet" href="../../assets/site-nav.css" data-site-nav>
+<script defer src="../../assets/site-nav.js" data-site-nav></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#study">Skip to study</a>
+<!-- site-nav:start -->
+<div class="site-topbar" data-site-nav data-sticky="">
+  <div class="site-topbar-inner">
+    <a class="site-brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+    <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav-links site-nav" id="site-nav" aria-label="Primary">
+      <a href="/research/" aria-current="page">Research</a>
+      <a href="/research/stories/">BQAA</a>
+      <div class="site-nav-folder">
+        <button type="button" class="site-nav-folder-button" aria-haspopup="true" aria-expanded="false" aria-controls="site-nav-menu-bigquery">BigQuery</button>
+        <div class="site-nav-menu" id="site-nav-menu-bigquery">
+          <a href="/research/conversational-analytics/">Conversational Analytics</a>
+          <a href="/research/bqml-ai-operators/">BQ ML / AI Ops</a>
+          <a href="/research/bigquery-graph/">BQ Graph</a>
+          <a href="/research/bigquery-lakehouse/">BQ Lakehouse</a>
+          <a href="/research/bigquery-search/">BQ Search</a>
+        </div>
+      </div>
+      <a href="/research/usage/">Usage</a>
+      <a href="/research/harness/">Harness</a>
+      <a href="/research/harness-lab/">Lab</a>
+      <a href="/research/templates/">Templates</a>
+      <a href="/research/jev/">Jev</a>
+      <a href="/research/durable-agents/">Durable</a>
+      <a href="/research/tl-agent-era/">Leadership</a>
+      <a href="/research/profile/">Profile</a>
+      <div class="site-nav-folder">
+        <button type="button" class="site-nav-folder-button" aria-haspopup="true" aria-expanded="false" aria-controls="site-nav-menu-builds">Builds</button>
+        <div class="site-nav-menu" id="site-nav-menu-builds">
+          <a href="/rfc/">RFC</a>
+          <a href="/rfc/detailed-rfc/">Detailed RFC</a>
+          <a href="/evalbench/">EvalBench</a>
+          <a href="/research/builds/mcp-apps-feature-matrix/">MCP Apps matrix</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>
+<!-- site-nav:end -->
+<header class="topbar">
+<a class="brand" href="/research/" aria-label="Field notes, Semantic Ontology and BQAA (Research home)"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6"/><path class="bm-a" d="M6 10h9M6 16h12M6 22h7"/><path class="bm-cut" d="M20 9l6 7-6 7"/></svg><span class="brand-name">Field notes</span> <span class="brand-sub">Semantic Ontology &amp; BQAA</span></a>
+<div class="top-actions"><a href="/rfc/">BQAA RFC</a><span class="top-sep" aria-hidden="true">·</span><a href="#sources">References</a></div>
+</header>
+
+<main id="study">
+<section class="hero" aria-labelledby="title">
+<div class="hero-copy">
+<p class="eyebrow">Architecture Field Brief · December 20, 2026</p>
+<h1 id="title">One Semantic Model, Unity Ontology, and BigQuery Agent Analytics</h1>
+<p class="deck">Knowing <em>where</em> a business rule came from is not the same as proving <em>which</em> composite context snapshot an earlier agent run actually saw. On December 16, 2026, Google Cloud and Databricks published enterprise-context announcements on the exact same day—both naming <strong>Open Knowledge Framework (OKF)</strong> and <strong>Apache Ossie</strong>, though Google’s actions extension remains a community draft and Databricks marks Ossie import/export as coming soon. On an unweighted editorial scorecard of the 13 active capabilities mapped in Section 06, BigQuery Agent Analytics (BQAA) can adopt roughly <strong>30%</strong> (4/13) as open specifications, adapt <strong>30%</strong> (4/13) as governance patterns, and must build <strong>40%</strong> (5/13) as its core execution runtime.</p>
+<div class="plain-box" role="note" aria-labelledby="plain-h">
+<p class="plain-title" id="plain-h">In plain terms</p>
+<p>Both December 16 announcements argue that enterprise AI stalls less on raw model syntax—writing SQL or calling an API—than on missing shared context: two agents defining “active customer” differently, or an agent issuing a technically valid refund that quietly violates a budget cap.</p>
+<ul>
+<li><strong>Google’s One Semantic Model</strong> proposes extending open metric definitions to <em>actions</em>: telling an agent which inputs are valid, which business metrics will move, which hard rules block execution, and whether a change can be undone.</li>
+<li><strong>Databricks’ Unity Ontology</strong> puts business context inside Unity Catalog so any MCP-compatible agent can look up definitions, report whether they helped, and draft new pages for a human domain steward to publish.</li>
+<li><strong>BQAA’s Trace → Context → Trace loop</strong> targets a different runtime guarantee: turning observer-only execution traces into immutable, version-pinned context snapshots so past runs can be replayed against exact pinned context, authorized fail-closed, and linked to hash- and attester-backed <code>okf-computation</code> receipts after definitions evolve.</li>
+</ul>
+<p class="plain-note">The sharpest boundary to keep in mind: a domain steward can verify <em>where</em> a revenue rule came from and still be unable to prove <em>which</em> snapshot an earlier agent run actually saw.</p>
+</div>
+</div>
+
+<div class="hero-notes">
+<div class="split-pills" aria-label="BQAA unweighted 13-capability scorecard summary">
+<div class="split-pill is-adopt"><span class="split-pct">~30%</span><span class="split-label">4 of 13 · Adopt<br>Open spec layer</span></div>
+<div class="split-pill is-adapt"><span class="split-pct">~30%</span><span class="split-label">4 of 13 · Adapt<br>Control plane</span></div>
+<div class="split-pill is-core"><span class="split-pct">~40%</span><span class="split-label">5 of 13 · Build<br>Core runtime</span></div>
+</div>
+<p>Written from the BQAA engineering perspective against the <a href="https://cloud.google.com/blog/products/data-analytics/one-semantic-model-for-insights-and-actions">Google Cloud</a><sup class="cite"><a href="#ref-1">[1]</a></sup> and <a href="https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai">Databricks</a><sup class="cite"><a href="#ref-2">[2]</a></sup> announcements published <time datetime="2026-12-16">December 16, 2026</time>, anchored in BQAA’s <a href="/rfc/">Trace → Context → Trace RFC</a>.<sup class="cite"><a href="#ref-3">[3]</a></sup> Part of the <a href="/research/">Field Brief research archive</a>.<sup class="cite"><a href="#ref-4">[4]</a></sup></p>
+<p class="citation-key"><strong>Scoring &amp; evidence discipline:</strong> The 30/30/40 split is an unweighted capability count (4 Adopt, 4 Adapt, 5 Build across 13 capabilities in Section 06), not a measured engineering-cost benchmark. Every product claim is tagged by maturity—<em>Shipped GA</em>, <em>Announced / live</em>, <em>Specified</em>, <em>Proposed</em>, <em>Draft / soon</em>, or <em>OSS unconfirmed</em>—and vendor benchmarks are evaluated strictly on reported controls.</p>
+<p class="hero-meta">Seven chapters, an architectural loop overlay, a seven-dimension comparison matrix, a 13-capability scorecard, and a three-phase BQAA roadmap.</p>
+</div>
+</section>
+
+<div class="study-layout">
+<nav class="contents" aria-label="Table of contents">
+<p class="small-label" aria-hidden="true">Jump to section</p>
+<ol>
+<li><a href="#verdict"><span class="toc-num">01</span> Provenance vs. replay &amp; verdict</a></li>
+<li><a href="#google"><span class="toc-num">02</span> Google One Semantic Model</a></li>
+<li><a href="#databricks"><span class="toc-num">03</span> Databricks Unity Ontology &amp; evidence</a></li>
+<li><a href="#loop-overlay"><span class="toc-num">04</span> BQAA Trace → Context → Trace overlay</a></li>
+<li><a href="#comparison"><span class="toc-num">05</span> Seven-dimension comparison</a></li>
+<li><a href="#scorecard"><span class="toc-num">06</span> Leverage scorecard &amp; build map</a></li>
+<li><a href="#roadmap"><span class="toc-num">07</span> Three-phase BQAA roadmap</a></li>
+<li><a href="#sources"><span class="toc-num">—</span> References &amp; sources</a></li>
+</ol>
+</nav>
+
+<div class="study">
+
+<!-- CHAPTER 01 -->
+<section id="verdict" class="chapter" aria-labelledby="verdict-h">
+<p class="chapter-number" aria-hidden="true">01 / Executive verdict</p>
+<h2 id="verdict-h"><span class="visually-hidden">1. </span>Source provenance vs. deterministic historical context replay</h2>
+<p>The decisive architectural boundary between the December 16 enterprise-context announcements and <a href="/rfc/">BigQuery Agent Analytics (BQAA)</a> is the difference between <strong>source provenance</strong>—knowing where a current definition originated—and <strong>deterministic historical context replay</strong>—proving which exact composite snapshot an earlier agent run consumed after definitions change. On <time datetime="2026-12-16">December 16, 2026</time>, Google Cloud published <a href="https://cloud.google.com/blog/products/data-analytics/one-semantic-model-for-insights-and-actions"><em>One semantic model for insights and actions</em></a><sup class="cite"><a href="#ref-1">[1]</a></sup> and Databricks published <a href="https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai"><em>Introducing Unity Ontology: the open, governed context layer for enterprise AI</em></a><sup class="cite"><a href="#ref-2">[2]</a></sup> on the exact same day. Both name three open layers: the <strong>Model Context Protocol (MCP)</strong> for agent access, the <strong>Open Knowledge Framework (OKF)</strong> (paired with Ossie by Google for business metrics and listed for import/export by Databricks), and <strong>Apache Ossie (Incubating)</strong> (where Google’s actions extension remains a community draft and Databricks marks Ossie import/export as <em>coming soon</em>).</p>
+<p>Neither announcement specifies BQAA’s three execution pillars—<strong>Replayable Context</strong>, <strong>Explainable Access</strong>, and <strong>Verifiable Execution</strong>.<sup class="cite"><a href="#ref-3">[3]</a></sup> Across the 13 active architectural capabilities scored in Section 06 (an unweighted capability count, not a measured engineering-cost benchmark), the work divides as follows:</p>
+<ul>
+<li><strong>Adopt directly (~30% — 4 of 13 capabilities):</strong> Open formats and contracts transfer without reinventing schemas: <code>OKF v0.2</code> bundle alignment (gated by round-trip tests), Apache Ossie’s draft four-property action schema, MCP retrieve/feedback/draft contracts, and Git/PR context-as-code workflows.</li>
+<li><strong>Adapt (~30% — 4 of 13 capabilities):</strong> Separate learned snippets (which Databricks calls “bronze” knowledge in its OSS streamlined Snippet model) from governed definitions via a delegated steward review queue, paired with source permission inheritance, citation-impact metrics, and declared-impact trace metadata.</li>
+<li><strong>Differentiate and build (~40% — 5 of 13 capabilities):</strong> Neither post specifies an observer-only telemetry invariant, an immutable <code>observation_id → snapshot_id → publication_id</code> chain, dual-store pin isolation immune to metadata repushes, <code>context_ref</code>-only telemetry hygiene, fail-closed sub-concept serving enforcement, pinned historical replay, or <code>okf-computation</code> attester receipts.</li>
+</ul>
+<p>Two evidence boundaries limit near-term dependence on either announcement. First, Google’s <em>Adding Actions to Apache Ossie</em> is an evolving community draft that defers execution to each platform, while Databricks marks Ossie import/export <em>coming soon</em> and publishes no OKF export sample or round-trip test. Second, Databricks’ Turing benchmark reports a whole-system comparison without disclosing an ontology-disabled control, and its initial Unity Catalog OSS branch lists a narrower inventory than the broader managed product description.</p>
+</section>
+
+<!-- CHAPTER 02 -->
+<section id="google" class="chapter" aria-labelledby="google-h">
+<p class="chapter-number" aria-hidden="true">02 / Google Cloud analysis</p>
+<h2 id="google-h"><span class="visually-hidden">2. </span>Google Cloud: One Semantic Model for Insights and Actions</h2>
+<p>Written by Principal Engineer Bei Li and Karthik Ramakrishnan, Google Cloud’s post frames enterprise AI around an asymmetry between observation and intervention: today’s agents have “eyes” to explain why Midwest deliveries slipped, where a pricing error occurred, or why overnight refund volume spiked, but lack “hands” to safely update live business systems.<sup class="cite"><a href="#ref-1">[1]</a></sup> Google cites its partnership with Yahoo—which built an autonomous, governed, auditable system of action that compressed media buying from weeks to seconds—as proof that closed-loop automation works, while acknowledging that achieving it currently demands custom engineering most organizations cannot afford.</p>
+<p>According to Li and Ramakrishnan, prototypes stall before production because read-only queries carry low risk whereas live mutations fail on two structural problems:</p>
+<ol>
+<li><strong>Ambiguous meaning:</strong> Agents reason over business concepts—customers, orders, shipments, revenue—while operational systems mutate database rows or invoke low-level endpoints. Without a semantic bridge, agents guess which endpoint matches intent, and reporting systems cannot tie technical writes back to the business decision that triggered them.</li>
+<li><strong>Indeterminate impact:</strong> A technically valid API call (adjusting prices, rebalancing inventory, issuing batch refunds) reveals nothing about its downstream financial effect before execution. It can silently overrun a budget, erode margin, or breach a customer contract.</li>
+</ol>
+
+<h3>Extending Apache Ossie to semantic actions</h3>
+<p>Google’s answer is a single open semantic model shared by insights and actions, completing an open three-layer stack inside Google Cloud’s Agentic Data Cloud: <strong>Apache Iceberg</strong> standardizes table reads, <strong>MCP</strong> standardizes tool calls, and <strong>Apache Ossie (Incubating)</strong>—which Google pairs with the <strong>Open Knowledge Framework (OKF)</strong> to model business metrics—is being extended for actions via the community proposal <em>Adding Actions to Apache Ossie</em>.<sup class="cite"><a href="#ref-1">[1]</a></sup> Teams define an action once and bind it to an MCP tool, database procedure, workflow engine, or API while leaving execution to each platform.</p>
+<p>Using shipment rerouting as its worked example, the draft standardizes four properties on every semantic action:</p>
+<ul>
+<li><strong>Grounded inputs:</strong> Accepts semantic-model entities (a specific shipment and an alternate warehouse) rather than raw technical IDs an agent guesses.</li>
+<li><strong>Declared impact:</strong> Explicitly names affected attributes—warehouse, status, estimated delivery date—so downstream delivery metrics know what to refresh and execution layers can block high-risk operations such as deletes.</li>
+<li><strong>Deterministic rules:</strong> Enforces hard pre-flight checks—rejecting a reroute if the shipment is already in transit, or routing to human approval when expedited freight exceeds a cost threshold. As the authors put it, prompt instructions guide planning, while hard rules decide whether a change goes through.</li>
+<li><strong>Reversibility:</strong> Declares whether an action has a paired undo path inside a defined time window or is irreversible, so the execution layer knows to ask for human confirmation before running an irreversible step, or schedule it last in a multi-step workflow.</li>
+</ul>
+<p>Community requirements gathered around the draft add two operational rules: human approvals must bind to the exact request payload (showing dollar impact and anomalies such as duplicate credits rather than raw logs), and execution must generate a record of what ran and why. Those four properties close a three-stage loop—<em>start with trusted insights</em>, <em>act with verified impact</em>, and <em>learn from every outcome</em>—built on an insight BQAA teams should adopt verbatim: <strong>tool logs only confirm whether an agent obeyed a rule; tying actions to declared business metrics shows whether performance actually improved.</strong></p>
+
+<h3>Five gaps deferred or omitted in the announcement</h3>
+<p>As a semantic action contract, Google’s design is sharp. Within the supplied announcement, five capabilities needed by a trace-and-context runtime are either deferred or not specified:</p>
+<ol>
+<li><strong>Draft specification with execution deferred:</strong> <em>Adding Actions to Apache Ossie</em> is an evolving community proposal that explicitly leaves execution—and therefore storage, telemetry schemas, and runtime verification—to each platform.</li>
+<li><strong>No canonical-vs-derived distillation boundary specified:</strong> The post describes outcomes flowing back into insights and action logs to sharpen policies, without specifying a mechanism that stops execution traces from directly mutating canonical authored semantic definitions.</li>
+<li><strong>No immutable snapshot or publication pinning specified:</strong> Recording “what ran and why” does not by itself reproduce historical decisions once metric definitions, spending thresholds, or action schemas evolve; the post specifies neither an immutable version chain nor metadata-repush pin protection.</li>
+<li><strong>No fail-closed read/serving access control specified:</strong> Framing the semantic model as an open definition layer “any agent, tool, or analytics engine can read” covers write-side execution guardrails while leaving sub-concept read authorization at query time unspecified in the post.</li>
+<li><strong>No telemetry hygiene or attester receipt format specified:</strong> The post’s agent action logs do not specify redaction rules preventing sensitive metadata (paths, principals, query text, internal version IDs) from leaking into traces, nor an attester-backed computation receipt format binding job, context, and result.</li>
+</ol>
+</section>
+
+<!-- CHAPTER 03 -->
+<section id="databricks" class="chapter" aria-labelledby="databricks-h">
+<p class="chapter-number" aria-hidden="true">03 / Databricks analysis</p>
+<h2 id="databricks-h"><span class="visually-hidden">3. </span>Databricks Unity Ontology: strong control plane, uneven evidence</h2>
+<p>Authored by Matei Zaharia, Patrick Wendell, Raj Gossain, Richard Tomlinson, and Ken Wong, Databricks’ announcement evolves Genie Ontology into <strong>Unity Ontology</strong> inside Unity Catalog.<sup class="cite"><a href="#ref-2">[2]</a></sup> Existing Genie Ontology Snippets, Metric Views, Domains, and Pages carry forward, but any MCP-compatible agent—including general-purpose assistants such as Claude and ChatGPT, Claude Code, or custom enterprise agents—can now query and contribute to the same catalog-governed business context. Databricks frames this against multi-agent sprawl: citing the Databricks AI Index, it reports that <strong>75%</strong> of enterprises already use two or more AI models or agent harnesses and <strong>50%</strong> use three or more, scattering inconsistent definitions of terms like “active customer” across prompts, skills, and point MCP integrations.</p>
+
+<h3>Two tiers of authority, Ontology Manager GA, and dual write paths</h3>
+<p>Unity Ontology’s clearest architectural contribution is separating automatically inferred knowledge from curated authority inside one catalog:</p>
+<ul>
+<li><strong>Two knowledge tiers with OntoRank:</strong> Automatically learned <strong>Ontology Snippets</strong> (which Databricks specifically terms raw, “bronze” knowledge for its streamlined OSS Snippet model) are inferred from enterprise data, queries, artifacts, documents, and application usage. Teams complement them with governed <strong>Domains</strong>, <strong>Pages</strong>, <strong>Metric Views</strong>, and certified assets in Unity Catalog. <strong>OntoRank</strong> evaluates authority across both tiers and gives priority to governed definitions while selecting relevant context. Beyond that ranking priority, however, the post does not specify how a contradicting learned filter is flagged, rejected, or blocked from altering a governed calculation—an edge case BQAA should route to steward review.</li>
+<li><strong>Ontology Manager (Generally Available):</strong> Explicitly marked Generally Available in the post, this control plane provides six operational surfaces: a <em>Domain view</em> showing learned and governed knowledge side by side with source provenance; <em>agent-assisted authoring</em> via Genie Code proposing Domain structures and drafting Pages; a single <em>Draft review</em> queue for delegated domain stewards; <em>Health metrics</em> tracking citing conversations, most-cited items, and top contributors; <em>Insights</em> prioritizing missing Domains or assets by conversations impacted; and <em>Source management</em> monitoring external BI and document ingestion pipelines.</li>
+<li><strong>Live MCP retrieval, feedback, and drafting:</strong> In Databricks’ Finance example—an analyst asking, <em>“What was net revenue retention in EMEA last quarter?”</em>—the agent calls <code>ontology_search</code> (receiving Finance’s approved NRR Page, a Snippet referencing the NRR Metric View, and a Snippet for the EMEA filter), reports usefulness via <code>ontology_submit_feedback</code>, and—when the analyst adds a new rule excluding the divested Benelux entity after Q2—calls <code>ontology_create_page</code> to save a draft Page for the Finance steward to review and publish.</li>
+<li><strong>Context-as-code via Ontology Management API:</strong> Teams that prefer Git, pull requests, and CI/CD can programmatically manage Domains, author Pages, publish drafts separately, import business glossaries in bulk, and manage stewardship permissions. Databricks’ published Python snippet uses <code>POST /api/2.0/knowledge/pages</code> with <code>"state": "DRAFT"</code> to create a draft Page from a source-controlled Markdown metric:</li>
+</ul>
+
+<pre class="code-block"><code>from databricks.sdk import WorkspaceClient
+from pathlib import Path
+import requests
+
+w = WorkspaceClient()
+
+# Create a draft Page from a source-controlled definition
+requests.post(
+    f"{w.config.host}/api/2.0/knowledge/pages",
+    headers=w.config.authenticate(),
+    json={
+        "domain": "domains/&lt;finance-domain-id&gt;",
+        "display_name": "Net Revenue Retention",
+        "synonyms": ["NRR"],
+        "body": Path("metrics/nrr.md").read_text(),
+        "state": "DRAFT"
+    }
+).raise_for_status()</code></pre>
+
+<p>Across the broader enterprise estate, <strong>Unity Search</strong> (formerly Genie Search) indexes underlying documents, wikis, and tickets from Google Drive, SharePoint, Confluence, and Jira alongside source permissions and exposes them over MCP. <strong>Unity Gateway</strong> controls which agents and models can connect, enforces runtime guardrails, audits live MCP connections, and monitors usage and cost. Inside Unity Catalog, learned Snippets inherit the permissions of the underlying tables, dashboards, or documents they were derived from; every request checks the calling user’s rights, and access revocation immediately hides derived context. Every returned Page, metric definition, and Snippet preserves provenance back to its source.<sup class="cite"><a href="#ref-2">[2]</a></sup></p>
+
+<h3>Where the evidence stops</h3>
+<div class="evidence-note" role="note" aria-labelledby="turing-h">
+<p class="evidence-note-title" id="turing-h">Evidence scrutiny: the 91% Turing benchmark</p>
+<p>Databricks reports that Genie, powered by Genie Ontology, answered <strong>91%</strong> of business questions correctly on an enterprise benchmark built with Turing, compared with <strong>45%</strong> and <strong>58%</strong> for two unnamed leading frontier agents, while using less than half the tokens.<sup class="cite"><a href="#ref-2">[2]</a></sup></p>
+<p>That headline reports a whole-system comparison rather than an isolated ontology measurement. The post does not disclose the question count, scoring protocol, tool and context budgets, token accounting method, or identities of the two baseline agents—and it reports <strong>no result for the same Genie configuration with ontology access disabled</strong>. Whether those controls were absent or simply unreported, the published figures cannot separate Unity Ontology, OntoRank, or catalog governance from Genie’s prompting, SQL tooling, and execution harness. Before projecting accuracy gains, BQAA should run a controlled evaluation holding the agent, questions, tools, scoring, and token budget constant while toggling pinned context on and off.</p>
+</div>
+<p>Two additional boundary checks matter for architectural planning:</p>
+<ul>
+<li><strong>The initial Unity Catalog OSS branch lists a narrower inventory than the full product description:</strong> Databricks’ initial open-source implementation—released on a branch in Unity Catalog OSS so governance stays coupled to the catalog—lists four components: core ontology data models and APIs (Domains, full Page CRUD, and a streamlined “bronze” Snippet model—note that Metric Views and certified assets are not listed in this initial OSS inventory), bulk ingestion APIs for external connectors, Ontology MCP tools (search, retrieval, metadata inspection, Page drafting, feedback), and a lightweight exploration UI.<sup class="cite"><a href="#ref-2">[2]</a></sup> An ingestion API lets connector authors supply Snippets, but the post does not confirm open-source availability for automatic learning pipelines, OntoRank, Genie Code authoring, Unity Search, Unity Gateway, or the full GA Ontology Manager workflow. Treat their OSS availability as unconfirmed until verified in code.</li>
+<li><strong>Standards portability is unverified in the announcement:</strong> Databricks lists import and export for <strong>RDF, OWL, OKF, and Ossie (coming soon)</strong>, but supplies no OKF schema version, export artifact, OSS branch coverage, or round-trip evidence. Before relying on OKF exchange for replay, BQAA must verify that a round trip preserves authored-versus-derived labeling, source provenance, and publication identity.</li>
+</ul>
+</section>
+
+<!-- CHAPTER 04 -->
+<section id="loop-overlay" class="chapter" aria-labelledby="loop-h">
+<p class="chapter-number" aria-hidden="true">04 / Architectural overlay</p>
+<h2 id="loop-h"><span class="visually-hidden">4. </span>Overlaying both onto BQAA’s Trace → Context → Trace loop</h2>
+<p>BigQuery Agent Analytics starts from a different first principle than either vendor post. Through <code>BQ-OTEL-Exporter</code>, <code>BigQuery-Agent-Analytics-SDK</code>, and <code>BigQuery-Agent-Analytics-Plugins</code>, BQAA streams structured agent execution traces, tool calls, and outcomes into BigQuery as a strictly <strong>observer-only</strong> telemetry lake.<sup class="cite"><a href="#ref-3">[3]</a></sup> Traces are never treated as a fifth source of truth and never directly mutate canonical authored knowledge. Instead, signals compile one-way into explicitly labeled <strong>derived OKF v0.2 bundles</strong> along an immutable identity chain—<code>observation_id → snapshot_id → publication_id</code>—projecting discovery metadata into Knowledge Catalog and fail-closed serving policies into BigQuery.</p>
+
+<figure class="viz viz-loop" aria-labelledby="viz1-cap">
+<figcaption id="viz1-cap">Figure 1 — The five-stage BQAA Trace → Context → Trace loop, overlaid with Google One Semantic Model plug-ins, Databricks Unity Ontology patterns, and BQAA’s core runtime.<span class="viz-sub">Solid steel frames mark BQAA’s core RFC guarantees; teal and amber overlays mark where upstream specs and control-plane patterns plug in. Dashed borders indicate draft, proposed, coming-soon, or OSS-unconfirmed elements.</span></figcaption>
+<div class="svg-frame" tabindex="0" role="region" aria-label="Scrollable diagram: BQAA Trace to Context to Trace five-stage closed loop">
+<svg class="loop-svg" viewBox="0 0 960 632" role="img" aria-labelledby="svg1-title" aria-describedby="svg1-desc" focusable="false">
+<title id="svg1-title">BQAA five-stage Trace to Context to Trace closed loop with Google and Databricks architectural overlays</title>
+<desc id="svg1-desc">A five-stage closed architectural cycle. Stage 1, Agent Runs and Actions, incorporates Google's Apache Ossie actions draft (grounded inputs, declared impact, deterministic rules, reversibility and paired undo). Stage 2, BigQuery Observer Traces, captures runs via BQ-OTEL-Exporter, SDK, and Plugins into an observer-only telemetry lake that never mutates canonical knowledge, with a proposed roadmap extension to log Google-style outcome-linked action metadata. Stage 3, Derived OKF Bundle and Identity Chain, compiles one-way into derived OKF v0.2 along observation_id to snapshot_id to publication_id, adapting Databricks' learned snippets to steward draft queue to governed Page and Git/PR draft and publish workflow. Stage 4, Two Projections, splits into Knowledge Catalog Discovery (okf-bundle entry with authored okf aspect isolated from profile-owned okf-context-runtime pins safe from stock kcmd push, under EntryGroup IAM) and BigQuery Serving (pinned publication_id with fail-closed sub-concept policy on caller rights), adapting Databricks' source permission inheritance and Management API where POST /api/2.0/knowledge/pages creates drafts and the API publishes separately. Stage 5, Next Agent Run and Verification, emits context_ref-only telemetry hygiene (no concept_version_id, paths, principal, or query text) plus okf-computation attester receipts (computation_version_id, hashes, attester, verdict) while adopting Databricks' MCP retrieve, feedback, and draft tools, then closes back into Stage 1. A bottom banner highlights BQAA's differentiated core not specified in either announcement.</desc>
+<defs>
+  <marker id="arrow-steel" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 1 L9 5 L0 9 Z" fill="#1f5f8b"/>
+  </marker>
+  <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 1 L9 5 L0 9 Z" fill="#1b2129"/>
+  </marker>
+</defs>
+
+<!-- Clean white canvas -->
+<rect x="0" y="0" width="960" height="632" fill="#ffffff"/>
+
+<!-- Band 0: Legend bar -->
+<rect x="20" y="14" width="920" height="34" rx="4" fill="#f7f9fb" stroke="#dde2e7" stroke-width="1"/>
+<rect x="34" y="25" width="12" height="12" rx="2" fill="#edf7f4" stroke="#1d6f5c" stroke-width="1.6"/>
+<text x="52" y="35" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#145042">Google One Semantic Model</text>
+
+<rect x="228" y="25" width="12" height="12" rx="2" fill="#fdf4eb" stroke="#a85513" stroke-width="1.6"/>
+<text x="246" y="35" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#7c3c0a">Databricks Unity Ontology</text>
+
+<rect x="414" y="25" width="12" height="12" rx="2" fill="#eef5fa" stroke="#1f5f8b" stroke-width="2"/>
+<text x="432" y="35" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#164668">BQAA Core Runtime</text>
+
+<rect x="572" y="25" width="14" height="12" rx="2" fill="#ffffff" stroke="#5a6470" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="592" y="35" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#434d58">Dashed = draft / proposed / coming soon / OSS unconfirmed</text>
+
+<!-- Band 1: Top Row (Stages 01 -> 02 -> 03) -->
+
+<!-- Stage 01 -->
+<g>
+  <rect x="20" y="66" width="276" height="210" rx="6" fill="#ffffff" stroke="#1b2129" stroke-width="1.5"/>
+  <path d="M26 66 H290 Q296 66 296 72 V94 H20 V72 Q20 66 26 66 Z" fill="#f3f5f7"/>
+  <line x1="20" y1="94" x2="296" y2="94" stroke="#dde2e7" stroke-width="1"/>
+  <text x="34" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="750" letter-spacing="0.4" fill="#1b2129">01 · AGENT RUNS &amp; ACTIONS</text>
+
+  <text x="34" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b2129">Agents query business metrics</text>
+  <text x="34" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#333d48">and invoke MCP tools &amp; actions.</text>
+
+  <!-- Google overlay in Stage 01 -->
+  <rect x="32" y="150" width="252" height="114" rx="4" fill="#edf7f4" stroke="#1d6f5c" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="42" y="169" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="750" letter-spacing="0.2" fill="#145042">APACHE OSSIE ACTIONS DRAFT</text>
+  <text x="42" y="189" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1b2129">• Grounded semantic inputs</text>
+  <text x="42" y="207" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1b2129">• Declared impact on metrics</text>
+  <text x="42" y="225" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1b2129">• Deterministic pre-flight rules</text>
+  <text x="42" y="243" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1b2129">• Reversibility &amp; paired undo</text>
+</g>
+
+<!-- Arrow 01 -> 02 -->
+<line x1="297" y1="158" x2="331" y2="158" stroke="#1b2129" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+<text x="315" y="148" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#5a6470">emit</text>
+
+<!-- Stage 02 (BQAA Core) -->
+<g>
+  <rect x="334" y="66" width="276" height="210" rx="6" fill="#f9fcfe" stroke="#1f5f8b" stroke-width="2"/>
+  <path d="M340 66 H604 Q610 66 610 72 V94 H334 V72 Q334 66 340 66 Z" fill="#eef5fa"/>
+  <line x1="334" y1="94" x2="610" y2="94" stroke="#c8dce9" stroke-width="1"/>
+  <text x="348" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="750" letter-spacing="0.4" fill="#164668">02 · BIGQUERY OBSERVER TRACES</text>
+
+  <text x="348" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#1b2129">BQ-OTEL-Exporter · SDK · Plugins</text>
+  <text x="348" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#164668">Observer-only boundary:</text>
+  <text x="348" y="149" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#333d48">never mutates canonical truth.</text>
+
+  <!-- Proposed outcome overlay in Stage 02 -->
+  <rect x="346" y="168" width="252" height="96" rx="4" fill="#edf7f4" stroke="#1d6f5c" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="356" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="750" letter-spacing="0.2" fill="#145042">PROPOSED · OUTCOME ACTION LOGS</text>
+  <text x="356" y="207" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1b2129">Log action refs, approval bindings,</text>
+  <text x="356" y="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1b2129">and undo windows; join declared</text>
+  <text x="356" y="241" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1b2129">impact to refreshed BigQuery KPIs.</text>
+</g>
+
+<!-- Arrow 02 -> 03 -->
+<line x1="611" y1="158" x2="645" y2="158" stroke="#1f5f8b" stroke-width="1.8" marker-end="url(#arrow-steel)"/>
+<text x="629" y="148" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#164668">1-way</text>
+
+<!-- Stage 03 (BQAA Core) -->
+<g>
+  <rect x="648" y="66" width="292" height="210" rx="6" fill="#f9fcfe" stroke="#1f5f8b" stroke-width="2"/>
+  <path d="M654 66 H934 Q940 66 940 72 V94 H648 V72 Q648 66 654 66 Z" fill="#eef5fa"/>
+  <line x1="648" y1="94" x2="940" y2="94" stroke="#c8dce9" stroke-width="1"/>
+  <text x="662" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="750" letter-spacing="0.4" fill="#164668">03 · DERIVED OKF BUNDLE &amp; CHAIN</text>
+
+  <text x="662" y="113" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#1b2129">One-way compile → derived OKF v0.2</text>
+
+  <!-- Immutable identity chain pill (two lines for legibility) -->
+  <rect x="660" y="122" width="268" height="40" rx="4" fill="#eef5fa" stroke="#1f5f8b" stroke-width="1.2"/>
+  <text x="794" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#164668">observation_id → snapshot_id</text>
+  <text x="794" y="155" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#164668">→ publication_id</text>
+
+  <!-- Databricks overlay in Stage 03 -->
+  <rect x="660" y="172" width="268" height="92" rx="4" fill="#fdf4eb" stroke="#a85513" stroke-width="1.4"/>
+  <text x="670" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="750" letter-spacing="0.2" fill="#7c3c0a">DATABRICKS · STEWARD PROMOTION</text>
+  <text x="670" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1b2129">Learned snippets → steward draft</text>
+  <text x="670" y="227" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1b2129">queue → governed Pages; flag</text>
+  <text x="670" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#1b2129">conflicts; Git/PR draft &amp; publish.</text>
+</g>
+
+<!-- Band 2: Vertical connectors (03 -> 04 on right, 05 -> 01 on left) -->
+<line x1="794" y1="277" x2="794" y2="322" stroke="#1f5f8b" stroke-width="2" marker-end="url(#arrow-steel)"/>
+<text x="782" y="304" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#164668">Project pinned publication_id to two stores</text>
+
+<line x1="158" y1="325" x2="158" y2="280" stroke="#1f5f8b" stroke-width="2" marker-end="url(#arrow-steel)"/>
+<text x="172" y="304" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#164668">Closed loop: verified run feeds next trace &amp; replay</text>
+
+<!-- Band 3: Bottom Row (Stage 05 Left <- Stage 04 Right) -->
+
+<!-- Stage 04 (Right: Two Projections) -->
+<g>
+  <rect x="476" y="326" width="464" height="228" rx="6" fill="#f9fcfe" stroke="#1f5f8b" stroke-width="2"/>
+  <path d="M482 326 H934 Q940 326 940 332 V354 H476 V332 Q476 326 482 326 Z" fill="#eef5fa"/>
+  <line x1="476" y1="354" x2="940" y2="354" stroke="#c8dce9" stroke-width="1"/>
+  <text x="490" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="750" letter-spacing="0.4" fill="#164668">04 · TWO PROJECTIONS (DISCOVERY + SERVING)</text>
+
+  <!-- Sub-box 4a: Knowledge Catalog -->
+  <rect x="488" y="364" width="214" height="104" rx="4" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.3"/>
+  <text x="498" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="750" fill="#164668">Knowledge Catalog (Discovery)</text>
+  <text x="498" y="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#1b2129">• okf-bundle + authored okf</text>
+  <text x="498" y="417" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#1b2129">• Separate okf-context-runtime</text>
+  <text x="498" y="433" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#333d48">  pins safe from kcmd push</text>
+  <text x="498" y="454" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="650" fill="#164668">EntryGroup IAM cascade</text>
+
+  <!-- Sub-box 4b: BigQuery Serving -->
+  <rect x="714" y="364" width="214" height="104" rx="4" fill="#ffffff" stroke="#1f5f8b" stroke-width="1.3"/>
+  <text x="724" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="750" fill="#164668">BigQuery (Serving &amp; Policy)</text>
+  <text x="724" y="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#1b2129">• Serves pinned publication_id</text>
+  <text x="724" y="417" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#1b2129">• Sub-concept access policy</text>
+  <text x="724" y="433" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#333d48">  enforced fail-closed at query</text>
+  <text x="724" y="454" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="650" fill="#164668">Fail-closed on caller rights</text>
+
+  <!-- Databricks overlay in Stage 04 -->
+  <rect x="488" y="478" width="440" height="64" rx="4" fill="#fdf4eb" stroke="#a85513" stroke-width="1.4"/>
+  <text x="498" y="496" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="750" letter-spacing="0.2" fill="#7c3c0a">DATABRICKS · PERMISSION INHERITANCE &amp; CONTEXT-AS-CODE</text>
+  <text x="498" y="514" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1b2129">Snippets inherit source asset rights (immediate revocation);</text>
+  <text x="498" y="531" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1b2129">POST /api/2.0/knowledge/pages creates drafts; API publishes.</text>
+</g>
+
+<!-- Arrow 04 -> 05 (Right to Left) -->
+<line x1="475" y1="428" x2="432" y2="428" stroke="#1f5f8b" stroke-width="2" marker-end="url(#arrow-steel)"/>
+<text x="453" y="417" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="650" fill="#164668">serve</text>
+
+<!-- Stage 05 (Left: Next Agent Run & Verification) -->
+<g>
+  <rect x="20" y="326" width="408" height="228" rx="6" fill="#f9fcfe" stroke="#1f5f8b" stroke-width="2"/>
+  <path d="M26 326 H422 Q428 326 428 332 V354 H20 V332 Q20 326 26 326 Z" fill="#eef5fa"/>
+  <line x1="20" y1="354" x2="428" y2="354" stroke="#c8dce9" stroke-width="1"/>
+  <text x="34" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="750" letter-spacing="0.4" fill="#164668">05 · NEXT AGENT RUN &amp; VERIFICATION</text>
+
+  <!-- BQAA Core block 5a -->
+  <rect x="32" y="364" width="384" height="50" rx="4" fill="#eef5fa" stroke="#1f5f8b" stroke-width="1.3"/>
+  <text x="42" y="383" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="750" fill="#164668">context_ref-only telemetry hygiene</text>
+  <text x="42" y="402" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#1b2129">No concept_version_id, paths, principal, or query text</text>
+
+  <!-- BQAA Core block 5b -->
+  <rect x="32" y="422" width="384" height="50" rx="4" fill="#eef5fa" stroke="#1f5f8b" stroke-width="1.3"/>
+  <text x="42" y="441" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="750" fill="#164668">okf-computation Attester Receipt</text>
+  <text x="42" y="460" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#1b2129">computation_version_id · hashes · attester · verdict</text>
+
+  <!-- Databricks MCP overlay in Stage 05 -->
+  <rect x="32" y="480" width="384" height="62" rx="4" fill="#fdf4eb" stroke="#a85513" stroke-width="1.4"/>
+  <text x="42" y="498" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="750" letter-spacing="0.2" fill="#7c3c0a">DATABRICKS · MCP RETRIEVE / FEEDBACK / DRAFT</text>
+  <text x="42" y="516" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1b2129">ontology_search · ontology_submit_feedback ·</text>
+  <text x="42" y="533" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#1b2129">ontology_create_page (drafts routed to steward review)</text>
+</g>
+
+<!-- Band 4: Bottom BQAA Core Bar -->
+<rect x="20" y="570" width="920" height="48" rx="5" fill="#1b2129"/>
+<text x="34" y="589" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="750" letter-spacing="0.4" fill="#91c3e8">BQAA CORE RUNTIME (NOT SPECIFIED IN EITHER ANNOUNCEMENT)</text>
+<text x="34" y="607" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#ffffff">Observer-only traces · Pinned publication_id replay · context_ref-only telemetry · okf-computation attester receipts</text>
+</svg>
+</div>
+<p class="scroll-hint">Tip: scroll horizontally inside the diagram frame to inspect every stage at full legibility.</p>
+<p class="viz-sources">Sources: Google Cloud One Semantic Model <a href="#ref-1">[1]</a>; Databricks Unity Ontology <a href="#ref-2">[2]</a>; BQAA Trace → Context → Trace RFC <a href="#ref-3">[3]</a>.</p>
+</figure>
+
+<h3>Walkthrough: why provenance alone breaks on the EMEA revenue example</h3>
+<p>Start from Databricks’ Finance walkthrough—which ends with the agent calling <code>ontology_create_page</code> to draft a post-Q2 Benelux exclusion Page for the Finance steward to review and publish<sup class="cite"><a href="#ref-2">[2]</a></sup>—and consider a hypothetical follow-up one week later after Finance publishes that revision. Re-running <code>ontology_search</code> for <em>“What was net revenue retention in EMEA last quarter?”</em> may retrieve the revised Page. Even if the Page is stored in Git, its commit history leaves the dynamically retrieved Ontology Snippets unaccounted for. Source provenance tells a steward where the current rule came from; Unity Gateway auditing logs that an MCP call happened. Neither mechanism binds the original job, the exact composite context snapshot, and the produced answer.</p>
+<p>In BQAA’s loop, the original run emits only an opaque <code>context_ref</code> on its tool results—keeping <code>concept_version_id</code>, source paths, calling principal, and raw query text out of telemetry. Out of band, that reference resolves to an immutable <code>publication_id</code> and <code>published_snapshot_id</code> stored in the profile-owned <code>okf-context-runtime</code> aspect in Knowledge Catalog, physically separated from the authored-signal <code>okf</code> aspect so a routine <code>kcmd push</code> (the Knowledge Catalog bundle-publishing CLI) never clobbers live runtime pins.<sup class="cite"><a href="#ref-3">[3]</a></sup></p>
+<p>When an auditor inspects the earlier EMEA calculation after the Benelux update lands, replay resolves the exact original pinned publication—fixing the context input without falsely promising identical non-deterministic model output, while keeping replay action-free on action-enabled runs as a proposed BQAA roadmap extension. At the same time, BigQuery enforces sub-concept policy fail-closed on the calling principal; as a required acceptance test, holding an older <code>publication_id</code> pin must never restore withdrawn access if an analyst loses permission on an underlying EMEA table. Finally, the run’s <code>okf-computation</code> receipt records <code>computation_version_id</code>, artifact hashes, attester identity, and last verdict summary to establish verifiable job ↔ context ↔ result lineage—providing the inputs for a required verification test that rejects any substituted newer publication when job and result stay fixed.</p>
+</section>
+
+<!-- CHAPTER 05 -->
+<section id="comparison" class="chapter" aria-labelledby="comparison-h">
+<p class="chapter-number" aria-hidden="true">05 / Architecture comparison</p>
+<h2 id="comparison-h"><span class="visually-hidden">5. </span>Side-by-side across seven architectural dimensions</h2>
+<p>Comparing the three designs directly exposes why Google’s action model and Databricks’ catalog ontology are complementary upstream inputs rather than replacements for BQAA. Each cell explicitly distinguishes whether a capability is shipped GA, announced/live in the post, specified in the BQAA RFC, proposed in this brief as a BQAA roadmap extension, an evolving draft/coming soon, OSS-unconfirmed, or not specified.</p>
+
+<figure class="viz viz-table" aria-labelledby="viz2-cap">
+<figcaption id="viz2-cap">Figure 2 — Side-by-side comparison of Google One Semantic Model, Databricks Unity Ontology, and BQAA Trace → Context → Trace across seven dimensions.</figcaption>
+<div class="legend-strip" aria-label="Status marker legend">
+  <span class="legend-title">Markers:</span>
+  <span class="legend-item"><span class="tag tag-shipped">Shipped GA</span> Explicitly GA (Ontology Manager)</span>
+  <span class="legend-item"><span class="tag tag-live">Announced / live</span> Introduced in post</span>
+  <span class="legend-item"><span class="tag tag-solid">Specified</span> BQAA RFC / open spec</span>
+  <span class="legend-item"><span class="tag tag-proposed">Proposed</span> BQAA roadmap extension</span>
+  <span class="legend-item"><span class="tag tag-draft">Draft / Soon</span> Proposal or coming soon</span>
+  <span class="legend-item"><span class="tag tag-managed">OSS unconfirmed</span> Omitted from initial OSS branch</span>
+  <span class="legend-item"><span class="tag tag-gap">Not specified</span> Omitted or deferred</span>
+</div>
+<div class="table-wrap" role="region" aria-labelledby="compare-caption" tabindex="0">
+<table class="compare" aria-labelledby="compare-caption">
+<caption id="compare-caption">Seven-dimension architectural matrix grounded in December 16, 2026 announcements, the BQAA RFC, and marked BQAA roadmap proposals</caption>
+<colgroup>
+  <col class="c-dim">
+  <col class="c-col">
+  <col class="c-col">
+  <col class="c-col">
+</colgroup>
+<thead>
+<tr>
+  <th scope="col">Dimension</th>
+  <th scope="col" class="col-google">Google One Semantic Model</th>
+  <th scope="col" class="col-databricks">Databricks Unity Ontology</th>
+  <th scope="col" class="col-bqaa">BQAA Trace → Context → Trace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <th scope="row">Primary unit</th>
+  <td data-label="Google One Semantic Model"><span class="cell-tags"><span class="tag tag-draft">Draft</span></span>Semantic action (Apache Ossie actions draft) bound to business concepts and metrics modeled via Apache Ossie paired with OKF.</td>
+  <td data-label="Databricks Unity Ontology"><span class="cell-tags"><span class="tag tag-live">Announced / live</span><span class="tag tag-solid">OSS subset</span></span>Governed Domains, Pages, Metric Views, and certified assets paired with learned Ontology Snippets. Initial Unity Catalog OSS branch lists Domains, Pages CRUD, and streamlined “bronze” Snippets only (Metric Views and certified assets omitted from OSS inventory).</td>
+  <td class="cell-bqaa" data-label="BQAA Trace → Context → Trace"><span class="cell-tags"><span class="tag tag-solid">Specified</span></span>Explicitly labeled <strong>derived OKF v0.2 bundle</strong> compiled into an immutable pinned publication (<code>publication_id</code>).</td>
+</tr>
+<tr>
+  <th scope="row">Governance boundary</th>
+  <td data-label="Google One Semantic Model"><span class="cell-tags"><span class="tag tag-draft">Draft</span><span class="tag tag-gap">Read: not specified</span></span>Write-side execution guardrails: deterministic rules, spending caps, delete blocking, request-bound human approvals. Sub-concept read/serving policy not specified in the post.</td>
+  <td data-label="Databricks Unity Ontology"><span class="cell-tags"><span class="tag tag-live">Announced / live</span><span class="tag tag-managed">Gateway: OSS unconfirmed</span></span>Unified in Unity Catalog (shared domains, tags, permissions); Snippets inherit source asset rights with immediate revocation. Unity Gateway enforces live MCP guardrails (OSS availability unconfirmed).</td>
+  <td class="cell-bqaa" data-label="BQAA Trace → Context → Trace"><span class="cell-tags"><span class="tag tag-solid">Specified</span></span>Two-tier fail-closed split: Knowledge Catalog (EntryGroup IAM cascade; isolated <code>okf-context-runtime</code> pins) plus BigQuery serving (sub-concept runtime policy).</td>
+</tr>
+<tr>
+  <th scope="row">Read / write loop</th>
+  <td data-label="Google One Semantic Model"><span class="cell-tags"><span class="tag tag-draft">Draft</span></span>Continuous business loop: trusted insights → semantically grounded action → live state update → measured business outcome.</td>
+  <td data-label="Databricks Unity Ontology"><span class="cell-tags"><span class="tag tag-shipped">Manager: Shipped GA</span><span class="tag tag-live">MCP / API: Announced</span></span>Ontology Manager (GA) steward review queue + MCP loop (<code>ontology_search</code> → <code>ontology_submit_feedback</code> → <code>ontology_create_page</code> draft) + Management API (<code>POST /api/2.0/knowledge/pages</code> creates drafts; API publishes separately).</td>
+  <td class="cell-bqaa" data-label="BQAA Trace → Context → Trace"><span class="cell-tags"><span class="tag tag-solid">Specified</span></span>Observe (observer-only traces) → Distill &amp; compile one-way (<code>observation_id → snapshot_id → publication_id</code>) → Project to two stores → Consume (<code>context_ref</code>) &amp; verify.</td>
+</tr>
+<tr>
+  <th scope="row">Trace feedback</th>
+  <td data-label="Google One Semantic Model"><span class="cell-tags"><span class="tag tag-draft">Draft</span><span class="tag tag-gap">Compiler: not specified</span></span>Declared affected metrics route outcomes back to insights and action logs (measuring business outcome, not merely rule obedience). No canonical-vs-derived boundary specified.</td>
+  <td data-label="Databricks Unity Ontology"><span class="cell-tags"><span class="tag tag-live">MCP feedback</span><span class="tag tag-managed">Auto-learn: OSS unconfirmed</span></span>Explicit agent usefulness feedback and draft Pages; automatic Snippet learning from queries/usage plus Ontology Manager (GA) Health metrics &amp; Insights (automatic learning OSS availability unconfirmed).</td>
+  <td class="cell-bqaa" data-label="BQAA Trace → Context → Trace"><span class="cell-tags"><span class="tag tag-solid">Specified</span></span>Strict observer-only traces (<code>BQ-OTEL-Exporter</code>, SDK, Plugins) distill one-way into derived OKF v0.2 bundles; traces never directly mutate canonical authored knowledge.</td>
+</tr>
+<tr>
+  <th scope="row">Open standards</th>
+  <td data-label="Google One Semantic Model"><span class="cell-tags"><span class="tag tag-solid">Iceberg / MCP</span><span class="tag tag-draft">Ossie Actions draft</span></span>Apache Iceberg (tables), MCP (tools), Apache Ossie (Incubating) paired with OKF for metrics; <em>Adding Actions to Apache Ossie</em> is an evolving community proposal.</td>
+  <td data-label="Databricks Unity Ontology"><span class="cell-tags"><span class="tag tag-solid">UC OSS / MCP</span><span class="tag tag-draft">Ossie coming soon</span></span>Initial Unity Catalog OSS branch (Domains, Pages CRUD, streamlined “bronze” Snippets, bulk ingestion, Ontology MCP, lightweight UI); lists RDF, OWL, OKF, and Ossie (coming soon) for import/export with no OKF round-trip evidence published.</td>
+  <td class="cell-bqaa" data-label="BQAA Trace → Context → Trace"><span class="cell-tags"><span class="tag tag-solid">OKF v0.2: Specified</span><span class="tag tag-proposed">Ossie / MCP: Proposed</span></span>RFC specifies derived <code>OKF v0.2</code> bundles. Proposed roadmap extension: map Apache Ossie action-draft properties and MCP contracts onto <code>OKF v0.2</code>, gated by round-trip provenance and identity tests.</td>
+</tr>
+<tr>
+  <th scope="row">Action grounding</th>
+  <td data-label="Google One Semantic Model"><span class="cell-tags"><span class="tag tag-draft">Draft</span></span>Four standardized properties: grounded inputs, declared impact, deterministic rules, and reversibility (paired undo window, or human confirmation before an irreversible step / scheduling it last in a multi-step workflow); execution left to each platform.</td>
+  <td data-label="Databricks Unity Ontology"><span class="cell-tags"><span class="tag tag-managed">Gateway: OSS unconfirmed</span><span class="tag tag-gap">Actions: not specified</span></span>Unity Gateway governs live MCP connections to source apps (OSS availability unconfirmed); no semantic action contract, declared impact, or reversibility/undo semantics specified for live mutations.</td>
+  <td class="cell-bqaa" data-label="BQAA Trace → Context → Trace"><span class="cell-tags"><span class="tag tag-proposed">Proposed</span></span>Proposed roadmap extension: capture Ossie declared-impact, exact-request approval, and reversibility state in BigQuery trace metadata joined to refreshed metrics, with action-free historical replay.</td>
+</tr>
+<tr>
+  <th scope="row">Replay &amp; verifiable receipts</th>
+  <td data-label="Google One Semantic Model"><span class="cell-tags"><span class="tag tag-draft">Draft record</span><span class="tag tag-gap">Pin/receipt: not specified</span></span>Community requirements ask for request-bound approvals and “a record of what ran and why.” No immutable snapshot pin, telemetry redaction hygiene, or attester receipt format specified.</td>
+  <td data-label="Databricks Unity Ontology"><span class="cell-tags"><span class="tag tag-live">Provenance</span><span class="tag tag-gap">Pin/receipt: not specified</span></span>Source provenance traces definitions to origin; Unity Gateway audits live access. No immutable per-run publication binding or <code>job ↔ context ↔ result</code> receipt specified.</td>
+  <td class="cell-bqaa" data-label="BQAA Trace → Context → Trace"><span class="cell-tags"><span class="tag tag-solid">Specified</span></span><code>context_ref</code>-only telemetry pinned to exact <code>publication_id</code> / <code>published_snapshot_id</code> + <code>okf-computation</code> attester receipts (<code>computation_version_id</code>, artifact hashes, attester identity, last verdict summary).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="scroll-hint">Tip: scroll horizontally inside the matrix to inspect all columns.</p>
+<p class="viz-sources">Sources: Google Cloud <a href="#ref-1">[1]</a>; Databricks <a href="#ref-2">[2]</a>; BQAA RFC <a href="#ref-3">[3]</a>.</p>
+</figure>
+
+<div class="pillar-grid" aria-label="Pillar-by-pillar summary">
+  <div class="pillar-card">
+    <h3>Pillar 1 · Replayable Context</h3>
+    <p>Google asks for a record of what ran; Databricks preserves definition origin. Only BQAA binds every run through <code>context_ref</code> to an immutable <code>publication_id</code> / <code>published_snapshot_id</code> resolvable even after later business corrections.</p>
+  </div>
+  <div class="pillar-card">
+    <h3>Pillar 2 · Explainable Access</h3>
+    <p>Google governs write-side action rules; Databricks unifies permissions inside Unity Catalog. BQAA enforces fail-closed across Catalog discovery (EntryGroup IAM) and BigQuery serving (sub-concept policy), setting up a required acceptance test verifying that old pins never restore revoked access.</p>
+  </div>
+  <div class="pillar-card">
+    <h3>Pillar 3 · Verifiable Execution</h3>
+    <p>Google links outcomes to declared metrics; Databricks audits live connections. Only BQAA specifies <code>okf-computation</code> receipts (<code>computation_version_id</code>, artifact hashes, attester identity, last verdict summary), providing the basis for acceptance tests that reject substituted publications.</p>
+  </div>
+</div>
+</section>
+
+<!-- CHAPTER 06 -->
+<section id="scorecard" class="chapter" aria-labelledby="scorecard-h">
+<p class="chapter-number" aria-hidden="true">06 / Leverage scorecard</p>
+<h2 id="scorecard-h"><span class="visually-hidden">6. </span>Build-vs-reuse map: what to adopt, adapt, differentiate, and skip</h2>
+<p>The <strong>~30% / ~30% / ~40%</strong> split below is an <strong>unweighted editorial scorecard</strong> across the <strong>13 active capabilities</strong> mapped in Lanes 1–3: 4 Adopt (31%), 4 Adapt (31%), and 5 Build (38%), rounded to the nearest ten percent. It is an architectural scope partition—not a measured engineering-cost or headcount-savings benchmark—showing where BQAA can align with upstream specs and patterns versus where it must build original runtime machinery.</p>
+
+<figure class="viz viz-bar" aria-labelledby="viz3-cap">
+<figcaption id="viz3-cap">Figure 3 — BQAA unweighted 13-capability scorecard (4 Adopt / 4 Adapt / 5 Build), explicit Skip boundary, and component-level placement.</figcaption>
+
+<div class="svg-frame" tabindex="0" role="region" aria-label="Scrollable bar chart: unweighted 13-capability scorecard showing 4 Adopt, 4 Adapt, and 5 Build capabilities">
+<svg class="bar-svg" viewBox="0 0 540 156" role="img" aria-labelledby="svg3-title" aria-describedby="svg3-desc" focusable="false">
+<title id="svg3-title">BQAA unweighted capability scorecard: 4 Adopt, 4 Adapt, 5 Build across 13 capabilities</title>
+<desc id="svg3-desc">A proportional segmented bar representing an unweighted count across 13 active capabilities in BQAA's stack: 4 of 13 (approximately 30 percent) Adopt Directly for the open specification layer (OKF bundles, Apache Ossie action draft, MCP tools, context-as-code), 4 of 13 (approximately 30 percent) Adapt for governance and learning control-plane patterns (learned snippets to derived bundles, steward queue, permission inheritance, citation metrics, declared-impact trace metadata), and 5 of 13 (approximately 40 percent) Differentiate and Build as BQAA's core runtime for Replayable Context, Explainable Access, and Verifiable Execution. Brackets beneath group Adopt and Adapt as 8 of 13 (approximately 60 percent) spec and pattern reuse versus 5 of 13 (approximately 40 percent) core runtime to build.</desc>
+<rect x="0" y="0" width="540" height="156" fill="#ffffff"/>
+<text x="10" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1b2129">Unweighted Capability Scorecard (13 Mapped Capabilities)</text>
+
+<!-- Segment 1: 4/13 Adopt (w=156) -->
+<rect x="10" y="34" width="156" height="70" rx="4" fill="#edf7f4" stroke="#1d6f5c" stroke-width="1.4"/>
+<path d="M14 34 H162 Q166 34 166 38 V40 H10 V38 Q10 34 14 34 Z" fill="#1d6f5c"/>
+<text x="22" y="65" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#145042">~30%</text>
+<text x="22" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="650" fill="#1b2129">4 / 13 · Adopt spec</text>
+
+<!-- Segment 2: 4/13 Adapt (w=156) -->
+<rect x="171" y="34" width="156" height="70" rx="4" fill="#fdf4eb" stroke="#a85513" stroke-width="1.4"/>
+<path d="M175 34 H323 Q327 34 327 38 V40 H171 V38 Q171 34 175 34 Z" fill="#a85513"/>
+<text x="183" y="65" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#7c3c0a">~30%</text>
+<text x="183" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="650" fill="#1b2129">4 / 13 · Adapt</text>
+
+<!-- Segment 3: 5/13 Build Core (w=198) -->
+<rect x="332" y="34" width="198" height="70" rx="4" fill="#eef5fa" stroke="#1f5f8b" stroke-width="2"/>
+<path d="M336 34 H526 Q530 34 530 38 V40 H332 V38 Q332 34 336 34 Z" fill="#1f5f8b"/>
+<text x="344" y="65" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#164668">~40%</text>
+<text x="344" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="650" fill="#1b2129">5 / 13 · Build core</text>
+
+<!-- Bottom grouping brackets -->
+<path d="M10 113 V122 H327 V113" fill="none" stroke="#5a6470" stroke-width="1.3"/>
+<text x="168.5" y="142" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="650" fill="#333d48">8 / 13 (~60%) Spec &amp; pattern reuse</text>
+
+<path d="M332 113 V122 H530 V113" fill="none" stroke="#1f5f8b" stroke-width="1.8"/>
+<text x="431" y="142" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="750" fill="#164668">5 / 13 (~40%) Core to build</text>
+</svg>
+</div>
+<p class="scroll-hint">Tip: scroll horizontally inside the chart frame to inspect every segment at full legibility.</p>
+
+<div class="skip-banner" role="note">
+  <strong>Skip boundary (0% runtime dependency):</strong> Do not lock enforcement into a single proprietary catalog runtime, assume capabilities omitted from the initial Unity Catalog OSS branch (OntoRank, automatic learning pipelines, Genie Code authoring, Unity Search, Unity Gateway) have confirmed OSS availability, allow unpinned “living” mutations without replay refs, or promote raw logs and conversational feedback silently to canonical truth.
+</div>
+
+<div class="scorecard-grid" role="list" aria-label="Four-lane build versus reuse scorecard">
+  <article class="lane-card lane-adopt" role="listitem">
+    <div class="lane-head">
+      <p class="lane-kicker">Lane 1 · Adopt directly</p>
+      <span class="lane-share">4 / 13 (~30%) · Spec Layer</span>
+    </div>
+    <h3>Open formats &amp; contracts</h3>
+    <ul>
+      <li><strong>OKF bundles for context exchange:</strong> Align BQAA’s <code>OKF v0.2</code> bundles with Google’s OKF+Ossie metric modeling and Databricks’ planned OKF import/export, gated by a round-trip test preserving derived labeling, provenance, and publication ID.</li>
+      <li><strong>Apache Ossie action schema (draft):</strong> Track and map Ossie’s draft four properties (grounded inputs, declared impact, deterministic rules, reversibility) instead of inventing a parallel action format.</li>
+      <li><strong>MCP context tools:</strong> Match the retrieve (<code>ontology_search</code>), usefulness feedback, and draft-Page creation interface for cross-agent reach.</li>
+      <li><strong>Context-as-code Git/PR workflow:</strong> Author metric definitions in source control, submit as <code>DRAFT</code>, review via pull requests, and publish through CI/CD.</li>
+    </ul>
+  </article>
+
+  <article class="lane-card lane-adapt" role="listitem">
+    <div class="lane-head">
+      <p class="lane-kicker">Lane 2 · Adapt to BQAA</p>
+      <span class="lane-share">4 / 13 (~30%) · Control Plane</span>
+    </div>
+    <h3>Governance &amp; learning patterns</h3>
+    <ul>
+      <li><strong>Learned snippets → derived OKF bundles:</strong> Following Databricks’ OSS streamlined “bronze” snippet pattern, compile trace signals one-way into explicitly labeled derived bundles separate from canonical authored knowledge, feeding a delegated domain steward draft queue.</li>
+      <li><strong>Permission inheritance → dual-store fail-closed:</strong> Inherit source asset rights across Catalog EntryGroup IAM and BigQuery sub-concept serving, adding explicit access checks before promoting restricted snippets into wider Pages.</li>
+      <li><strong>Citation &amp; impact health metrics:</strong> Compute trace-linked citation counts and impacted-run priorities in BigQuery, separating citation frequency from actual business-outcome accuracy.</li>
+      <li><strong>Declared-impact trace metadata (proposed):</strong> Record semantic action references, exact-request approval bindings, and undo-window state in BQAA traces and join them to refreshed KPIs.</li>
+    </ul>
+  </article>
+
+  <article class="lane-card lane-core" role="listitem">
+    <div class="lane-head">
+      <p class="lane-kicker">Lane 3 · Differentiate &amp; build</p>
+      <span class="lane-share">5 / 13 (~40%) · Core Runtime</span>
+    </div>
+    <h3>BQAA’s verifiable execution core</h3>
+    <ul>
+      <li><strong>Observer-only telemetry invariant:</strong> BigQuery traces never become a fifth source of truth and never directly mutate canonical authored definitions.</li>
+      <li><strong>Immutable identity chain:</strong> Compile every context release through <code>observation_id → snapshot_id → publication_id</code>.</li>
+      <li><strong>Dual-store pin isolation:</strong> Separate authored <code>okf</code> from profile-owned <code>okf-context-runtime</code> (<code>publication_id</code>, <code>published_snapshot_id</code>, <code>managed_by_*</code>) so stock <code>kcmd push</code> never clobbers live pins.</li>
+      <li><strong><code>context_ref</code>-only telemetry hygiene:</strong> Emit only opaque context refs on tool results—never leaking <code>concept_version_id</code>, source paths, principal, or query text.</li>
+      <li><strong>Pinned replay &amp; attester receipts:</strong> Resolve original pinned publications post-correction (with action-free replay on action-enabled runs as a proposed roadmap rule), and emit <code>okf-computation</code> receipts (<code>computation_version_id</code>, artifact hashes, attester identity, last verdict summary).</li>
+    </ul>
+  </article>
+
+  <article class="lane-card lane-skip" role="listitem">
+    <div class="lane-head">
+      <p class="lane-kicker">Lane 4 · Skip</p>
+      <span class="lane-share">Out of Bounds</span>
+    </div>
+    <h3>Incompatible runtime patterns</h3>
+    <ul>
+      <li><strong>Single-catalog proprietary lock-in:</strong> Relying on one vendor catalog runtime as the sole enforcement plane conflicts with BQAA’s decoupled Catalog discovery and BigQuery sub-concept serving model.</li>
+      <li><strong>Unconfirmed OSS dependencies:</strong> Building plans around automatic learning internals, OntoRank, Genie Code authoring, Unity Search, or Unity Gateway before their open-source availability is confirmed in code.</li>
+      <li><strong>Unpinned “living” context mutation:</strong> Continuously updating shared context without immutable per-run references destroys historical auditability and deterministic replay.</li>
+      <li><strong>Silent log-to-truth promotion:</strong> Promoting raw tool logs (which only show rule obedience) or unreviewed conversational corrections directly into canonical business knowledge.</li>
+    </ul>
+  </article>
+</div>
+</figure>
+
+<h3>Four integration guardrails when adapting upstream patterns</h3>
+<p>Borrowing Databricks’ stewardship model and Google’s declared-impact semantics introduces subtle failure modes unless four guardrails hold:</p>
+<ol>
+<li><strong>Flag learned-vs-governed conflicts before execution:</strong> Although OntoRank gives priority to governed definitions, the announcement does not specify how a contradicting learned Ontology Snippet is flagged or blocked from altering a certified Metric View; BQAA should treat conflicts as steward review blockers rather than letting a relevant learned filter silently alter a governed metric.</li>
+<li><strong>Gate audience widening on snippet promotion:</strong> Source permission inheritance covers raw Snippets, but if a steward copies a restricted Snippet into a broadly visible governed Page, BQAA must run an explicit authorization check before widening its audience.</li>
+<li><strong>Never let a historical pin resurrect revoked access:</strong> Replay pins identify <em>which</em> snapshot an earlier job saw; BigQuery serving must still evaluate the replaying caller’s current sub-concept entitlements and fail closed when access was withdrawn—verified by a dedicated revocation acceptance test.</li>
+<li><strong>Separate citation volume from outcome quality:</strong> A frequently cited wrong EMEA filter is an urgent review trigger, not a candidate for automatic promotion. Pair citation counts with BigQuery business-outcome joins before surfacing recommendations.</li>
+</ol>
+</section>
+
+<!-- CHAPTER 07 -->
+<section id="roadmap" class="chapter" aria-labelledby="roadmap-h">
+<p class="chapter-number" aria-hidden="true">07 / Implementation roadmap</p>
+<h2 id="roadmap-h"><span class="visually-hidden">7. </span>A three-phase execution path for BQAA</h2>
+<p>Sequencing the 13 mapped capabilities lets BQAA align the four specification interfaces first, layer in the four stewardship and serving patterns second, and harden the five core runtime capabilities with deterministic acceptance tests at every gate. Items extending the existing BQAA RFC—Ossie action-draft mapping, approval and declared-impact trace fields, KPI outcome joins, and action-free replay—are explicitly labeled as proposed roadmap extensions below.</p>
+
+<figure class="viz" aria-labelledby="roadmap-cap">
+<figcaption id="roadmap-cap">Figure 4 — Three-phase BQAA implementation path, pairing RFC guarantees and proposed roadmap extensions with required verification exit gates.</figcaption>
+<div class="roadmap-grid" role="list" aria-label="Three implementation phases for BQAA">
+  <article class="phase-card phase-1" role="listitem">
+    <p class="phase-num">Phase 01 · Specify &amp; Instrument</p>
+    <h3>Align schemas, redaction &amp; controlled benchmarks</h3>
+    <ul>
+      <li><strong>Proposed extension:</strong> Map Apache Ossie’s draft four action properties (grounded inputs, declared impact, deterministic rules, reversibility) onto <code>OKF v0.2</code> bundle fields.</li>
+      <li><strong>Proposed extension:</strong> Extend <code>BQ-OTEL-Exporter</code>, SDK, and Plugins trace schemas with semantic action refs, declared-impact targets, exact-request approval bindings, and undo-window state.</li>
+      <li>Enforce RFC-specified <code>context_ref</code>-only emission on tool results, stripping <code>concept_version_id</code>, source paths, principal, and query text.</li>
+      <li>Stand up an ablation benchmark harness: identical agent, questions, tools, scoring, and token budget with pinned context toggled on vs. off.</li>
+    </ul>
+    <div class="phase-gate">
+      <strong>Required exit gate</strong>
+      OKF v0.2 round-trip test preserves derived labeling, provenance, and publication ID; telemetry linter rejects any non-<code>context_ref</code> leak.
+    </div>
+  </article>
+
+  <article class="phase-card phase-2" role="listitem">
+    <p class="phase-num">Phase 02 · Distill, Govern &amp; Serve</p>
+    <h3>Compile pinned bundles &amp; fail-closed serving</h3>
+    <ul>
+      <li>Build the one-way trace → derived OKF v0.2 compiler over <code>observation_id → snapshot_id → publication_id</code>.</li>
+      <li>Ship dual-store projection isolating authored <code>okf</code> from profile-owned <code>okf-context-runtime</code> pins in Knowledge Catalog, paired with BigQuery sub-concept serving policies.</li>
+      <li>Launch the delegated steward draft queue accepting MCP retrieve/feedback/draft calls and Git/PR context-as-code submissions with conflict flagging.</li>
+      <li>Compute trace-linked citation volume, affected-run priority, and outcome-quality health metrics directly in BigQuery.</li>
+    </ul>
+    <div class="phase-gate">
+      <strong>Required exit gate</strong>
+      Stock <code>kcmd push</code> leaves runtime pins intact; historical-pin revocation acceptance test fails closed; restricted-snippet promotion triggers explicit access check.
+    </div>
+  </article>
+
+  <article class="phase-card phase-3" role="listitem">
+    <p class="phase-num">Phase 03 · Verify &amp; Replay</p>
+    <h3>Ship attester receipts &amp; closed-loop learning</h3>
+    <ul>
+      <li>Emit RFC-specified <code>okf-computation</code> receipts carrying <code>computation_version_id</code>, artifact hashes, attester identity, and last verdict summary for every served run.</li>
+      <li>Deliver the historical replay harness resolving exact original publications after downstream business rules change, with <strong>proposed</strong> action-free replay enforcement on action-enabled runs.</li>
+      <li><strong>Proposed extension:</strong> Join declared-impact action traces against refreshed business metrics in BigQuery to score policy effectiveness beyond rule-obedience logs.</li>
+      <li>Feed validated policy improvements back strictly as derived OKF bundles—never directly mutating canonical authored knowledge.</li>
+    </ul>
+    <div class="phase-gate">
+      <strong>Required exit gate</strong>
+      Acceptance test confirms receipt verifier rejects substituted newer publications for fixed job/result; replay test confirms zero re-execution of live business actions.
+    </div>
+  </article>
+</div>
+</figure>
+
+<h3>What distinguishes this architecture in production</h3>
+<p>Google Cloud and Databricks point in the same open-standards direction—both naming OKF, Apache Ossie, and MCP—even though Google’s Ossie actions specification remains a community draft and Databricks marks Ossie import/export as coming soon. Aligning with those open contracts and adapting catalog-stewardship patterns covers 8 of the 13 capabilities mapped in this brief, keeping BQAA’s original engineering focused on the 5 core runtime capabilities: observer-only distillation, immutable <code>publication_id</code> pinning, fail-closed sub-concept enforcement, <code>context_ref</code> telemetry hygiene, and <code>okf-computation</code> attester receipts. Together, those primitives establish a verification target neither December 16 announcement specifies on its own—ready to be validated through end-to-end replay, historical revocation, and substituted-publication acceptance tests.</p>
+</section>
+
+<!-- REFERENCES -->
+<section id="sources" class="chapter" aria-labelledby="sources-h">
+<p class="chapter-number" aria-hidden="true">References &amp; primary sources</p>
+<h2 id="sources-h">Sources</h2>
+<ol class="source-list">
+  <li id="ref-1">
+    <strong>[1] Google Cloud Blog</strong> — Bei Li (Principal Engineer) and Karthik Ramakrishnan, <em>One semantic model for insights and actions</em>, published <time datetime="2026-12-16">December 16, 2026</time>. Covers Yahoo’s media-buying system of action, ambiguous meaning and indeterminate impact, the Apache Iceberg / MCP / Apache Ossie (Incubating) + OKF stack, the community proposal <em>Adding Actions to Apache Ossie</em>, and the four semantic action properties.
+    <span class="source-url"><a href="https://cloud.google.com/blog/products/data-analytics/one-semantic-model-for-insights-and-actions">https://cloud.google.com/blog/products/data-analytics/one-semantic-model-for-insights-and-actions</a></span>
+  </li>
+  <li id="ref-2">
+    <strong>[2] Databricks Blog</strong> — Matei Zaharia, Patrick Wendell, Raj Gossain, Richard Tomlinson, and Ken Wong, <em>Introducing Unity Ontology: the open, governed context layer for enterprise AI</em>, published <time datetime="2026-12-16">December 16, 2026</time>. Covers Unity Ontology inside Unity Catalog, Ontology Manager (GA), OntoRank, the Turing benchmark (91% vs. 45%/58%), MCP tools (<code>ontology_search</code>, <code>ontology_submit_feedback</code>, <code>ontology_create_page</code>), Ontology Management API (<code>/api/2.0/knowledge/pages</code>), Unity Search, Unity Gateway, open standards (RDF, OWL, OKF, Ossie coming soon), and the initial Unity Catalog OSS branch.
+    <span class="source-url"><a href="https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai">https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai</a></span>
+  </li>
+  <li id="ref-3">
+    <strong>[3] BigQuery Agent Analytics (BQAA) RFC</strong> — <em>Trace → Context → Trace Architecture</em>. Defines BQAA’s observer-only BigQuery telemetry lake (<code>BQ-OTEL-Exporter</code>, <code>BigQuery-Agent-Analytics-SDK</code>, <code>BigQuery-Agent-Analytics-Plugins</code>), derived OKF v0.2 compilation along <code>observation_id → snapshot_id → publication_id</code>, dual-store projection (<code>okf</code> vs. <code>okf-context-runtime</code> pins in Knowledge Catalog; sub-concept policy in BigQuery), <code>context_ref</code>-only telemetry hygiene, and <code>okf-computation</code> attester receipts.
+    <span class="source-url"><a href="/rfc/">https://caohy1988.github.io/rfc/</a></span>
+  </li>
+  <li id="ref-4">
+    <strong>[4] Field Brief Research Index</strong> — Complete catalog of BigQuery Agent Analytics deep dives and architectural studies.
+    <span class="source-url"><a href="/research/">https://caohy1988.github.io/research/</a></span>
+  </li>
+</ol>
+<div class="source-scope">
+  <strong>Scope note:</strong> All dates, author attributions, API paths, MCP tool names, open-source branch inventories, and benchmark figures reflect the two December 16, 2026 primary blog posts and the BQAA RFC as published. Capabilities omitted from the initial Unity Catalog OSS branch, described as community proposals, marked coming soon, or proposed as BQAA roadmap extensions in this brief are flagged explicitly and treated as unverified dependencies until testable in code.
+</div>
+</section>
+
+</div>
+</div>
+</main>
+
+<footer class="footer">
+<div class="footer-inner">
+<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6"/><path class="bm-a" d="M6 10h9M6 16h12M6 22h7"/><path class="bm-cut" d="M20 9l6 7-6 7"/></svg>
+<div>
+  <p class="footer-title">One Semantic Model, Unity Ontology, and BigQuery Agent Analytics</p>
+  <p>Published on <a href="https://caohy1988.github.io/research/semantic-ontology-bqaa/">caohy1988.github.io/research/semantic-ontology-bqaa/</a> · Read the <a href="/rfc/">BQAA RFC</a> or return to <a href="/research/">Field Brief Research</a>. Prepared <time datetime="2026-12-20">December 20, 2026</time>.</p>
+</div>
+<a class="back-top" href="#title">Back to top</a>
+</div>
+</footer>
+</body>
+</html>
