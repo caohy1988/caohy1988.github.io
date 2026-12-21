@@ -61,9 +61,9 @@
 <main id="study">
 <section class="hero" aria-labelledby="title">
 <div class="hero-copy">
-<p class="eyebrow">Architecture Field Brief · December 20, 2026</p>
+<p class="eyebrow">Architecture Field Brief · Updated <time datetime="2026-12-21">December 21, 2026</time></p>
 <h1 id="title">One Semantic Model, Unity Ontology, and BigQuery Agent Analytics</h1>
-<p class="deck">Knowing <em>where</em> a business rule came from is not the same as proving <em>which</em> composite context snapshot an earlier agent run actually saw. On December 16, 2026, Google Cloud and Databricks published enterprise-context announcements on the exact same day—both naming <strong>Open Knowledge Framework (OKF)</strong> and <strong>Apache Ossie</strong>, though Google’s actions extension remains a community draft and Databricks marks Ossie import/export as coming soon. On an unweighted editorial scorecard of the 13 active capabilities mapped in Section 06, BigQuery Agent Analytics (BQAA) can adopt roughly <strong>30%</strong> (4/13) as open specifications, adapt <strong>30%</strong> (4/13) as governance patterns, and must build <strong>40%</strong> (5/13) as its core execution runtime.</p>
+<p class="deck">Knowing <em>where</em> a business rule came from is not the same as proving <em>which</em> composite context snapshot an earlier agent run actually saw. On December 16, 2026, Google Cloud and Databricks published enterprise-context announcements on the exact same day—both naming <strong>Open Knowledge Framework (OKF)</strong> and <strong>Apache Ossie</strong>, though Google’s actions extension remains a community draft and Databricks marks Ossie import/export as coming soon. On an unweighted editorial scorecard of the 13 active capabilities mapped in <a href="#scorecard">Section 07</a>, BigQuery Agent Analytics (BQAA) can adopt roughly <strong>30%</strong> (4/13) as open specifications, adapt <strong>30%</strong> (4/13) as governance patterns, and must build <strong>40%</strong> (5/13) as its core execution runtime.</p>
 <div class="plain-box" role="note" aria-labelledby="plain-h">
 <p class="plain-title" id="plain-h">In plain terms</p>
 <p>Both December 16 announcements argue that enterprise AI stalls less on raw model syntax—writing SQL or calling an API—than on missing shared context: two agents defining “active customer” differently, or an agent issuing a technically valid refund that quietly violates a budget cap.</p>
@@ -77,14 +77,14 @@
 </div>
 
 <div class="hero-notes">
-<div class="split-pills" aria-label="BQAA unweighted 13-capability scorecard summary">
+<div class="split-pills" role="group" aria-label="BQAA unweighted 13-capability scorecard summary">
 <div class="split-pill is-adopt"><span class="split-pct">~30%</span><span class="split-label">4 of 13 · Adopt<br>Open spec layer</span></div>
 <div class="split-pill is-adapt"><span class="split-pct">~30%</span><span class="split-label">4 of 13 · Adapt<br>Control plane</span></div>
 <div class="split-pill is-core"><span class="split-pct">~40%</span><span class="split-label">5 of 13 · Build<br>Core runtime</span></div>
 </div>
 <p>Written from the BQAA engineering perspective against the <a href="https://cloud.google.com/blog/products/data-analytics/one-semantic-model-for-insights-and-actions">Google Cloud</a><sup class="cite"><a href="#ref-1">[1]</a></sup> and <a href="https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai">Databricks</a><sup class="cite"><a href="#ref-2">[2]</a></sup> announcements published <time datetime="2026-12-16">December 16, 2026</time>, anchored in BQAA’s <a href="/rfc/">Trace → Context → Trace RFC</a>.<sup class="cite"><a href="#ref-3">[3]</a></sup> Part of the <a href="/research/">Field Brief research archive</a>.<sup class="cite"><a href="#ref-4">[4]</a></sup></p>
-<p class="citation-key"><strong>Scoring &amp; evidence discipline:</strong> The 30/30/40 split is an unweighted capability count (4 Adopt, 4 Adapt, 5 Build across 13 capabilities in Section 06), not a measured engineering-cost benchmark. Every product claim is tagged by maturity—<em>Shipped GA</em>, <em>Announced / live</em>, <em>Specified</em>, <em>Proposed</em>, <em>Draft / soon</em>, or <em>OSS unconfirmed</em>—and vendor benchmarks are evaluated strictly on reported controls.</p>
-<p class="hero-meta">Seven chapters, an architectural loop overlay, a seven-dimension comparison matrix, a 13-capability scorecard, and a three-phase BQAA roadmap.</p>
+<p class="citation-key"><strong>Scoring &amp; evidence discipline:</strong> The 30/30/40 split is an unweighted capability count (4 Adopt, 4 Adapt, 5 Build across 13 capabilities in <a href="#scorecard">Section 07</a>), not a measured engineering-cost benchmark. Every product claim is tagged by maturity—<em>Shipped GA</em>, <em>Announced / live</em>, <em>Specified</em>, <em>Proposed</em>, <em>Draft / soon</em>, or <em>OSS unconfirmed</em>—and vendor benchmarks are evaluated strictly on reported controls.</p>
+<p class="hero-meta">Eight chapters covering the architectural loop overlay, seven comparison dimensions, <a href="#vertical-ontologies">vertical ontologies</a>, a 13-capability scorecard, and a three-phase BQAA roadmap.</p>
 </div>
 </section>
 
@@ -97,8 +97,9 @@
 <li><a href="#databricks"><span class="toc-num">03</span> Databricks Unity Ontology &amp; evidence</a></li>
 <li><a href="#loop-overlay"><span class="toc-num">04</span> BQAA Trace → Context → Trace overlay</a></li>
 <li><a href="#comparison"><span class="toc-num">05</span> Seven-dimension comparison</a></li>
-<li><a href="#scorecard"><span class="toc-num">06</span> Leverage scorecard &amp; build map</a></li>
-<li><a href="#roadmap"><span class="toc-num">07</span> Three-phase BQAA roadmap</a></li>
+<li><a href="#vertical-ontologies"><span class="toc-num">06</span> Vertical ontologies &amp; question schemas</a></li>
+<li><a href="#scorecard"><span class="toc-num">07</span> Leverage scorecard &amp; build map</a></li>
+<li><a href="#roadmap"><span class="toc-num">08</span> Three-phase BQAA roadmap</a></li>
 <li><a href="#sources"><span class="toc-num">—</span> References &amp; sources</a></li>
 </ol>
 </nav>
@@ -110,20 +111,21 @@
 <p class="chapter-number" aria-hidden="true">01 / Executive verdict</p>
 <h2 id="verdict-h"><span class="visually-hidden">1. </span>Source provenance vs. deterministic historical context replay</h2>
 <p>The decisive architectural boundary between the December 16 enterprise-context announcements and <a href="/rfc/">BigQuery Agent Analytics (BQAA)</a> is the difference between <strong>source provenance</strong>—knowing where a current definition originated—and <strong>deterministic historical context replay</strong>—proving which exact composite snapshot an earlier agent run consumed after definitions change. On <time datetime="2026-12-16">December 16, 2026</time>, Google Cloud published <a href="https://cloud.google.com/blog/products/data-analytics/one-semantic-model-for-insights-and-actions"><em>One semantic model for insights and actions</em></a><sup class="cite"><a href="#ref-1">[1]</a></sup> and Databricks published <a href="https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai"><em>Introducing Unity Ontology: the open, governed context layer for enterprise AI</em></a><sup class="cite"><a href="#ref-2">[2]</a></sup> on the exact same day. Both name three open layers: the <strong>Model Context Protocol (MCP)</strong> for agent access, the <strong>Open Knowledge Framework (OKF)</strong> (paired with Ossie by Google for business metrics and listed for import/export by Databricks), and <strong>Apache Ossie (Incubating)</strong> (where Google’s actions extension remains a community draft and Databricks marks Ossie import/export as <em>coming soon</em>).</p>
-<p>Neither announcement specifies BQAA’s three execution pillars—<strong>Replayable Context</strong>, <strong>Explainable Access</strong>, and <strong>Verifiable Execution</strong>.<sup class="cite"><a href="#ref-3">[3]</a></sup> Across the 13 active architectural capabilities scored in Section 06 (an unweighted capability count, not a measured engineering-cost benchmark), the work divides as follows:</p>
+<p>Neither announcement specifies BQAA’s three execution pillars—<strong>Replayable Context</strong>, <strong>Explainable Access</strong>, and <strong>Verifiable Execution</strong>.<sup class="cite"><a href="#ref-3">[3]</a></sup> Across the 13 active architectural capabilities scored in <a href="#scorecard">Section 07</a> (an unweighted capability count, not a measured engineering-cost benchmark), the work divides as follows:</p>
 <ul>
 <li><strong>Adopt directly (~30% — 4 of 13 capabilities):</strong> Open formats and contracts transfer without reinventing schemas: <code>OKF v0.2</code> bundle alignment (gated by round-trip tests), Apache Ossie’s draft four-property action schema, MCP retrieve/feedback/draft contracts, and Git/PR context-as-code workflows.</li>
 <li><strong>Adapt (~30% — 4 of 13 capabilities):</strong> Separate learned snippets (which Databricks calls “bronze” knowledge in its OSS streamlined Snippet model) from governed definitions via a delegated steward review queue, paired with source permission inheritance, citation-impact metrics, and declared-impact trace metadata.</li>
 <li><strong>Differentiate and build (~40% — 5 of 13 capabilities):</strong> Neither post specifies an observer-only telemetry invariant, an immutable <code>observation_id → snapshot_id → publication_id</code> chain, dual-store pin isolation immune to metadata repushes, <code>context_ref</code>-only telemetry hygiene, fail-closed sub-concept serving enforcement, pinned historical replay, or <code>okf-computation</code> attester receipts.</li>
 </ul>
 <p>Two evidence boundaries limit near-term dependence on either announcement. First, Google’s <em>Adding Actions to Apache Ossie</em> is an evolving community draft that defers execution to each platform, while Databricks marks Ossie import/export <em>coming soon</em> and publishes no OKF export sample or round-trip test. Second, Databricks’ Turing benchmark reports a whole-system comparison without disclosing an ontology-disabled control, and its initial Unity Catalog OSS branch lists a narrower inventory than the broader managed product description.</p>
+<p>A third architectural dimension sits orthogonal to horizontal platforms and runtime replay: <strong>domain completeness</strong>. Replaying the exact headcount snapshot still leaves an 18-month workforce plan unsupported if the agent never knew which capability, mobility, or external-market questions to ask. As <a href="#vertical-ontologies">Section 06</a> examines through Joelle Emerson’s December 20 vertical-ontology thesis,<sup class="cite"><a href="#ref-5">[5]</a></sup> horizontal substrates govern shared concepts and BQAA pins context across time, while vertical ontologies supply the transferable domain question schemas and qualitative synthesis workflows that determine what evidence a decision actually requires.</p>
 </section>
 
 <!-- CHAPTER 02 -->
 <section id="google" class="chapter" aria-labelledby="google-h">
 <p class="chapter-number" aria-hidden="true">02 / Google Cloud analysis</p>
 <h2 id="google-h"><span class="visually-hidden">2. </span>Google Cloud: One Semantic Model for Insights and Actions</h2>
-<p>Written by Principal Engineer Bei Li and Karthik Ramakrishnan, Google Cloud’s post frames enterprise AI around an asymmetry between observation and intervention: today’s agents have “eyes” to explain why Midwest deliveries slipped, where a pricing error occurred, or why overnight refund volume spiked, but lack “hands” to safely update live business systems.<sup class="cite"><a href="#ref-1">[1]</a></sup> Google cites its partnership with Yahoo—which built an autonomous, governed, auditable system of action that compressed media buying from weeks to seconds—as proof that closed-loop automation works, while acknowledging that achieving it currently demands custom engineering most organizations cannot afford.</p>
+<p>Written by Bei Li and Karthik Ramakrishnan, Google Cloud’s post frames enterprise AI around an asymmetry between observation and intervention: today’s agents have “eyes” to explain why Midwest deliveries slipped, where a pricing error occurred, or why overnight refund volume spiked, but lack “hands” to safely update live business systems.<sup class="cite"><a href="#ref-1">[1]</a></sup> Google cites its partnership with Yahoo—which built an autonomous, governed, auditable system of action that compressed media buying from weeks to seconds—as proof that closed-loop automation works, while acknowledging that achieving it currently demands custom engineering most organizations cannot afford.</p>
 <p>According to Li and Ramakrishnan, prototypes stall before production because read-only queries carry low risk whereas live mutations fail on two structural problems:</p>
 <ol>
 <li><strong>Ambiguous meaning:</strong> Agents reason over business concepts—customers, orders, shipments, revenue—while operational systems mutate database rows or invoke low-level endpoints. Without a semantic bridge, agents guess which endpoint matches intent, and reporting systems cannot tie technical writes back to the business decision that triggered them.</li>
@@ -156,7 +158,7 @@
 <section id="databricks" class="chapter" aria-labelledby="databricks-h">
 <p class="chapter-number" aria-hidden="true">03 / Databricks analysis</p>
 <h2 id="databricks-h"><span class="visually-hidden">3. </span>Databricks Unity Ontology: strong control plane, uneven evidence</h2>
-<p>Authored by Matei Zaharia, Patrick Wendell, Raj Gossain, Richard Tomlinson, and Ken Wong, Databricks’ announcement evolves Genie Ontology into <strong>Unity Ontology</strong> inside Unity Catalog.<sup class="cite"><a href="#ref-2">[2]</a></sup> Existing Genie Ontology Snippets, Metric Views, Domains, and Pages carry forward, but any MCP-compatible agent—including general-purpose assistants such as Claude and ChatGPT, Claude Code, or custom enterprise agents—can now query and contribute to the same catalog-governed business context. Databricks frames this against multi-agent sprawl: citing the Databricks AI Index, it reports that <strong>75%</strong> of enterprises already use two or more AI models or agent harnesses and <strong>50%</strong> use three or more, scattering inconsistent definitions of terms like “active customer” across prompts, skills, and point MCP integrations.</p>
+<p>Authored by Matei Zaharia, Patrick Wendell, Raj Gossain, Richard Tomlinson, and Ken Wong, Databricks’ announcement evolves Genie Ontology into <strong>Unity Ontology</strong> inside Unity Catalog.<sup class="cite"><a href="#ref-2">[2]</a></sup> Existing Genie Ontology Snippets, Metric Views, Domains, and Pages carry forward, but any MCP-compatible agent can now query and contribute to the same catalog-governed business context. Databricks frames this against multi-agent sprawl: citing the Databricks AI Index, it reports that <strong>75%</strong> of enterprises already use two or more AI models or agent harnesses and <strong>50%</strong> use three or more, scattering inconsistent definitions of terms like “active customer” across prompts, skills, and point MCP integrations.</p>
 
 <h3>Two tiers of authority, Ontology Manager GA, and dual write paths</h3>
 <p>Unity Ontology’s clearest architectural contribution is separating automatically inferred knowledge from curated authority inside one catalog:</p>
@@ -400,7 +402,7 @@ requests.post(
 
 <figure class="viz viz-table" aria-labelledby="viz2-cap">
 <figcaption id="viz2-cap">Figure 2 — Side-by-side comparison of Google One Semantic Model, Databricks Unity Ontology, and BQAA Trace → Context → Trace across seven dimensions.</figcaption>
-<div class="legend-strip" aria-label="Status marker legend">
+<div class="legend-strip" role="group" aria-label="Status marker legend">
   <span class="legend-title">Markers:</span>
   <span class="legend-item"><span class="tag tag-shipped">Shipped GA</span> Explicitly GA (Ontology Manager)</span>
   <span class="legend-item"><span class="tag tag-live">Announced / live</span> Introduced in post</span>
@@ -477,7 +479,7 @@ requests.post(
 <p class="viz-sources">Sources: Google Cloud <a href="#ref-1">[1]</a>; Databricks <a href="#ref-2">[2]</a>; BQAA RFC <a href="#ref-3">[3]</a>.</p>
 </figure>
 
-<div class="pillar-grid" aria-label="Pillar-by-pillar summary">
+<div class="pillar-grid" role="group" aria-label="Pillar-by-pillar summary">
   <div class="pillar-card">
     <h3>Pillar 1 · Replayable Context</h3>
     <p>Google asks for a record of what ran; Databricks preserves definition origin. Only BQAA binds every run through <code>context_ref</code> to an immutable <code>publication_id</code> / <code>published_snapshot_id</code> resolvable even after later business corrections.</p>
@@ -494,9 +496,79 @@ requests.post(
 </section>
 
 <!-- CHAPTER 06 -->
+<section id="vertical-ontologies" class="chapter" aria-labelledby="vertical-ontologies-h">
+<p class="chapter-number" aria-hidden="true">06 / Vertical ontologies &amp; question schemas</p>
+<h2 id="vertical-ontologies-h"><span class="visually-hidden">6. </span>Vertical ontologies &amp; domain question schemas</h2>
+<p>Emerson cites Databricks’ Unity Ontology<sup class="cite"><a href="#ref-2">[2]</a></sup> and <a href="https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/">NVIDIA’s Auto-Ontology</a> as examples of growing interest in enterprise-wide ontologies alongside Google Cloud’s One Semantic Model.<sup class="cite"><a href="#ref-1">[1]</a></sup> Neither consistent governance nor exact historical replay, however, tells an agent which evidence a specific business decision requires. On <time datetime="2026-12-20">December 20, 2026</time>, Joelle Emerson published <a href="https://x.com/joelle_emerson/status/2134745270378500285"><em>Why Vertical Ontologies Are the Future of Enterprise AI</em></a>,<sup class="cite"><a href="#ref-5">[5]</a></sup> arguing that while ontologies make tacit institutional knowledge explicit—defining business concepts, their relationships, and the logic giving meaning to data, much as a CFO evaluating revenue performance draws on revenue recognition, strategically important customer segments, and business-model evolution—the knowledge agents actually need depends heavily on the domain problem being solved.</p>
+<p>Emerson contrasts horizontal infrastructure with three domain-specific illustrations:<sup class="cite"><a href="#ref-5">[5]</a></sup></p>
+<ul>
+<li><strong>Surface (people intelligence):</strong> Building a vertical ontology from the question of what agents must understand about an organization to reason effectively about its workforce.</li>
+<li><strong>Harvey Graph (legal):</strong> Investing in specialized legal knowledge and context graphs, backed by October 2026 early evaluation results scrutinized below.</li>
+<li><strong>Databricks financial-services prebuilt ontologies:</strong> Alongside its horizontal ontology infrastructure, Databricks introduced <a href="https://www.databricks.com/company/newsroom/press-releases/databricks-launches-genie-financial-services">five prebuilt ontologies for financial services</a> covering <strong>credit risk</strong>, <strong>finance and treasury</strong>, <strong>anti-money laundering</strong>, <strong>underwriting</strong>, and <strong>investment research</strong>—underscoring the case for specialization even within a single industry and inside a horizontal platform vendor.</li>
+</ul>
+
+<h3>The three-challenge framework and transferable question schemas</h3>
+<p>Emerson separates building an enterprise-AI ontology into three distinct challenges:<sup class="cite"><a href="#ref-5">[5]</a></sup></p>
+<ol>
+<li><strong>Deciding what knowledge matters</strong> within a particular domain.</li>
+<li><strong>Developing a model</strong> through which that knowledge can be represented.</li>
+<li><strong>Populating and maintaining</strong> that model with knowledge about a given organization.</li>
+</ol>
+<p>Drawing on her team’s 12 years of experience working with thousands of organizations across industries, growth stages, operating models, and talent strategies, Emerson argues that reasoning quality depends heavily on getting step 1 right.<sup class="cite"><a href="#ref-5">[5]</a></sup> Every organization’s <em>answers</em> are unique, but <strong>knowing which questions to ask in the first place is transferable domain expertise</strong>—and each new use case offers an opportunity to refine the underlying vertical ontology.</p>
+
+<div class="plain-box" role="note" aria-labelledby="workforce-schema-h">
+<p class="plain-title" id="workforce-schema-h">Worked example: 18-month workforce readiness (CEO → Chief People Officer)</p>
+<p>Consider a CEO asking a Chief People Officer: <em>“Do we have the workforce we need to execute our strategy over the next 18 months?”</em> Emerson lists seven dimensions an agent must understand to answer well:<sup class="cite"><a href="#ref-5">[5]</a></sup></p>
+<ul>
+<li>Which parts of the business are expected to drive future growth.</li>
+<li>Which organizational capabilities are critical to the company’s strategy.</li>
+<li>Whether and where those capabilities exist in the workforce today.</li>
+<li>How effectively the company develops and moves talent internally.</li>
+<li>How the company makes decisions about developing talent vs. hiring externally.</li>
+<li>What skills are available in external labor markets, and at what cost.</li>
+<li>What financial and organizational constraints might influence these decisions.</li>
+</ul>
+<p class="plain-note">None of those seven dimensions falls out of a generic catalog schema: horizontal infrastructure can govern answers, while vertical domain expertise supplies the question schema.</p>
+</div>
+
+<p>Inside a business function, that structured domain knowledge compounds across use cases. Emerson notes that understanding a company’s <strong>job architecture</strong>, <strong>promotion practices</strong>, and <strong>internal mobility</strong> supports seemingly distinct People questions—from <strong>assessing succession risk</strong> to <strong>evaluating a proposed restructuring</strong>—so improving the ontology for one use case can improve agent effectiveness across several others.<sup class="cite"><a href="#ref-5">[5]</a></sup></p>
+
+<h3>Deterministic vs. qualitative maintenance, knowledge gaps, and elicitation</h3>
+<p>Populating and maintaining step 3 exposes why automated warehouse pipelines alone cannot keep a vertical ontology current. Emerson observes that required context lives partly in HR systems, partly scattered across strategy documents, employee feedback, and leadership communications, and partly undocumented altogether.<sup class="cite"><a href="#ref-5">[5]</a></sup> Upkeep splits into two fundamentally different regimes: <strong>headcount</strong> can be calculated deterministically every day, whereas understanding the <strong>biggest barriers to effectiveness within a company’s engineering organization</strong> requires ongoing synthesis of qualitative information. Modeling a domain explicitly also <strong>can reveal gaps in an organization’s knowledge of itself</strong>—surfacing decision-critical questions that no current source can answer.<sup class="cite"><a href="#ref-5">[5]</a></sup></p>
+<p>Separately from the December 20 article, in a <time datetime="2026-12-21">December 21, 2026</time> UTC <a href="https://x.com/joelle_emerson/status/2134844106119745628">author thread reply</a> (post <code>2134844106119745628</code>) responding to a question about convincing business users to contribute human knowledge, Emerson explains that Surface evolved to eliciting tacit context through <strong>targeted agent conversations</strong> whose questions are tailored specifically to each user and what they should uniquely know.<sup class="cite"><a href="#ref-5">[5]</a></sup> Neither the article nor the reply specifies the underlying approval workflow, storage schema, or versioning mechanics.</p>
+
+<div class="evidence-note" role="note" aria-labelledby="harvey-h">
+<p class="evidence-note-title" id="harvey-h">Evidence scrutiny: Harvey Graph’s October 2026 early evaluation</p>
+<p>Emerson’s article cites <a href="https://www.harvey.ai/blog/improving-agent-accuracy-with-harvey-graph">Harvey’s October 2026 early evaluation results</a> from its investment in specialized legal knowledge and context graphs: providing agents with structured context improved rubric pass rates by <strong>up to 30%</strong> while reducing task costs by <strong>up to approximately 50%</strong>.<sup class="cite"><a href="#ref-5">[5]</a></sup></p>
+<p>Apply the same evidence discipline used for Databricks’ Turing benchmark in <a href="#databricks">Section 03</a>. These figures are vendor-reported legal context-graph upper bounds cited in Emerson’s article without accompanying task counts, scoring methodology, token accounting, or an ontology-disabled baseline disclosed in the article text. Neither upper bound is a general average or a forecast for people intelligence or BQAA, reinforcing why BQAA requires its own controlled ablation holding agent, tasks, tools, evidence pool, rubric, and token budget fixed.</p>
+</div>
+
+<h3>2027 outlook and architectural tensions for BQAA</h3>
+<p>Emerson expects domain-specific ontology models to emerge as their own enterprise technology category—available both inside specialized AI platforms and as <strong>independently licensable technology</strong> that organizations adopt within individual functions today and connect over time into a richer enterprise representation—and predicts that 2027 will bring greater focus on what AI models need to know to do enterprise work well.<sup class="cite"><a href="#ref-5">[5]</a></sup> Pairing BQAA’s <strong>RFC-specified</strong> observer-only trace lake with a vertical question schema also motivates a <strong>proposed</strong> schema-denominated gap detector operationalizing Emerson’s organizational knowledge gaps. Three concrete architectural tensions separate RFC-specified guarantees from proposed BQAA extensions:</p>
+
+<div class="pillar-grid" role="group" aria-label="Three BQAA architectural tensions for vertical ontologies">
+  <div class="pillar-card">
+    <h3>1. Provider lock-in &amp; OKF portability</h3>
+    <span class="cell-tags"><span class="tag tag-solid">OKF v0.2: Specified</span><span class="tag tag-proposed">Portability gate: Proposed</span></span>
+    <p>Independently licensable models can recreate lock-in through proprietary question schemas and reuse limits while Ossie actions remain a draft and Databricks marks Ossie exchange coming soon.<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-2">[2]</a></sup> Verify retention rights for local answers and pass an <code>OKF v0.2</code> round-trip test preserving question dependencies, derived status, provenance, and <code>publication_id</code> before replay-critical use.</p>
+  </div>
+  <div class="pillar-card">
+    <h3>2. Qualitative elicitation &amp; steward review</h3>
+    <span class="cell-tags"><span class="tag tag-solid">Observer-only: Specified</span><span class="tag tag-proposed">Elicitation routing: Proposed</span></span>
+    <p>Observer-only traces and <code>observation_id → snapshot_id → publication_id</code> separate daily BigQuery refreshes (re-checked fail-closed on current rights) from qualitative synthesis and targeted conversations. We propose routing elicited judgments into restricted derived drafts with provenance, scope, and expiry for delegated steward review—never mutating canonical authored rules. Emit <code>context_ref</code>-only telemetry; <code>okf-computation</code> receipts verify lineage, not judgment truth.</p>
+  </div>
+  <div class="pillar-card">
+    <h3>3. Multi-vertical composition &amp; pinned replay</h3>
+    <span class="cell-tags"><span class="tag tag-solid">Publication pin: Specified</span><span class="tag tag-proposed">Version manifest: Proposed</span></span>
+    <p>Connecting verticals across functions scales drift: in a hypothetical staffing review, People counts workers, Finance counts funded positions, and Legal classifies covered workforce—a funded vacancy shifts only Finance’s count. We propose keeping rules domain-owned, requiring steward-approved mappings, and co-pinning horizontal, vertical, and mapping versions under one immutable <code>publication_id</code> and receipt via a proposed version manifest, failing closed on missing joins or revoked access.</p>
+  </div>
+</div>
+</section>
+
+<!-- CHAPTER 07 -->
 <section id="scorecard" class="chapter" aria-labelledby="scorecard-h">
-<p class="chapter-number" aria-hidden="true">06 / Leverage scorecard</p>
-<h2 id="scorecard-h"><span class="visually-hidden">6. </span>Build-vs-reuse map: what to adopt, adapt, differentiate, and skip</h2>
+<p class="chapter-number" aria-hidden="true">07 / Leverage scorecard</p>
+<h2 id="scorecard-h"><span class="visually-hidden">7. </span>Build-vs-reuse map: what to adopt, adapt, differentiate, and skip</h2>
 <p>The <strong>~30% / ~30% / ~40%</strong> split below is an <strong>unweighted editorial scorecard</strong> across the <strong>13 active capabilities</strong> mapped in Lanes 1–3: 4 Adopt (31%), 4 Adapt (31%), and 5 Build (38%), rounded to the nearest ten percent. It is an architectural scope partition—not a measured engineering-cost or headcount-savings benchmark—showing where BQAA can align with upstream specs and patterns versus where it must build original runtime machinery.</p>
 
 <figure class="viz viz-bar" aria-labelledby="viz3-cap">
@@ -611,10 +683,10 @@ requests.post(
 </ol>
 </section>
 
-<!-- CHAPTER 07 -->
+<!-- CHAPTER 08 -->
 <section id="roadmap" class="chapter" aria-labelledby="roadmap-h">
-<p class="chapter-number" aria-hidden="true">07 / Implementation roadmap</p>
-<h2 id="roadmap-h"><span class="visually-hidden">7. </span>A three-phase execution path for BQAA</h2>
+<p class="chapter-number" aria-hidden="true">08 / Implementation roadmap</p>
+<h2 id="roadmap-h"><span class="visually-hidden">8. </span>A three-phase execution path for BQAA</h2>
 <p>Sequencing the 13 mapped capabilities lets BQAA align the four specification interfaces first, layer in the four stewardship and serving patterns second, and harden the five core runtime capabilities with deterministic acceptance tests at every gate. Items extending the existing BQAA RFC—Ossie action-draft mapping, approval and declared-impact trace fields, KPI outcome joins, and action-free replay—are explicitly labeled as proposed roadmap extensions below.</p>
 
 <figure class="viz" aria-labelledby="roadmap-cap">
@@ -627,7 +699,7 @@ requests.post(
       <li><strong>Proposed extension:</strong> Map Apache Ossie’s draft four action properties (grounded inputs, declared impact, deterministic rules, reversibility) onto <code>OKF v0.2</code> bundle fields.</li>
       <li><strong>Proposed extension:</strong> Extend <code>BQ-OTEL-Exporter</code>, SDK, and Plugins trace schemas with semantic action refs, declared-impact targets, exact-request approval bindings, and undo-window state.</li>
       <li>Enforce RFC-specified <code>context_ref</code>-only emission on tool results, stripping <code>concept_version_id</code>, source paths, principal, and query text.</li>
-      <li>Stand up an ablation benchmark harness: identical agent, questions, tools, scoring, and token budget with pinned context toggled on vs. off.</li>
+      <li>Stand up an ablation benchmark harness: identical agent, tasks, tools, evidence pool, scoring, and token budget with pinned context toggled on vs. off—plus a <strong>proposed</strong> vertical-ontology ablation comparing shared horizontal context alone against the same pinned context augmented with domain question schemas.<sup class="cite"><a href="#ref-5">[5]</a></sup></li>
     </ul>
     <div class="phase-gate">
       <strong>Required exit gate</strong>
@@ -668,7 +740,7 @@ requests.post(
 </figure>
 
 <h3>What distinguishes this architecture in production</h3>
-<p>Google Cloud and Databricks point in the same open-standards direction—both naming OKF, Apache Ossie, and MCP—even though Google’s Ossie actions specification remains a community draft and Databricks marks Ossie import/export as coming soon. Aligning with those open contracts and adapting catalog-stewardship patterns covers 8 of the 13 capabilities mapped in this brief, keeping BQAA’s original engineering focused on the 5 core runtime capabilities: observer-only distillation, immutable <code>publication_id</code> pinning, fail-closed sub-concept enforcement, <code>context_ref</code> telemetry hygiene, and <code>okf-computation</code> attester receipts. Together, those primitives establish a verification target neither December 16 announcement specifies on its own—ready to be validated through end-to-end replay, historical revocation, and substituted-publication acceptance tests.</p>
+<p>Google Cloud and Databricks point in the same open-standards direction—both naming OKF, Apache Ossie, and MCP—even though Google’s Ossie actions specification remains a community draft and Databricks marks Ossie import/export as coming soon. Aligning with those open contracts and adapting catalog-stewardship patterns covers 8 of the 13 capabilities mapped in this brief, keeping BQAA’s original engineering focused on the 5 core runtime capabilities: observer-only distillation, immutable <code>publication_id</code> pinning, fail-closed sub-concept enforcement, <code>context_ref</code> telemetry hygiene, and <code>okf-computation</code> attester receipts. Together, those primitives establish a verification target neither December 16 announcement specifies on its own—ready to be validated through end-to-end replay, historical revocation, and substituted-publication acceptance tests. As domain-specific vertical ontologies mature alongside horizontal substrates,<sup class="cite"><a href="#ref-5">[5]</a></sup> we propose extending Phase 02 steward review and Phase 03 replay tests to cover domain schemas, qualitative judgments, and mapping versions.</p>
 </section>
 
 <!-- REFERENCES -->
@@ -677,7 +749,7 @@ requests.post(
 <h2 id="sources-h">Sources</h2>
 <ol class="source-list">
   <li id="ref-1">
-    <strong>[1] Google Cloud Blog</strong> — Bei Li (Principal Engineer) and Karthik Ramakrishnan, <em>One semantic model for insights and actions</em>, published <time datetime="2026-12-16">December 16, 2026</time>. Covers Yahoo’s media-buying system of action, ambiguous meaning and indeterminate impact, the Apache Iceberg / MCP / Apache Ossie (Incubating) + OKF stack, the community proposal <em>Adding Actions to Apache Ossie</em>, and the four semantic action properties.
+    <strong>[1] Google Cloud Blog</strong> — Bei Li and Karthik Ramakrishnan, <em>One semantic model for insights and actions</em>, published <time datetime="2026-12-16">December 16, 2026</time>. Covers Yahoo’s media-buying system of action, ambiguous meaning and indeterminate impact, the Apache Iceberg / MCP / Apache Ossie (Incubating) + OKF stack, the community proposal <em>Adding Actions to Apache Ossie</em>, and the four semantic action properties.
     <span class="source-url"><a href="https://cloud.google.com/blog/products/data-analytics/one-semantic-model-for-insights-and-actions">https://cloud.google.com/blog/products/data-analytics/one-semantic-model-for-insights-and-actions</a></span>
   </li>
   <li id="ref-2">
@@ -692,9 +764,14 @@ requests.post(
     <strong>[4] Field Brief Research Index</strong> — Complete catalog of BigQuery Agent Analytics deep dives and architectural studies.
     <span class="source-url"><a href="/research/">https://caohy1988.github.io/research/</a></span>
   </li>
+  <li id="ref-5">
+    <strong>[5] Joelle Emerson</strong> — <em>Why Vertical Ontologies Are the Future of Enterprise AI</em>, X Article, published <time datetime="2026-12-20">December 20, 2026</time>. Covers Surface’s people-intelligence vertical ontology, the three ontology-design challenges, the seven-dimension 18-month workforce readiness example, deterministic vs. qualitative maintenance, organizational knowledge gaps, intra-function reuse, the outlook for independently licensable vertical ontology models, and her 2027 prediction on what models need to know. A separate <time datetime="2026-12-21">December 21, 2026</time> UTC <a href="https://x.com/joelle_emerson/status/2134844106119745628">author thread reply</a> (post <code>2134844106119745628</code>) notes capturing tacit human knowledge through targeted agent conversations.
+    <span class="source-url"><a href="https://x.com/joelle_emerson/status/2134745270378500285">https://x.com/joelle_emerson/status/2134745270378500285</a></span>
+    Inline links cited in the article: <a href="https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai">Databricks Unity Ontology</a> <a href="#ref-2">[2]</a>, <a href="https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/">NVIDIA Auto-Ontology</a>, <a href="https://www.harvey.ai/blog/improving-agent-accuracy-with-harvey-graph">Harvey Graph (October 2026 early evaluation results)</a>, and <a href="https://www.databricks.com/company/newsroom/press-releases/databricks-launches-genie-financial-services">Databricks five prebuilt ontologies for financial services</a>.
+  </li>
 </ol>
 <div class="source-scope">
-  <strong>Scope note:</strong> All dates, author attributions, API paths, MCP tool names, open-source branch inventories, and benchmark figures reflect the two December 16, 2026 primary blog posts and the BQAA RFC as published. Capabilities omitted from the initial Unity Catalog OSS branch, described as community proposals, marked coming soon, or proposed as BQAA roadmap extensions in this brief are flagged explicitly and treated as unverified dependencies until testable in code.
+  <strong>Scope note (updated <time datetime="2026-12-21">December 21, 2026</time>):</strong> All dates, author attributions, API paths, MCP tool names, open-source branch inventories, and benchmark figures for the scored comparison reflect the two December 16, 2026 primary blog posts <a href="#ref-1">[1]</a>, <a href="#ref-2">[2]</a> and the BQAA RFC <a href="#ref-3">[3]</a> as published. <a href="#vertical-ontologies">Section 06</a> integrates Joelle Emerson’s December 20, 2026 X Article and separate December 21, 2026 UTC author reply <a href="#ref-5">[5]</a> without changing the unweighted 13-capability scorecard count; Harvey Graph’s October 2026 figures are scoped strictly as vendor-reported legal context-graph results cited in that article, and NVIDIA Auto-Ontology is cited only as an enterprise-wide horizontal reference outside the scored comparison. Capabilities omitted from the initial Unity Catalog OSS branch, described as community proposals, marked coming soon, or proposed as BQAA roadmap extensions in this brief are flagged explicitly and treated as unverified dependencies until testable in code.
 </div>
 </section>
 
@@ -707,7 +784,7 @@ requests.post(
 <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6"/><path class="bm-a" d="M6 10h9M6 16h12M6 22h7"/><path class="bm-cut" d="M20 9l6 7-6 7"/></svg>
 <div>
   <p class="footer-title">One Semantic Model, Unity Ontology, and BigQuery Agent Analytics</p>
-  <p>Published on <a href="https://caohy1988.github.io/research/semantic-ontology-bqaa/">caohy1988.github.io/research/semantic-ontology-bqaa/</a> · Read the <a href="/rfc/">BQAA RFC</a> or return to <a href="/research/">Field Brief Research</a>. Prepared <time datetime="2026-12-20">December 20, 2026</time>.</p>
+  <p>Published on <a href="https://caohy1988.github.io/research/semantic-ontology-bqaa/">caohy1988.github.io/research/semantic-ontology-bqaa/</a> · Read the <a href="/rfc/">BQAA RFC</a> or return to <a href="/research/">Field Brief Research</a>. Updated <time datetime="2026-12-21">December 21, 2026</time>.</p>
 </div>
 <a class="back-top" href="#title">Back to top</a>
 </div>
