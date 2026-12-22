@@ -397,7 +397,7 @@ def collect_claude() -> dict:
         out["raw_excerpt"] = body[:2500]
         pat = re.compile(
             r"^(Current session|Current week \(all models\)|Current week \(Fable\)):\s*"
-            r"(\d+(?:\.\d+)?)%\s*used\s*·\s*resets\s*(.+)$",
+            r"(\d+(?:\.\d+)?)%\s*used\s*·\s*(?:day\s+\d+\s+of\s+\d+\s*·\s*)?resets\s*(.+)$",
             re.I,
         )
         now = now_pt()
