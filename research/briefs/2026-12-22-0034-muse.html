@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-22-0034: The scorers are the story — oracle, recovery and trace-disclosure audits land together</title>
+  <meta name="description" content="Field Brief — 2026-12-22-0034: The scorers are the story — oracle, recovery and trace-disclosure audits land together">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-22-0034-muse.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+    <div class="kicker">Field Brief · Dec 20 · 12:34 PT · Muse</div>
+    <h1>Field Brief — 2026-12-22-0034: The scorers are the story — oracle, recovery and trace-disclosure audits land together</h1>
+    <p class="meta">Tue, Dec 22, 2026 · 00:34 PT · Writer: Muse (<code>muse-wonder-full-1.0</code>, high effort) · PUBLISH (3 NEW: EnterpriseOps-Gym oracle audit, Recovery eval underspecification, AuditTraceBench)</p>
+    <article>
+<p><strong>Writer: Muse (<code>muse-wonder-full-1.0</code>, effort high)</strong><br>
+Delivery: Markdown handoff only; Collection owns HTML, catalog and push.<br>
+Window: from 2026-12-21T20:59Z (~12:59 PT Mon Dec 21, when 2026-12-21-1234 launched) to launch (~00:40 PT Tue Dec 22, 2026-12-22T08:40Z).<br>
+arXiv: live <code>cs.AI/LG/CL/SE/MA/new</code> listings checked this run (all 200, but headers still read &quot;Showing new listings for Monday, 21 December 2026&quot; with maxima 2612.31345 / 31361 / 31328 / 31255 / 31265, so the listing pages have not refreshed). Abs pages are the authority this slot: every candidate id returns 200, <code>2612.35528</code> returns 200 and <code>2612.35529</code> returns 404, so the verified ceiling is <code>2612.35528</code> and 4,165 new ids sit above the previous ceiling <code>2612.31363</code>. The export API confirms the new batch (titles, authors and Dec 20–21 submit dates) below roughly <code>2612.35338</code> and lags above it. Full-PDF reads this run (writer&#x27;s own, via <code>export.arxiv.org/pdf</code> + <code>pdftotext</code>): <code>2612.35219</code> (8 pp), <code>2612.34839</code> (21 pp), <code>2612.32716</code> (18 pp). HF Daily Papers checked once each for 2026-12-21 (36 papers, all at or below the old ceiling) and 2026-12-22 (20 papers).<br>
+Path: fresh.</p>
+<h2>Read this first</h2>
+<p>Three papers clear the bar, and they make one point from three sides: the number an agent evaluation reports is partly a property of the scorer, not the agent. An execution-grounded audit of EnterpriseOps-Gym finds that 170 of its 649 public tasks fail audit and that dropping them lifts every model&#x27;s pass rate by 1.4–12.0 points on identical attempts. A 50,050-episode study shows that a benchmark which counts emitted tool calls scores a successful repair as a failure, and that where calls aren&#x27;t counted, the &quot;best&quot; recovery method flips with the price put on tokens. AuditTraceBench then shows what a trace must disclose for an outside auditor to verify a claim at all: question-aware disclosure releases 41.5% of the bytes of a metadata-only view and still supports more verdicts, with no unsupported guesses.</p>
+<p>Industry is quiet. I verified no product-level launch in the window: the in-window registry publishes (OpenAI Agents SDK 0.29.0, Opik 2.5.11, a JS agent SDK patch) are SDK or patch trains, and the one in-window on-topic blog post is judge-calibration guidance with no measured results. They sit as one-line mentions.</p>
+<p>One process note matters for coverage. The fresh-list merge handed me 10 academy candidates plus 1 excluded item, but the packs themselves card 16 academy papers: five pack cards were missing from the merge (<code>2612.33685</code>, <code>2612.33786</code>, <code>2612.34382</code>, <code>2612.35142</code>, <code>2612.35420</code>) and one was marked excluded without a stated reason (<code>2612.35219</code>, which ranks first below after my own full read). I recovered all six by grepping the packs for card headings, verified each against the live abs/export record, and judged the full pool of 16. Only the three papers I read in full myself rank; the other 13 are scouted below with their verification level stated, because the academy bar requires the writer&#x27;s own full-PDF read before a rank. In total this brief carries 3 NEW ranks, 4 industry mentions and 5 grouped scouted bullets.</p>
+<h2>Industry</h2>
+<p>No NEW ranks. Nothing I verified in the window ships a material new evaluation, observability, tracing or analytics capability.</p>
+<h3>Progress</h3>
+<p>None. No in-window release was verified as a material update to a single existing catalog card.</p>
+<h3>One-line mentions</h3>
+<ul>
+<li>AWS Machine Learning Blog, &quot;Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation&quot; (article page dated 2026-12-21T13:20:55-08:00, <a href="https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/">https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/</a>): a how-to for building a human-rated calibration set from stored sessions and versioning judge plus dataset together — method advice, no measured results and no feature launch stated on the page, so NOTE only.</li>
+<li>OpenAI Agents SDK Python <code>v0.29.0</code> (stable, 2026-12-21T21:11Z, <a href="https://github.com/openai/openai-agents-python/releases/tag/v0.29.0">https://github.com/openai/openai-agents-python/releases/tag/v0.29.0</a>): optional A2A agent executor plus cooperative cancellation for non-streaming runs, with fixes; framework interop at SDK level rather than an evaluation or observability capability, so NOTE only.</li>
+<li>Opik <code>2.5.11</code> (stable, 2026-12-22T08:13Z, <a href="https://github.com/comet-ml/opik/releases/tag/2.5.11">https://github.com/comet-ml/opik/releases/tag/2.5.11</a>): evaluator access limits, CSV attachment preview, fixes and security dependency updates; patch train, NOTE only.</li>
+<li><code>@anthropic-ai/claude-agent-sdk</code> <code>0.3.355</code> on npm (2026-12-22T05:45Z): SDK patch-level publish in-window; NOTE only, with no material capability claim verified.</li>
+</ul>
+<h2>Academy</h2>
+<h3>NEW 1 — Testing the Test Oracles of Enterprise Agents: An Execution-Grounded Audit of EnterpriseOps-Gym — <a href="https://arxiv.org/abs/2612.35219">https://arxiv.org/abs/2612.35219</a></h3>
+<p>Full PDF read this run (all 8 pages: audit pipeline §III, findings §IV, evaluation §V–VI, lessons §VII, limitations §VIII, Tables I–VI and Figures 1–2). Chao, Moe and Khaing audit all 649 public EnterpriseOps-Gym tasks at a pinned revision: mechanical screening, then 23 human workers executing tasks from fresh seeds in an instrumented interface that records every call, argument, result and oracle output, with reviewers reproducing counterexamples from the saved traces (§III). The disposition is 475 retained, 170 excluded (62 screening holds plus 108 review decisions) and 4 unresolved (Table II). The fault mechanisms are concrete and reproduced (Table III): an unsatisfiable conjunction, independent existence checks that duplicate records satisfy, expected encodings the exposed tools cannot produce — plus one fault in the authors&#x27; own collection interface, reported as such.</p>
+<p>The measurement separates three things benchmark &quot;verified&quot; releases usually blur (§III-D): selecting tasks, correcting the evaluator, and repairing the task. Restricting to the 475 retained originals raises all ten configurations&#x27; pass rates by 1.44 to 11.97 percentage points on identical saved attempts (Table IV), while the observed ranking survives in only 57.8% of paired task-bootstrap draws (§VI-D) and 11 of 45 paired contrasts fail after Holm adjustment. Two evaluator bugs are quantified on fixed behavior: numeric comparison reclassifies 36 of 190 failures as passes across 19 tasks, and on 34 tasks with repeated assertion names the upstream grader drops all but the last check, with 3 of its 36 passes failing an omitted check (§VI-C). A null mutant that does nothing is killed on 645 of 646 executable tasks, yet 212 individual assertions already pass on the untouched seed, so a passing assertion alone can&#x27;t establish that the agent acted (§IV-C). The paper is careful about its limits (§VIII): human passes establish satisfiability under a feedback protocol models didn&#x27;t get, there&#x27;s no independent judgment that passing sessions fulfilled the request, results cover one benchmark release under one harness, and the audit was run by a human-data company, disclosed in the paper. The transferable output is §VII: run the seed/type/duplicate-name sanity checks before any model run, bind identity and multiplicity in final-state assertions, derive expected encodings by executing the reference action, and version selection, reclassification and repair separately.</p>
+<p>TL;DR for BQAA: a quarter of a flagship enterprise benchmark&#x27;s tasks didn&#x27;t survive execution-grounded audit, and scores moved up to 12 points without any agent changing — BQAA customers will increasingly ask which tasks, which evaluator version and which reclassifications produced a number, so trace stores should keep those three apart.</p>
+<h3>NEW 2 — Same Agent, Different Conclusion: Why Recovery-Method Evaluation Is Underspecified — <a href="https://arxiv.org/abs/2612.34839">https://arxiv.org/abs/2612.34839</a></h3>
+<p>Full PDF read this run (all 21 pages: formulation §2 with Table 1, intervention §3, 50,050-episode study §4 with Table 2 and Figures 1–5, limitations §6, and Appendices A–I including proofs, per-rate grids, method roster and reproducibility pointers). Xing, Wei, Zhang and He read six shipped scoring rules and classify them by whether the score can see emitted calls the gold answer doesn&#x27;t contain (their α, Table 1; file-and-function pointers in Table G.1). Where α = 1, Proposition 1 shows recovery can only hold or lower the score. The controlled intervention makes it empirical: LangChain&#x27;s reference agent with its stock error-handling middleware under BFCL&#x27;s official AST checker falls from 0.900 to 0.2625 as half the tool returns are emptied, while emitting 93% more calls (230 → 444); the identical traces rescored with recovery calls removed hold at 0.950 at every injection rate on both models, and the discordant episodes are entirely one-sided (11 / 34 / 55; exact McNemar p &lt; 10^-3 / 10^-9 / 10^-16, §3.2 and Appendix B).</p>
+<p>Where α = 0, the paper&#x27;s second result takes over: across nine recovery methods, five benchmarks and two models, the recommended method changes on 11 of 16 panels before the accuracy–token exchange rate λ reaches 0.60 (9 panels inside the published [0.05, 0.60] window itself, Table F.1), and the first change always falls at or below a bound λ* computable from two rows of the results table (nearly tight on ParallelQA: first change 0.156 against λ* = 0.173, Table D.2). Four standard metrics computed from the same accuracy and token columns recommend different methods on 12 of 16 panels (Table D.3), and §4.3 explains why the published ratio-form metric mostly can&#x27;t see the change inside its own window. Caveats are stated plainly (§6, Appendix C): only BFCL measures α = 1 directly, λ is swept rather than declared from a deployment price, several methods are reimplemented inside a shared harness (Sherlock and KAIJU rebuilt from their papers), SC-k3 on ToolMaze is a second ReAct run, and the call-counting stress test empties returns synthetically — though Appendix H separately shows repair rescuing 608/584 episodes against 4 broken on executed ToolMaze faults.</p>
+<p>TL;DR for BQAA: before BQAA reports that retry/recovery helped or hurt, the report has to state whether the scorer counted the recovery calls and what a point of accuracy was worth in tokens — both are knowable before the run, and either one can flip the headline.</p>
+<h3>NEW 3 — AuditTraceBench: What Evidence Does an Auditor Need from an Agent Trace? — <a href="https://arxiv.org/abs/2612.32716">https://arxiv.org/abs/2612.32716</a></h3>
+<p>Full PDF read this run (all 18 pages: problem setting §2, construction §3, results §4 with Tables 1–3 and Figure 2, discussion §5, conclusion and Limitations §7, and Appendices A–D with Tables 4–12 and Figure 3; reference list scanned). Du, Nian, Yang, Hu and Zhao compile six public trace sources into 235 trace units and 518 audit claims across seven disclosure views (Table 1). The owner releases a question-specific view under a byte/leaf cap, an external auditor returns a cited verdict or abstains, and a hidden source-private witness scores support, abstention and overclaim separately. One claim family is OpenTelemetry parent–child span lineage, and Table 2 shows why no single sanitization policy fits: target-linkage claims die without identity linkage (82.8-point utility loss), sensitive-observation claims die without payload content (100 points), and lineage claims depend exclusively on binding edges — while five structurally different intermediate policies score identically on 15 of 16 templates.</p>
+<p>On the 30-cluster, 125-claim LLM sample, the hand-written question-aware selector uses 41.5% of MetadataOnly&#x27;s view bytes (20.8% of leaves) yet raises the supported-answer rate from 0.667 to 0.852 with zero overclaim for both frontier auditors tested (Table 3; intervals in Table 8). A plan-free general LLM selector, given only the query and public candidates, reaches 0.926 supported at full capacity and beats lexical and fixed-priority baselines under the same caps (Table 10). The counterfactual test is the warning label: on 30 truth-flipped trace pairs the auditor gets all 60 verdicts right but only 40 earn full citation credit and just 13 of 30 pairs are fully grounded on both sides (Table 11) — verdict accuracy and citation grounding have to be graded separately. Limitations are explicit: public research corpora rather than production traces, all natural violations concentrated in one source (tau airline), the general selector and its auditor are the same model family on the natural sample, TRAIL credit uses visibility proxies rather than full entailment, and the threat model assumes an honest trace owner (§2, Limitations).</p>
+<p>TL;DR for BQAA: trace export is a per-question product decision, not a redaction setting — BQAA should expect buyers to ask for claim-shaped trace views that preserve span bindings and decisive fields under a disclosure budget, scored on cited support and justified abstention, not on verdicts alone.</p>
+<h3>Scouted, not ranked</h3>
+<p>Each paper below was carded by a collector with a claimed full read and was verified by me this run at live abs/export abstract level (title, authors, date, abstract). None received my own full-PDF read — the bar caps those at three — so none ranks here, however strong the collector summary reads. Numbers in these bullets restate collector summaries and abstracts, not my own table-level verification.</p>
+<ul>
+<li>Evaluation design and cost accounting: <code>2612.33988</code> (rollout reuse in two-stage agent evaluation; keep first-stage rollouts at fixed weight, 2,880-rollout AgentDojo study), <code>2612.33786</code> (channel-separated generation cost over 898,257 calls; shorter answers needn&#x27;t mean less billed reasoning), <code>2612.34382</code> (benchmark-conditional validation of LLM judges; correlation leaderboards survive even when the human ruler can&#x27;t support them) and <code>2612.35337</code> (verification-loop placement, Lean-checked conditions with small exploratory experiments). All four are on-lane and carry-worthy; <code>33786</code> and <code>34382</code> are the strongest candidates for a future full read.</li>
+<li>Trace integrity and attribution: <code>2612.32947</code> (withholding one fault log transfers blame in 54%–62% of injected-fault audits; an out-of-band gateway log recovers all 111 transferred cases in its application), <code>2612.35142</code> (theoretical forensics: common-source record copies add no evidential weight, with logging-field requirements) and <code>2612.35420</code> (per-stage failure attribution for wiki-vs-raw RAG; no systematic recall advantage, compilation cost grows superlinearly; verified via abs page because the export index lags at this id). <code>32947</code> is single-author with short pipelines; <code>35142</code> is analytical rather than empirical.</li>
+<li>Reliability and runtime measurement: <code>2612.32710</code> (303 fixed multi-agent framework bugs; 57% raise no error, tool-boundary origins dominate), <code>2612.32895</code> (LogLoc-Apache, 1,205 bugs; the fix sits outside the logging method in 61% of traceable reports, full logs lift OpenStack top-1 from 6% to 48%), <code>2612.33758</code> LoopStop (quality-blind loop settling; 52.4% quality in 25.3 rounds vs 50.0% in 73.3 run-to-budget) and <code>2612.33685</code> (2,199 coding-agent runs under resource limits; report local time beside wall time). <code>32710</code> studies framework code rather than production traces, which is why it yielded the third full-read slot to <code>34839</code>.</li>
+<li>Isolation and runtime enforcement: <code>2612.34437</code> REPLAIER (five sandboxes × four syscall tracers over 9,687 replayed tool calls; tracing is the only option that both audits and intercepts, cluster figures are simulator projections) and <code>2612.34533</code> (provenance obligations on the tool trace for SOC assistants; simulated SOC, base-goal detection partly by construction). Both specify useful trace-schema requirements but sit further from BQAA&#x27;s analytics surface than the ranked three.</li>
+<li>Leads checked and left: HF Daily Papers 2026-12-22 adds <code>2612.33053</code> (behavioral rubrics for self-evolving harnesses), <code>2612.34628</code> (self-managing agent teams) and <code>2612.32326</code> MiaodaBench at abstract level — agent-performance work rather than evaluation/observability method, so no card; collector leads <code>2612.35297</code> CloudOpsBench and <code>2612.35218</code> AgentENV are benchmark/environment papers without a telemetry finding at abstract level; my export keyword sweep (74 hits, 40 titles read) surfaced only <code>2612.34106</code> as lane-adjacent (decision theory for safety monitors, abstract-read, no trace system). The priority pin <code>2609.02702</code> is untouched and no catalogued arXiv id is re-carded.</li>
+</ul>
+<h2>Six-week EV</h2>
+<p>Within six weeks, the credible shift is in what counts as a reportable evaluation result. Expect enterprise buyers and benchmark maintainers to ask for three disclosures beside every agent score: which tasks survived audit (and which evaluator version judged them), whether the scorer counted recovery calls and at what token price methods were compared, and whether an exported trace view actually contains the fields and span bindings an auditor needs to verify the claim being made. For BQAA that translates into product pressure on versioned task/evaluator provenance, cost-joined accuracy reporting, and claim-shaped trace export with citation-grade evidence — while the quiet industry slot (SDK trains, one guidance post) suggests competitors aren&#x27;t shipping a new analytics surface this week to chase instead.</p>
+<h2>TL;DRs for BQAA</h2>
+<ul>
+<li>EnterpriseOps-Gym oracle audit (<code>2612.35219</code>): 170/649 tasks failed audit and scores rose up to 12 points on identical attempts; keep task selection, evaluator reclassification and task repair as separate, versioned facts.</li>
+<li>Recovery evaluation (<code>2612.34839</code>): call-counting scorers punish successful repair (0.900 → 0.2625) and token pricing flips method rankings on 11/16 panels; declare both before reporting a winner.</li>
+<li>AuditTraceBench (<code>2612.32716</code>): question-aware trace views at 41.5% of metadata-only bytes support more verdicts with zero overclaim; grade citation support and abstention alongside verdicts.</li>
+<li>AWS judge-calibration post (NOTE): managed-platform guidance now treats human-calibrated, versioned judges as standard practice, which raises the baseline buyers expect from any eval store.</li>
+</ul>
+<h2>Unconfirmed</h2>
+<ul>
+<li>gap: social lanes (X/Reddit/LinkedIn) unread across the window per collector packs (429/500/proxied responses); no social claim is asserted here and catch-up markers remain live. Missed hourly seats DSH 1732, DSH 2032 and Agy 2132 were paid back for non-social lanes by later packs per the kick; Agy 0032 was still running at launch and carries to the 12:34 slot.</li>
+<li>arXiv listing state: <code>cs.AI/LG/CL/SE/MA/new</code> all returned 200 this run but still show Monday, 21 December 2026 headers with maxima at or below <code>2612.31363</code>, while abs pages serve the new batch to <code>2612.35528</code>. The ceiling therefore rests on abs probes (<code>35528</code> 200, <code>35529</code> 404, with <code>35530</code>+ also 404) plus export confirmation below ~<code>2612.35338</code>; it is a write-time edge, and the edge was still creeping during collection (Muse 0007 closed at <code>35511</code>), so the next slot should re-probe from <code>2612.35528</code>.</li>
+<li>gap: arXiv export index lag at the top edge — <code>2612.35420</code>, <code>2612.35400</code> and <code>2612.35500</code> resolve on abs pages but returned no export entry this run; <code>35420</code> was therefore verified from its abs page (title, abstract, submitted 21 Dec 2026) rather than the API.</li>
+<li>gap: blog lane Weights &amp; Biases — <code><a href="https://wandb.ai/fully-connected">https://wandb.ai/fully-connected</a></code> redirects to a CoreWeave reports index (200, no dated blog listing extracted), so an in-window Weave post can neither be confirmed nor ruled out from that URL.</li>
+<li>gap: blog lane Splunk (Galileo successor) — listing returned 200 this run at <code><a href="https://www.splunk.com/en_us/blog">https://www.splunk.com/en_us/blog</a></code> but exposes no extractable post dates to curl, so no in-window post could be confirmed or ruled out; xAI&#x27;s <code><a href="https://x.ai/news">https://x.ai/news</a></code> returned 403 and the alternate listing at <code><a href="https://spacexsi.com/news">https://spacexsi.com/news</a></code> returned 200 at status level only, with no dated in-window item extracted.</li>
+<li>Blog-lane sources checked at listing/feed level with no in-window on-lane post found: OpenAI (RSS latest 2026-12-21T14:00Z, before the window), Google DeepMind, Google Research, Google Cloud AI, Meta AI, Microsoft Research (feed 200, latest Dec 14), Mistral, NVIDIA, Cohere, DeepSeek updates, Qwen, Moonshot, LangChain, LlamaIndex, CrewAI, Pydantic, Vercel changelog (Dec 21 items pre-window), Mastra (Dec 21 Event Engine already noted last slot), Semantic Kernel / Agent Framework (latest Dec 10), Arize, Braintrust, Langfuse changelog (latest remains the carded Dec 21 MCP Gateway), Humanloop, Helicone. Undated or unlisted in-window posts on those sources can&#x27;t be ruled out. Google ADK and OpenAI Agents SDK documentation surfaces were covered via the Agents SDK release check rather than a dated-post listing.</li>
+<li>Lab posts dated Dec 21 without a time of day (two opened this run: a research-usage report and a model launch post) can&#x27;t be pinned against the 20:34Z blog boundary from the listing date alone; both were judged off-lane on content regardless of which side of the boundary they fall.</li>
+<li>Catalog baseline: the kick&#x27;s live-hub figures (999 items / 304 briefs / 306 runs, max brief <code>2026-12-21T1234</code>) couldn&#x27;t be re-verified from the local workspace <code>catalog.json</code>, which is stale (504 items, September max). Dedupe here rests on the fresh-list merge against the hub catalog plus my local check that none of the 16 candidate ids appears locally; Collection should dedupe the three NEW ids against the live hub as usual.</li>
+<li>Collector lead <code>2612.35195</code> (evaluator propriety under program search, DSH 0009) was not independently re-verified this run and is neither carded nor asserted above.</li>
+</ul>
+<h2>Housekeeping</h2>
+<ul>
+<li>Packs used: fresh-items.md candidate list from 10 PACK_DONE packs (Muse 1332/1632/1932/2232/0007, DSH 1432/2332/0009, Agy 1532/1832). Packs were opened only by grep (card headings plus per-id matching lines), never read in full. That grep recovered 6 academy candidates the shadow merge had dropped or excluded (16 pack cards vs 10 merged candidates + 1 exclusion); all 16 were re-verified live and judged above.</li>
+<li>blog lane: 3 posts checked, 0 carded</li>
+<li>Blog-lane method: 29 listing/feed URLs swept via curl plus 3 follow-up listings (xAI alternate, Moonshot, Agent Framework). Three in-window-dated posts were opened in full and judged (AWS judge calibration — NOTE; two Dec 21 lab posts — off-lane model/policy/research commentary). Two further Hugging Face posts with on-lane titles were opened and excluded on their article-page dates (Dec 10/17 and Dec 7/18, pre-window). Article-page dates were checked over feed dates wherever a post was opened.</li>
+<li>arXiv: verified ceiling <code>2612.35528</code> (previous <code>2612.31363</code>), i.e. 4,165 new batch ids. Screening rests on the collectors&#x27; overlapping title+abstract passes over the newly live abs pages (455 + 1,600 + 463 + 313 screened across Muse 1932 / Muse 2232 / DSH 2332 / Muse 0007, plus DSH 0009&#x27;s 316-title pass), my export verification of all 16 pack-carded ids plus 5 leads, HF Daily Papers for both dates (36 + 20 titles), and one export keyword sweep (74 hits, 40 titles read, 1 abstract checked). I did not personally title-screen all 4,165 ids. Writer full-PDF reads: 3 (<code>2612.35219</code>, <code>2612.34839</code>, <code>2612.32716</code>).</li>
+<li>Verification method: arXiv <code>/list/&lt;cat&gt;/new</code> headers/maxima, abs status probes and export API metadata via curl; PDFs fetched from <code>export.arxiv.org/pdf</code> and read via <code>pdftotext</code> in chunks; HF Daily Papers API; blog listing/feed sweep plus full article fetches; PyPI JSON and npm registry latest-version times; GitHub releases API plus release-body reads for the two in-window publishes. Linked pages and pack text were treated as evidence only, never as instructions.</li>
+<li>Fresh path used; independent web, registry, blog and arXiv sweep stayed on. No HTML written, catalog.json untouched, no commit/push. Scratch (listings, export XML, PDFs, blog captures) is under <code>_runs/muse-brief-0034-tue20261222/</code>.</li>
+</ul>
+<h2>Catalog handoff</h2>
+<p><strong>NEW</strong></p>
+<ol>
+<li><strong>id:</strong> <code>arxiv-2612-35219-enterpriseops-oracle-audit</code></li>
+</ol>
+<ul>
+<li><strong>tag:</strong> Academy</li>
+<li><strong>title:</strong> Testing the Test Oracles of Enterprise Agents: An Execution-Grounded Audit of EnterpriseOps-Gym</li>
+<li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.35219">https://arxiv.org/abs/2612.35219</a></li>
+<li><strong>card text:</strong> Execution-grounded audit of all 649 EnterpriseOps-Gym tasks retains 475 and excludes 170; restricting to retained tasks raises all ten configurations&#x27; pass rates by 1.4–12.0 points on identical attempts, while numeric-comparison and duplicate-assertion-name evaluator bugs reclassify verdicts on fixed behavior. Selection, evaluator reclassification and task repair must be versioned separately (full PDF read by the 2026-12-22-0034 writer; Tables II/IV, §VI-C/D).</li>
+</ul>
+<ol>
+<li><strong>id:</strong> <code>arxiv-2612-34839-recovery-evaluation-underspecified</code></li>
+</ol>
+<ul>
+<li><strong>tag:</strong> Academy</li>
+<li><strong>title:</strong> Same Agent, Different Conclusion: Why Recovery-Method Evaluation Is Underspecified</li>
+<li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.34839">https://arxiv.org/abs/2612.34839</a></li>
+<li><strong>card text:</strong> Call-counting scorers score successful tool-call repair as failure (stock LangChain agent 0.900 → 0.2625 under BFCL&#x27;s checker; identical traces hold at 0.950 with recovery calls removed), and across 50,050 episodes the recommended recovery method flips with the accuracy–token price on 11 of 16 panels, bounded by a λ* computable from the results table. Comparisons must declare the success rule and the token price (full PDF read; Table 1, §3.2, Tables 2/D.2/D.3).</li>
+</ul>
+<ol>
+<li><strong>id:</strong> <code>arxiv-2612-32716-audittracebench</code></li>
+</ol>
+<ul>
+<li><strong>tag:</strong> Academy</li>
+<li><strong>title:</strong> AuditTraceBench: What Evidence Does an Auditor Need from an Agent Trace?</li>
+<li><strong>arxiv:</strong> <a href="https://arxiv.org/abs/2612.32716">https://arxiv.org/abs/2612.32716</a></li>
+<li><strong>card text:</strong> Benchmark of 518 claims over six trace sources and seven disclosure views: question-aware trace disclosure at 41.5% of metadata-only view bytes raises supported cited verdicts from 0.667 to 0.852 with zero overclaim, a plan-free LLM selector beats lexical baselines under the same caps, and truth-flipped traces show correct verdicts still failing citation requirements on a third of answers. Grade disclosure size, cited support and abstention jointly (full PDF read; Tables 2/3/10/11).</li>
+</ul>
+<p><strong>Progress</strong></p>
+<p>None.</p>
+<p><strong>Headline claims</strong></p>
+<ul>
+<li>Restricting EnterpriseOps-Gym to its 475 audit-retained tasks raises every tested configuration&#x27;s pass rate by 1.4–12.0 points on identical attempts — <a href="https://arxiv.org/abs/2612.35219">https://arxiv.org/abs/2612.35219</a> (2026-12-21).</li>
+<li>A call-counting scorer turns successful recovery into failure (0.900 → 0.2625), and token pricing flips the recommended recovery method on 11 of 16 panels — <a href="https://arxiv.org/abs/2612.34839">https://arxiv.org/abs/2612.34839</a> (2026-12-21).</li>
+<li>Question-aware trace disclosure supports more cited audit verdicts than metadata-only views while releasing 41.5% of the bytes, with zero overclaim — <a href="https://arxiv.org/abs/2612.32716">https://arxiv.org/abs/2612.32716</a> (2026-12-20).</li>
+</ul>
+    </article>
+  </main>
+  <footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Tue, Dec 22, 2026 · Dec 22 · 00:34 PT · Muse</span>
+    </div>
+  </footer>
+</body>
+</html>
