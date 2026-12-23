@@ -1,24 +1,134 @@
 {
-  "updatedAt": "2026-12-09T13:40:00-08:00",
+  "updatedAt": "2026-12-22T16:30:20-08:00",
   "title": "BigQuery Agent Analytics (BQAA)",
   "blurb": "Every story here explicitly features BigQuery Agent Analytics — customers, essays, talks, and community write-ups that show the product helping teams observe, evaluate, and improve agents. Pointers only; the source remains the authority.",
   "entries": [
     {
-      "id": "google-developers-blog-adk-kotlin-2-0-bigquery-agent-analytics-module-2026-12-09",
+      "id": "nl2sql-ai-grade-tool-path-separately-bqaa-sdk-2026-12-20",
       "kind": "essay",
-      "source": "Google Developers Blog · Guillaume Laforge",
-      "date": "2026-12-09",
-      "displayDate": "Dec 9, 2026",
-      "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
-      "href": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/",
-      "why": "The ADK for Kotlin 2.0 launch post lists BigQuery Agent Analytics as a production feature for the JVM: under \"Production scale & analytics\", a dedicated integrations-bigquery module (com.google.adk:google-adk-kotlin-integrations:2.0.0) logs batched agent lifecycle events to BigQuery Agent Analytics. It ships next to graph workflows, BufferedSessionService background persistence and OpenTelemetry spans from AdkDevServer. Dated Dec 9, 2026; found in the 2026-12-09 12:34 PT skim.",
+      "source": "nl2sql.ai · The News Desk",
+      "date": "2026-12-20",
+      "displayDate": "Dec 20, 2026",
+      "title": "Grade a data agent’s tool calls separately from its answer",
+      "href": "https://nl2sql.ai/news/bigquery-agent-analytics-grade-tool-path-separately",
+      "why": "A trade-news explainer that uses the BigQuery agent analytics SDK as its worked example for testing data agents: the SDK reports a tool-path score separately from a response-match score, so a team can tell a wrong answer from a skipped step. It explains when to use the EXACT, IN_ORDER and ANY_ORDER tool comparisons with a net-revenue test, and links the product docs and the SDK repo. Dated Dec 20, 2026.",
+      "tags": [
+        "BigQuery Agent Analytics",
+        "BQAA",
+        "SDK",
+        "evaluation",
+        "tool trajectory"
+      ]
+    },
+    {
+      "id": "youtube-cloud-tech-adk-course-lesson-24-agent-analytics-bigquery-2026-12-18",
+      "kind": "video",
+      "source": "YouTube · Cloud Tech (@cloudtech2708)",
+      "date": "2026-12-18",
+      "displayDate": "Dec 18, 2026",
+      "title": "Google ADK Course · Part 3 · Lesson 24: Agent analytics in BigQuery",
+      "href": "https://www.youtube.com/watch?v=Edcyc4FP1rk",
+      "why": "An eight-minute lesson in a free ADK course: every user message, model call and tool call becomes a row, and SQL answers the product team’s questions over months of conversations. Chapters cover switching on the plugin, keeping personal data out with a content formatter, which tools refuse, and a run with twenty customers. The recap in the description opens with \"BigQuery agent analytics: one row per event\", and the lesson code is on GitHub.",
       "tags": [
         "BigQuery Agent Analytics",
         "BQAA",
         "ADK",
-        "Kotlin",
-        "JVM",
-        "OpenTelemetry"
+        "SQL",
+        "privacy",
+        "video"
+      ]
+    },
+    {
+      "id": "github-jmehta99-adk-agent-observability-finops-dashboard-2026-12-17",
+      "kind": "community",
+      "source": "GitHub · @jmehta99",
+      "date": "2026-12-17",
+      "displayDate": "Dec 17, 2026",
+      "title": "AI Agent Observability & FinOps Platform (ADK + BigQuery + Cloud Run)",
+      "href": "https://github.com/jmehta99/adk-agent-observability-demo",
+      "why": "An open-source Streamlit dashboard for ADK agents. Teams that already run the BigQuery Agent Analytics Plugin can point it at their existing agent_events table; it unpacks the plugin’s nested JSON columns and shows agent handoffs and loops, latency, token cost, reliability and a SQL workbench. A demo mode uses synthetic data. Early community project, repository created Dec 17, 2026.",
+      "tags": [
+        "BigQuery Agent Analytics",
+        "BQAA",
+        "ADK",
+        "FinOps",
+        "dashboard",
+        "Cloud Run"
+      ]
+    },
+    {
+      "id": "github-kaibyaku-agent-trail-rails-bqaa-agent-events-2026-12-16",
+      "kind": "community",
+      "source": "GitHub / RubyGems · KAIBYAKU K.K.",
+      "date": "2026-12-16",
+      "displayDate": "Dec 16, 2026",
+      "title": "agent_trail — Rails logger that writes LLM events compatible with the BigQuery Agent Analytics schema",
+      "href": "https://github.com/kaibyaku-jp/agent_trail",
+      "why": "A Ruby gem that records what a Rails app’s LLM features do (agent runs, model calls, tool calls) in the agent_events format of BigQuery Agent Analytics. Its README says the tables, views and SQL written for the official ADK plugin work on Rails apps unchanged. Prompts and tool arguments are left out unless turned on, and rows are sent from a background thread so recording does not slow the app. Labeled beta; version 0.5.0 reached RubyGems on Dec 16, 2026, one day after the first release.",
+      "tags": [
+        "BigQuery Agent Analytics",
+        "BQAA",
+        "Ruby",
+        "Rails",
+        "RubyLLM",
+        "agent_events"
+      ]
+    },
+    {
+      "id": "medium-google-cloud-self-improving-agents-feedbackloop-bqaa-2026-12-13",
+      "kind": "essay",
+      "source": "Google Cloud – Community (Medium) · Guy Shilo",
+      "date": "2026-12-13",
+      "displayDate": "Dec 13, 2026",
+      "title": "Why Static Prompts Fail in Production and how to Build Self-Improving AI Agents with ADK and BigQuery",
+      "href": "https://medium.com/google-cloud/why-static-prompts-fail-in-production-and-how-to-build-self-improving-ai-agents-with-adk-and-12886a12a59b",
+      "why": "Puts the BigQuery Agent Analytics Plugin at the center of a self-improvement loop: it gives agents \"a native analytical backbone\" by streaming typed lifecycle events into a partitioned agent_events table and generating flat evaluation views. In the FeedbackLoop reference code, an auditor agent reads that telemetry with user ratings, finds root causes and commits new prompt rules to a branch for engineers to review in a pull request; once merged, the customer-service agent picks them up without a redeploy. In the simulated retailer demo the author reports roughly 32% token savings and ratings rising from 2–3 stars to 4–5.",
+      "tags": [
+        "BigQuery Agent Analytics",
+        "BQAA",
+        "ADK",
+        "FeedbackLoop",
+        "self-improving agent",
+        "agent_events",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "youtube-cloud-tech-adk-workflows-172-logging-bqaa-2026-12-12",
+      "kind": "video",
+      "source": "YouTube · Cloud Tech (@cloudtech2708)",
+      "date": "2026-12-12",
+      "displayDate": "Dec 12, 2026",
+      "title": "Logging, BigQuery Agent Analytics and what to watch | ADK Workflows #172",
+      "href": "https://www.youtube.com/watch?v=-yfb9Fw5kwE",
+      "why": "A three-minute ADK lesson on production logging. It sets up the BigQuery Agent Analytics plugin \"that keeps every event in one table\", covers setting up the plugin \"and its two roles\", then shows where each production signal comes from and how queries turn into dashboards and alerts.",
+      "tags": [
+        "BigQuery Agent Analytics",
+        "BQAA",
+        "ADK",
+        "logging",
+        "dashboards",
+        "alerts",
+        "video"
+      ]
+    },
+    {
+      "id": "youtube-cloud-tech-adk-workflows-179-observability-in-depth-bqaa-2026-12-12",
+      "kind": "video",
+      "source": "YouTube · Cloud Tech (@cloudtech2708)",
+      "date": "2026-12-12",
+      "displayDate": "Dec 12, 2026",
+      "title": "C39 Observability: traces, logs and metrics – in depth | ADK Workflows #179",
+      "href": "https://www.youtube.com/watch?v=wXTaNpetEgw",
+      "why": "A ten-minute ADK observability lesson that teaches BigQuery Agent Analytics as one part of the production toolkit, next to OpenTelemetry spans, prompt privacy, one JSON metrics line per run, SLOs, p95 and alert rules. A short chapter, \"Example 3: BigQuery analytics\", covers the BigQuery side.",
+      "tags": [
+        "BigQuery Agent Analytics",
+        "BQAA",
+        "ADK",
+        "OpenTelemetry",
+        "SLO",
+        "observability",
+        "video"
       ]
     },
     {
@@ -38,78 +148,6 @@
         "AlloyDB",
         "prompt versioning",
         "self-correcting agent"
-      ]
-    },
-    {
-      "id": "github-adk-recipes-aqua-tool-call-text-not-ingested-2911",
-      "kind": "community",
-      "source": "GitHub (google/adk-recipes) · @lucasbarzotto-axonify",
-      "date": "2026-12-02",
-      "displayDate": "Dec 2, 2026",
-      "title": "[BUG] ambient-quality-agent: text the model sends in the same response as a tool call is never ingested, so the reviewer doesn't see it (issue #2911, open)",
-      "href": "https://github.com/google/adk-recipes/issues/2911",
-      "why": "This issue is open. The reporter runs the Ambient Quality Agent (AQuA) recipe against their own agent and says AQuA's BigQuery ingestion queries skip LLM_RESPONSE rows. When the model writes text in the same response as a tool call, that text lives only in the LLM_RESPONSE row, because BigQueryAgentAnalyticsPlugin logs an AGENT_RESPONSE row only for final responses without function calls. The reviewer then reports that the agent acted without telling the user, although the agent announced the change. The reporter counted about 16 such findings across 18 sessions in one review run, and suggests also reading LLM_RESPONSE rows that include a function call (only the final row of each model call when streaming).",
-      "tags": [
-        "BigQuery Agent Analytics",
-        "BQAA",
-        "GitHub",
-        "ADK",
-        "AQuA",
-        "eval ingestion"
-      ]
-    },
-    {
-      "id": "github-adk-recipes-aqua-tool-paused-not-ingested-2910",
-      "kind": "community",
-      "source": "GitHub (google/adk-recipes) · @lucasbarzotto-axonify",
-      "date": "2026-12-02",
-      "displayDate": "Dec 2, 2026",
-      "title": "[BUG] ambient-quality-agent: a tool call that only exists as TOOL_PAUSED is never ingested, so the reviewer sees the user's answer but not the question (issue #2910, open)",
-      "href": "https://github.com/google/adk-recipes/issues/2910",
-      "why": "This issue is open. The reporter says AQuA's session ingestion query lists TOOL_STARTING, TOOL_COMPLETED and the HITL_* event types but not TOOL_PAUSED. When a client-side long-running tool stops the run (their agent uses ag_ui_adk frontend tools), TOOL_PAUSED is the only BigQuery Agent Analytics row that records the call. The reviewer then sees the user's answer with no question before it and reports that the agent acted on a confirmation it never asked for. Suggested fix: add TOOL_PAUSED to the ingestion list and render it as a function call, without duplicating ordinary long-running tool calls.",
-      "tags": [
-        "BigQuery Agent Analytics",
-        "BQAA",
-        "GitHub",
-        "ADK",
-        "AQuA",
-        "human-in-the-loop"
-      ]
-    },
-    {
-      "id": "github-adk-python-bqaa-llm-request-logged-early-8484",
-      "kind": "community",
-      "source": "GitHub (google/adk-python) · @lucasbarzotto-axonify",
-      "date": "2026-12-02",
-      "displayDate": "Dec 2, 2026",
-      "title": "BigQueryAgentAnalyticsPlugin logs LLM_REQUEST before later plugins and agent callbacks modify the request, so the logged prompt differs from what the model received (issue #8484, open)",
-      "href": "https://github.com/google/adk-python/issues/8484",
-      "why": "This issue is open, with no fix proposed yet. The reporter says the plugin writes the LLM_REQUEST row from its own before_model_callback. Plugins run in registration order and the agent's before_model_callbacks run after all plugins, while the analytics plugin has to be registered first so its tool spans wrap other plugins' tool callbacks. So anything a later plugin or agent callback adds to the system instruction or contents reaches the model but not the logged row, and the BigQuery table silently shows a system prompt the model never received. Reproduced on google-adk 2.12.0 and also seen in production.",
-      "tags": [
-        "BigQuery Agent Analytics",
-        "BQAA",
-        "GitHub",
-        "ADK",
-        "prompt logging",
-        "data quality"
-      ]
-    },
-    {
-      "id": "github-adk-python-bqaa-view-setup-delay-8470",
-      "kind": "community",
-      "source": "GitHub (google/adk-python) · @GermanGerken",
-      "date": "2026-12-01",
-      "displayDate": "Dec 1, 2026",
-      "title": "BigQueryAgentAnalyticsPlugin: first invocation after every start waits ~1 minute while 27 analytics views are recreated (issue #8470, open; fix PR #8495, open)",
-      "href": "https://github.com/google/adk-python/issues/8470",
-      "why": "This issue is open. With the default create_views=True, the first agent invocation in each process waits about a minute because lazy setup runs CREATE OR REPLACE VIEW for all 27 analytics views one at a time, and it does this on every process start even when the views already exist, so every deploy or container restart adds the delay to a real request. A commenter confirmed it on 2.15.1 and main. The reporter opened pull request #8495 (open, unmerged) to list the managed views first and replace only missing or changed views, running the remaining view jobs in parallel.",
-      "tags": [
-        "BigQuery Agent Analytics",
-        "BQAA",
-        "GitHub",
-        "ADK",
-        "views",
-        "startup latency"
       ]
     },
     {
@@ -158,34 +196,6 @@
       "why": "A third-party AI-platform team walks through Google's Data Cloud agent-observability release and lists the BigQuery Agent Analytics plugin for ADK and LangGraph (full tool-invocation execution trees, time-series telemetry, multimodal payloads) as a shipped layer; its where-to-start checklist tells teams to add the plugin so custom agents land in the same agent_events table as first-party traffic. Vendor commentary that also promotes its own product."
     },
     {
-      "id": "gcp-blog-agent-observability-bigquery-looker-2026-11-13",
-      "kind": "essay",
-      "source": "Google Cloud Blog · Kate Grinevskaja, Snigdha Jha",
-      "date": "2026-11-13",
-      "displayDate": "Nov 13, 2026",
-      "title": "New AI agent observability and governance across BigQuery and Looker",
-      "href": "https://cloud.google.com/blog/products/data-analytics/enterprise-ai-agent-observability-with-bigquery-and-looker/",
-      "why": "Google Cloud's product announcement for agent observability across Data Cloud names BigQuery Agent Analytics throughout: the open-source BigQueryAgentAnalyticsPlugin streams full tool-call trace trees from ADK or LangGraph agents into BigQuery, the bigquery-agent-analytics Python SDK and Colab notebook handle drift clustering and LLM-as-a-judge analysis over agent_events, and a Data Studio template and Looker Block for Agent Analytics provide ready dashboards."
-    },
-    {
-      "id": "github-adk-recipes-adk-tokenomics-bqaa-2877",
-      "kind": "community",
-      "source": "GitHub (google/adk-recipes) · @karthecoder",
-      "date": "2026-11-09",
-      "displayDate": "Nov 9, 2026",
-      "title": "[RECIPE PROPOSAL] adk-tokenomics — turn-level AI FinOps plugin, context profiler and Control Tower recipe (issue #2877 + PR #2878, open)",
-      "href": "https://github.com/google/adk-recipes/issues/2877",
-      "why": "This proposal and its pull request (#2878) are open and unmerged. They propose a turn-level token-cost (FinOps) plugin and local Control Tower UI for ADK agents that interoperates natively with ADK's BigQueryAgentAnalyticsPlugin (adk_agent_events table plus the v_llm_response view) for fleet-wide telemetry, with no third-party API keys required.",
-      "tags": [
-        "BigQuery Agent Analytics",
-        "BQAA",
-        "GitHub",
-        "ADK",
-        "token cost",
-        "recipe"
-      ]
-    },
-    {
       "id": "trackingplan-test-bigquery-data-agent-guide",
       "kind": "community",
       "source": "Trackingplan (David Pombar)",
@@ -208,9 +218,9 @@
       "source": "GitHub (google/adk-js)",
       "date": "2026-10-23",
       "displayDate": "Oct 23, 2026",
-      "title": "TypeScript port of BigQueryAgentAnalyticsPlugin to @google/adk-integrations (PR #1134, open)",
+      "title": "TypeScript port of BigQueryAgentAnalyticsPlugin to @google/adk-integrations (PR #1134, merged)",
       "href": "https://github.com/google/adk-js/pull/1134",
-      "why": "This pull request is open and unmerged. With issue #1133 by @adriantr, it ports adk-python's BigQueryAgentAnalyticsPlugin (from adk-python commit bd38535817) into @google/adk-integrations, keeping the same table schema, schema version label, JSON payloads and view SQL so Python and JS agents share one agent_events table. Runs on adk-js 2.3.",
+      "why": "This pull request was merged on Nov 11, 2026. With issue #1133 by @adriantr, it ports adk-python's BigQueryAgentAnalyticsPlugin (from adk-python commit bd38535817) into @google/adk-integrations, keeping the same table schema, schema version label, JSON payloads and view SQL so Python and JS agents share one agent_events table. Runs on adk-js 2.3.",
       "tags": [
         "BigQuery Agent Analytics",
         "BQAA",
@@ -228,7 +238,7 @@
       "displayDate": "Oct 21, 2026",
       "title": "Feature request: log token usage for live (run_live) sessions (issue #7657, open)",
       "href": "https://github.com/google/adk-python/issues/7657",
-      "why": "This issue is open. It is a feature request to log token usage for live (run_live) sessions: the reporter runs the same agents in request/response and live voice (Gemini Live native audio); in request/response each model call becomes an LLM_RESPONSE row with full usage_metadata used for cost reporting, but for live sessions no token usage reaches the analytics table.",
+      "why": "A team running ADK agents in request/response and live voice says BigQueryAgentAnalyticsPlugin \"gives us everything we need for cost reporting\" on request/response calls, where each model call becomes an LLM_RESPONSE row with full usage_metadata. The issue, still open, asks for the same token usage rows in live (run_live) sessions.",
       "tags": [
         "BigQuery Agent Analytics",
         "BQAA",
@@ -409,21 +419,6 @@
         "BigQuery Agent Plugin",
         "observability",
         "Agent FinOps"
-      ]
-    },
-    {
-      "id": "ttpwire-yahoo-bqaa-graph",
-      "kind": "community",
-      "source": "TTPwire",
-      "date": "2026-09-01",
-      "displayDate": "Sep 2026",
-      "title": "Architecting a trusted agentic platform with graph technologies: A Yahoo case study",
-      "href": "http://www.ttpwire.com/article/44552710",
-      "why": "Community write-up of Yahoo’s Seller Agent: capture every action with the BigQuery Agent Analytics Plugin and SDK into an auditable BigQuery Graph context graph.",
-      "tags": [
-        "BigQuery Agent Analytics",
-        "Yahoo",
-        "community"
       ]
     },
     {
@@ -670,20 +665,6 @@
       ]
     },
     {
-      "id": "github-adk-python-bqaa-dup-rows-retry-6465",
-      "kind": "community",
-      "source": "GitHub (addenergyx)",
-      "date": "2026-07-24",
-      "displayDate": "Jul 24, 2026",
-      "title": "BigQueryAgentAnalyticsPlugin can duplicate rows when writes are retried",
-      "href": "https://github.com/google/adk-python/issues/6465",
-      "why": "Production issue detailing deduplication hazards and append retry idempotency requirements in BigQueryAgentAnalyticsPlugin's Storage Write API backend.",
-      "tags": [
-        "BigQuery Agent Analytics",
-        "GitHub"
-      ]
-    },
-    {
       "id": "note-masa-bqaa-looker-block",
       "kind": "essay",
       "source": "note.com (Masaaki Ito)",
@@ -855,50 +836,18 @@
     },
     {
       "id": "github-agent-foundation-bqaa-telemetry-179",
-      "kind": "customer",
+      "kind": "community",
       "source": "GitHub (doughayden/agent-foundation)",
       "date": "2026-06-01",
       "displayDate": "Jun 1, 2026",
       "title": "Add BigQuery agent analytics plugin (telemetry ingestion)",
       "href": "https://github.com/doughayden/agent-foundation/issues/179",
-      "why": "Production foundation architecture issue instrumenting BigQueryAgentAnalyticsPlugin as the mandatory telemetry pipeline across enterprise agent deployments.",
+      "why": "An open-source template for production ADK agents plans to make BigQueryAgentAnalyticsPlugin an always-on part of its baseline, so agent telemetry lands in BigQuery by default. The issue is still open.",
       "tags": [
         "BigQuery Agent Analytics",
         "BQAA",
         "GitHub",
-        "customer",
         "telemetry"
-      ]
-    },
-    {
-      "id": "adk-docs-bqaa-plugin",
-      "kind": "essay",
-      "source": "ADK Docs",
-      "date": "2026-06-01",
-      "displayDate": "2026",
-      "title": "BigQuery Agent Analytics plugin for ADK",
-      "href": "https://adk.dev/integrations/bigquery-agent-analytics/",
-      "why": "Canonical ADK integration page for the BigQuery Agent Analytics Plugin — Storage Write streaming, tool provenance, HITL tracing, and auto views for SQL-friendly agent_events.",
-      "tags": [
-        "BigQuery Agent Analytics",
-        "ADK"
-      ]
-    },
-    {
-      "id": "github-bqaa-sdk-custom-tags-250",
-      "kind": "community",
-      "source": "GitHub (GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK)",
-      "date": "2026-05-28",
-      "displayDate": "May 28, 2026",
-      "title": "BigQuery Agent Analytics: custom_tags / custom_labels Path Mismatch",
-      "href": "https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/issues/250",
-      "why": "High-impact telemetry bug tracking schema divergence between BigQueryAgentAnalyticsPlugin write paths and SDK analytical filter extraction queries.",
-      "tags": [
-        "BigQuery Agent Analytics",
-        "BQAA",
-        "GitHub",
-        "SDK",
-        "schema"
       ]
     },
     {
@@ -1050,20 +999,6 @@
       ]
     },
     {
-      "id": "github-adk-python-bqaa-a2a-no-trace-5311",
-      "kind": "community",
-      "source": "GitHub (evekhm)",
-      "date": "2026-04-13",
-      "displayDate": "Apr 13, 2026",
-      "title": "BigQueryAgentAnalyticsPlugin: A2A Remote Agent Events Have No Trace/Session Correlation in BigQuery",
-      "href": "https://github.com/google/adk-python/issues/5311",
-      "why": "Multi-agent telemetry tracing analysis exposing missing parent-child session correlation across distributed Agent-to-Agent (A2A) calls in BigQueryAgentAnalyticsPlugin.",
-      "tags": [
-        "BigQuery Agent Analytics",
-        "GitHub"
-      ]
-    },
-    {
       "id": "careertrajectory-production-adk-bqaa-plugin",
       "kind": "essay",
       "source": "GitHub · careertrajectory-ai",
@@ -1182,21 +1117,6 @@
       ]
     },
     {
-      "id": "adk-wang-bqaa-zh",
-      "kind": "community",
-      "source": "adk.wang",
-      "date": "2026-03-01",
-      "displayDate": "2026",
-      "title": "BigQuery Agent Analytics Plugin / BigQuery 智能体分析插件",
-      "href": "https://adk.wang/observability/bigquery-agent-analytics/",
-      "why": "Chinese-language ADK community mirror documenting the BigQuery Agent Analytics Plugin — positive how-to for streaming agent events into BigQuery.",
-      "tags": [
-        "BigQuery Agent Analytics",
-        "community",
-        "zh"
-      ]
-    },
-    {
       "id": "bqaa-closed-loop-adk-ca",
       "kind": "essay",
       "source": "Medium · Google Cloud · Haiyuan Cao",
@@ -1297,20 +1217,6 @@
       ]
     },
     {
-      "id": "agent-starter-pack-bqaa-plugin",
-      "kind": "essay",
-      "source": "Agent Starter Pack",
-      "date": "2026-02-01",
-      "displayDate": "2026",
-      "title": "BigQuery Agent Analytics Plugin (Agent Starter Pack)",
-      "href": "https://googlecloudplatform.github.io/agent-starter-pack/guide/observability/bq-agent-analytics.html",
-      "why": "Agent Starter Pack guide for enabling BigQuery Agent Analytics with --bq-analytics — SQL observability on agent events, tokens, and conversation patterns out of the box.",
-      "tags": [
-        "BigQuery Agent Analytics",
-        "Agent Starter Pack"
-      ]
-    },
-    {
       "id": "github-adk-python-bqaa-custom-fields-disc-4294",
       "kind": "community",
       "source": "GitHub (google/adk-python Discussions)",
@@ -1339,20 +1245,6 @@
         "Spanish",
         "ADK",
         "observability"
-      ]
-    },
-    {
-      "id": "github-adk-python-bqaa-workflow-crash-4076",
-      "kind": "community",
-      "source": "GitHub (evekhm)",
-      "date": "2026-01-05",
-      "displayDate": "Jan 5, 2026",
-      "title": "BigQuery Agent Analytics Plugin - crashes Agent Execution when using Workflow Agent",
-      "href": "https://github.com/google/adk-python/issues/4076",
-      "why": "Technical bug report dissecting attribute resolution failure in BigQuery Agent Analytics plugin when capturing telemetry across composite workflow agents (ParallelAgent/SequentialAgent).",
-      "tags": [
-        "BigQuery Agent Analytics",
-        "GitHub"
       ]
     },
     {
@@ -1598,21 +1490,6 @@
         "BigQuery Agent Analytics",
         "Agent Engine",
         "community"
-      ]
-    },
-    {
-      "id": "github-adk-python-bqaa-woolworths-iam-3688",
-      "kind": "customer",
-      "source": "GitHub (mathewswoolies [Woolworths])",
-      "date": "2025-11-24",
-      "displayDate": "Nov 24, 2025",
-      "title": "BigQueryAgentAnalyticsPlugin requires unnecessary bigquery.datasets.create permission despite exists_ok=True",
-      "href": "https://github.com/google/adk-python/issues/3688",
-      "why": "Enterprise IAM hardening bug report from Woolworths engineering showing BigQueryAgentAnalyticsPlugin failing in locked-down environments requiring pre-existing dataset validation without admin creation privileges.",
-      "tags": [
-        "BigQuery Agent Analytics",
-        "GitHub",
-        "Woolworths"
       ]
     },
     {
