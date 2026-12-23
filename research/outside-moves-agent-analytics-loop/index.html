@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outside moves in agent analytics: Datadog, Databricks/MLflow, and AgentCore, and what BQAA can learn — Field Brief</title>
+<meta name="description" content="A sourced study of how Datadog Insights and Dogbase, Databricks/MLflow Issue Detection, and Amazon Bedrock AgentCore continuous insights turn agent traces into detected issues, fixes and checked results, and what BigQuery Agent Analytics (BQAA) can learn.">
+<meta property="og:title" content="Outside moves in agent analytics: Datadog, Databricks/MLflow, and AgentCore, and what BQAA can learn"><meta property="og:description" content="Agent analytics is becoming a loop: observe, detect, explain, fix, check. How far three vendors go, and what BQAA can do better."><meta property="og:type" content="article"><meta property="og:url" content="https://caohy1988.github.io/research/outside-moves-agent-analytics-loop/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%231b2129'/%3E%3Cpath%20d='M6%2010h9M6%2016h12M6%2022h7'%20stroke='%2391c3e8'%20stroke-width='3'/%3E%3Cpath%20d='M20%209l6%207-6%207'%20fill='none'%20stroke='%23f2622e'%20stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://caohy1988.github.io/research/outside-moves-agent-analytics-loop/">
+<meta name="theme-color" content="#1b2129">
+<link rel="stylesheet" href="../../assets/site-nav.css" data-site-nav>
+<script defer src="../../assets/site-nav.js" data-site-nav></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#study">Skip to study</a>
+<!-- site-nav:start -->
+<div class="site-topbar" data-site-nav data-sticky="">
+  <div class="site-topbar-inner">
+    <a class="site-brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+    <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav-links site-nav" id="site-nav" aria-label="Primary">
+      <a href="/research/" aria-current="page">Research</a>
+      <a href="/research/stories/">BQAA</a>
+      <div class="site-nav-folder">
+        <button type="button" class="site-nav-folder-button" aria-haspopup="true" aria-expanded="false" aria-controls="site-nav-menu-bigquery">BigQuery</button>
+        <div class="site-nav-menu" id="site-nav-menu-bigquery">
+          <a href="/research/conversational-analytics/">Conversational Analytics</a>
+          <a href="/research/bqml-ai-operators/">BQ ML / AI Ops</a>
+          <a href="/research/bigquery-graph/">BQ Graph</a>
+          <a href="/research/bigquery-lakehouse/">BQ Lakehouse</a>
+          <a href="/research/bigquery-search/">BQ Search</a>
+        </div>
+      </div>
+      <a href="/research/usage/">Usage</a>
+      <a href="/research/harness/">Harness</a>
+      <a href="/research/harness-lab/">Lab</a>
+      <a href="/research/templates/">Templates</a>
+      <a href="/research/jev/">Jev</a>
+      <a href="/research/durable-agents/">Durable</a>
+      <a href="/research/tl-agent-era/">Leadership</a>
+      <a href="/research/profile/">Profile</a>
+      <div class="site-nav-folder">
+        <button type="button" class="site-nav-folder-button" aria-haspopup="true" aria-expanded="false" aria-controls="site-nav-menu-builds">Builds</button>
+        <div class="site-nav-menu" id="site-nav-menu-builds">
+          <a href="/rfc/">RFC</a>
+          <a href="/rfc/detailed-rfc/">Detailed RFC</a>
+          <a href="/evalbench/">EvalBench</a>
+          <a href="/research/builds/mcp-apps-feature-matrix/">MCP Apps matrix</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>
+<!-- site-nav:end -->
+<header class="topbar">
+<a class="brand" href="/research/" aria-label="Field notes, Outside moves in agent analytics (Research home)"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6"/><path class="bm-a" d="M6 10h9M6 16h12M6 22h7"/><path class="bm-cut" d="M20 9l6 7-6 7"/></svg><span class="brand-name">Field notes</span> <span class="brand-sub">Outside moves in agent analytics</span></a>
+<div class="top-actions"><a href="#bqaa">For BQAA</a><span class="top-sep" aria-hidden="true">·</span><a href="#sources">Sources</a></div>
+</header>
+
+<main id="study">
+<section class="hero" aria-labelledby="title">
+<div class="hero-copy">
+<p class="eyebrow">Vendor study · Updated <time datetime="2026-12-22">December 22, 2026</time></p>
+<h1 id="title">Outside moves in agent analytics: Datadog, Databricks/MLflow, and AgentCore, and what BQAA can learn</h1>
+<p class="deck">Agent analytics is turning into a loop. It used to stop at showing you a trace. Now it finds the recurring issue, explains it, helps fix it, and checks whether the fix worked.</p>
+<div class="plain-box" role="note" aria-labelledby="plain-h">
+<p class="plain-title" id="plain-h">Read this first</p>
+<ul>
+<li><strong>The unit of work is now the issue, not the trace.</strong> Each vendor groups many failed runs into one problem, with a cause and evidence attached.</li>
+<li><strong>Datadog goes furthest.</strong> It documents every step from trace to checked fix. Databricks/MLflow covers the same steps, mostly in beta. AgentCore is best at following one issue over time.</li>
+<li><strong>There is little proof yet.</strong> All three products can test a fix. We found two published results, and both come from the vendors.</li>
+<li><strong>For BQAA:</strong> capture and SQL analysis are strong, and a public job can already open a pull request with a fix. We did not find a lasting record that ties one issue to its fix and its result.</li>
+</ul>
+</div>
+</div>
+
+<div class="hero-notes">
+<div class="move-strip" role="group" aria-label="Four dated moves covered in this study">
+<div class="move is-datadog"><span class="move-date">Nov 30</span><span class="move-label">Datadog Insights, generally available</span></div>
+<div class="move is-datadog"><span class="move-date">Dec 10</span><span class="move-label">Datadog Dogbase, private preview</span></div>
+<div class="move is-aws"><span class="move-date">Dec 10</span><span class="move-label">AgentCore continuous insights, status not stated</span></div>
+<div class="move is-databricks"><span class="move-date">Dec 15</span><span class="move-label">Databricks Issue Detection, beta. MLflow 3.19.0 followed on Dec 21</span></div>
+</div>
+<p>We wrote this for the BigQuery Agent Analytics (BQAA) team. Datadog gets the most space because it has published the most detail. Databricks/MLflow and Amazon Bedrock AgentCore are the comparison.</p>
+<p class="citation-key"><strong>How to read the claims.</strong> Numbers in brackets link to the sources. Status words are the vendors’ own. GA means generally available. Beta and preview features are not there yet. “Vendor-reported” means nobody outside the vendor checked the figure. We did not run any of these products.</p>
+<p class="hero-meta">Public sources only, read on <time datetime="2026-12-22">December 22, 2026</time>. Part of the <a href="/research/">Field Brief research archive</a>.</p>
+</div>
+</section>
+
+<div class="study-layout">
+<nav class="contents" aria-label="Table of contents">
+<p class="small-label" aria-hidden="true">Jump to section</p>
+<ol>
+<li><a href="#verdict"><span class="toc-num">01</span> The loop</a></li>
+<li><a href="#loop-map"><span class="toc-num">02</span> Stage by stage</a></li>
+<li><a href="#datadog"><span class="toc-num">03</span> Datadog in depth</a></li>
+<li><a href="#databricks"><span class="toc-num">04</span> Databricks and MLflow</a></li>
+<li><a href="#agentcore"><span class="toc-num">05</span> Amazon Bedrock AgentCore</a></li>
+<li><a href="#comparison"><span class="toc-num">06</span> What differs, what is shared</a></li>
+<li><a href="#bqaa"><span class="toc-num">07</span> What BQAA can learn</a></li>
+<li><a href="#unconfirmed"><span class="toc-num">08</span> Unconfirmed</a></li>
+<li><a href="#sources"><span class="toc-num">09</span> Sources</a></li>
+<li><a href="#related"><span class="toc-num">—</span> Related</a></li>
+</ol>
+</nav>
+
+<div class="study">
+
+<section id="verdict" class="chapter" aria-labelledby="verdict-h">
+<p class="chapter-number" aria-hidden="true">01 / The loop</p>
+<h2 id="verdict-h"><span class="visually-hidden">1. </span>From watching agents to fixing them</h2>
+<p>A trace shows what happened in one run. A team with an agent in production needs more: what keeps going wrong, why, what to change, and whether the change helped. Figure 1 shows those questions as five stages.</p>
+
+<figure class="viz viz-loop" aria-labelledby="fig1-cap">
+<figcaption id="fig1-cap">Figure 1. The five stages, and the two ways back<span class="viz-sub">A changed agent makes new traces, so the loop starts again. An issue that returns should reopen, not start from zero.</span></figcaption>
+<div class="svg-frame">
+<svg class="loop-svg loop-wide" viewBox="0 0 800 330" role="img" aria-labelledby="svg1-title" aria-describedby="svg1-desc" focusable="false">
+<title id="svg1-title">The five-stage agent analytics loop</title>
+<desc id="svg1-desc">Five stages in order: observe, detect, explain, fix and check. Each asks one question and produces one result. Two paths lead back from check. The changed agent produces new traces, which leads back to observe. If the issue came back, the same issue is reopened, which leads back to detect.</desc>
+<defs><marker id="lw-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" class="lf-blue"/></marker><marker id="lw-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" class="lf-amber"/></marker></defs>
+<rect x="8" y="8" width="140" height="206" rx="6" class="lb"/>
+<path d="M8 56 V14 Q8 8 14 8 H142 Q148 8 148 14 V56 Z" class="lh"/><rect x="8" y="8" width="140" height="206" rx="6" class="le"/>
+<text x="20" y="39" class="lk">S1</text><text x="45" y="39" class="ln">Observe</text>
+<text x="20" y="82" class="lq">What happened</text>
+<text x="20" y="101" class="lq">in this run?</text>
+<path d="M20 138 H136" class="lr"/><text x="20" y="158" class="lo">Result</text>
+<text x="20" y="178" class="lv">Traces and</text>
+<text x="20" y="197" class="lv">their cost</text>
+<path d="M150 111 H167" class="lp" marker-end="url(#lw-blue)"/>
+<rect x="169" y="8" width="140" height="206" rx="6" class="lb"/>
+<path d="M169 56 V14 Q169 8 175 8 H303 Q309 8 309 14 V56 Z" class="lh"/><rect x="169" y="8" width="140" height="206" rx="6" class="le"/>
+<text x="181" y="39" class="lk">S2</text><text x="206" y="39" class="ln">Detect</text>
+<text x="181" y="82" class="lq">What keeps</text>
+<text x="181" y="101" class="lq">going wrong?</text>
+<path d="M181 138 H297" class="lr"/><text x="181" y="158" class="lo">Result</text>
+<text x="181" y="178" class="lv">One issue,</text>
+<text x="181" y="197" class="lv">one ID</text>
+<path d="M311 111 H328" class="lp" marker-end="url(#lw-blue)"/>
+<rect x="330" y="8" width="140" height="206" rx="6" class="lb"/>
+<path d="M330 56 V14 Q330 8 336 8 H464 Q470 8 470 14 V56 Z" class="lh"/><rect x="330" y="8" width="140" height="206" rx="6" class="le"/>
+<text x="342" y="39" class="lk">S3</text><text x="367" y="39" class="ln">Explain</text>
+<text x="342" y="82" class="lq">Why, and how</text>
+<text x="342" y="101" class="lq">much does it</text>
+<text x="342" y="120" class="lq">matter?</text>
+<path d="M342 138 H458" class="lr"/><text x="342" y="158" class="lo">Result</text>
+<text x="342" y="178" class="lv">Cause and</text>
+<text x="342" y="197" class="lv">impact</text>
+<path d="M472 111 H489" class="lp" marker-end="url(#lw-blue)"/>
+<rect x="491" y="8" width="140" height="206" rx="6" class="lb"/>
+<path d="M491 56 V14 Q491 8 497 8 H625 Q631 8 631 14 V56 Z" class="lh"/><rect x="491" y="8" width="140" height="206" rx="6" class="le"/>
+<text x="503" y="39" class="lk">S4</text><text x="528" y="39" class="ln">Fix</text>
+<text x="503" y="82" class="lq">What should</text>
+<text x="503" y="101" class="lq">change? Who</text>
+<text x="503" y="120" class="lq">approves?</text>
+<path d="M503 138 H619" class="lr"/><text x="503" y="158" class="lo">Result</text>
+<text x="503" y="178" class="lv">A reviewed</text>
+<text x="503" y="197" class="lv">change</text>
+<path d="M633 111 H650" class="lp" marker-end="url(#lw-blue)"/>
+<rect x="652" y="8" width="140" height="206" rx="6" class="lb"/>
+<path d="M652 56 V14 Q652 8 658 8 H786 Q792 8 792 14 V56 Z" class="lh"/><rect x="652" y="8" width="140" height="206" rx="6" class="le"/>
+<text x="664" y="39" class="lk">S5</text><text x="689" y="39" class="ln">Check</text>
+<text x="664" y="82" class="lq">Did it help?</text>
+<text x="664" y="101" class="lq">Did anything</text>
+<text x="664" y="120" class="lq">else break?</text>
+<path d="M664 138 H780" class="lr"/><text x="664" y="158" class="lo">Result</text>
+<text x="664" y="178" class="lv">Closed, or</text>
+<text x="664" y="197" class="lv">reopened</text>
+<path d="M700 216 V258 H239 V218" class="lp lp-amber" marker-end="url(#lw-amber)"/>
+<text x="469.5" y="248" text-anchor="middle" class="ll ll-amber">The issue came back: reopen the same one</text>
+<path d="M744 216 V312 H78 V218" class="lp" marker-end="url(#lw-blue)"/>
+<text x="411" y="302" text-anchor="middle" class="ll">The changed agent produces new traces</text>
+</svg>
+<svg class="loop-svg loop-tall" viewBox="0 0 350 650" role="img" aria-labelledby="svg2-title" aria-describedby="svg2-desc" focusable="false">
+<title id="svg2-title">The five-stage agent analytics loop, stacked</title>
+<desc id="svg2-desc">Five stages in order: observe, detect, explain, fix and check. Each asks one question and produces one result. Two paths lead back from check. The changed agent produces new traces, which leads back to observe. If the issue came back, the same issue is reopened, which leads back to detect.</desc>
+<defs><marker id="lt-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" class="lf-blue"/></marker><marker id="lt-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" class="lf-amber"/></marker></defs>
+<rect x="40" y="8" width="270" height="88" rx="6" class="lb"/>
+<path d="M40 42 V14 Q40 8 46 8 H304 Q310 8 310 14 V42 Z" class="lh"/><rect x="40" y="8" width="270" height="88" rx="6" class="le"/>
+<text x="52" y="31" class="lk">S1</text><text x="78" y="31" class="ln">Observe</text>
+<text x="52" y="62" class="lq">What happened in this run?</text>
+<text x="52" y="83" class="lo">Result: <tspan class="lv">Traces and their cost</tspan></text>
+<path d="M175 98 V120" class="lp" marker-end="url(#lt-blue)"/>
+<rect x="40" y="122" width="270" height="88" rx="6" class="lb"/>
+<path d="M40 156 V128 Q40 122 46 122 H304 Q310 122 310 128 V156 Z" class="lh"/><rect x="40" y="122" width="270" height="88" rx="6" class="le"/>
+<text x="52" y="145" class="lk">S2</text><text x="78" y="145" class="ln">Detect</text>
+<text x="52" y="176" class="lq">What keeps going wrong?</text>
+<text x="52" y="197" class="lo">Result: <tspan class="lv">One issue, one ID</tspan></text>
+<path d="M175 212 V234" class="lp" marker-end="url(#lt-blue)"/>
+<rect x="40" y="236" width="270" height="88" rx="6" class="lb"/>
+<path d="M40 270 V242 Q40 236 46 236 H304 Q310 236 310 242 V270 Z" class="lh"/><rect x="40" y="236" width="270" height="88" rx="6" class="le"/>
+<text x="52" y="259" class="lk">S3</text><text x="78" y="259" class="ln">Explain</text>
+<text x="52" y="290" class="lq">Why, and how much does it matter?</text>
+<text x="52" y="311" class="lo">Result: <tspan class="lv">Cause and impact</tspan></text>
+<path d="M175 326 V348" class="lp" marker-end="url(#lt-blue)"/>
+<rect x="40" y="350" width="270" height="88" rx="6" class="lb"/>
+<path d="M40 384 V356 Q40 350 46 350 H304 Q310 350 310 356 V384 Z" class="lh"/><rect x="40" y="350" width="270" height="88" rx="6" class="le"/>
+<text x="52" y="373" class="lk">S4</text><text x="78" y="373" class="ln">Fix</text>
+<text x="52" y="404" class="lq">What should change? Who approves?</text>
+<text x="52" y="425" class="lo">Result: <tspan class="lv">A reviewed change</tspan></text>
+<path d="M175 440 V462" class="lp" marker-end="url(#lt-blue)"/>
+<rect x="40" y="464" width="270" height="88" rx="6" class="lb"/>
+<path d="M40 498 V470 Q40 464 46 464 H304 Q310 464 310 470 V498 Z" class="lh"/><rect x="40" y="464" width="270" height="88" rx="6" class="le"/>
+<text x="52" y="487" class="lk">S5</text><text x="78" y="487" class="ln">Check</text>
+<text x="52" y="518" class="lq">Did it help? Did anything else break?</text>
+<text x="52" y="539" class="lo">Result: <tspan class="lv">Closed, or reopened</tspan></text>
+<path d="M38 508 H14 V52 H36" class="lp" marker-end="url(#lt-blue)"/>
+<path d="M312 508 H336 V166 H314" class="lp lp-amber" marker-end="url(#lt-amber)"/>
+<path d="M14 574 H40" class="lp"/><text x="50" y="578" class="ll">The changed agent produces</text><text x="50" y="595" class="ll">new traces: back to Observe</text>
+<path d="M14 617 H40" class="lp lp-amber"/><text x="50" y="621" class="ll ll-amber">The issue came back: reopen</text><text x="50" y="638" class="ll ll-amber">the same one, back to Detect</text>
+</svg>
+</div>
+</figure>
+
+<p>All three vendors now describe this whole chain. Datadog says its product <a href="https://www.datadoghq.com/blog/automate-improvements-datadog-agent-observability/">“runs that improvement loop with you”</a><sup class="cite"><a href="#ref-1">[1]</a></sup>. AWS describes <a href="https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-new-optimization-capabilities/">a loop to “understand what agents are doing, generate fixes grounded in data, and prove they work”</a><sup class="cite"><a href="#ref-20">[20]</a></sup>. Databricks calls its post <a href="https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow">“Building self-improving agents”</a><sup class="cite"><a href="#ref-12">[12]</a></sup>. Figure 2 shows how far each one gets, and where BQAA is today.</p>
+
+<figure class="viz viz-reach" aria-labelledby="fig2-cap">
+<figcaption id="fig2-cap">Figure 2. How far each one goes along the loop<span class="viz-sub">Our reading of public pages on December 22, 2026. A full mark means the step is documented. A half mark means it exists but is limited, or is not tied to one issue. This is not a score.</span></figcaption>
+<div class="reach" role="table" aria-labelledby="fig2-cap">
+<div class="reach-row reach-head" role="row"><span class="reach-corner" role="columnheader">Product</span><span class="reach-stage-h" role="columnheader"><span class="stage-key">S1</span>Observe</span><span class="reach-stage-h" role="columnheader"><span class="stage-key">S2</span>Detect</span><span class="reach-stage-h" role="columnheader"><span class="stage-key">S3</span>Explain</span><span class="reach-stage-h" role="columnheader"><span class="stage-key">S4</span>Fix</span><span class="reach-stage-h" role="columnheader"><span class="stage-key">S5</span>Check</span></div>
+<div class="reach-row is-datadog" role="row"><span class="reach-name" role="rowheader">Datadog</span>
+<div class="reach-cell is-full" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Observe</span><span class="reach-text"><span class="reach-status"><strong>Yes</strong></span> <span class="reach-note">Traces, backend and user sessions</span></span></div>
+<div class="reach-cell is-full" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Detect</span><span class="reach-text"><span class="reach-status"><strong>Yes</strong> <span class="tag tag-shipped">GA</span></span> <span class="reach-note">Groups findings by cause</span></span></div>
+<div class="reach-cell is-full" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Explain</span><span class="reach-text"><span class="reach-status"><strong>Yes</strong> <span class="tag tag-shipped">GA</span></span> <span class="reach-note">Cause, evidence and cost</span></span></div>
+<div class="reach-cell is-full" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Fix</span><span class="reach-text"><span class="reach-status"><strong>Yes</strong></span> <span class="reach-note">Pull request from a coding agent</span></span></div>
+<div class="reach-cell is-full" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Check</span><span class="reach-text"><span class="reach-status"><strong>Yes</strong></span> <span class="reach-note">Tests, live experiments, auto-close</span></span></div>
+</div>
+<div class="reach-row is-databricks" role="row"><span class="reach-name" role="rowheader">Databricks/<wbr>MLflow</span>
+<div class="reach-cell is-full" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Observe</span><span class="reach-text"><span class="reach-status"><strong>Yes</strong></span> <span class="reach-note">Traces in the customer’s tables</span></span></div>
+<div class="reach-cell is-full" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Detect</span><span class="reach-text"><span class="reach-status"><strong>Yes</strong> <span class="tag tag-draft">Beta</span></span> <span class="reach-note">Groups and ranks failures</span></span></div>
+<div class="reach-cell is-full" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Explain</span><span class="reach-text"><span class="reach-status"><strong>Yes</strong> <span class="tag tag-draft">Beta</span></span> <span class="reach-note">Cause and severity, no dollars</span></span></div>
+<div class="reach-cell is-full" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Fix</span><span class="reach-text"><span class="reach-status"><strong>Yes</strong> <span class="tag tag-draft">Beta</span></span> <span class="reach-note">Proposes a pull request</span></span></div>
+<div class="reach-cell is-full" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Check</span><span class="reach-text"><span class="reach-status"><strong>Yes</strong> <span class="tag tag-draft">Beta</span></span> <span class="reach-note">One monitor per issue</span></span></div>
+</div>
+<div class="reach-row is-aws" role="row"><span class="reach-name" role="rowheader">AgentCore</span>
+<div class="reach-cell is-full" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Observe</span><span class="reach-text"><span class="reach-status"><strong>Yes</strong></span> <span class="reach-note">Traces. Cost view in preview</span></span></div>
+<div class="reach-cell is-full" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Detect</span><span class="reach-text"><span class="reach-status"><strong>Yes</strong></span> <span class="reach-note">One lasting ID per issue</span></span></div>
+<div class="reach-cell is-full" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Explain</span><span class="reach-text"><span class="reach-status"><strong>Yes</strong></span> <span class="reach-note">Causes and suggested fixes</span></span></div>
+<div class="reach-cell is-half" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Fix</span><span class="reach-text"><span class="reach-status"><strong>Partly</strong> <span class="tag tag-shipped">GA</span></span> <span class="reach-note">Prompts and tool descriptions only</span></span></div>
+<div class="reach-cell is-half" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Check</span><span class="reach-text"><span class="reach-status"><strong>Partly</strong> <span class="tag tag-shipped">GA</span></span> <span class="reach-note">A/B tests, not tied to an issue</span></span></div>
+</div>
+<div class="reach-row is-bqaa" role="row"><span class="reach-name" role="rowheader">BQAA <span class="tag tag-live">Open source</span></span>
+<div class="reach-cell is-full" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Observe</span><span class="reach-text"><span class="reach-status"><strong>Yes</strong></span> <span class="reach-note">Events in the customer’s tables</span></span></div>
+<div class="reach-cell is-half" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Detect</span><span class="reach-text"><span class="reach-status"><strong>Partly</strong></span> <span class="reach-note">Labels per session, no lasting record</span></span></div>
+<div class="reach-cell is-full" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Explain</span><span class="reach-text"><span class="reach-status"><strong>Yes</strong></span> <span class="reach-note">Root cause, run from SQL</span></span></div>
+<div class="reach-cell is-half" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Fix</span><span class="reach-text"><span class="reach-status"><strong>Partly</strong></span> <span class="reach-note">Job you deploy, skill files only</span></span></div>
+<div class="reach-cell is-half" role="cell"><span class="reach-mark" aria-hidden="true"></span><span class="reach-stage" aria-hidden="true">Check</span><span class="reach-text"><span class="reach-status"><strong>Partly</strong></span> <span class="reach-note">Tests, not tied to an issue</span></span></div>
+</div>
+</div>
+<p class="viz-sources">GA and beta are the vendors’ own labels. No label means we found none on their pages. Beta is the status on Databricks; the open-source MLflow docs show no label. BQAA is open-source code. Table 2 has the sources.</p>
+</figure>
+
+<h3>What shipped, and when</h3>
+<div class="table-wrap">
+<table class="compare is-cards is-short" aria-labelledby="dates-cap">
+<caption id="dates-cap">Table 1. Dated moves in 2026, oldest first</caption>
+<colgroup><col class="c-date"><col class="c-vendor"><col class="c-what"><col class="c-status"></colgroup>
+<thead><tr><th scope="col">Date</th><th scope="col">Vendor</th><th scope="col">What</th><th scope="col">Vendor’s status</th></tr></thead>
+<tbody>
+<tr><th scope="row"><time datetime="2026-06-17">Jun 17</time></th><td data-label="Vendor">Amazon Bedrock AgentCore</td><td data-label="What">Prompt and tool-description recommendations, batch evaluation, A/B testing<sup class="cite"><a href="#ref-20">[20]</a></sup></td><td data-label="Vendor’s status"><span class="tag tag-shipped">GA</span></td></tr>
+<tr><th scope="row"><time datetime="2026-11-04">Nov 4</time></th><td data-label="Vendor">Datadog</td><td data-label="What">Post on Online Experiments for agents, with an internal example<sup class="cite"><a href="#ref-6">[6]</a></sup></td><td data-label="Vendor’s status"><span class="tag tag-managed">Not stated</span></td></tr>
+<tr><th scope="row"><time datetime="2026-11-30">Nov 30</time></th><td data-label="Vendor">Datadog</td><td data-label="What">Insights for Agent Observability<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup>. An October 30 post already says GA. See <a href="#unconfirmed">Unconfirmed</a>.</td><td data-label="Vendor’s status"><span class="tag tag-shipped">GA</span></td></tr>
+<tr><th scope="row"><time datetime="2026-12-01">Dec 1</time></th><td data-label="Vendor">Amazon Bedrock AgentCore</td><td data-label="What">Cost visibility<sup class="cite"><a href="#ref-25">[25]</a></sup>, with a longer post on December 18<sup class="cite"><a href="#ref-24">[24]</a></sup></td><td data-label="Vendor’s status"><span class="tag tag-draft">Preview</span></td></tr>
+<tr><th scope="row"><time datetime="2026-12-10">Dec 10</time></th><td data-label="Vendor">Datadog</td><td data-label="What">Dogbase, a SQL database for agents and their data<sup class="cite"><a href="#ref-2">[2]</a></sup></td><td data-label="Vendor’s status"><span class="tag tag-draft">Private preview</span></td></tr>
+<tr><th scope="row"><time datetime="2026-12-10">Dec 10</time></th><td data-label="Vendor">Amazon Bedrock AgentCore</td><td data-label="What">Continuous insights<sup class="cite"><a href="#ref-17">[17]</a></sup></td><td data-label="Vendor’s status"><span class="tag tag-managed">Not stated</span></td></tr>
+<tr><th scope="row"><time datetime="2026-12-15">Dec 15</time></th><td data-label="Vendor">Databricks</td><td data-label="What">Issue Detection powered by MLflow<sup class="cite"><a href="#ref-12">[12]</a></sup><sup class="cite"><a href="#ref-13">[13]</a></sup></td><td data-label="Vendor’s status"><span class="tag tag-draft">Beta</span></td></tr>
+<tr><th scope="row"><time datetime="2026-12-21">Dec 21</time></th><td data-label="Vendor">MLflow (open source)</td><td data-label="What">MLflow 3.19.0: issue detection from Python, regression tests from traces<sup class="cite"><a href="#ref-15">[15]</a></sup></td><td data-label="Vendor’s status">Released. The Python run is <span class="tag tag-draft">Experimental</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="loop-map" class="chapter" aria-labelledby="loop-map-h">
+<p class="chapter-number" aria-hidden="true">02 / Stage by stage</p>
+<h2 id="loop-map-h"><span class="visually-hidden">2. </span>What each one does at each stage</h2>
+<p>Table 2 gives the detail and the sources behind Figure 2. “None found” means we did not see it in the public pages listed in <a href="#sources">Sources</a>. It does not prove the feature is missing.</p>
+
+<div class="table-wrap">
+<table class="compare is-cards five" aria-labelledby="map-cap">
+<caption id="map-cap">Table 2. The loop, stage by stage</caption>
+<colgroup><col class="c-dim"><col class="c-col"><col class="c-col"><col class="c-col"><col class="c-col"></colgroup>
+<thead><tr><th scope="col">Stage</th><th scope="col" class="col-datadog">Datadog</th><th scope="col" class="col-databricks">Databricks/MLflow</th><th scope="col" class="col-aws">AgentCore</th><th scope="col" class="col-bqaa">BQAA today</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="stage-key">S1</span>Observe</th>
+<td data-label="Datadog">Traces, linked to backend services and user sessions once set up<sup class="cite"><a href="#ref-1">[1]</a></sup>.</td>
+<td data-label="Databricks/MLflow">Traces in tables in the customer’s own cloud storage<sup class="cite"><a href="#ref-12">[12]</a></sup>.</td>
+<td data-label="AgentCore">Traces in the customer’s Amazon CloudWatch account<sup class="cite"><a href="#ref-28">[28]</a></sup>. Cost per step is in preview<sup class="cite"><a href="#ref-26">[26]</a></sup>.</td>
+<td data-label="BQAA today" class="cell-bqaa">Agent events in the customer’s own BigQuery table<sup class="cite"><a href="#ref-29">[29]</a></sup>.</td></tr>
+<tr><th scope="row"><span class="stage-key">S2</span>Detect</th>
+<td data-label="Datadog">Findings with the same root cause become one insight<sup class="cite"><a href="#ref-3">[3]</a></sup>.</td>
+<td data-label="Databricks/MLflow">Related failures are grouped, merged and ranked by severity<sup class="cite"><a href="#ref-12">[12]</a></sup>.</td>
+<td data-label="AgentCore">New failures join an insight with a fixed ID, or wait in a pool<sup class="cite"><a href="#ref-17">[17]</a></sup>.</td>
+<td data-label="BQAA today" class="cell-bqaa">A failure label for each failed session<sup class="cite"><a href="#ref-31">[31]</a></sup>. Lasting issue record: none found.</td></tr>
+<tr><th scope="row"><span class="stage-key">S3</span>Explain</th>
+<td data-label="Datadog">Root cause, linked traces, and money wasted or recoverable<sup class="cite"><a href="#ref-3">[3]</a></sup>.</td>
+<td data-label="Databricks/MLflow">Root cause, severity and linked traces<sup class="cite"><a href="#ref-14">[14]</a></sup>. Dollar figure: none found.</td>
+<td data-label="AgentCore">Root causes, suggested fixes and sample sessions<sup class="cite"><a href="#ref-18">[18]</a></sup>.</td>
+<td data-label="BQAA today" class="cell-bqaa">Root-cause analysis with AI, run from SQL<sup class="cite"><a href="#ref-29">[29]</a></sup>.</td></tr>
+<tr><th scope="row"><span class="stage-key">S4</span>Fix</th>
+<td data-label="Datadog">A coding agent, Datadog’s or yours, prepares a pull request<sup class="cite"><a href="#ref-1">[1]</a></sup>.</td>
+<td data-label="Databricks/MLflow">A proposed pull request<sup class="cite"><a href="#ref-12">[12]</a></sup>, or a prompt for your coding agent<sup class="cite"><a href="#ref-13">[13]</a></sup>.</td>
+<td data-label="AgentCore">New system prompts and tool descriptions<sup class="cite"><a href="#ref-22">[22]</a></sup>. You handle code<sup class="cite"><a href="#ref-17">[17]</a></sup>.</td>
+<td data-label="BQAA today" class="cell-bqaa">A weekly job you deploy opens a pull request for the agent’s skill file<sup class="cite"><a href="#ref-32">[32]</a></sup>.</td></tr>
+<tr><th scope="row"><span class="stage-key">S5</span>Check</th>
+<td data-label="Datadog">Offline tests, live experiments, and findings that close or return on their own<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup><sup class="cite"><a href="#ref-6">[6]</a></sup><sup class="cite"><a href="#ref-7">[7]</a></sup>.</td>
+<td data-label="Databricks/MLflow">One monitor per issue shows its rate before and after the fix<sup class="cite"><a href="#ref-13">[13]</a></sup>.</td>
+<td data-label="AgentCore">Tests on a fixed set, then A/B tests on live sessions<sup class="cite"><a href="#ref-20">[20]</a></sup><sup class="cite"><a href="#ref-23">[23]</a></sup>.</td>
+<td data-label="BQAA today" class="cell-bqaa">Regression suites<sup class="cite"><a href="#ref-30">[30]</a></sup>, and an example that retests its new prompt<sup class="cite"><a href="#ref-33">[33]</a></sup>. Result tied to an issue: none found.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="viz-sources">A regression suite is a set of tests that catches old problems coming back. A skill file holds the written instructions an agent follows for a task.</p>
+</section>
+
+<section id="datadog" class="chapter" aria-labelledby="datadog-h">
+<p class="chapter-number" aria-hidden="true">03 / Datadog in depth</p>
+<h2 id="datadog-h"><span class="visually-hidden">3. </span>Datadog: from a finding to a checked fix</h2>
+<p>Datadog’s <time datetime="2026-11-30">November 30</time> post, <a href="https://www.datadoghq.com/blog/automate-improvements-datadog-agent-observability/">“Automate the agent improvement loop”</a><sup class="cite"><a href="#ref-1">[1]</a></sup>, follows one example all the way round. A support agent looks up shipments. At busy times the shipping service returns rate-limit errors. The agent retries at once, several times, then tells the customer it cannot find the order. The application logs no error.</p>
+<p>The example is an illustration. The post gives no before-and-after numbers for it.</p>
+
+<h3>Insights: what it looks for</h3>
+<p>Insights reads the traces an application already sends, so there is nothing extra to set up. It looks across many calls and sessions. It also allows for normal behavior, such as a retry that worked. Findings with the same root cause become <a href="https://docs.datadoghq.com/llm_observability/investigate/insights/">one insight</a><sup class="cite"><a href="#ref-3">[3]</a></sup>.</p>
+<div class="table-wrap">
+<table class="compare" aria-labelledby="types-cap">
+<caption id="types-cap">Table 3. The eight insight types in Datadog’s docs</caption>
+<colgroup><col class="c-type"><col class="c-wide"></colgroup>
+<thead><tr><th scope="col">Type</th><th scope="col">What it finds</th></tr></thead>
+<tbody>
+<tr class="is-group"><th scope="rowgroup" colspan="2">Cost</th></tr>
+<tr><th scope="row">Inefficient prompt caching</th><td data-label="What it finds">Reusable prompt text that misses the provider’s cache</td></tr>
+<tr><th scope="row">Large tool results</th><td data-label="What it finds">Tool output that bloats later model requests</td></tr>
+<tr><th scope="row">Verbose model output</th><td data-label="What it finds">Answers or reasoning longer than the task needs</td></tr>
+<tr><th scope="row">Frontier model sizing</th><td data-label="What it finds">Work on premium models that is worth testing on cheaper ones. The savings figure assumes a model that costs 80% less. It says nothing about quality.</td></tr>
+</tbody>
+<tbody>
+<tr class="is-group"><th scope="rowgroup" colspan="2">Reliability</th></tr>
+<tr><th scope="row">Tool call errors</th><td data-label="What it finds">Repeated tool failures with a shared cause, including errors hidden inside returned content</td></tr>
+<tr><th scope="row">Tool call retry loops</th><td data-label="What it finds">Near-identical calls that make no progress</td></tr>
+<tr><th scope="row">Prompt rule violations</th><td data-label="What it finds">Behavior that breaks a written rule in a prompt, skill or tool description</td></tr>
+<tr><th scope="row">Model deprecations</th><td data-label="What it finds">Calls to models with an announced shutdown date. Datadog checks two model providers.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>How it states impact</h3>
+<p>Datadog keeps three numbers apart, and that is worth copying<sup class="cite"><a href="#ref-3">[3]</a></sup>:</p>
+<ul>
+<li><strong>Reach:</strong> the calls or sessions confirmed as affected.</li>
+<li><strong>Recoverable spend:</strong> an estimate of what a fix could save.</li>
+<li><strong>Wasted spend:</strong> what the company already paid for model work the issue made useless. If Datadog reviewed only a sample, it gives the amount as a minimum and does not scale it up.</li>
+</ul>
+<p>The November post is clear about the limit: <a href="https://www.datadoghq.com/blog/automate-improvements-datadog-agent-observability/">“Impact figures describe the opportunity; experiments and production evaluations measure what a change achieves.”</a><sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+
+<h3>The life of an insight</h3>
+<p>People mark an insight For Review, In Progress, Completed or Ignored. Datadog adds one status itself: Automatically Resolved, when later traces no longer show the problem. If the problem returns, <a href="https://docs.datadoghq.com/llm_observability/investigate/insights/">Datadog surfaces it again</a><sup class="cite"><a href="#ref-3">[3]</a></sup>. Teams can also open a Jira ticket or Linear issue from an insight.</p>
+
+<h3>Looking past the agent</h3>
+<p>Sometimes the agent is not the problem. Datadog can follow a failed tool call into the backend service behind it. If real-user monitoring is connected, it also shows <a href="https://www.datadoghq.com/blog/automate-improvements-datadog-agent-observability/">which customer sessions were affected</a><sup class="cite"><a href="#ref-1">[1]</a></sup>. That helps a team decide what to fix: the agent, the tool or the service.</p>
+<p>Of the three vendors, Datadog describes the clearest link we found between an agent failure and the rest of the application.</p>
+
+<h3>The hand-off to a fix</h3>
+<p>There are three routes, and the evidence travels with each one<sup class="cite"><a href="#ref-1">[1]</a></sup>:</p>
+<ul>
+<li><strong>Fix with Bits</strong> sends the finding, the recommendation and the traces to Bits Code, Datadog’s own coding agent. With access to the repository, it prepares the change and the tests for review.</li>
+<li><strong>Your own coding agent</strong> can pull the same findings through the Datadog MCP Server. (MCP is an open protocol that lets agents call tools.) It can <a href="https://docs.datadoghq.com/llm_observability/build_with_ai/mcp_server/">list insights, fetch one by ID and update its status</a><sup class="cite"><a href="#ref-8">[8]</a></sup>.</li>
+<li><strong>Scheduled reviews.</strong> A coding agent can work through open findings by severity, prepare pull requests and update each status.</li>
+</ul>
+<p>In every route, the team “reviews and approves at each step”<sup class="cite"><a href="#ref-1">[1]</a></sup>.</p>
+
+<h3>Checking the fix: offline, live, then in production</h3>
+<ol>
+<li><strong>Offline.</strong> Collect the failing requests, some that worked, and some shipments that really are missing. Simulate the rate-limit error, because replaying the question alone may not reproduce it. Datadog then runs the old and new agent on the same dataset. It compares task completion, correctness, token use and latency, and points out the cases where the new version did worse<sup class="cite"><a href="#ref-1">[1]</a></sup>.</li>
+<li><strong>Live.</strong> <a href="https://docs.datadoghq.com/llm_observability/improve/online_experiments/">Online Experiments</a><sup class="cite"><a href="#ref-7">[7]</a></sup> sends part of real traffic to the new version and scores both versions the same way. The result comes with a confidence interval, the range of differences that fits the data<sup class="cite"><a href="#ref-6">[6]</a></sup>.</li>
+<li><strong>In production.</strong> Insights keeps watching the original finding. The failing cases stay in the dataset, and the improved results become the new baseline. Each pull request can rerun those cases in CI, the automated tests that run before code ships<sup class="cite"><a href="#ref-1">[1]</a></sup>.</li>
+</ol>
+<p>An earlier Datadog guide adds a useful habit: <a href="https://www.datadoghq.com/blog/from-traces-to-experiments-a-loop-for-improving-ai-agents/">keep two datasets</a><sup class="cite"><a href="#ref-9">[9]</a></sup>. One mirrors normal traffic and shows whether overall quality moved. The other is full of hard cases and shows whether the target problem improved.</p>
+
+<h3>Datadog on its own agent</h3>
+<p>Datadog uses Insights to improve the agent that powers Insights. All figures here are vendor-reported.</p>
+<ul>
+<li><strong>Oversized results.</strong> Five search calls in two runs returned <a href="https://www.datadoghq.com/blog/improving-insights-agent-observability/">roughly 80,000 tokens</a><sup class="cite"><a href="#ref-5">[5]</a></sup>. The problem came back after the first finding was resolved. A later insight recommended compact previews, and that led to a pull request<sup class="cite"><a href="#ref-1">[1]</a></sup>.</li>
+<li><strong>Poor cache use.</strong> A finding for September 5–11 covered <a href="https://www.datadoghq.com/blog/automate-improvements-datadog-agent-observability/">33,262 calls and $91.14 a day in potential savings</a><sup class="cite"><a href="#ref-1">[1]</a></sup>. An earlier post turns that into $2,734 a month, and says Datadog <a href="https://www.datadoghq.com/blog/improving-insights-agent-observability/">has not measured those savings</a><sup class="cite"><a href="#ref-5">[5]</a></sup>.</li>
+<li><strong>A model swap, tested live.</strong> Datadog split traffic evenly between two versions of a model. The newer one showed <a href="https://www.datadoghq.com/blog/online-experiments-agent-observability/">estimated cost 44.3% lower</a><sup class="cite"><a href="#ref-6">[6]</a></sup> (interval: 37.5% to 51.2% lower). Quality scores were close, at 3.84 for the old model and 3.86 for the new one on a 1–5 scale. The scores came from a judge, a model that grades the answer. But the traces showed that the new model sent invalid tool parameters more often, which the overall score had hidden. Datadog fixed that before going ahead.</li>
+</ul>
+<p>The lesson: read the traces even when the experiment looks good.</p>
+
+<h3>Dogbase: the storage under the loop</h3>
+<p>On <time datetime="2026-12-10">December 10</time>, Datadog introduced <a href="https://www.datadoghq.com/blog/introducing-dogbase/">Dogbase</a><sup class="cite"><a href="#ref-2">[2]</a></sup>, a managed SQL database for real-time analytics. It is in private preview for selected customers. Three points matter to BQAA:</p>
+<ul>
+<li><strong>It already sits under the product.</strong> Datadog says it uses Dogbase as “the storage and query backend for the agent traces behind Agent Observability”.</li>
+<li><strong>It is built for agents to query.</strong> It has its own MCP server and built-in guidance for writing efficient queries. Agents can also chain queries in code, so raw rows stay out of the model’s context.</li>
+<li><strong>It reaches into business data.</strong> Datadog says customers can create their own tables and join agent traces with business data. It works with SQL, OpenTelemetry (an open standard for traces) and tools built for ClickHouse.</li>
+</ul>
+<p>That is close to BigQuery’s own pitch. What is missing is evidence. Datadog says Dogbase “dramatically outperforms the current leading OLAP systems” (databases built for analytics), but gives no figures. The post gives no price, retention period or region list either.</p>
+
+<h3>Price and packaging</h3>
+<p>Agent Observability is <a href="https://www.datadoghq.com/products/ai/agent-observability/">billed per LLM span</a><sup class="cite"><a href="#ref-10">[10]</a></sup>, meaning one call to a model. Tool, workflow and agent steps are free. The free tier covers up to 40,000 LLM spans a month. Pro starts at $160 a month with 100,000 included. Both keep traces for 15 days, with paid add-ons for 30, 60 or 90.</p>
+
+<div class="evidence-note" role="note">
+<p class="evidence-note-title">Our read on Datadog</p>
+<p>The part to copy is the connection between the steps. One finding carries its evidence, cost, fix and status, and it comes back if the problem does.</p>
+</div>
+</section>
+
+<section id="databricks" class="chapter" aria-labelledby="databricks-h">
+<p class="chapter-number" aria-hidden="true">04 / Databricks and MLflow</p>
+<h2 id="databricks-h"><span class="visually-hidden">4. </span>Databricks/MLflow: every issue can become a pull request and a check</h2>
+<p>Databricks introduced <a href="https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow">Issue Detection powered by MLflow</a><sup class="cite"><a href="#ref-12">[12]</a></sup> on <time datetime="2026-12-15">December 15</time>. It is <a href="https://docs.databricks.com/aws/en/mlflow3/genai/tracing/observe-with-traces/analyze-traces">in beta, and a workspace admin has to turn it on</a><sup class="cite"><a href="#ref-13">[13]</a></sup>. It goes after failures that look fine from outside. One example is a user who has to correct the agent several times. Another is an agent that quietly falls back to a second tool when the first one fails.</p>
+
+<h3>The life of an issue</h3>
+<ol>
+<li><strong>Trace.</strong> Traces land in tables in the customer’s own cloud storage. Databricks says they can be queried within seconds<sup class="cite"><a href="#ref-12">[12]</a></sup>.</li>
+<li><strong>Detect.</strong> A scheduled run groups related failures, merges duplicates and ranks issues by severity. A run typically takes <a href="https://docs.databricks.com/aws/en/mlflow3/genai/tracing/observe-with-traces/analyze-traces">5 to 30 minutes</a><sup class="cite"><a href="#ref-13">[13]</a></sup>.</li>
+<li><strong>Sort.</strong> Marking a finding “Not an issue” teaches later runs to stop raising it. MLflow compares new findings with <a href="https://mlflow.org/docs/latest/genai/eval-monitor/ai-insights/detect-issues/">existing Open and Not-an-issue entries</a><sup class="cite"><a href="#ref-14">[14]</a></sup>, and a match keeps its status.</li>
+<li><strong>Fix.</strong> With a GitHub repository connected, Issue Detection can <a href="https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow">propose a fix as a pull request</a><sup class="cite"><a href="#ref-12">[12]</a></sup> with the evidence attached.</li>
+<li><strong>Test.</strong> Add the traces to an evaluation dataset and compare versions before release<sup class="cite"><a href="#ref-12">[12]</a></sup>.</li>
+<li><strong>Monitor.</strong> Turning on monitoring creates an automatic check for that one issue. It sets a baseline on recent traces, then samples new ones. A chart compares <a href="https://docs.databricks.com/aws/en/mlflow3/genai/tracing/observe-with-traces/analyze-traces">the issue rate before and after the fix ships</a><sup class="cite"><a href="#ref-13">[13]</a></sup>. The same check can block a bad version in CI<sup class="cite"><a href="#ref-12">[12]</a></sup>.</li>
+</ol>
+
+<h3>What counts as resolved</h3>
+<p>Databricks gives a clear rule: <a href="https://docs.databricks.com/aws/en/mlflow3/genai/tracing/observe-with-traces/analyze-traces">“When the issue no longer appears in production, mark it as Resolved.”</a><sup class="cite"><a href="#ref-13">[13]</a></sup> A person makes that call.</p>
+<p>Open-source MLflow also offers a shortcut for teams that run their own server. They can set up a webhook, an automatic message from the code host, so that <a href="https://mlflow.org/docs/latest/genai/eval-monitor/ai-insights/detect-issues/">merging the linked pull request resolves the issue</a><sup class="cite"><a href="#ref-14">[14]</a></sup>. It is optional and convenient. It can also close an issue before production shows any improvement.</p>
+
+<h3>What MLflow 3.19.0 added</h3>
+<p>The open-source release is dated <time datetime="2026-12-21">December 21</time><sup class="cite"><a href="#ref-15">[15]</a></sup>:</p>
+<ul>
+<li>An <strong>experimental</strong> way to start issue detection from Python.</li>
+<li>“Regression tests” built from production traces. The dataset is <strong>single-turn</strong>: one question, one answer. MLflow has a separate way to test longer conversations <a href="https://mlflow.org/docs/latest/genai/datasets/">by simulating them</a><sup class="cite"><a href="#ref-16">[16]</a></sup>.</li>
+<li>Pull-request links on issues, and the merge shortcut described above.</li>
+</ul>
+
+<div class="evidence-note" role="note">
+<p class="evidence-note-title">Our read on Databricks/MLflow</p>
+<p>The best idea here is one check per issue, used both in production and before release. The gap is impact: we found no dollar or business figure on an issue. Databricks is direct that the feature <a href="https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow">“doesn’t replace human judgment”</a><sup class="cite"><a href="#ref-12">[12]</a></sup>.</p>
+</div>
+</section>
+
+<section id="agentcore" class="chapter" aria-labelledby="agentcore-h">
+<p class="chapter-number" aria-hidden="true">05 / Amazon Bedrock AgentCore</p>
+<h2 id="agentcore-h"><span class="visually-hidden">5. </span>AgentCore: one ID per failure, before and after the fix</h2>
+<p>AWS’s <time datetime="2026-12-10">December 10</time> post on <a href="https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/">continuous insights</a><sup class="cite"><a href="#ref-17">[17]</a></sup> starts from a real problem. Analyze failures in separate batches, and the names, IDs and groups can change each time. Then nobody can say whether a failure went up or down. Continuous insights keeps the identity fixed.</p>
+
+<h3>How it keeps an issue the same</h3>
+<ol>
+<li>An evaluator called Failure Analysis scores the finished sessions you choose to sample. The first insights appear after about 20 failed sessions.</li>
+<li>New failures are matched to existing insights, and the affected-session count goes up.</li>
+<li>A failure that fits nothing well is <strong>not forced in</strong>. It waits in an unassigned pool.</li>
+<li>When enough similar failures collect there, they become a new insight with its own ID.</li>
+</ol>
+<p>In the API, an insight is either active or archived. There is no “resolved” state<sup class="cite"><a href="#ref-19">[19]</a></sup>. Insights carry no extra charge at launch, but <a href="https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/">the evaluations that produce them are billed</a><sup class="cite"><a href="#ref-17">[17]</a></sup>.</p>
+
+<h3>The claims walkthrough</h3>
+<p>AWS ran 100 insurance claims through a sample agent. It fixed the agent with help from an AI coding assistant, then ran the same claims again.</p>
+<div class="table-wrap">
+<table class="compare" aria-labelledby="claims-cap">
+<caption id="claims-cap">Table 4. Sessions affected per insight, same 100 claims in each round (vendor-reported)</caption>
+<colgroup><col class="c-name"><col class="c-num"><col class="c-num"></colgroup>
+<thead><tr><th scope="col">Insight (shortened)</th><th scope="col">First round</th><th scope="col">Added in second round</th></tr></thead>
+<tbody>
+<tr><th scope="row">High-value claims not questioned</th><td class="num" data-label="First round">16</td><td class="num" data-label="Added in second round">+1</td></tr>
+<tr><th scope="row">Approved without an identity check</th><td class="num" data-label="First round">14</td><td class="num" data-label="Added in second round">0</td></tr>
+<tr><th scope="row">No format clean-up after a failed lookup</th><td class="num" data-label="First round">14</td><td class="num" data-label="Added in second round">0</td></tr>
+<tr><th scope="row">Upper/lower-case lookup problem not flagged</th><td class="num" data-label="First round">12</td><td class="num" data-label="Added in second round">+1</td></tr>
+<tr class="is-flag"><th scope="row">Decision submitted despite known gaps</th><td class="num" data-label="First round">7</td><td class="num" data-label="Added in second round">+17 (grew)</td></tr>
+<tr><th scope="row">Category assigned without confirmation</th><td class="num" data-label="First round">5</td><td class="num" data-label="Added in second round">0</td></tr>
+<tr><th scope="row">Policy not found</th><td class="num" data-label="First round">5</td><td class="num" data-label="Added in second round">0</td></tr>
+<tr class="is-total"><th scope="row">Sum of the seven rows</th><td class="num" data-label="First round">73</td><td class="num" data-label="Added in second round">+19</td></tr>
+</tbody>
+</table>
+</div>
+<p>AWS reports <a href="https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/">a 74 percent drop, from 73 to 19</a><sup class="cite"><a href="#ref-17">[17]</a></sup>. The detail is more useful than the headline. Six failures nearly vanished, from 66 to 2. One grew from 7 to 17. The fix had added a way to send unclear claims to a person, and vague claims now go there. The post says so openly and calls it the next thing to look at.</p>
+<p>AWS also checked business results. In the first round, 13 claims for $150,000 were sent to automatic approval, and 14 valid claims were rejected over a lowercase policy number. Both fell to zero after the fix. AWS notes that this is one agent, tested on sample claims.</p>
+<p>A small test before the full rerun paid off too. It caught a first version of the fix that <a href="https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/">sent every clean claim to human review</a><sup class="cite"><a href="#ref-17">[17]</a></sup>.</p>
+
+<h3>Recommendations and A/B tests</h3>
+<p>AgentCore can write part of the fix. It reads your traces and <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization-recommendations.html">suggests a new system prompt or new tool descriptions</a><sup class="cite"><a href="#ref-22">[22]</a></sup>. AWS says to review and test them first.</p>
+<p>There are two ways to test. Batch evaluation tries the change on a fixed set of cases. <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing.html">A/B testing</a><sup class="cite"><a href="#ref-23">[23]</a></sup> splits live sessions between the old and new versions, and shows whether the difference is likely to be real or just chance.</p>
+<p>All three features have been <a href="https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-new-optimization-capabilities/">GA since June 17, 2026</a><sup class="cite"><a href="#ref-20">[20]</a></sup>. The first version of failure insights was only a preview that day. It <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights.html">stopped taking new jobs on October 16</a><sup class="cite"><a href="#ref-18">[18]</a></sup>. Today’s pages give no status for its replacement.</p>
+
+<h3>Cost visibility</h3>
+<p>AgentCore’s <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-agent-cost-visibility.html">cost view is in public preview</a><sup class="cite"><a href="#ref-26">[26]</a></sup>, in <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/">three US Regions at launch</a><sup class="cite"><a href="#ref-25">[25]</a></sup>. It puts an estimated cost on every priced step and adds it up by trace, session and agent. Three choices stand out in the <a href="https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/">December 18 post</a><sup class="cite"><a href="#ref-24">[24]</a></sup>:</p>
+<ul>
+<li><strong>Gaps are visible.</strong> Anything that cannot be priced shows as “unavailable”, not $0.</li>
+<li><strong>Cost is tied to outcome.</strong> A sample evaluator sorts sessions into wasted spend, costly success, cheap failure and efficient.</li>
+<li><strong>Limits are stated.</strong> Figures use public prices and are not for checking invoices. Runtime cost arrives <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-cost-coverage-by-primitive.html">about 15 to 35 minutes after a session ends</a><sup class="cite"><a href="#ref-27">[27]</a></sup>.</li>
+</ul>
+
+<div class="evidence-note" role="note">
+<p class="evidence-note-title">Our read on AgentCore</p>
+<p>AgentCore has the clearest answer to “is this the same issue as last week?” It also has the only before-and-after result for a fix that we found in these sources. The pieces are less joined up. We found no document that links an insight ID to an A/B test result.</p>
+</div>
+</section>
+
+<section id="comparison" class="chapter" aria-labelledby="comparison-h">
+<p class="chapter-number" aria-hidden="true">06 / Comparison</p>
+<h2 id="comparison-h"><span class="visually-hidden">6. </span>Same loop, different choices</h2>
+<p>Two design questions separate the three vendors: when are two failures the same issue, and when is an issue fixed?</p>
+<div class="table-wrap">
+<table class="compare is-cards" aria-labelledby="cmp-cap">
+<caption id="cmp-cap">Table 5. Two questions, three answers</caption>
+<colgroup><col class="c-stage"><col class="c-third"><col class="c-third"><col class="c-third"></colgroup>
+<thead><tr><th scope="col">Question</th><th scope="col" class="col-datadog">Datadog</th><th scope="col" class="col-databricks">Databricks/MLflow</th><th scope="col" class="col-aws">AgentCore</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="stage-key">S2</span>What makes it the same issue?</th><td data-label="Datadog">A shared root cause. Later analysis updates the same insight<sup class="cite"><a href="#ref-3">[3]</a></sup>.</td><td data-label="Databricks/MLflow">A saved issue with an ID and status. New findings are compared with Open and Not-an-issue entries. The docs do not mention Resolved ones<sup class="cite"><a href="#ref-14">[14]</a></sup>.</td><td data-label="AgentCore">A fixed ID. Weak matches wait in a pool instead of being forced in<sup class="cite"><a href="#ref-17">[17]</a></sup>.</td></tr>
+<tr><th scope="row"><span class="stage-key">S5</span>What counts as fixed?</th><td data-label="Datadog">The behavior stops appearing in later traces. Datadog closes the insight itself<sup class="cite"><a href="#ref-3">[3]</a></sup>.</td><td data-label="Databricks/MLflow">A person marks it Resolved once it stops appearing in production<sup class="cite"><a href="#ref-13">[13]</a></sup>. On your own MLflow server, a linked merge can do it if the webhook is on<sup class="cite"><a href="#ref-14">[14]</a></sup>.</td><td data-label="AgentCore">Your call, from affected counts<sup class="cite"><a href="#ref-17">[17]</a></sup> or an A/B test<sup class="cite"><a href="#ref-23">[23]</a></sup>. Then you archive it.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>What they share</h3>
+<ol>
+<li><strong>Detection runs in the background.</strong> Nobody has to write the query first.</li>
+<li><strong>Coding agents write fixes, and people approve them.</strong> All three vendors describe a coding agent working from an issue’s evidence.</li>
+<li><strong>Failures become tests.</strong> A bad production run turns into a test case, then a check before release.</li>
+<li><strong>Traces are moving into SQL tables.</strong> Databricks uses the customer’s own tables, and Datadog is previewing Dogbase. Keeping traces in SQL tables, where BQAA started, is no longer unusual.</li>
+</ol>
+
+<h3>Where the loop is still thin</h3>
+<ul>
+<li><strong>Few measured results.</strong> We found one vendor walkthrough and one model-swap test. We found none from a customer.</li>
+<li><strong>No published accuracy.</strong> In these sources, no vendor says how often its grouping is right.</li>
+<li><strong>“Closed” means three different things.</strong> The pattern stopped, a person decided, or code was merged.</li>
+</ul>
+</section>
+
+<section id="bqaa" class="chapter" aria-labelledby="bqaa-h">
+<p class="chapter-number" aria-hidden="true">07 / For BQAA</p>
+<h2 id="bqaa-h"><span class="visually-hidden">7. </span>What BQAA can learn, and where it can do better</h2>
+<p>BQAA is <a href="https://docs.cloud.google.com/bigquery/docs/bigquery-agent-analytics">an open source solution</a><sup class="cite"><a href="#ref-29">[29]</a></sup> that streams agent events into BigQuery. It comes with <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/SDK.md">an SDK</a><sup class="cite"><a href="#ref-30">[30]</a></sup> for scoring and analyzing them. It has useful parts for every stage. Two of them already reach the fix:</p>
+<ul>
+<li><strong>A weekly job that proposes a fix.</strong> You deploy it yourself. It <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/docs/guides/scheduled-skill-evolution.md">scores the last seven days of sessions</a><sup class="cite"><a href="#ref-32">[32]</a></sup>. If quality is below a threshold, it rewrites the agent’s skill file and opens a pull request with the quality report and failure counts. If you plug in your own scoring, the pull request also shows before-and-after scores. The job can start from open GitHub issues marked “[quality]” instead. A person decides whether to merge.</li>
+<li><strong>An example that improves a prompt.</strong> It <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/examples/agent_improvement_cycle/README.md">turns logged failures into test cases and writes a new prompt</a><sup class="cite"><a href="#ref-33">[33]</a></sup>. The prompt must pass the full test set. Then the example scores it again on fresh questions. This is a demo: the first prompt is broken on purpose, and the questions are generated.</li>
+</ul>
+<p>Both are open-source code, not a managed service. What we did not find is the thread: a lasting record, kept by BQAA, that ties one issue to its fix and its result.</p>
+<div class="table-wrap">
+<table class="compare is-cards" aria-labelledby="learn-cap">
+<caption id="learn-cap">Table 6. Lessons by stage. The last column is our proposal, not a published plan</caption>
+<colgroup><col class="c-stage"><col class="c-third"><col class="c-third"><col class="c-third"></colgroup>
+<thead><tr><th scope="col">Stage</th><th scope="col" class="col-bqaa">BQAA today (public)</th><th scope="col">What to learn</th><th scope="col">Do better <span class="tag tag-proposed">Proposal</span></th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="stage-key">S1</span>Observe</th><td data-label="BQAA today (public)" class="cell-bqaa">Estimated cost per session<sup class="cite"><a href="#ref-30">[30]</a></sup>. Agents can query the data through BigQuery’s MCP server, which has a read-only tool<sup class="cite"><a href="#ref-34">[34]</a></sup>.</td><td data-label="What to learn">Dogbase ships query guidance for agents. AgentCore shows “unavailable” where a price is missing.</td><td data-label="Do better">Show how much of each session is captured and priced. Publish query guidance written for agents.</td></tr>
+<tr><th scope="row"><span class="stage-key">S2</span>Detect</th><td data-label="BQAA today (public)" class="cell-bqaa">Failure labels from rules, plus a judge that must quote the session<sup class="cite"><a href="#ref-31">[31]</a></sup>. Question grouping and an insights report<sup class="cite"><a href="#ref-30">[30]</a></sup>.</td><td data-label="What to learn">Fixed IDs and a waiting pool (AgentCore). “Not an issue” feedback (MLflow). Ignoring normal retries (Datadog).</td><td data-label="Do better">Keep issues in a table the customer owns: ID, definition, first and last seen, sessions, status, evidence. Publish how often the grouping agrees with people.</td></tr>
+<tr><th scope="row"><span class="stage-key">S3</span>Explain</th><td data-label="BQAA today (public)" class="cell-bqaa">Root-cause analysis with <code>AI.GENERATE</code>, and joins with business tables<sup class="cite"><a href="#ref-29">[29]</a></sup>.</td><td data-label="What to learn">Datadog keeps possible savings apart from money already wasted, and follows a failure into the service behind it.</td><td data-label="Do better">Rank issues by business result, such as lost orders or reopened tickets. Label every figure as observed or projected.</td></tr>
+<tr><th scope="row"><span class="stage-key">S4</span>Fix</th><td data-label="BQAA today (public)" class="cell-bqaa">A job you deploy opens a pull request for a skill file<sup class="cite"><a href="#ref-32">[32]</a></sup>. An example rewrites a prompt<sup class="cite"><a href="#ref-33">[33]</a></sup>.</td><td data-label="What to learn">All three pass an issue’s evidence to a coding agent and keep a person in charge.</td><td data-label="Do better">Take the job beyond skill files. Give any coding agent the same packet: issue ID, cause, example traces, expected behavior, how to test. Record the fix on the issue.</td></tr>
+<tr><th scope="row"><span class="stage-key">S5</span>Check</th><td data-label="BQAA today (public)" class="cell-bqaa">Repeated trials, regression suites and a pass/fail signal for CI. Saved results can be compared by prompt-version tag. A report lists production questions the tests do not cover<sup class="cite"><a href="#ref-30">[30]</a></sup>.</td><td data-label="What to learn">Close on production evidence (Datadog, Databricks). One check per issue (Databricks). Watch what else moved (AgentCore).</td><td data-label="Do better">Match that closing rule. Then go further: reopen the same ID if the problem returns, and list every other issue that got worse.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>If we do only three things</h3>
+<ol>
+<li><strong>Give every issue a lasting record.</strong> This comes first, because the fix and the check need something to attach to. BigQuery is a natural home: the record sits next to the traces and the business data, under the customer’s own access rules.</li>
+<li><strong>Close on evidence, not on merge.</strong> Two cases in this study show why. Datadog’s own large-result problem came back after its first finding was resolved. AWS’s fix nearly cleared six failures while a seventh grew. So ask three things: did it stop, did it stay stopped, and did anything else get worse?</li>
+<li><strong>Be the best source of evidence.</strong> All three vendors let customers bring their own coding agent. BQAA already has a job that drafts a fix. The bigger win is evidence that any coding agent can use.</li>
+</ol>
+
+<h3>Where BQAA could lead</h3>
+<ul>
+<li><strong>Longer memory.</strong> A BigQuery table <a href="https://docs.cloud.google.com/bigquery/docs/managing-tables">never expires unless you set an expiration</a><sup class="cite"><a href="#ref-35">[35]</a></sup>. Datadog keeps traces for 15 days by default. BQAA can ask “has this ever happened before?” Databricks can make a similar claim, so speed matters.</li>
+<li><strong>Business proof.</strong> The strongest check is not a judge’s score. It is whether refunds, reopened tickets or failed orders went down. That data may already be in the warehouse, one join away.</li>
+<li><strong>Open numbers.</strong> BQAA could publish, on a public dataset, how accurate its grouping is and how many closed issues come back. We found neither figure from any of the three vendors.</li>
+</ul>
+
+</section>
+
+<section id="unconfirmed" class="chapter" aria-labelledby="unconfirmed-h">
+<p class="chapter-number" aria-hidden="true">08 / Gaps</p>
+<h2 id="unconfirmed-h"><span class="visually-hidden">8. </span>Unconfirmed, and where we looked</h2>
+<div class="table-wrap">
+<table class="compare is-cards" aria-labelledby="unconf-cap">
+<caption id="unconf-cap">Table 7. Items we could not settle</caption>
+<colgroup><col class="c-half"><col class="c-half"></colgroup>
+<thead><tr><th scope="col">Not confirmed</th><th scope="col">Where we looked</th></tr></thead>
+<tbody>
+<tr><td data-label="Not confirmed">The exact day Datadog Insights became GA: an <time datetime="2026-10-30">October 30</time> post already says so. Also how often it runs, how often it is wrong, and whether a returning problem keeps its ID.</td><td data-label="Where we looked">October 30 and November 30 posts, press release, Insights and MCP docs<sup class="cite"><a href="#ref-5">[5]</a></sup><sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup><sup class="cite"><a href="#ref-8">[8]</a></sup></td></tr>
+<tr><td data-label="Not confirmed">Sample size and length of Datadog’s live model test.</td><td data-label="Where we looked">November 4 post<sup class="cite"><a href="#ref-6">[6]</a></sup></td></tr>
+<tr><td data-label="Not confirmed">Dogbase price, regions, retention and benchmark figures, and whether customers can query their own Agent Observability traces in it today.</td><td data-label="Where we looked">December 10 post and the early-access site<sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-11">[11]</a></sup></td></tr>
+<tr><td data-label="Not confirmed">When the Databricks beta began. December 15 is the date of the post. The docs page, last updated November 17, already describes the beta.</td><td data-label="Where we looked">December 15 post and Databricks docs<sup class="cite"><a href="#ref-12">[12]</a></sup><sup class="cite"><a href="#ref-13">[13]</a></sup></td></tr>
+<tr><td data-label="Not confirmed">How to connect GitHub to Databricks Issue Detection. The post describes it. The docs describe a prompt to paste into a coding agent.</td><td data-label="Where we looked">December 15 post and Databricks docs<sup class="cite"><a href="#ref-12">[12]</a></sup><sup class="cite"><a href="#ref-13">[13]</a></sup></td></tr>
+<tr><td data-label="Not confirmed">Whether a returning problem reopens a Resolved MLflow issue or creates a new one, and whether an issue keeps its ID when duplicates are merged.</td><td data-label="Where we looked">MLflow and Databricks docs<sup class="cite"><a href="#ref-14">[14]</a></sup><sup class="cite"><a href="#ref-13">[13]</a></sup></td></tr>
+<tr><td data-label="Not confirmed">Whether the merge shortcut works on Databricks. The MLflow docs describe server settings. The Databricks page does not mention it.</td><td data-label="Where we looked">MLflow and Databricks docs<sup class="cite"><a href="#ref-14">[14]</a></sup><sup class="cite"><a href="#ref-13">[13]</a></sup></td></tr>
+<tr><td data-label="Not confirmed">Whether AgentCore continuous insights is GA or preview. None of the pages gives a label.</td><td data-label="Where we looked">December 10 post, developer guide, release notes<sup class="cite"><a href="#ref-17">[17]</a></sup><sup class="cite"><a href="#ref-18">[18]</a></sup><sup class="cite"><a href="#ref-21">[21]</a></sup></td></tr>
+<tr><td data-label="Not confirmed">Whether the 73 and 19 in the AWS walkthrough are distinct sessions. They are sums of seven rows, and one session could appear in more than one.</td><td data-label="Where we looked">December 10 post<sup class="cite"><a href="#ref-17">[17]</a></sup></td></tr>
+<tr><td data-label="Not confirmed">Whether BQAA keeps a lasting issue record that these public pages do not mention, and how well its fix job works in practice. We read the instructions and did not run it.</td><td data-label="Where we looked">Docs page, SDK reference, v0.8.0 notes, the fix-job guide and its README, the improvement example<sup class="cite"><a href="#ref-29">[29]</a></sup><sup class="cite"><a href="#ref-30">[30]</a></sup><sup class="cite"><a href="#ref-31">[31]</a></sup><sup class="cite"><a href="#ref-32">[32]</a></sup><sup class="cite"><a href="#ref-33">[33]</a></sup></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sources" class="chapter" aria-labelledby="sources-h">
+<p class="chapter-number" aria-hidden="true">09 / Sources</p>
+<h2 id="sources-h"><span class="visually-hidden">9. </span>Sources</h2>
+<h3 class="source-group">Datadog</h3>
+<ol class="source-list" start="1">
+<li id="ref-1"><strong>[1] Automate the agent improvement loop in Datadog Agent Observability</strong>. Datadog blog, November 30, 2026.<span class="source-url"><a href="https://www.datadoghq.com/blog/automate-improvements-datadog-agent-observability/">https://www.datadoghq.com/blog/automate-improvements-datadog-agent-observability/</a></span></li>
+<li id="ref-2"><strong>[2] Introducing Dogbase: A high-performance analytical database for agents</strong>. Datadog blog, December 10, 2026.<span class="source-url"><a href="https://www.datadoghq.com/blog/introducing-dogbase/">https://www.datadoghq.com/blog/introducing-dogbase/</a></span></li>
+<li id="ref-3"><strong>[3] Insights</strong>. Datadog documentation.<span class="source-url"><a href="https://docs.datadoghq.com/llm_observability/investigate/insights/">https://docs.datadoghq.com/llm_observability/investigate/insights/</a></span></li>
+<li id="ref-4"><strong>[4] Datadog Makes Operations Fully Autonomous with New Bits AI Capabilities and AI Control Plane</strong>. Datadog press release, November 30, 2026.<span class="source-url"><a href="https://www.datadoghq.com/newsroom/press-releases/datadog-makes-operations-fully-autonomous-with-new-bits-ai-capabilities-and-ai-control-plane/">https://www.datadoghq.com/newsroom/press-releases/datadog-makes-operations-fully-autonomous-with-new-bits-ai-capabilities-and-ai-control-plane/</a></span></li>
+<li id="ref-5"><strong>[5] How we use Insights to improve the agent behind Insights</strong>. Datadog blog, October 30, 2026.<span class="source-url"><a href="https://www.datadoghq.com/blog/improving-insights-agent-observability/">https://www.datadoghq.com/blog/improving-insights-agent-observability/</a></span></li>
+<li id="ref-6"><strong>[6] Compare AI agent changes with Online Experiments in Agent Observability</strong>. Datadog blog, November 4, 2026.<span class="source-url"><a href="https://www.datadoghq.com/blog/online-experiments-agent-observability/">https://www.datadoghq.com/blog/online-experiments-agent-observability/</a></span></li>
+<li id="ref-7"><strong>[7] Online Experiments</strong>. Datadog documentation.<span class="source-url"><a href="https://docs.datadoghq.com/llm_observability/improve/online_experiments/">https://docs.datadoghq.com/llm_observability/improve/online_experiments/</a></span></li>
+<li id="ref-8"><strong>[8] Agent Observability MCP and Skills</strong>. Datadog documentation.<span class="source-url"><a href="https://docs.datadoghq.com/llm_observability/build_with_ai/mcp_server/">https://docs.datadoghq.com/llm_observability/build_with_ai/mcp_server/</a></span></li>
+<li id="ref-9"><strong>[9] From traces to experiments: A loop for improving AI agents</strong>. Datadog blog, September 1, 2026.<span class="source-url"><a href="https://www.datadoghq.com/blog/from-traces-to-experiments-a-loop-for-improving-ai-agents/">https://www.datadoghq.com/blog/from-traces-to-experiments-a-loop-for-improving-ai-agents/</a></span></li>
+<li id="ref-10"><strong>[10] Agent Observability product and pricing page</strong>. Datadog.<span class="source-url"><a href="https://www.datadoghq.com/products/ai/agent-observability/">https://www.datadoghq.com/products/ai/agent-observability/</a></span></li>
+<li id="ref-11"><strong>[11] Dogbase early-access site</strong>. Datadog.<span class="source-url"><a href="https://dogbase.datadoghq.com/">https://dogbase.datadoghq.com/</a></span></li>
+</ol>
+<h3 class="source-group">Databricks and MLflow</h3>
+<ol class="source-list" start="12">
+<li id="ref-12"><strong>[12] Building self-improving agents with Issue Detection powered by MLflow</strong>. Databricks blog, December 15, 2026.<span class="source-url"><a href="https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow">https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow</a></span></li>
+<li id="ref-13"><strong>[13] Detect and monitor issues across MLflow traces</strong>. Databricks on AWS documentation, last updated November 17, 2026.<span class="source-url"><a href="https://docs.databricks.com/aws/en/mlflow3/genai/tracing/observe-with-traces/analyze-traces">https://docs.databricks.com/aws/en/mlflow3/genai/tracing/observe-with-traces/analyze-traces</a></span></li>
+<li id="ref-14"><strong>[14] Automatic Issue Detection</strong>. MLflow documentation.<span class="source-url"><a href="https://mlflow.org/docs/latest/genai/eval-monitor/ai-insights/detect-issues/">https://mlflow.org/docs/latest/genai/eval-monitor/ai-insights/detect-issues/</a></span></li>
+<li id="ref-15"><strong>[15] MLflow 3.19.0 release notes</strong>. GitHub, dated December 21, 2026.<span class="source-url"><a href="https://github.com/mlflow/mlflow/releases/tag/v3.19.0">https://github.com/mlflow/mlflow/releases/tag/v3.19.0</a></span></li>
+<li id="ref-16"><strong>[16] Evaluation Datasets</strong>. MLflow documentation.<span class="source-url"><a href="https://mlflow.org/docs/latest/genai/datasets/">https://mlflow.org/docs/latest/genai/datasets/</a></span></li>
+</ol>
+<h3 class="source-group">Amazon Bedrock AgentCore</h3>
+<ol class="source-list" start="17">
+<li id="ref-17"><strong>[17] Track agent failures with continuous insights in Amazon Bedrock AgentCore</strong>. AWS Machine Learning blog, December 10, 2026.<span class="source-url"><a href="https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/">https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/</a></span></li>
+<li id="ref-18"><strong>[18] Insights: Find recurring agent failures</strong>. AgentCore developer guide.<span class="source-url"><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights.html">https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/insights.html</a></span></li>
+<li id="ref-19"><strong>[19] GetAgentInsight</strong>. AgentCore API reference.<span class="source-url"><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetAgentInsight.html">https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetAgentInsight.html</a></span></li>
+<li id="ref-20"><strong>[20] AgentCore introduces new optimization capabilities to continuously improve agents in production</strong>. AWS What’s New, June 17, 2026.<span class="source-url"><a href="https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-new-optimization-capabilities/">https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-new-optimization-capabilities/</a></span></li>
+<li id="ref-21"><strong>[21] Release notes for Amazon Bedrock AgentCore</strong>. AgentCore developer guide.<span class="source-url"><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html">https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html</a></span></li>
+<li id="ref-22"><strong>[22] Recommendations</strong>. AgentCore developer guide.<span class="source-url"><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization-recommendations.html">https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/optimization-recommendations.html</a></span></li>
+<li id="ref-23"><strong>[23] A/B testing</strong>. AgentCore developer guide.<span class="source-url"><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing.html">https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/ab-testing.html</a></span></li>
+<li id="ref-24"><strong>[24] Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore</strong>. AWS Machine Learning blog, December 18, 2026.<span class="source-url"><a href="https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/">https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/</a></span></li>
+<li id="ref-25"><strong>[25] AgentCore adds cost visibility for every agent and fleet, plus lower-cost evaluations</strong>. AWS What’s New, December 1, 2026.<span class="source-url"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/">https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/</a></span></li>
+<li id="ref-26"><strong>[26] AgentCore agent cost visibility</strong>. AgentCore developer guide.<span class="source-url"><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-agent-cost-visibility.html">https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-agent-cost-visibility.html</a></span></li>
+<li id="ref-27"><strong>[27] Cost estimate coverage and limits</strong>. AgentCore developer guide.<span class="source-url"><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-cost-coverage-by-primitive.html">https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/acv-cost-coverage-by-primitive.html</a></span></li>
+<li id="ref-28"><strong>[28] Amazon Bedrock AgentCore pricing</strong>. AWS.<span class="source-url"><a href="https://aws.amazon.com/bedrock/agentcore/pricing/">https://aws.amazon.com/bedrock/agentcore/pricing/</a></span></li>
+</ol>
+<h3 class="source-group">BigQuery and BQAA</h3>
+<ol class="source-list" start="29">
+<li id="ref-29"><strong>[29] Use BigQuery agent analytics</strong>. Google Cloud documentation.<span class="source-url"><a href="https://docs.cloud.google.com/bigquery/docs/bigquery-agent-analytics">https://docs.cloud.google.com/bigquery/docs/bigquery-agent-analytics</a></span></li>
+<li id="ref-30"><strong>[30] BigQuery Agent Analytics SDK feature reference</strong>. GitHub.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/SDK.md">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/SDK.md</a></span></li>
+<li id="ref-31"><strong>[31] BigQuery Agent Analytics SDK v0.8.0</strong>. GitHub release, notes dated December 1, published December 3, 2026.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/releases/tag/v0.8.0">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/releases/tag/v0.8.0</a></span></li>
+<li id="ref-32"><strong>[32] Evolve agent skills on a schedule</strong>. BigQuery Agent Analytics SDK guide, GitHub. Setup details are in the <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/deploy/skill_evolution_job/README.md">job README</a>.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/docs/guides/scheduled-skill-evolution.md">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/docs/guides/scheduled-skill-evolution.md</a></span></li>
+<li id="ref-33"><strong>[33] Agent Improvement Cycle Demo</strong>. BigQuery Agent Analytics SDK example, GitHub.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/examples/agent_improvement_cycle/README.md">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/examples/agent_improvement_cycle/README.md</a></span></li>
+<li id="ref-34"><strong>[34] Use the BigQuery remote MCP server</strong>. Google Cloud documentation.<span class="source-url"><a href="https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp">https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp</a></span></li>
+<li id="ref-35"><strong>[35] Manage tables</strong>. Google Cloud documentation.<span class="source-url"><a href="https://docs.cloud.google.com/bigquery/docs/managing-tables">https://docs.cloud.google.com/bigquery/docs/managing-tables</a></span></li>
+</ol>
+<div class="source-scope"><strong>Scope.</strong> All pages were read on <time datetime="2026-12-22">December 22, 2026</time>. Docs without a date reflect that day. This is a reading of public posts and documentation. We did not run any product, and every vendor figure is the vendor’s own.</div>
+</section>
+
+<section id="related" class="chapter" aria-labelledby="related-h">
+<p class="chapter-number" aria-hidden="true">Related</p>
+<h2 id="related-h">Related studies</h2>
+<ul>
+<li><a href="/research/langfuse/">Langfuse, lessons for BQAA and the agent lake</a>: evaluation practice, and turning failures into datasets.</li>
+<li><a href="/research/bigquery-agent-lake/">Can BigQuery become the agent lake?</a>: the storage question behind stage S1.</li>
+<li><a href="/research/semantic-ontology-bqaa/">One Semantic Model and Unity Ontology for the BQAA loop</a>: Databricks and Google on shared business context.</li>
+<li><a href="/research/smithdb-vs-bqaa/">SmithDB vs BQAA</a>: another purpose-built trace database, useful next to Dogbase.</li>
+<li><a href="/research/foundry-insights-vs-bqaa/">Foundry Insights vs BQAA</a>: a fourth vendor’s approach to agent insights.</li>
+<li><a href="/research/harbor/">Harbor, lessons for BQAA and the agent lake</a>: running and scoring agent evaluations.</li>
+</ul>
+</section>
+
+</div>
+</div>
+</main>
+
+<footer class="footer">
+<div class="footer-inner">
+<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6"/><path class="bm-a" d="M6 10h9M6 16h12M6 22h7"/><path class="bm-cut" d="M20 9l6 7-6 7"/></svg>
+<div>
+<p class="footer-title">Outside moves in agent analytics</p>
+<p>Independent synthesis on <a href="https://caohy1988.github.io/research/outside-moves-agent-analytics-loop/">caohy1988.github.io/research/outside-moves-agent-analytics-loop/</a>, not a publication of any vendor. Return to <a href="/research/">Field Brief Research</a>. Updated <time datetime="2026-12-22">December 22, 2026</time>.</p>
+</div>
+<a class="back-top" href="#title">Back to top</a>
+</div>
+</footer>
+</body>
+</html>
