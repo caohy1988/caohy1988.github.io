@@ -1,6 +1,106 @@
 {
   "items": [
     {
+      "id": "loglane-agents-page",
+      "tag": "Industry",
+      "kind": "rank",
+      "title": "Loglane Agents page: agent conversations, failures, and cost derived from OpenTelemetry traces",
+      "html": "<a href=\"https://loglane.dev/changelog\">loglane.dev</a> (2026-12-24) — The Agents page builds agent conversations from OTel traces the customer already sends, showing tools run, failed steps, and cost per conversation, with cost, tokens, and errors broken down by model, agent, tool, and user. A conversation counts as failed when a step failed and never succeeded on a later try or drew a thumbs down, and as stuck when one run exceeds 50 model calls; prompts and replies are stored with secrets scrubbed and can be disabled per dataset. <a href=\"briefs/2026-12-24-1234-muse.html\">Full brief</a>.",
+      "added": "2026-12-24T1234",
+      "addedDisplay": "12:34 PM PT",
+      "progress": []
+    },
+    {
+      "id": "databricks-unity-gateway-cost-table",
+      "tag": "Industry",
+      "kind": "rank",
+      "title": "Databricks Unity Gateway cost system table: per-charge model-call spend joinable to traces (Beta)",
+      "html": "<a href=\"https://docs.databricks.com/aws/en/ai-gateway/cost-table\">docs.databricks.com</a> (2026-12-17) — <code>system.ai_gateway.cost</code> records request-level spend through Unity Gateway (Beta, Dec 17 2026), one row per charge component, available within minutes, covering Databricks-hosted and estimated external model costs. Rows carry request/invocation IDs for the usage table and trace_id/span_id for joining spend to the unified trace table&#x27;s prompts, responses, and span hierarchy; the release note frames analysis by model, user, or coding agent session. <a href=\"briefs/2026-12-24-1234-muse.html\">Full brief</a>.",
+      "added": "2026-12-24T1234",
+      "addedDisplay": "12:34 PM PT",
+      "progress": []
+    },
+    {
+      "id": "launchdarkly-shadow-testing",
+      "tag": "Industry",
+      "kind": "rank",
+      "title": "LaunchDarkly shadow testing: candidate models scored on copies of live agent traffic",
+      "html": "<a href=\"https://launchdarkly.com/changelog/test-a-new-model-on-real-traffic-with-shadow-testing\">launchdarkly.com</a> (2026-12-17) — Shadow testing sends a copy of a share of live production requests to a candidate model or prompt in the background, scores both answers with the same judges, and compares quality, cost, and latency while users only receive the live variation. A winning candidate moves into a guarded rollout from the same config; each shadowed request and judge run counts as extra AI runs and provider calls. <a href=\"briefs/2026-12-24-1234-muse.html\">Full brief</a>.",
+      "added": "2026-12-24T1234",
+      "addedDisplay": "12:34 PM PT",
+      "progress": []
+    },
+    {
+      "id": "palantir-agent-manager",
+      "tag": "Industry",
+      "kind": "rank",
+      "title": "Palantir Agent SDK and Agent Manager generally available in Foundry",
+      "html": "<a href=\"https://palantir.com/docs/foundry/announcements\">palantir.com</a> (2026-12-15) — Agent Manager (GA Dec 15 2026) lets operators browse agents and monitor their sessions across Foundry workflows — including Workshop-embedded and Automate-started sessions — with session search/filter, error investigation, and a debugging view. Agents are built with Agent SDK in TypeScript, published as versioned Foundry resources, and can pause for human review mid-session. <a href=\"briefs/2026-12-24-1234-muse.html\">Full brief</a>.",
+      "added": "2026-12-24T1234",
+      "addedDisplay": "12:34 PM PT",
+      "progress": []
+    },
+    {
+      "id": "scale-agentic-co-benchmark",
+      "tag": "Industry",
+      "kind": "rank",
+      "title": "Scale Agentic Co.: agents in a real startup's workspace; best model fully passes 23.6% of attempts",
+      "html": "<a href=\"https://labs.scale.com/blog/agentic-co\">labs.scale.com</a> (2026-12-22) — Vendor-reported benchmark: 55 tasks across 10 applications with 303 MCP tools inside a real startup&#x27;s historical workspace; passing requires every rubric criterion plus 14 safety checks across 14 models at maximum reasoning effort. The best model averaged 74.2% rubric score but fully passed only 23.6% of attempts (median model 1% pass@1), and 32% of failed runs acted on stale or superseded information. <a href=\"briefs/2026-12-24-1234-muse.html\">Full brief</a>.",
+      "added": "2026-12-24T1234",
+      "addedDisplay": "12:34 PM PT",
+      "progress": []
+    },
+    {
+      "id": "gitlab-mcp-audit-events",
+      "tag": "Industry",
+      "kind": "rank",
+      "title": "GitLab 19.6 records an audit event for every tool call through its MCP server",
+      "html": "<a href=\"https://docs.gitlab.com/releases/19/gitlab-19-6-released\">docs.gitlab.com</a> (2026-11-19) — Every action an agent takes through the GitLab MCP server creates a server-side audit event recording who performed it, what they did, which resource was affected, and when, with no client-side tracking required. Events are marked as MCP-originated so agent actions are distinguishable from direct human actions, and surface under AI &gt; Governance &gt; Audit events. <a href=\"briefs/2026-12-24-1234-muse.html\">Full brief</a>.",
+      "added": "2026-12-24T1234",
+      "addedDisplay": "12:34 PM PT",
+      "progress": []
+    },
+    {
+      "id": "rasa-tracing-content-default",
+      "tag": "Industry",
+      "kind": "rank",
+      "title": "Rasa 3.23.0: exported spans exclude content unless opted in, and voice spans are renamed",
+      "html": "<a href=\"https://rasa.com/docs/reference/changelogs/rasa-pro-changelog\">rasa.com</a> (2026-12-15) — In 3.23.0, Jaeger/OTel span exports leave voice transcripts, synthesized text, and exception messages out unless <code>capture_content: true</code> is set per tracing entry (the old env switch is deprecated), and every voice span, attribute, and span event moves under a <code>rasa.voice.</code> prefix, breaking saved queries on the old names. <a href=\"briefs/2026-12-24-1234-muse.html\">Full brief</a>.",
+      "added": "2026-12-24T1234",
+      "addedDisplay": "12:34 PM PT",
+      "progress": []
+    },
+    {
+      "id": "notra-mcp-analytics",
+      "tag": "Industry",
+      "kind": "rank",
+      "title": "Notra MCP analytics: never-called tools, recovery sequences, and stated agent goals",
+      "html": "<a href=\"https://usenotra.com/changelog/mcp-analytics-tool-usage-and-embeds\">usenotra.com</a> (2026-12-05) — Wrapping an MCP server with Notra&#x27;s SDK yields per-tool calls, errors, p95 latency, and response size, plus before/after tool sequences and failure-recovery paths per tool. Differentiating views list tools no agent ever called and aggregate the goals agents stated alongside the tool each goal ended up calling, with a server-version picker for release comparison. <a href=\"briefs/2026-12-24-1234-muse.html\">Full brief</a>.",
+      "added": "2026-12-24T1234",
+      "addedDisplay": "12:34 PM PT",
+      "progress": []
+    },
+    {
+      "id": "arxiv-2612-38007-error-localization",
+      "tag": "Academy",
+      "kind": "rank",
+      "title": "Where Does the Error Live? A three-level framework for evaluating multi-agent workflows in production",
+      "html": "<a href=\"https://arxiv.org/abs/2612.38007\">arXiv:2612.38007</a> — Full PDF read. On a 70+-agent production diagnostic workflow, resolution records serve as free ground truth: 14-week scored time series (n=408) separates reach interventions (misdirection 23.9%→16.6%) from specificity interventions (middle band −14.4pp, mass to both tails, Table 2). Anti-anchored causal-graph attribution over 172 misaligned cases classifies 68% as Attention failures (evidence reachable but unused; Table 3), with failure-class agreement only κ=0.431, and LLM fact-extraction non-determinism alone swings verifier F1 0.760→0.550 (Table 5). <a href=\"briefs/2026-12-24-1234-muse.html\">Full brief</a>.",
+      "added": "2026-12-24T1234",
+      "addedDisplay": "12:34 PM PT",
+      "progress": []
+    },
+    {
+      "id": "arxiv-2612-38321-evaluator-attribution",
+      "tag": "Academy",
+      "kind": "rank",
+      "title": "How Do We Know the Evaluator Didn't Complete the Task Itself? Evaluator-obtained results credited to the agent under test",
+      "html": "<a href=\"https://arxiv.org/abs/2612.38321\">arXiv:2612.38321</a> — Full PDF read including appendices. In 24 simulated-handoff runs, all 8 reports where the evaluator alone obtained the handoff code quoted the exact code and would pass an outcome-match check; 2 explicitly credited the agent under test with the evaluator&#x27;s own successful request (Table 2/Table 3). Only actor-split call logs with a snapshot at agent-finish distinguish the cases; small single-simulation existence proof, both errors on one document. <a href=\"briefs/2026-12-24-1234-muse.html\">Full brief</a>.",
+      "added": "2026-12-24T1234",
+      "addedDisplay": "12:34 PM PT",
+      "progress": []
+    },
+    {
       "id": "aws-bedrock-agentcore-third-party-guardrails",
       "tag": "Industry",
       "kind": "rank",
@@ -12609,6 +12709,27 @@
   ],
   "runs": [
     {
+      "id": "2026-12-24T1234",
+      "date": "2026-12-24",
+      "display": "Dec 24 · 12:34 PT",
+      "href": "briefs/2026-12-24-1234-muse.html",
+      "analyzer": "Muse",
+      "added": [
+        "loglane-agents-page",
+        "databricks-unity-gateway-cost-table",
+        "launchdarkly-shadow-testing",
+        "palantir-agent-manager",
+        "scale-agentic-co-benchmark",
+        "gitlab-mcp-audit-events",
+        "rasa-tracing-content-default",
+        "notra-mcp-analytics",
+        "arxiv-2612-38007-error-localization",
+        "arxiv-2612-38321-evaluator-attribution"
+      ],
+      "updated": [],
+      "note": "PUBLISH (10 NEW: 8 Industry, 2 Academy arXiv:2612.38007 + arXiv:2612.38321; 0 progress). 14 packs (Agy 4, Muse 5, DSH 5 incl. extra seats 1207/1209; 13 in merge window; all PACK_DONE; 0 missing hours); arXiv ceiling 2612.39769 (holiday hold); blog lane 1 post checked / 0 carded (gaps: xAI 403, Moonshot no feed, Reddit/LinkedIn unread)."
+    },
+    {
       "id": "2026-12-24T0034",
       "date": "2026-12-24",
       "display": "Dec 24 · 00:34 PT",
@@ -17415,6 +17536,14 @@
     }
   ],
   "briefs": [
+    {
+      "id": "2026-12-24T1234",
+      "date": "2026-12-24",
+      "display": "Dec 24 · 12:34 PT",
+      "href": "briefs/2026-12-24-1234-muse.html",
+      "analyzer": "Muse",
+      "title": "A quiet Christmas Eve in-window — and the cost, attribution, and audit questions underneath it"
+    },
     {
       "id": "2026-12-24T0034",
       "date": "2026-12-24",
