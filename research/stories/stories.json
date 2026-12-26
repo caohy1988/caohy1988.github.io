@@ -1,8 +1,26 @@
 {
-  "updatedAt": "2026-12-22T16:30:20-08:00",
+  "updatedAt": "2026-12-26T10:27:51-08:00",
   "title": "BigQuery Agent Analytics (BQAA)",
   "blurb": "Every story here explicitly features BigQuery Agent Analytics — customers, essays, talks, and community write-ups that show the product helping teams observe, evaluate, and improve agents. Pointers only; the source remains the authority.",
   "entries": [
+    {
+      "id": "github-krfbrothers-dua-backend-opt-in-bq-traces-316-2026-12-25",
+      "kind": "community",
+      "source": "GitHub · KRFbrothers/Dua-Backend",
+      "date": "2026-12-25",
+      "displayDate": "Dec 25, 2026",
+      "title": "Engine: opt-in BigQuery traces (ADK analytics plugin, chat text off by default)",
+      "href": "https://github.com/KRFbrothers/Dua-Backend/pull/316",
+      "why": "The backend of an AI chat app adds ADK’s official BigQuery Agent Analytics plugin to its ADK engine runs. The aim is to see in one place which tool was slow or failed and how many tokens a run used, instead of searching scattered Cloud Logging rows. It is off by default, and message text stays out of BigQuery unless a second switch is turned on, with secrets redacted. The repo includes setup steps and example SQL. Early project: merged Dec 25, 2026, and the pull request says it has not been tested against a live BigQuery table yet.",
+      "tags": [
+        "BigQuery Agent Analytics",
+        "BQAA",
+        "GitHub",
+        "ADK",
+        "privacy",
+        "token usage"
+      ]
+    },
     {
       "id": "nl2sql-ai-grade-tool-path-separately-bqaa-sdk-2026-12-20",
       "kind": "essay",
@@ -18,6 +36,24 @@
         "SDK",
         "evaluation",
         "tool trajectory"
+      ]
+    },
+    {
+      "id": "youtube-ai-systems-decoded-film-23-agents-cli-bqaa-2026-12-20",
+      "kind": "video",
+      "source": "YouTube · AI Systems Decoded",
+      "date": "2026-12-20",
+      "displayDate": "Dec 20, 2026",
+      "title": "Agents CLI: Skills, Agent Mode and Human Mode | Google Cloud Agentic Architect · Film 23",
+      "href": "https://www.youtube.com/watch?v=zC1l-Y0-R9o",
+      "why": "A 16-minute lesson from a free, independent course for the Google Cloud Professional Agentic Architect exam. Its second chapter, \"A binder is not a meter (BigQuery Agent Analytics plugin)\", runs more than four minutes and explains how a skill for a coding agent differs from a runtime plugin that records a live agent. The rest covers the seven Agents CLI skills and agent mode versus human mode.",
+      "tags": [
+        "BigQuery Agent Analytics",
+        "BQAA",
+        "Agents CLI",
+        "ADK",
+        "education",
+        "video"
       ]
     },
     {
@@ -148,6 +184,42 @@
         "AlloyDB",
         "prompt versioning",
         "self-correcting agent"
+      ]
+    },
+    {
+      "id": "medium-andrei-fateev-part-5-conversation-logging-bqaa-finops-2026-12-04",
+      "kind": "essay",
+      "source": "Medium · Andrei Fateev",
+      "date": "2026-12-04",
+      "displayDate": "Dec 4, 2026",
+      "title": "Part 5: Production Observability, Quality Evaluation & Token FinOps with BigQuery Conversation Logging and Agent Analytics",
+      "href": "https://medium.com/@andrei_15463/part-5-production-observability-quality-evaluation-token-finops-with-bigquery-conversation-ec91a49a6f4e",
+      "why": "The fifth part of a series on running data agents on BigQuery. It shows BigQuery’s built-in conversation logging and the ADK BigQueryAgentAnalyticsPlugin writing to the same agent_events table, then gives SQL that rebuilds each turn with its question, answer, tokens and latency and sorts problem turns by the fix they need. The BigQuery Agent Analytics SDK checks the logged data. It also lists gaps to plan for, such as agents that are not logged and logging errors that fail silently.",
+      "tags": [
+        "BigQuery Agent Analytics",
+        "BQAA",
+        "ADK",
+        "conversation logging",
+        "FinOps",
+        "SQL"
+      ]
+    },
+    {
+      "id": "github-journeygraph-google-adk-bigquery-example-46-2026-12-01",
+      "kind": "community",
+      "source": "GitHub · GermanGerken/journeygraph",
+      "date": "2026-12-01",
+      "displayDate": "Dec 1, 2026",
+      "title": "docs: add a Google ADK example that compares runs from BigQuery Agent Analytics",
+      "href": "https://github.com/GermanGerken/journeygraph/pull/46",
+      "why": "JourneyGraph, an open-source tool that compares versions of an agent, adds an example built on the events that ADK’s BigQueryAgentAnalyticsPlugin writes to BigQuery. One SQL query turns the agent_events table into JourneyGraph’s format, so a team can see what changed between two versions in tool calls, errors and outcomes. The author ran it on a real BigQuery table with synthetic data: in the version with a planted fault, success fell from 100% to 95% and errors in one tool rose from 0% to 15%. Small community project, merged Dec 1, 2026.",
+      "tags": [
+        "BigQuery Agent Analytics",
+        "BQAA",
+        "GitHub",
+        "ADK",
+        "agent_events",
+        "version comparison"
       ]
     },
     {
@@ -282,6 +354,24 @@
         "ADK",
         "BigQuery ML",
         "recipe"
+      ]
+    },
+    {
+      "id": "medium-google-cloud-pankaj-patil-bqaa-token-usage-alerting-2026-10-06",
+      "kind": "essay",
+      "source": "Google Cloud – Community (Medium) · Pankaj Patil",
+      "date": "2026-10-06",
+      "displayDate": "Oct 6, 2026",
+      "title": "How to leverage ‘BigQuery Agent Analytics for Google ADK’ for Real-Time Gemini Token Usage Monitoring and Alerting?",
+      "href": "https://medium.com/google-cloud/how-to-leverage-bigquery-agent-analytics-for-google-adk-for-real-time-gemini-token-usage-1533719eeef9",
+      "why": "A step-by-step guide to tracking Gemini token cost with the BigQuery Agent Analytics plugin, which the author calls \"an out-of-the-box observability solution for ADK-based agents\". It builds a small history agent, logs its requests and token counts to BigQuery, and gives SQL that prices each prompt by user. A scheduled query and a Cloud Monitoring alert then flag any user who goes over a token limit.",
+      "tags": [
+        "BigQuery Agent Analytics",
+        "BQAA",
+        "ADK",
+        "token usage",
+        "FinOps",
+        "alerts"
       ]
     },
     {
