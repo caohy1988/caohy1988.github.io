@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agent observability competitive study: ten tools by November 2026 downloads — Field Brief</title>
-<meta name="description" content="A plain-language competitive study of agent observability: ten tools from a November 2026 download ranking, checked against npm and PyPI, PostHog’s fast year, and how Langfuse, MLflow, Logfire and PostHog compare on price, license and self-hosting.">
-<meta property="og:title" content="Agent observability competitive study: ten tools by November 2026 downloads"><meta property="og:description" content="Ten tools compared: who is rising, and which to pick. Download figures checked against public data."><meta property="og:type" content="article"><meta property="og:url" content="https://caohy1988.github.io/research/agent-observability-competitive-study/">
+<meta name="description" content="A plain-language competitive study of agent observability: ten tools from a November 2026 download ranking, checked against npm and PyPI, the fastest risers, and how Langfuse, MLflow, Logfire and PostHog compare on price, license and self-hosting.">
+<meta property="og:title" content="Agent observability competitive study: ten tools by November 2026 downloads"><meta property="og:description" content="Ten tools compared: who is rising, and which to pick. Download figures checked against public data. Includes 20 prioritized feature gaps for BigQuery Agent Analytics."><meta property="og:type" content="article"><meta property="og:url" content="https://caohy1988.github.io/research/agent-observability-competitive-study/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%231b2129'/%3E%3Cpath%20d='M6%2010h9M6%2016h12M6%2022h7'%20stroke='%2391c3e8'%20stroke-width='3'/%3E%3Cpath%20d='M20%209l6%207-6%207'%20fill='none'%20stroke='%23f2622e'%20stroke-width='2.6'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://caohy1988.github.io/research/agent-observability-competitive-study/">
 <meta name="theme-color" content="#1b2129">
@@ -73,19 +73,19 @@
 <li><strong>The slides’ download figures can be reproduced.</strong> All ten are within 1% of public data, once you count the packages that fit the slides best. <a href="#packages">Table 4</a> lists them.</li>
 <li><strong>PostHog is rising fast, and it is not alone.</strong> Its AI package went from 0.30 million to 6.06 million downloads a month in one year. Raindrop’s JavaScript package and Langfuse’s newer one grew even faster.</li>
 <li><strong>Which to pick:</strong> start from what you already use. If you are starting from nothing, try Langfuse first.</li>
-<li><strong>For BigQuery Agent Analytics (BQAA):</strong> being open source will not set it apart. Langfuse and MLflow already are.</li>
+<li><strong>For BigQuery Agent Analytics (BQAA):</strong> being open source will not set it apart. Langfuse and MLflow already are. <a href="#bqaa">Section 6</a> lists 20 gaps, each with a feature request and a priority. Five are urgent.</li>
 </ul>
 </div>
 </div>
 
 <div class="hero-notes">
 <div class="move-strip" role="group" aria-label="Four headline numbers">
-<div class="move"><span class="move-date">60.2M</span><span class="move-label">Langfuse downloads in November, the most of the ten</span></div>
+<div class="move"><span class="move-date">60.2M</span><span class="move-label">Langfuse downloads in November by our count, the most of the ten. The slide says 59.98M.</span></div>
 <div class="move"><span class="move-date">3×</span><span class="move-label">as many downloads in third place (Logfire) as in fourth (PostHog)</span></div>
 <div class="move"><span class="move-date">20×</span><span class="move-label">growth of PostHog’s AI package in one year</span></div>
 <div class="move"><span class="move-date">Up 69%</span><span class="move-label">Amplitude AI’s daily downloads from October to November, the fastest growth of the ten</span></div>
 </div>
-<p>We wrote this for the BQAA team.</p>
+<p>We wrote this for the BQAA team. If that is you, go straight to <a href="#bqaa">what to learn and what to build</a>.</p>
 <p class="citation-key"><strong>How to read the numbers.</strong> “Slide” means the figure on the six slides. “We counted” means our own sum from npm and PyPI, the public libraries where developers get JavaScript and Python packages. M means million. Numbers in brackets link to the sources.</p>
 <p class="hero-meta">Public sources only, read on <time datetime="2026-12-27">December 27, 2026</time>. Part of the <a href="/research/">Field Brief research archive</a>.</p>
 </div>
@@ -97,10 +97,10 @@
 <ol>
 <li><a href="#what"><span class="toc-num">01</span> What it is</a></li>
 <li><a href="#ranking"><span class="toc-num">02</span> The ten tools</a></li>
-<li><a href="#posthog"><span class="toc-num">03</span> A fast riser</a></li>
+<li><a href="#posthog"><span class="toc-num">03</span> Fast risers</a></li>
 <li><a href="#top-four"><span class="toc-num">04</span> The top four up close</a></li>
 <li><a href="#pick"><span class="toc-num">05</span> Which to pick</a></li>
-<li><a href="#bqaa"><span class="toc-num">06</span> Why it matters for BQAA</a></li>
+<li><a href="#bqaa"><span class="toc-num">06</span> BQAA: lessons and gaps</a></li>
 <li><a href="#unconfirmed"><span class="toc-num">07</span> Unconfirmed</a></li>
 <li><a href="#sources"><span class="toc-num">08</span> Sources</a></li>
 <li><a href="#related"><span class="toc-num">—</span> Related</a></li>
@@ -154,7 +154,7 @@
 <p>Among the ten, third place has about three times the downloads of fourth. After that the numbers fall quickly.</p>
 
 <figure class="viz viz-rank" aria-labelledby="fig2-cap">
-<figcaption id="fig2-cap">Figure 2. Downloads in November 2026<span class="viz-sub">npm and PyPI together. <a href="#packages">Table 4</a> shows which packages we counted.</span></figcaption>
+<figcaption id="fig2-cap">Figure 2. Downloads in November 2026<span class="viz-sub">npm and PyPI together. The bars show our count. <a href="#packages">Table 4</a> shows which packages we counted.</span></figcaption>
 <table class="rank" aria-labelledby="fig2-cap">
 <colgroup><col class="r-name"><col class="r-bar"><col class="r-num"><col class="r-num"><col class="r-chg"></colgroup>
 <thead><tr><th scope="col" class="is-left">Product</th><td aria-hidden="true"></td><th scope="col">We counted</th><th scope="col">Slide</th><th scope="col">Change from October</th></tr></thead>
@@ -166,7 +166,7 @@
 <tr><th scope="row"><span class="rank-no">5</span>Traceloop</th><td class="b" aria-hidden="true"><span class="bar"><span class="bar-main" style="--w:5.6%"></span></span></td><td class="n" data-label="We counted"><strong>3.39M</strong></td><td class="n" data-label="Slide">3.38M</td><td class="n" data-label="Change from October"><strong>up 19%</strong><span class="was">slide: up 19%</span></td></tr>
 <tr><th scope="row"><span class="rank-no">6</span>Opik</th><td class="b" aria-hidden="true"><span class="bar"><span class="bar-main" style="--w:4.7%"></span></span></td><td class="n" data-label="We counted"><strong>2.86M</strong></td><td class="n" data-label="Slide">2.83M</td><td class="n" data-label="Change from October"><strong>up 14%</strong><span class="was">slide: up 14%</span></td></tr>
 <tr><th scope="row"><span class="rank-no">7</span>Raindrop</th><td class="b" aria-hidden="true"><span class="bar"><span class="bar-main" style="--w:1.9%"></span></span></td><td class="n" data-label="We counted"><strong>1.13M</strong></td><td class="n" data-label="Slide">1.13M</td><td class="n" data-label="Change from October"><strong>up 27%</strong><span class="was">slide: up 26%</span></td></tr>
-<tr class="is-differs"><th scope="row"><span class="rank-no">8</span>Arize Phoenix</th><td class="b" aria-hidden="true"><span class="bar"><span class="bar-main" style="--w:1.5%"></span></span></td><td class="n" data-label="We counted"><strong>0.93M</strong></td><td class="n" data-label="Slide">0.93M</td><td class="n" data-label="Change from October"><strong>down 4%</strong><span class="was">slide: up 3%</span></td></tr>
+<tr class="is-differs"><th scope="row"><span class="rank-no">8</span>Arize Phoenix</th><td class="b" aria-hidden="true"><span class="bar"><span class="bar-main" style="--w:1.5%"></span><span class="bar-note">Ours: down 4%. Slide: up 3%.</span></span></td><td class="n" data-label="We counted"><strong>0.93M</strong></td><td class="n" data-label="Slide">0.93M</td><td class="n" data-label="Change from October"><strong>down 4%</strong><span class="was">slide: up 3%</span></td></tr>
 <tr><th scope="row"><span class="rank-no">9</span>Amplitude AI</th><td class="b" aria-hidden="true"><span class="bar"><span class="bar-main" style="--w:1.5%"></span></span></td><td class="n" data-label="We counted"><strong>0.88M</strong></td><td class="n" data-label="Slide">0.88M</td><td class="n" data-label="Change from October"><strong>up 69%</strong><span class="was">slide: up 69%</span></td></tr>
 <tr><th scope="row"><span class="rank-no">10</span>LangWatch</th><td class="b" aria-hidden="true"><span class="bar"><span class="bar-main" style="--w:1.2%"></span></span></td><td class="n" data-label="We counted"><strong>0.73M</strong></td><td class="n" data-label="Slide">0.72M</td><td class="n" data-label="Change from October"><strong>up 36%</strong><span class="was">slide: up 35%</span></td></tr>
 </tbody>
@@ -178,12 +178,12 @@
 <p>All ten download figures are within 1% of public data. Where a product has several packages, we used the ones that fit the slides best. PostHog’s 13 monthly figures are also within 1%. For seven tools, the growth figure matches as well: Langfuse, PostHog, Traceloop, Opik, Raindrop, Amplitude AI and LangWatch.</p>
 <p>Four of the ten need a note.</p>
 <ul>
-<li><strong>Langfuse: the total depends on which packages you count.</strong> Langfuse is moving its JavaScript users from an older package to newer ones&#8288;<sup class="cite"><a href="#ref-17">[17]</a></sup>, and both are still widely used. Add its Python package, the older JavaScript package and the main newer one, and you get 60.2 million, up 8%. Both figures match the slide. Leave out the newer package and you get 41.0 million. The slide does not say what it counted, so our choice is a best guess.</li>
+<li><strong>Langfuse: 60.2 million is three packages added up.</strong> They are the Python package <code>langfuse</code> (31.3 million), the older JavaScript package <code>langfuse</code> (9.7 million) and the main newer one, <code>@langfuse/tracing</code> (19.2 million). Langfuse has retired the older one&#8288;<sup class="cite"><a href="#ref-17">[17]</a></sup>, but it is still widely downloaded. The sum is up 8%, like the slide. The slide does not name its packages, so this is our best guess.</li>
 <li><strong>MLflow: the slide’s total fits its tracing packages, not the full one.</strong> The tracing packages&#8288;<sup class="cite"><a href="#ref-6">[6]</a></sup> had 19.07 million downloads, the same as the slide. The full MLflow package had 23.6 million.
 <p>Installing the full package brings in the Python tracing package too&#8288;<sup class="cite"><a href="#ref-5">[5]</a></sup>. So some of these downloads probably come from people who wanted MLflow for something else, such as model training.</p>
-<p>The slide calls MLflow volatile, and that is fair. Its count was 24.7 million in August, 15.5 million in September and 19.1 million in November&#8288;<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup>.</p></li>
-<li><strong>Logfire: the total matches, and the month was nearly flat.</strong> Over a longer stretch, the slide’s word, volatile, is fair. Its count was 26.5 million in July, 14.1 million in August and 18.4 million in November&#8288;<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup>. Some of its downloads also come along with Pydantic AI, which installs Logfire as standard&#8288;<sup class="cite"><a href="#ref-7">[7]</a></sup>.</li>
-<li><strong>Arize Phoenix: the total matches, but the trend does not.</strong> The slide says up 3%. We get down 4%.</li>
+<p>The slide calls MLflow volatile but does not say what that means. Its count did swing. It was 24.7 million in August, 15.5 million in September and 19.1 million in November&#8288;<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup>.</p></li>
+<li><strong>Logfire: the total matches, and the month was nearly flat.</strong> The slide calls Logfire volatile too, again without saying why. Its count was 26.5 million in July, 14.1 million in August and 18.4 million in November&#8288;<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup>. Some of its downloads also come along with Pydantic AI, which installs Logfire as standard&#8288;<sup class="cite"><a href="#ref-7">[7]</a></sup>.</li>
+<li><strong>Arize Phoenix: the total matches, but the trend does not.</strong> The slide says up 3%. We get down 4%. We tried every mix of ten Phoenix packages, 1,023 in all. None gives both the slide’s total and its growth.</li>
 </ul>
 <p>The lower places depend on which packages you count. Add LangWatch’s testing library, and it moves from tenth to eighth. Count Phoenix by its tracing packages, as we do for MLflow, and it moves from eighth to seventh. Add one more Raindrop package, and it nearly catches Opik. <a href="#other-counts">Table 5</a> has these counts.</p>
 
@@ -198,14 +198,15 @@
 </section>
 
 <section id="posthog" class="chapter" aria-labelledby="posthog-h">
-<p class="chapter-number" aria-hidden="true">03 / A fast riser</p>
-<h2 id="posthog-h"><span class="visually-hidden">3. </span>PostHog grew twentyfold in a year</h2>
+<p class="chapter-number" aria-hidden="true">03 / Fast risers</p>
+<h2 id="posthog-h"><span class="visually-hidden">3. </span>PostHog grew twentyfold in a year, and it is not alone</h2>
 <p>PostHog is best known for showing teams how people use their app. Its AI package had about 298,000 downloads in November 2025. A year later it had 6.06 million.</p>
 
 <figure class="viz viz-cols" aria-labelledby="fig3-cap">
 <figcaption id="fig3-cap">Figure 3. PostHog AI package, downloads per month<span class="viz-sub">Millions of downloads from npm, November 2025 to November 2026&#8288;<sup class="cite"><a href="#ref-2">[2]</a></sup>.</span></figcaption>
+<p class="cols-note">Every third month is labeled here. The table below has them all.</p>
 <div role="img" aria-label="Column chart. Monthly downloads rise every month, from 0.30 million in November 2025 to 6.06 million in November 2026. The exact counts are in the table below the chart.">
-<ol class="cols"><li class="col is-end"><span class="col-val">0.30</span><span class="col-bar" style="--h:4.9"></span></li><li class="col"><span class="col-val">0.37</span><span class="col-bar" style="--h:6.1"></span></li><li class="col"><span class="col-val">0.44</span><span class="col-bar" style="--h:7.2"></span></li><li class="col"><span class="col-val">0.56</span><span class="col-bar" style="--h:9.2"></span></li><li class="col"><span class="col-val">0.91</span><span class="col-bar" style="--h:15.0"></span></li><li class="col"><span class="col-val">1.07</span><span class="col-bar" style="--h:17.6"></span></li><li class="col"><span class="col-val">1.25</span><span class="col-bar" style="--h:20.7"></span></li><li class="col"><span class="col-val">1.66</span><span class="col-bar" style="--h:27.3"></span></li><li class="col"><span class="col-val">2.18</span><span class="col-bar" style="--h:35.9"></span></li><li class="col"><span class="col-val">2.74</span><span class="col-bar" style="--h:45.2"></span></li><li class="col"><span class="col-val">3.82</span><span class="col-bar" style="--h:63.1"></span></li><li class="col"><span class="col-val">5.02</span><span class="col-bar" style="--h:82.9"></span></li><li class="col is-end"><span class="col-val">6.06</span><span class="col-bar" style="--h:100.0"></span></li></ol>
+<ol class="cols"><li class="col is-end is-key"><span class="col-val">0.30</span><span class="col-bar" style="--h:4.9"></span></li><li class="col"><span class="col-val">0.37</span><span class="col-bar" style="--h:6.1"></span></li><li class="col"><span class="col-val">0.44</span><span class="col-bar" style="--h:7.2"></span></li><li class="col is-key"><span class="col-val">0.56</span><span class="col-bar" style="--h:9.2"></span></li><li class="col"><span class="col-val">0.91</span><span class="col-bar" style="--h:15.0"></span></li><li class="col"><span class="col-val">1.07</span><span class="col-bar" style="--h:17.6"></span></li><li class="col is-key"><span class="col-val">1.25</span><span class="col-bar" style="--h:20.7"></span></li><li class="col"><span class="col-val">1.66</span><span class="col-bar" style="--h:27.3"></span></li><li class="col"><span class="col-val">2.18</span><span class="col-bar" style="--h:35.9"></span></li><li class="col is-key"><span class="col-val">2.74</span><span class="col-bar" style="--h:45.2"></span></li><li class="col"><span class="col-val">3.82</span><span class="col-bar" style="--h:63.1"></span></li><li class="col"><span class="col-val">5.02</span><span class="col-bar" style="--h:82.9"></span></li><li class="col is-end is-key"><span class="col-val">6.06</span><span class="col-bar" style="--h:100.0"></span></li></ol>
 <div class="col-months"><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div>
 <div class="col-years"><span>2025</span><span>2026</span></div>
 </div>
@@ -235,7 +236,7 @@
 <p><strong>Every month beat the one before.</strong> November’s total was 21% above October’s. The daily average rose more, by 25%, because November is a day shorter.</p>
 <p><strong>This counts JavaScript only.</strong> PostHog’s Python AI code ships inside its general Python package. That package had 49.1 million downloads in November for all uses&#8288;<sup class="cite"><a href="#ref-9">[9]</a></sup>, and nothing public shows how many were for AI.</p>
 
-<h3>PostHog is not the only one</h3>
+<h3>Who grew faster than PostHog</h3>
 <p>Five other JavaScript packages in <a href="#packages">Table 4</a> grew even faster over the same year:</p>
 <ul>
 <li><strong><a href="https://api.npmjs.org/downloads/range/2025-11-01:2026-11-30/raindrop-ai">Raindrop</a>:</strong> from 13,000 to 821,000 downloads a month, about 62 times as many.</li>
@@ -243,7 +244,24 @@
 <li><strong><a href="https://api.npmjs.org/downloads/range/2025-11-01:2026-11-30/@amplitude/ai">Amplitude AI</a>:</strong> first published in March 2026, and already at 831,000 downloads a month.</li>
 <li><strong><a href="https://api.npmjs.org/downloads/range/2025-11-01:2026-11-30/logfire">Logfire</a> and <a href="https://api.npmjs.org/downloads/range/2025-11-01:2026-11-30/mlflow-tracing">MLflow</a>:</strong> about 29 and 24 times as many, but both of their JavaScript packages are still small.</li>
 </ul>
-<p>This covers JavaScript only. PyPI Stats, which we used for Python, keeps only 180 days&#8288;<sup class="cite"><a href="#ref-4">[4]</a></sup>.</p>
+<p><strong>Python grew more slowly.</strong> We checked the same year in PyPI’s full public records&#8288;<sup class="cite"><a href="#ref-58">[58]</a></sup>. Raindrop’s Python package grew most, to about 7.6 times as many downloads a month. Logfire’s reached 4.9 times and Langfuse’s 3.6 times. Arize Phoenix’s main Python package fell 79%.</p>
+<details class="exact is-wide">
+<summary>Python downloads a year apart</summary>
+<table class="compare" aria-label="Python downloads by tool, November 2025 and November 2026">
+<thead><tr><th scope="col">Python package</th><th scope="col">Nov 2025</th><th scope="col">Nov 2026</th><th scope="col">Growth</th></tr></thead>
+<tbody>
+<tr><th scope="row">Langfuse</th><td class="num">8,615,741</td><td class="num">31,382,065</td><td class="num">3.6 times</td></tr>
+<tr><th scope="row">MLflow tracing</th><td class="num">7,690,651</td><td class="num">19,036,120</td><td class="num">2.5 times</td></tr>
+<tr><th scope="row">Logfire</th><td class="num">3,697,903</td><td class="num">17,941,380</td><td class="num">4.9 times</td></tr>
+<tr><th scope="row">Traceloop</th><td class="num">1,455,354</td><td class="num">2,513,643</td><td class="num">1.7 times</td></tr>
+<tr><th scope="row">Opik</th><td class="num">1,135,241</td><td class="num">2,593,092</td><td class="num">2.3 times</td></tr>
+<tr><th scope="row">Raindrop</th><td class="num">40,815</td><td class="num">311,637</td><td class="num">7.6 times</td></tr>
+<tr><th scope="row">LangWatch</th><td class="num">170,330</td><td class="num">448,003</td><td class="num">2.6 times</td></tr>
+<tr><th scope="row">Arize Phoenix</th><td class="num">2,614,270</td><td class="num">549,124</td><td class="num">down 79%</td></tr>
+<tr><th scope="row">Amplitude AI</th><td class="num">Not out yet</td><td class="num">49,829</td><td class="num">New in March 2026</td></tr>
+</tbody>
+</table>
+</details>
 
 <h3>How far ahead is Langfuse?</h3>
 <p>The slides say Langfuse has nearly 10 times PostHog’s downloads. That is right if you add Langfuse’s Python and JavaScript downloads together. But PostHog’s figure is JavaScript only. Compare JavaScript with JavaScript, and Langfuse has just under five times as many.</p>
@@ -264,34 +282,34 @@
 <p>All four record what an agent does. They differ in what is free, how use is counted, and whether you can run them yourself.</p>
 
 <figure class="viz viz-deals" aria-labelledby="fig5-cap">
-<figcaption id="fig5-cap">Figure 5. What you get for free, and whether you can run it yourself<span class="viz-sub">Vendor pages on December 27, 2026. The large numbers use different units, so do not compare them directly. Full bar: free to run yourself. Half bar: free, but without support. Empty bar: paid only.</span></figcaption>
+<figcaption id="fig5-cap">Figure 5. What you get for free, and whether you can run it yourself<span class="viz-sub">Vendor pages on December 27, 2026. The large numbers use different units, so do not compare them directly. The bars show whether you can run it yourself: full is free, half is free without support, empty is paid only.</span></figcaption>
 <div class="deals">
 <div class="deal">
 <p class="deal-name">Langfuse</p>
 <p class="deal-big"><strong>50,000</strong> units a month</p>
 <p class="deal-row"><span class="deal-label">You can look back</span>30 days&#8288;<sup class="cite"><a href="#ref-10">[10]</a></sup></p>
-<p class="deal-row"><span class="deal-label">Run it yourself?</span><span class="deal-mark" aria-hidden="true"></span><strong>Yes, free.</strong> Some enterprise features need a paid license&#8288;<sup class="cite"><a href="#ref-14">[14]</a></sup>.</p>
+<p class="deal-row"><span class="deal-label">Run it yourself?</span><span class="deal-scale" aria-hidden="true"><span class="deal-mark"></span><span class="deal-word">Free</span></span><strong>Yes, free.</strong> Some enterprise features need a paid license&#8288;<sup class="cite"><a href="#ref-14">[14]</a></sup>.</p>
 <p class="deal-row"><span class="deal-label">License</span>Open source core (MIT)&#8288;<sup class="cite"><a href="#ref-16">[16]</a></sup></p>
 </div>
 <div class="deal">
 <p class="deal-name">MLflow</p>
-<p class="deal-big"><strong>No limit</strong> you pay only for your own servers</p>
+<p class="deal-big"><strong>No usage limit</strong> the cost is your own servers</p>
 <p class="deal-row"><span class="deal-label">You can look back</span>As long as you keep the data</p>
-<p class="deal-row"><span class="deal-label">Run it yourself?</span><span class="deal-mark" aria-hidden="true"></span><strong>Yes, free.</strong> You host it on your own servers&#8288;<sup class="cite"><a href="#ref-21">[21]</a></sup>.</p>
+<p class="deal-row"><span class="deal-label">Run it yourself?</span><span class="deal-scale" aria-hidden="true"><span class="deal-mark"></span><span class="deal-word">Free</span></span><strong>Yes, free.</strong> You host it on your own servers&#8288;<sup class="cite"><a href="#ref-21">[21]</a></sup>.</p>
 <p class="deal-row"><span class="deal-label">License</span>Open source (Apache 2.0)&#8288;<sup class="cite"><a href="#ref-22">[22]</a></sup></p>
 </div>
 <div class="deal is-none">
 <p class="deal-name">Logfire</p>
 <p class="deal-big"><strong>10 million</strong> records a month</p>
 <p class="deal-row"><span class="deal-label">You can look back</span>30 days&#8288;<sup class="cite"><a href="#ref-26">[26]</a></sup></p>
-<p class="deal-row"><span class="deal-label">Run it yourself?</span><span class="deal-mark" aria-hidden="true"></span><strong>Paid only.</strong> It needs the Enterprise plan&#8288;<sup class="cite"><a href="#ref-28">[28]</a></sup>.</p>
+<p class="deal-row"><span class="deal-label">Run it yourself?</span><span class="deal-scale" aria-hidden="true"><span class="deal-mark"></span><span class="deal-word">Paid only</span></span><strong>Paid only.</strong> It needs the Enterprise plan&#8288;<sup class="cite"><a href="#ref-28">[28]</a></sup>.</p>
 <p class="deal-row"><span class="deal-label">License</span>Open source SDK (the part you add to your code). Closed interface and backend&#8288;<sup class="cite"><a href="#ref-27">[27]</a></sup></p>
 </div>
 <div class="deal is-half">
 <p class="deal-name">PostHog AI Observability</p>
 <p class="deal-big"><strong>100,000</strong> AI events a month</p>
 <p class="deal-row"><span class="deal-label">You can look back</span>30 days for full prompts and answers&#8288;<sup class="cite"><a href="#ref-33">[33]</a></sup></p>
-<p class="deal-row"><span class="deal-label">Run it yourself?</span><span class="deal-mark" aria-hidden="true"></span><strong>Free, but unsupported.</strong> Paid features are cloud only&#8288;<sup class="cite"><a href="#ref-34">[34]</a></sup>.</p>
+<p class="deal-row"><span class="deal-label">Run it yourself?</span><span class="deal-scale" aria-hidden="true"><span class="deal-mark"></span><span class="deal-word">Free, no support</span></span><strong>Free, but unsupported.</strong> Paid features are cloud only&#8288;<sup class="cite"><a href="#ref-34">[34]</a></sup>.</p>
 <p class="deal-row"><span class="deal-label">License</span>Open source core (MIT)&#8288;<sup class="cite"><a href="#ref-35">[35]</a></sup></p>
 </div>
 </div>
@@ -336,7 +354,7 @@
 <colgroup><col class="c-20"><col class="c-40"><col class="c-40"></colgroup>
 <thead><tr><th scope="col">Product</th><th scope="col">What it does</th><th scope="col">Good to know</th></tr></thead>
 <tbody>
-<tr><th scope="row">Traceloop</th><td data-label="What it does">Collects agent records and sends them to the monitoring tool you already have&#8288;<sup class="cite"><a href="#ref-37">[37]</a></sup>.</td><td data-label="Good to know">The collector is open source (Apache 2.0). In March 2026 Traceloop said it is joining ServiceNow&#8288;<sup class="cite"><a href="#ref-38">[38]</a></sup>.</td></tr>
+<tr><th scope="row">Traceloop</th><td data-label="What it does">Collects agent records and sends them to the monitoring tool you already have&#8288;<sup class="cite"><a href="#ref-37">[37]</a></sup>.</td><td data-label="Good to know">The collector is open source (Apache 2.0). In March 2026 Traceloop said it was joining ServiceNow&#8288;<sup class="cite"><a href="#ref-38">[38]</a></sup>. In May ServiceNow called the deal “recently completed”&#8288;<sup class="cite"><a href="#ref-140">[140]</a></sup>.</td></tr>
 <tr><th scope="row">Opik</th><td data-label="What it does">Records, scores and monitors agents. Made by Comet&#8288;<sup class="cite"><a href="#ref-39">[39]</a></sup>.</td><td data-label="Good to know">The whole platform is open source (Apache 2.0) and free to self-host&#8288;<sup class="cite"><a href="#ref-39">[39]</a></sup>.</td></tr>
 <tr><th scope="row">Raindrop</th><td data-label="What it does">Finds problems in live agents and answers questions about them in Slack&#8288;<sup class="cite"><a href="#ref-41">[41]</a></sup>.</td><td data-label="Good to know">The free plan covers 1,000 events a month. The full list of detected issues is on the paid plan&#8288;<sup class="cite"><a href="#ref-40">[40]</a></sup>.</td></tr>
 <tr><th scope="row">Arize Phoenix</th><td data-label="What it does">Records and evaluates agent runs&#8288;<sup class="cite"><a href="#ref-42">[42]</a></sup>. Made by Arize, which Dynatrace agreed to buy for $915 million in August 2026&#8288;<sup class="cite"><a href="#ref-43">[43]</a></sup>. The deal closed in October&#8288;<sup class="cite"><a href="#ref-44">[44]</a></sup>.</td><td data-label="Good to know">Free to self-host&#8288;<sup class="cite"><a href="#ref-45">[45]</a></sup>. Arize&#8288;<sup class="cite"><a href="#ref-42">[42]</a></sup> and the slides both call it open source. But its license does not let you offer it as a hosted service&#8288;<sup class="cite"><a href="#ref-46">[46]</a></sup>, and it is not on the Open Source Initiative’s approved list&#8288;<sup class="cite"><a href="#ref-47">[47]</a></sup>.</td></tr>
@@ -350,16 +368,17 @@
 <section id="pick" class="chapter" aria-labelledby="pick-h">
 <p class="chapter-number" aria-hidden="true">05 / Which to pick</p>
 <h2 id="pick-h"><span class="visually-hidden">5. </span>Start from what you already use</h2>
-<p>Pick by fit, not by rank. These four picks come from the slides, and we found nothing in the vendor pages against them.</p>
+<p>Pick by fit, not by rank. The first four picks come from the slides, and we found nothing in the vendor pages against them. We added the fifth for teams already on BigQuery.</p>
 
 <figure class="viz viz-pick" aria-labelledby="fig6-cap">
-<figcaption id="fig6-cap">Figure 6. Four starting points<span class="viz-sub">The last column comes from the vendor pages cited in section 4.</span></figcaption>
+<figcaption id="fig6-cap">Figure 6. Five starting points<span class="viz-sub">The last column comes from the vendor pages cited in section 4. For BQAA, it comes from section 6.</span></figcaption>
 <div class="pick" role="table" aria-labelledby="fig6-cap">
 <div class="pick-row pick-head" role="row"><div role="columnheader">If this is you</div><div class="pick-go" role="columnheader">Start with</div><div role="columnheader">Know this first</div></div>
 <div class="pick-row" role="row"><div role="cell">You want open source, with a ready-made cloud service too</div><div class="pick-go" role="cell">Langfuse</div><div role="cell">The free cloud plan covers 2 users and shows the last 30 days.</div></div>
 <div class="pick-row" role="row"><div role="cell">You already manage model training with MLflow</div><div class="pick-go" role="cell">MLflow</div><div role="cell">You run the server yourself, or pay a cloud provider such as Databricks or AWS to host it.</div></div>
 <div class="pick-row" role="row"><div role="cell">You write Python, or you use Pydantic AI</div><div class="pick-go" role="cell">Logfire</div><div role="cell">The interface and backend are closed. The free plan is for one person.</div></div>
 <div class="pick-row" role="row"><div role="cell">You already use PostHog to see how people use your app</div><div class="pick-go" role="cell">PostHog AI Observability</div><div role="cell">Plan on its cloud. Save full prompts elsewhere if you need them after 30 days.</div></div>
+<div class="pick-row" role="row"><div role="cell">Your business data is already in BigQuery, and you build with ADK or LangGraph</div><div class="pick-go" role="cell">BigQuery Agent Analytics (BQAA)</div><div role="cell">You can join runs to business tables with SQL. A hosted report covers totals and single events. You set up the step-by-step run view, prices and alerts yourself. <a href="#bqaa">See the gaps</a>.</div></div>
 </div>
 </figure>
 
@@ -369,22 +388,163 @@
 <p>The SDK can also send its data to other compatible tools&#8288;<sup class="cite"><a href="#ref-27">[27]</a></sup>, so the work of adding it is not lost if you leave.</p>
 </div>
 <p>If you are starting from nothing, try Langfuse first. It has both a free cloud plan and a free version you can run yourself.</p>
+<p>If you use BigQuery but need a step-by-step run view and ready alerts today, start with Langfuse, Logfire or PostHog. BQAA has a hosted report, but not those two yet.</p>
 </section>
 
 <section id="bqaa" class="chapter" aria-labelledby="bqaa-h">
-<p class="chapter-number" aria-hidden="true">06 / For BQAA</p>
+<p class="chapter-number" aria-hidden="true">06 / BQAA: lessons and gaps</p>
 <h2 id="bqaa-h"><span class="visually-hidden">6. </span>Why this matters for BQAA</h2>
-<p>BQAA is an open source way to stream agent activity into BigQuery&#8288;<sup class="cite"><a href="#ref-56">[56]</a></sup>. It is not one of the ten tools on the slides. These four points are our reading, not findings.</p>
+<p><strong>BQAA already records what an agent did, next to the business data. What it lacks is a ready way to open a failed run, step by step, and act on it.</strong> Five gaps come first: a step-by-step run view, the business result, alerts, a way in for any framework, and dollar cost.</p>
+<p>BQAA is an open source way to stream agent activity into BigQuery&#8288;<sup class="cite"><a href="#ref-56">[56]</a></sup>. It is not one of the ten tools on the slides. The lessons and priorities here are our reading of public pages, not findings, and not Google’s plan.</p>
+
+<h3>What we can learn from the competitors</h3>
 <ol>
 <li><strong>Being open source is not enough.</strong> Langfuse and MLflow are already open source at the core and free to run yourself. Logfire and LangSmith charge you to run them yourself&#8288;<sup class="cite"><a href="#ref-28">[28]</a></sup><sup class="cite"><a href="#ref-53">[53]</a></sup>, and both still have more downloads than most of the ten. BQAA needs another reason to be chosen.</li>
-<li><strong>The better reason may be the business data already in BigQuery.</strong> PostHog and Amplitude AI both put agent data beside the product data a team already uses, and both are growing fast. BQAA can make the same case for business data: did the agent’s refunds cost us money?</li>
-<li><strong>Keeping data for longer may help.</strong> The free cloud plans in Figure 5 show full detail for 30 days. In a standard BigQuery project, a table stays until you delete it or set an end date&#8288;<sup class="cite"><a href="#ref-57">[57]</a></sup>. But this is not unique. Teams that run MLflow or Langfuse themselves can also keep their data&#8288;<sup class="cite"><a href="#ref-13">[13]</a></sup>, and Langfuse’s Pro plan shows three years&#8288;<sup class="cite"><a href="#ref-10">[10]</a></sup>. With BigQuery, the customer pays for the storage.</li>
+<li><strong>The better reason is the business answer, not the storage.</strong> PostHog and Amplitude AI both put agent data beside the product data a team already uses, and both are growing fast. BQAA can make the same case for business data: did the agent’s refunds cost us money?
+<p>Storing agent data in BigQuery is not special by itself. LangSmith’s records can be loaded into BigQuery&#8288;<sup class="cite"><a href="#ref-119">[119]</a></sup>. Langfuse can export to Google Cloud Storage every 20 minutes&#8288;<sup class="cite"><a href="#ref-85">[85]</a></sup>. Amplitude can even read BQAA’s own table&#8288;<sup class="cite"><a href="#ref-122">[122]</a></sup>.</p></li>
+<li><strong>Ready-made beats build-it-yourself.</strong> Amplitude scores every closed session with no setup&#8288;<sup class="cite"><a href="#ref-121">[121]</a></sup>. Langfuse comes with prices for popular models&#8288;<sup class="cite"><a href="#ref-76">[76]</a></sup>. Logfire’s alerts start from templates&#8288;<sup class="cite"><a href="#ref-95">[95]</a></sup>. BQAA’s hosted report is ready-made too&#8288;<sup class="cite"><a href="#ref-133">[133]</a></sup>. Its parts for scoring, cost and alerts are not: each team has to put them together.</li>
+<li><strong>Keeping data for longer helps a little.</strong> The free cloud plans in Figure 5 show full detail for 30 days. In a standard BigQuery project, a table stays until you delete it or set an end date&#8288;<sup class="cite"><a href="#ref-57">[57]</a></sup>. But this is not unique. Teams that run MLflow or Langfuse themselves can also keep their data&#8288;<sup class="cite"><a href="#ref-13">[13]</a></sup>, and Langfuse’s Pro plan shows three years&#8288;<sup class="cite"><a href="#ref-10">[10]</a></sup>.
+<p>With BigQuery, the customer pays for the storage, so publish a simple cost worksheet. Sending data in is free for the first 2 TiB a month&#8288;<sup class="cite"><a href="#ref-73">[73]</a></sup>. Storage and queries are billed separately.</p></li>
+<li><strong>Say which parts Google supports.</strong> The dashboards and alert templates sit in a public SDK that says it is “not an officially supported Google product”&#8288;<sup class="cite"><a href="#ref-63">[63]</a></sup>. A buyer needs one page that lists what is supported and what is a sample.</li>
 <li><strong>Download rankings will miss most of BQAA.</strong> Both of its logging add-ons ship inside larger, general packages&#8288;<sup class="cite"><a href="#ref-56">[56]</a></sup>, so public counts cannot show who turned them on. If we report adoption, we should count active use and say exactly what we counted.</li>
 </ol>
+
+<h3>Twenty gaps, in priority order</h3>
+<p>BQAA is not starting from zero. It already has a Python SDK that scores runs, dashboard templates&#8288;<sup class="cite"><a href="#ref-63">[63]</a></sup>, a hosted Looker Studio report&#8288;<sup class="cite"><a href="#ref-133">[133]</a></sup>, and a dashboard app with a cost view and a run timeline&#8288;<sup class="cite"><a href="#ref-66">[66]</a></sup>. The hosted report takes about five minutes to set up. Each team has to host the app and connect the other parts itself.</p>
+
+<figure class="viz viz-gaps" aria-labelledby="fig7-cap">
+<figcaption id="fig7-cap">Figure 7. What BQAA should build, most urgent first<span class="viz-sub">Each square is one tool whose public page shows the feature. Others may have it too. Select an item to read the feature request.</span></figcaption>
+<div class="gaps">
+<div class="gap-band is-p0" role="group" aria-label="P0, fix first">
+<div class="gap-head"><p class="gap-p">P0</p><p class="gap-when">Fix first</p><p class="gap-why">Leading tools already have it, or the business-data case needs it.</p></div>
+<ol class="gap-list" start="1">
+<li><a href="#gap-1"><span class="gap-no">1</span>A ready, step-by-step view of a failed run</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="gap-n">5 tools</span></span></li>
+<li><a href="#gap-2"><span class="gap-no">2</span>The business result beside the run</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i><i></i></span><span class="gap-n">2 tools</span></span></li>
+<li><a href="#gap-3"><span class="gap-no">3</span>Alerts that work on any BigQuery plan</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="gap-n">5 tools</span></span></li>
+<li><a href="#gap-4"><span class="gap-no">4</span>A supported way in for any framework</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="gap-n">5 tools</span></span></li>
+<li><a href="#gap-5"><span class="gap-no">5</span>Dollar cost without typing in prices</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="gap-n">5 tools</span></span></li>
+</ol>
+</div>
+<div class="gap-band is-p1" role="group" aria-label="P1, do next">
+<div class="gap-head"><p class="gap-p">P1</p><p class="gap-when">Do next</p><p class="gap-why">Several tools have it. It would make BQAA clearly stronger.</p></div>
+<ol class="gap-list" start="6">
+<li><a href="#gap-6"><span class="gap-no">6</span>Thumbs up or down from users</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i><i></i><i></i></span><span class="gap-n">3 tools</span></span></li>
+<li><a href="#gap-7"><span class="gap-no">7</span>Scoring that is on from the start</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="gap-n">7 tools</span></span></li>
+<li><a href="#gap-8"><span class="gap-no">8</span>Repeated failures as one tracked issue</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i><i></i><i></i></span><span class="gap-n">3 tools</span></span></li>
+<li><a href="#gap-9"><span class="gap-no">9</span>A queue for people to review runs</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="gap-n">4 tools</span></span></li>
+<li><a href="#gap-10"><span class="gap-no">10</span>Test sets made from real runs</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i><i></i><i></i></span><span class="gap-n">3 tools</span></span></li>
+<li><a href="#gap-11"><span class="gap-no">11</span>Prompt versions you can compare</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="gap-n">4 tools</span></span></li>
+<li><a href="#gap-12"><span class="gap-no">12</span>Search across all runs</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i><i></i><i></i></span><span class="gap-n">3 tools</span></span></li>
+<li><a href="#gap-13"><span class="gap-no">13</span>Full records for BigQuery’s own data agents</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i><i></i><i></i></span><span class="gap-n">3 tools</span></span></li>
+</ol>
+</div>
+<div class="gap-band is-p2" role="group" aria-label="P2, later">
+<div class="gap-head"><p class="gap-p">P2</p><p class="gap-when">Later</p><p class="gap-why">Narrow, new, or nice to have.</p></div>
+<ol class="gap-list" start="14">
+<li><a href="#gap-14"><span class="gap-no">14</span>Separate keep times for private text</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i></span><span class="gap-n">1 tool</span></span></li>
+<li><a href="#gap-15"><span class="gap-no">15</span>Answers in Slack</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i></span><span class="gap-n">1 tool</span></span></li>
+<li><a href="#gap-16"><span class="gap-no">16</span>Tests with simulated users</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i></span><span class="gap-n">1 tool</span></span></li>
+<li><a href="#gap-17"><span class="gap-no">17</span>Blocking a bad answer before it is sent</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i><i></i></span><span class="gap-n">2 tools</span></span></li>
+<li><a href="#gap-18"><span class="gap-no">18</span>What the user saw, beside the run</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i></span><span class="gap-n">1 tool</span></span></li>
+<li><a href="#gap-19"><span class="gap-no">19</span>Re-run from the step you changed</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i></span><span class="gap-n">1 tool</span></span></li>
+<li><a href="#gap-20"><span class="gap-no">20</span>One-command setup</a><span class="gap-count"><span class="gap-pips" aria-hidden="true"><i></i><i></i></span><span class="gap-n">2 tools</span></span></li>
+</ol>
+</div>
+</div>
+</figure>
+
+<h3 id="gaps-p0">P0: fix these first</h3>
+<article class="gap-card" id="gap-1" aria-labelledby="gap-1-h">
+<h4 id="gap-1-h"><span class="gap-card-no">1</span>A ready, step-by-step view of a failed run</h4>
+<dl>
+<div><dt>Gap today</dt><dd>Every step is already in the table. BQAA also has a hosted Looker Studio (Data Studio) report, with nothing to install&#8288;<sup class="cite"><a href="#ref-61">[61]</a></sup><sup class="cite"><a href="#ref-133">[133]</a></sup>. Its Trace Inspector page lists single events with their time, type and status. The manual lists no input, output or error text on that page.<p>Two other dashboards show more, but not every team can use them right away. The Looker Block lists failed tool calls with their input and error, for teams that have Looker&#8288;<sup class="cite"><a href="#ref-135">[135]</a></sup>. A dashboard app shows a run’s steps on a timeline, once a team has deployed and secured it&#8288;<sup class="cite"><a href="#ref-66">[66]</a></sup>.</p><p><strong>What is missing:</strong> a ready view of one whole run, step by step, with each step’s input, output and error.</p></dd></div>
+<div class="is-ask"><dt>Feature request</dt><dd>Put a run view in the Google Cloud console. Pick the table, filter to failed runs and open one. Show each step with its input, output, time and error. Give every run a link that respects BigQuery permissions. <strong>Done when</strong> someone who does not write SQL can open a failed run and see the failed step’s input, output and error, with nothing to deploy.</dd></div>
+<div><dt>Who shows it</dt><dd>Langfuse, which can also share a run by link&#8288;<sup class="cite"><a href="#ref-75">[75]</a></sup>. MLflow&#8288;<sup class="cite"><a href="#ref-86">[86]</a></sup>. PostHog, which marks failed steps in red&#8288;<sup class="cite"><a href="#ref-99">[99]</a></sup>. LangSmith&#8288;<sup class="cite"><a href="#ref-110">[110]</a></sup>. Logfire&#8288;<sup class="cite"><a href="#ref-93">[93]</a></sup>.</dd></div>
+<div><dt>Why P0</dt><dd>This is the basic job in Figure 1. Today a team can see that a step failed, but not easily see why.</dd></div>
+</dl>
+</article>
+<article class="gap-card" id="gap-2" aria-labelledby="gap-2-h">
+<h4 id="gap-2-h"><span class="gap-card-no">2</span>The business result beside the run</h4>
+<dl>
+<div><dt>Gap today</dt><dd>BigQuery can join agent records to any business table. The main BQAA page describes one example, average order value&#8288;<sup class="cite"><a href="#ref-56">[56]</a></sup>. The ADK plugin can save IDs you choose, such as a ticket number&#8288;<sup class="cite"><a href="#ref-61">[61]</a></sup>. After that, each team works out its own joins, and nothing shows the result next to the run.</dd></div>
+<div class="is-ask"><dt>Feature request</dt><dd>Set standard IDs to log for the user, order, ticket and session. Ship ready views for refund cost, sales, returning users and cost per successful run. Show the matching business rows in the run view from item 1. <strong>Made-up example:</strong> the agent refunds $120, the orders table allows $80, and the run shows a $40 loss beside the lookup that went wrong. <strong>Done when</strong> a team can answer “did the agent’s refunds cost us money?” without writing the join.</dd></div>
+<div><dt>Who shows it</dt><dd>Amplitude charts agent sessions against sales and returning users&#8288;<sup class="cite"><a href="#ref-48">[48]</a></sup>, and shows what a user did before and after a conversation&#8288;<sup class="cite"><a href="#ref-120">[120]</a></sup>. PostHog keeps AI events with product data&#8288;<sup class="cite"><a href="#ref-101">[101]</a></sup> and with business data synced from tools such as Stripe&#8288;<sup class="cite"><a href="#ref-102">[102]</a></sup>.</dd></div>
+<div><dt>Why P0</dt><dd>Only two of the tools we read show it, but it is the main reason to choose BQAA. One caution: these views show what happened next, not what caused it. Amplitude says the same about its own timeline&#8288;<sup class="cite"><a href="#ref-120">[120]</a></sup>.</dd></div>
+</dl>
+</article>
+<article class="gap-card" id="gap-3" aria-labelledby="gap-3-h">
+<h4 id="gap-3-h"><span class="gap-card-no">3</span>Alerts that work on any BigQuery plan</h4>
+<dl>
+<div><dt>Gap today</dt><dd>BQAA’s real-time alert template needs an Enterprise reservation, about $6 an hour for 100 slots. It also stops at Pub/Sub, Google’s message service, so your team has to connect Slack or a pager&#8288;<sup class="cite"><a href="#ref-69">[69]</a></sup>. BigQuery can also alert on a scheduled query, but you keep the query and the alert in step by hand&#8288;<sup class="cite"><a href="#ref-72">[72]</a></sup>.</dd></div>
+<div class="is-ask"><dt>Feature request</dt><dd>Ship four ready alerts: errors, slow runs, cost, and falling scores. A person sets a limit and picks Slack, PagerDuty, email or a webhook. The message links to the run. Use a scheduled check, so no reservation is needed. <strong>Done when</strong> a team on the standard pay-per-query plan can turn one on without writing code.</dd></div>
+<div><dt>Who shows it</dt><dd>Langfuse&#8288;<sup class="cite"><a href="#ref-77">[77]</a></sup>. Logfire, which starts from templates&#8288;<sup class="cite"><a href="#ref-95">[95]</a></sup>. PostHog, which can also flag unusual changes&#8288;<sup class="cite"><a href="#ref-103">[103]</a></sup>. LangSmith&#8288;<sup class="cite"><a href="#ref-112">[112]</a></sup>. Opik&#8288;<sup class="cite"><a href="#ref-123">[123]</a></sup>.</dd></div>
+<div><dt>Why P0</dt><dd>All five document alerts to Slack or a webhook. Nobody sits and watches a table.</dd></div>
+</dl>
+</article>
+<article class="gap-card" id="gap-4" aria-labelledby="gap-4-h">
+<h4 id="gap-4-h"><span class="gap-card-no">4</span>A supported way in for any framework</h4>
+<dl>
+<div><dt>Gap today</dt><dd>The main BQAA page covers ADK and LangGraph, and asks everyone else to write rows themselves&#8288;<sup class="cite"><a href="#ref-56">[56]</a></sup>. An ADK plugin for TypeScript exists&#8288;<sup class="cite"><a href="#ref-62">[62]</a></sup>, but the main plugin guide does not list it&#8288;<sup class="cite"><a href="#ref-61">[61]</a></sup>. BQAA also has a receiver for OpenTelemetry, a common format for these records. Its guide covers only two coding agents&#8288;<sup class="cite"><a href="#ref-68">[68]</a></sup>. The code turns log records into BQAA-style rows, but leaves step records in a separate table&#8288;<sup class="cite"><a href="#ref-137">[137]</a></sup>.</dd></div>
+<div class="is-ask"><dt>Feature request</dt><dd>Make the OpenTelemetry receiver a supported way in for any agent. Turn step records into BQAA rows too, as it already does for logs, so the same views and scores work. List TypeScript in the main guide. Publish which frameworks have been tested. <strong>Done when</strong> an agent built without ADK or LangGraph shows up in item 1’s run view after a settings change.</dd></div>
+<div><dt>Who shows it</dt><dd>Langfuse&#8288;<sup class="cite"><a href="#ref-78">[78]</a></sup>, MLflow&#8288;<sup class="cite"><a href="#ref-88">[88]</a></sup>, LangSmith&#8288;<sup class="cite"><a href="#ref-113">[113]</a></sup>, Laminar&#8288;<sup class="cite"><a href="#ref-126">[126]</a></sup> and Arize Phoenix&#8288;<sup class="cite"><a href="#ref-42">[42]</a></sup> all accept OpenTelemetry data.</dd></div>
+<div><dt>Why P0</dt><dd>A team can have all its data in BigQuery and still be unable to choose BQAA, because of the framework it uses.</dd></div>
+</dl>
+</article>
+<article class="gap-card" id="gap-5" aria-labelledby="gap-5-h">
+<h4 id="gap-5-h"><span class="gap-card-no">5</span>Dollar cost without typing in prices</h4>
+<dl>
+<div><dt>Gap today</dt><dd>BQAA records tokens, not dollars. Its Grafana read-me says “the SDK never records a price”&#8288;<sup class="cite"><a href="#ref-67">[67]</a></sup>. That dashboard starts with placeholder prices, the same for every model, until someone changes them&#8288;<sup class="cite"><a href="#ref-67">[67]</a></sup>. The dashboard app has prices for only two models&#8288;<sup class="cite"><a href="#ref-136">[136]</a></sup>. For any other model it shows no cost until someone types in the price&#8288;<sup class="cite"><a href="#ref-66">[66]</a></sup>.</dd></div>
+<div class="is-ask"><dt>Feature request</dt><dd>Ship a dated price list for popular models and keep it current. Show cost per run, user and agent. Let a customer put in their own rates. If a model has no known price, say so on every dashboard, as the dashboard app already does&#8288;<sup class="cite"><a href="#ref-66">[66]</a></sup>. <strong>Done when</strong> a new user sees a correct dollar figure on the first run.</dd></div>
+<div><dt>Who shows it</dt><dd>Langfuse, which comes with prices for popular models&#8288;<sup class="cite"><a href="#ref-76">[76]</a></sup>. MLflow&#8288;<sup class="cite"><a href="#ref-87">[87]</a></sup>. PostHog&#8288;<sup class="cite"><a href="#ref-100">[100]</a></sup>. LangSmith&#8288;<sup class="cite"><a href="#ref-111">[111]</a></sup>. Logfire, from an open source price list&#8288;<sup class="cite"><a href="#ref-94">[94]</a></sup>.</dd></div>
+<div><dt>Why P0</dt><dd>All five work it out for you. Item 2 needs it too: there is no cost per successful run without a cost.</dd></div>
+</dl>
+</article>
+
+<p><strong>If only two can be built first, we would build 1 and 2, on one screen.</strong> The first shows which step failed, and why. The second shows what it cost the business, and that is the reason to choose BQAA.</p>
+
+<h3 id="gaps-p1">P1: do these next</h3>
+<p>These make BQAA clearly stronger. A team can still find a failed step without them.</p>
+<p>Scoring, item 7, has the most tools behind it. It is P1 because BQAA already has a scoring job that a team can deploy without a reservation&#8288;<sup class="cite"><a href="#ref-70">[70]</a></sup>.</p>
+<div class="table-wrap">
+<table class="compare is-cards gap-table" aria-labelledby="gaps-p1-cap">
+<caption id="gaps-p1-cap">P1 gaps and feature requests, items 6 to 13</caption>
+<colgroup><col class="c-20"><col class="c-27"><col class="c-31"><col class="c-22"></colgroup>
+<thead><tr><th scope="col">Gap</th><th scope="col">What BQAA has today</th><th scope="col">Feature request</th><th scope="col">Who shows it</th></tr></thead>
+<tbody>
+<tr id="gap-6"><th scope="row"><span class="gap-no">6 · P1</span>Thumbs up or down from users</th><td data-label="What BQAA has today">The ADK guide lists no event for user feedback&#8288;<sup class="cite"><a href="#ref-61">[61]</a></sup>. For BigQuery’s own data agents, the docs say thumbs up or down is not logged&#8288;<sup class="cite"><a href="#ref-71">[71]</a></sup>.</td><td data-label="Feature request">Add a feedback event with a rating, a reason and a comment, tied to the run. Let a web page or app send it in one call. Log the thumbs from data agents too.</td><td data-label="Who shows it">Langfuse&#8288;<sup class="cite"><a href="#ref-79">[79]</a></sup>, PostHog&#8288;<sup class="cite"><a href="#ref-104">[104]</a></sup>, LangSmith&#8288;<sup class="cite"><a href="#ref-114">[114]</a></sup>.</td></tr>
+<tr id="gap-7"><th scope="row"><span class="gap-no">7 · P1</span>Scoring that is on from the start</th><td data-label="What BQAA has today">A job you deploy can score new runs every five minutes, with no reservation&#8288;<sup class="cite"><a href="#ref-70">[70]</a></sup>.</td><td data-label="Feature request">Turn it on with one setting. Start with four scores: task done, tool errors, repeated steps, unhappy user. Add sampling and a daily spending cap.</td><td data-label="Who shows it">Amplitude scores every closed session with no setup&#8288;<sup class="cite"><a href="#ref-121">[121]</a></sup>. Also Langfuse&#8288;<sup class="cite"><a href="#ref-80">[80]</a></sup>, MLflow&#8288;<sup class="cite"><a href="#ref-89">[89]</a></sup>, LangSmith&#8288;<sup class="cite"><a href="#ref-115">[115]</a></sup>, Opik&#8288;<sup class="cite"><a href="#ref-124">[124]</a></sup>, Braintrust&#8288;<sup class="cite"><a href="#ref-131">[131]</a></sup>, LangWatch&#8288;<sup class="cite"><a href="#ref-132">[132]</a></sup>.</td></tr>
+<tr id="gap-8"><th scope="row"><span class="gap-no">8 · P1</span>Repeated failures as one tracked issue</th><td data-label="What BQAA has today">A first version is in the public code but not released. It gives an issue a fixed ID, first and last seen dates, and a session count&#8288;<sup class="cite"><a href="#ref-65">[65]</a></sup>.</td><td data-label="Feature request">Release it. Add severity, status and an owner. Reopen the issue if it comes back. Link it to the runs that prove it, and let people send it to their ticket tool.</td><td data-label="Who shows it">Raindrop&#8288;<sup class="cite"><a href="#ref-129">[129]</a></sup>, Braintrust&#8288;<sup class="cite"><a href="#ref-130">[130]</a></sup>, Laminar&#8288;<sup class="cite"><a href="#ref-127">[127]</a></sup>. PostHog groups similar runs, but its page does not show them tracked as issues&#8288;<sup class="cite"><a href="#ref-105">[105]</a></sup>.</td></tr>
+<tr id="gap-9"><th scope="row"><span class="gap-no">9 · P1</span>A queue for people to review runs</th><td data-label="What BQAA has today">We found no review screen or queue.</td><td data-label="Feature request">Send chosen runs to a queue. Let reviewers score them against a checklist. Report how often they agree with the automatic score.</td><td data-label="Who shows it">Langfuse&#8288;<sup class="cite"><a href="#ref-81">[81]</a></sup>, LangSmith&#8288;<sup class="cite"><a href="#ref-116">[116]</a></sup>, PostHog&#8288;<sup class="cite"><a href="#ref-106">[106]</a></sup>, Logfire&#8288;<sup class="cite"><a href="#ref-96">[96]</a></sup>.</td></tr>
+<tr id="gap-10"><th scope="row"><span class="gap-no">10 · P1</span>Test sets made from real runs</th><td data-label="What BQAA has today">The SDK can run test sets and compare a run with an expected path, but only in code&#8288;<sup class="cite"><a href="#ref-64">[64]</a></sup>.</td><td data-label="Feature request">Save a real run to a versioned test set in BigQuery. Run two versions of an agent on it, and show side by side what got better and what broke.</td><td data-label="Who shows it">Langfuse&#8288;<sup class="cite"><a href="#ref-82">[82]</a></sup><sup class="cite"><a href="#ref-83">[83]</a></sup>, MLflow&#8288;<sup class="cite"><a href="#ref-90">[90]</a></sup>, Arize Phoenix&#8288;<sup class="cite"><a href="#ref-42">[42]</a></sup>.</td></tr>
+<tr id="gap-11"><th scope="row"><span class="gap-no">11 · P1</span>Prompt versions you can compare</th><td data-label="What BQAA has today">The plugin records the instruction text, and a team can add its own tags&#8288;<sup class="cite"><a href="#ref-61">[61]</a></sup>. The SDK can tag a batch of scores with a prompt version&#8288;<sup class="cite"><a href="#ref-64">[64]</a></sup>, and one public example keeps its prompts in Google’s Vertex AI Prompt Registry&#8288;<sup class="cite"><a href="#ref-139">[139]</a></sup>. We found nothing that stamps each run with a prompt version.</td><td data-label="Feature request">Stamp each run with a prompt name and version. Link to a list you can roll back, such as Vertex AI Prompt Registry. Compare versions on real traffic by score, cost and speed. Let people try a new prompt on a saved run.</td><td data-label="Who shows it">MLflow&#8288;<sup class="cite"><a href="#ref-91">[91]</a></sup>, Langfuse&#8288;<sup class="cite"><a href="#ref-84">[84]</a></sup>, PostHog&#8288;<sup class="cite"><a href="#ref-107">[107]</a></sup>, Logfire&#8288;<sup class="cite"><a href="#ref-97">[97]</a></sup>.</td></tr>
+<tr id="gap-12"><th scope="row"><span class="gap-no">12 · P1</span>Search across all runs</th><td data-label="What BQAA has today">Teams write SQL, or use the SDK to search by meaning in code&#8288;<sup class="cite"><a href="#ref-64">[64]</a></sup>. A lookup for exact error text is in the public code but not released&#8288;<sup class="cite"><a href="#ref-65">[65]</a></sup>. One self-hosted dashboard filters prompts by text, but only for BigQuery’s own data agents&#8288;<sup class="cite"><a href="#ref-138">[138]</a></sup>.</td><td data-label="Feature request">Add a search box for words in prompts, answers and tool inputs. Let people save a search. Show how much data it will scan before it runs.</td><td data-label="Who shows it">LangSmith&#8288;<sup class="cite"><a href="#ref-117">[117]</a></sup>, MLflow&#8288;<sup class="cite"><a href="#ref-92">[92]</a></sup>, Logfire&#8288;<sup class="cite"><a href="#ref-93">[93]</a></sup>.</td></tr>
+<tr id="gap-13"><th scope="row"><span class="gap-no">13 · P1</span>Full records for BigQuery’s own data agents</th><td data-label="What BQAA has today">The log leaves out the SQL the agent ran and its tool calls. It also skips a turn if the source tables have row, column or masking rules, to protect private data&#8288;<sup class="cite"><a href="#ref-71">[71]</a></sup>.</td><td data-label="Feature request">Log the SQL and tool steps, with a switch to turn them off. For protected tables, log the time, status and tokens without the content, so the missing turns can be seen.</td><td data-label="Who shows it">MLflow&#8288;<sup class="cite"><a href="#ref-20">[20]</a></sup>, PostHog&#8288;<sup class="cite"><a href="#ref-32">[32]</a></sup> and Amplitude&#8288;<sup class="cite"><a href="#ref-49">[49]</a></sup> record tool use as a standard step.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="gaps-p2">P2: later</h3>
+<p>One or two tools show each of these on the pages we cite.</p>
+<div class="table-wrap">
+<table class="compare is-cards gap-table" aria-labelledby="gaps-p2-cap">
+<caption id="gaps-p2-cap">P2 gaps and feature requests, items 14 to 20</caption>
+<colgroup><col class="c-20"><col class="c-27"><col class="c-31"><col class="c-22"></colgroup>
+<thead><tr><th scope="col">Gap</th><th scope="col">What BQAA has today</th><th scope="col">Feature request</th><th scope="col">Who shows it</th></tr></thead>
+<tbody>
+<tr id="gap-14"><th scope="row"><span class="gap-no">14 · P2</span>Separate keep times for private text</th><td data-label="What BQAA has today">The plugin can remove fields or skip event types&#8288;<sup class="cite"><a href="#ref-61">[61]</a></sup>. We found no preset that clears prompts early and keeps the numbers.</td><td data-label="Feature request">Offer a preset: full prompts for 30 days, and cost, time and scores for longer.</td><td data-label="Who shows it">PostHog drops the prompt text first and keeps the rest&#8288;<sup class="cite"><a href="#ref-33">[33]</a></sup>. LangSmith sells two keep times, but for whole runs&#8288;<sup class="cite"><a href="#ref-118">[118]</a></sup>.</td></tr>
+<tr id="gap-15"><th scope="row"><span class="gap-no">15 · P2</span>Answers in Slack</th><td data-label="What BQAA has today">The dashboard app answers plain-language questions once you host it&#8288;<sup class="cite"><a href="#ref-66">[66]</a></sup>.</td><td data-label="Feature request">Let a team ask in Slack. Reply with the answer, the runs behind it and the SQL used.</td><td data-label="Who shows it">Raindrop&#8288;<sup class="cite"><a href="#ref-41">[41]</a></sup>.</td></tr>
+<tr id="gap-16"><th scope="row"><span class="gap-no">16 · P2</span>Tests with simulated users</th><td data-label="What BQAA has today">ADK can simulate users for tests&#8288;<sup class="cite"><a href="#ref-74">[74]</a></sup>. We found no link from there to BQAA.</td><td data-label="Feature request">Save simulated runs in the same table, marked as tests, so they can be compared with real ones.</td><td data-label="Who shows it">LangWatch&#8288;<sup class="cite"><a href="#ref-51">[51]</a></sup>.</td></tr>
+<tr id="gap-17"><th scope="row"><span class="gap-no">17 · P2</span>Blocking a bad answer before it is sent</th><td data-label="What BQAA has today">BQAA records what happened. We found nothing that says whether blocking is in scope.</td><td data-label="Feature request">Decide, and say so in the docs. If it is out of scope, show how to log another tool’s block decisions beside the run.</td><td data-label="Who shows it">Opik&#8288;<sup class="cite"><a href="#ref-125">[125]</a></sup>, LangWatch&#8288;<sup class="cite"><a href="#ref-132">[132]</a></sup>.</td></tr>
+<tr id="gap-18"><th scope="row"><span class="gap-no">18 · P2</span>What the user saw, beside the run</th><td data-label="What BQAA has today">We found no link to a recording of the user’s screen.</td><td data-label="Feature request">Accept a link to a screen recording with each session, and show it in the run view.</td><td data-label="Who shows it">PostHog&#8288;<sup class="cite"><a href="#ref-108">[108]</a></sup>.</td></tr>
+<tr id="gap-19"><th scope="row"><span class="gap-no">19 · P2</span>Re-run from the step you changed</th><td data-label="What BQAA has today">The SDK can replay a saved run step by step and compare two runs, in code&#8288;<sup class="cite"><a href="#ref-64">[64]</a></sup>. We found no way to change a step and run the rest again.</td><td data-label="Feature request">Reuse the saved steps before the change, and run only what comes after it.</td><td data-label="Who shows it">Laminar&#8288;<sup class="cite"><a href="#ref-128">[128]</a></sup>.</td></tr>
+<tr id="gap-20"><th scope="row"><span class="gap-no">20 · P2</span>One-command setup</th><td data-label="What BQAA has today">Setup means turning on services, creating a dataset, granting access and adding code&#8288;<sup class="cite"><a href="#ref-61">[61]</a></sup>. Sample data, a public report template and a one-command local dashboard exist, but as separate pieces&#8288;<sup class="cite"><a href="#ref-67">[67]</a></sup><sup class="cite"><a href="#ref-134">[134]</a></sup>. The OpenTelemetry receiver has its own setup command&#8288;<sup class="cite"><a href="#ref-68">[68]</a></sup>.</td><td data-label="Feature request">One command that checks access, creates the dataset, sends a test run and opens it. Link one public demo from the main guide.</td><td data-label="Who shows it">Logfire&#8288;<sup class="cite"><a href="#ref-98">[98]</a></sup> and PostHog&#8288;<sup class="cite"><a href="#ref-109">[109]</a></sup> each have a setup command.</td></tr>
+</tbody>
+</table>
+</div>
 </section>
 
 <section id="unconfirmed" class="chapter" aria-labelledby="unconfirmed-h">
-<p class="chapter-number" aria-hidden="true">07 / Gaps</p>
+<p class="chapter-number" aria-hidden="true">07 / Unconfirmed</p>
 <h2 id="unconfirmed-h"><span class="visually-hidden">7. </span>Unconfirmed, and where we looked</h2>
 <div class="table-wrap">
 <table class="compare is-cards" aria-labelledby="tab3-cap">
@@ -394,13 +554,19 @@
 <tbody>
 <tr><td data-label="Not confirmed">Exactly which Langfuse packages the slide added.</td><td data-label="Where we looked">npm counts for 13 Langfuse packages, PyPI Stats, and Langfuse’s install guide&#8288;<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup><sup class="cite"><a href="#ref-17">[17]</a></sup>. Three packages match its total and its growth, but other combinations also come close.</td></tr>
 <tr><td data-label="Not confirmed">Which other tools belong in the ten, beyond LangSmith, Braintrust and Laminar, and why the slides leave LangSmith out.</td><td data-label="Where we looked">We counted only those three&#8288;<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup>. We did not search the whole market, and the slides do not explain their choice.</td></tr>
-<tr><td data-label="Not confirmed">What rule the slides used for “volatile”.</td><td data-label="Where we looked">Monthly counts from July to November&#8288;<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup>. MLflow and Logfire both swung widely, which fits the label. Opik, Raindrop and Arize Phoenix swung too, but the slides do not mark them. Several Python packages dropped in September, and we could not find out why. Part of the swing may come from how PyPI Stats counts.</td></tr>
-<tr><td data-label="Not confirmed">Arize Phoenix growing 3%. We see a 4% fall.</td><td data-label="Where we looked">The packages in Table 4. We also tried its tracing packages in Table 5. They are up 6%, which does not match either.</td></tr>
+<tr><td data-label="Not confirmed">A question for the slides’ author: what makes a tool “volatile”?</td><td data-label="Where we looked">The slides do not define it. From July to November&#8288;<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup>, MLflow and Logfire both swung widely. So did Opik, Raindrop and Arize Phoenix, and the slides do not mark them.</td></tr>
+<tr><td data-label="Not confirmed">Why several Python counts dropped in September 2026.</td><td data-label="Where we looked">PyPI’s public records&#8288;<sup class="cite"><a href="#ref-58">[58]</a></sup> show the drop but not the reason. Arize Phoenix’s main package went from 2.05 million in August to 0.65 million in September.</td></tr>
+<tr><td data-label="Not confirmed">Arize Phoenix growing 3%. We see a 4% fall.</td><td data-label="Where we looked">All 1,023 combinations of ten Phoenix packages, six in JavaScript and four in Python. <a href="#phoenix-packages">Section 8 names them</a>. Eight come within 2% of the slide’s total. Four of those fall about 4%, and four rise about 26%. The tracing packages in Table 5 are up 6%, which does not match either.</td></tr>
 <tr><td data-label="Not confirmed">How many people use PostHog’s AI features from Python.</td><td data-label="Where we looked">PyPI has no separate PostHog AI package. The general one had 49.1 million November downloads for all uses&#8288;<sup class="cite"><a href="#ref-9">[9]</a></sup>.</td></tr>
 <tr><td data-label="Not confirmed">Whether PostHog’s AI Observability works fully when you run it yourself.</td><td data-label="Where we looked">PostHog’s self-hosting page&#8288;<sup class="cite"><a href="#ref-34">[34]</a></sup>. It covers PostHog as a whole and does not mention AI Observability.</td></tr>
 <tr><td data-label="Not confirmed">Why PostHog and Amplitude AI are growing so fast.</td><td data-label="Where we looked">Download data shows how many, never why. We found no public breakdown.</td></tr>
 <tr><td data-label="Not confirmed">What ClickHouse paid for Langfuse, and what Pydantic is worth.</td><td data-label="Where we looked">The two acquisition posts and Pydantic’s funding post. None gives a figure&#8288;<sup class="cite"><a href="#ref-18">[18]</a></sup><sup class="cite"><a href="#ref-19">[19]</a></sup><sup class="cite"><a href="#ref-29">[29]</a></sup>.</td></tr>
-<tr><td data-label="Not confirmed">A one-year trend for the Python-heavy tools.</td><td data-label="Where we looked">PyPI Stats keeps only 180 days&#8288;<sup class="cite"><a href="#ref-4">[4]</a></sup>. PyPI’s full download records go back years and are public in BigQuery&#8288;<sup class="cite"><a href="#ref-3">[3]</a></sup>, but we did not query them.</td></tr>
+<tr><td data-label="Not confirmed">The day the Traceloop deal closed, and the price.</td><td data-label="Where we looked">The Register says ServiceNow acquired it in March 2026&#8288;<sup class="cite"><a href="#ref-59">[59]</a></sup>. ServiceNow’s press release of May 5 calls the deal “recently completed”&#8288;<sup class="cite"><a href="#ref-140">[140]</a></sup>. Neither gives the day or the price, and neither does Traceloop’s post&#8288;<sup class="cite"><a href="#ref-38">[38]</a></sup>. ServiceNow’s report for the quarter that ended in September mentions five other deals but does not name them&#8288;<sup class="cite"><a href="#ref-60">[60]</a></sup>.</td></tr>
+<tr><td data-label="Not confirmed">How BQAA’s hosted report looks in use, and whether every Google account can copy it.</td><td data-label="Where we looked">Its user manual&#8288;<sup class="cite"><a href="#ref-133">[133]</a></sup>, its read-me&#8288;<sup class="cite"><a href="#ref-134">[134]</a></sup> and its <a href="https://googlecloudplatform.github.io/BigQuery-Agent-Analytics-SDK/">setup page</a>. The report needs a Google sign-in, so we did not open it. The manual says some accounts may see “This report isn’t shared with you”.</td></tr>
+<tr><td data-label="Not confirmed">How BQAA’s Looker Block and OpenTelemetry receiver behave in use.</td><td data-label="Where we looked">Their public code&#8288;<sup class="cite"><a href="#ref-135">[135]</a></sup>&#8288;<sup class="cite"><a href="#ref-137">[137]</a></sup>. We did not install or run either one.</td></tr>
+<tr><td data-label="Not confirmed">What BQAA may already be building for the 20 gaps.</td><td data-label="Where we looked">Public pages, the public SDK code and its changelog&#8288;<sup class="cite"><a href="#ref-65">[65]</a></sup>. We cannot see private plans. A gap here means we did not find it in public on December 27, 2026.</td></tr>
+<tr><td data-label="Not confirmed">When BQAA’s issue tracking, item 8, will be released.</td><td data-label="Where we looked">The changelog lists it as unreleased and gives no date&#8288;<sup class="cite"><a href="#ref-65">[65]</a></sup>.</td></tr>
+<tr><td data-label="Not confirmed">How well each competitor feature in section 6 works, and on which paid plan.</td><td data-label="Where we looked">We read the vendors’ pages and did not run the products. Some features need a paid plan. For example, Opik keeps most of its blocking rules for its Enterprise cloud plan&#8288;<sup class="cite"><a href="#ref-125">[125]</a></sup>.</td></tr>
 </tbody>
 </table>
 </div>
@@ -443,16 +609,17 @@
 <tr><th scope="row">LangSmith</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/langsmith"><code>langsmith</code></a><br>42,832,922</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/langsmith/overall"><code>langsmith</code></a><br>95,256,461</td><td class="num" data-label="Total">138,089,383</td></tr>
 <tr><th scope="row">Braintrust</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/braintrust"><code>braintrust</code></a><br>11,335,579</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/braintrust/overall"><code>braintrust</code></a><br>8,112,266</td><td class="num" data-label="Total">19,447,845</td></tr>
 <tr><th scope="row">Laminar</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@lmnr-ai/lmnr"><code>@lmnr-ai/lmnr</code></a><br>578,585</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/lmnr/overall"><code>lmnr</code></a><br>4,487,622</td><td class="num" data-label="Total">5,066,207</td></tr>
-<tr><th scope="row">MLflow, full package</th><td data-label="JavaScript package (npm)">Not used</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/mlflow/overall"><code>mlflow</code></a><br>23,600,926</td><td class="num" data-label="Total">23,600,926</td></tr>
-<tr><th scope="row">MLflow, second JavaScript package</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@mlflow/core"><code>@mlflow/core</code></a><br>150,483</td><td data-label="Python package (PyPI)">Not used</td><td class="num" data-label="Total">150,483</td></tr>
+<tr><th scope="row">MLflow, full package</th><td data-label="JavaScript package (npm)">Not counted</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/mlflow/overall"><code>mlflow</code></a><br>23,600,926</td><td class="num" data-label="Total">23,600,926</td></tr>
+<tr><th scope="row">MLflow, second JavaScript package</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@mlflow/core"><code>@mlflow/core</code></a><br>150,483</td><td data-label="Python package (PyPI)">Not counted</td><td class="num" data-label="Total">150,483</td></tr>
 <tr><th scope="row">LangWatch, testing library</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@langwatch/scenario"><code>@langwatch/scenario</code></a><br>204,576</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/langwatch-scenario/overall"><code>langwatch-scenario</code></a><br>177,973</td><td class="num" data-label="Total">382,549</td></tr>
 <tr><th scope="row">Arize Phoenix, tracing packages</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@arizeai/phoenix-otel"><code>@arizeai/phoenix-otel</code></a><br>454,291</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/arize-phoenix-otel/overall"><code>arize-phoenix-otel</code></a><br>2,031,454</td><td class="num" data-label="Total">2,485,745</td></tr>
-<tr><th scope="row">Raindrop, extra JavaScript package</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@raindrop-ai/ai-sdk"><code>@raindrop-ai/ai-sdk</code></a><br>1,691,192</td><td data-label="Python package (PyPI)">Not used</td><td class="num" data-label="Total">1,691,192</td></tr>
-<tr><th scope="row">PostHog, general Python package</th><td data-label="JavaScript package (npm)">Not used</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/posthog/overall"><code>posthog</code></a><br>49,132,094</td><td class="num" data-label="Total">49,132,094</td></tr>
+<tr><th scope="row">Raindrop, extra JavaScript package</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@raindrop-ai/ai-sdk"><code>@raindrop-ai/ai-sdk</code></a><br>1,691,192</td><td data-label="Python package (PyPI)">Not counted</td><td class="num" data-label="Total">1,691,192</td></tr>
+<tr><th scope="row">PostHog, general Python package</th><td data-label="JavaScript package (npm)">Not counted</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/posthog/overall"><code>posthog</code></a><br>49,132,094</td><td class="num" data-label="Total">49,132,094</td></tr>
 </tbody>
 </table>
 </div>
-<p>PyPI Stats keeps only 180 days of history&#8288;<sup class="cite"><a href="#ref-4">[4]</a></sup>, so its November 2026 counts will drop off in spring 2027.</p>
+<p id="phoenix-packages">For the Arize Phoenix check in Table 3, we combined ten packages. Six are in JavaScript, all under <code>@arizeai</code>: <code>phoenix-client</code>, <code>phoenix-otel</code>, <code>phoenix-evals</code>, <code>phoenix-mcp</code>, <code>phoenix-cli</code> and <code>phoenix-config</code>. Four are in Python: <code>arize-phoenix</code>, <code>arize-phoenix-otel</code>, <code>arize-phoenix-client</code> and <code>arize-phoenix-evals</code>.</p>
+<p>PyPI Stats keeps only 180 days of history&#8288;<sup class="cite"><a href="#ref-4">[4]</a></sup>, so its November 2026 counts will drop off in spring 2027. For the one-year Python figures in section 3, we ran one query on PyPI’s own records in BigQuery&#8288;<sup class="cite"><a href="#ref-58">[58]</a></sup> and left out mirrors in the same way. Its November 2026 counts are within 0.2% of Table 4.</p>
 <h3 class="source-group">Download counts</h3>
 <ol class="source-list" start="1">
 <li id="ref-1"><strong>[1] npm package download counts</strong>. npm documentation on GitHub. Explains the public download API.<span class="source-url"><a href="https://github.com/npm/registry/blob/master/docs/download-counts.md">https://github.com/npm/registry/blob/master/docs/download-counts.md</a></span></li>
@@ -533,6 +700,119 @@
 <ol class="source-list" start="56">
 <li id="ref-56"><strong>[56] Use BigQuery agent analytics</strong>. Google Cloud documentation.<span class="source-url"><a href="https://docs.cloud.google.com/bigquery/docs/bigquery-agent-analytics">https://docs.cloud.google.com/bigquery/docs/bigquery-agent-analytics</a></span></li>
 <li id="ref-57"><strong>[57] Manage tables</strong>. Google Cloud documentation.<span class="source-url"><a href="https://docs.cloud.google.com/bigquery/docs/managing-tables">https://docs.cloud.google.com/bigquery/docs/managing-tables</a></span></li>
+</ol>
+<h3 class="source-group">Download records and deal news</h3>
+<ol class="source-list" start="58">
+<li id="ref-58"><strong>[58] PyPI’s download records in BigQuery</strong>. PyPI documentation. We ran one query on these public records for the one-year Python figures.<span class="source-url"><a href="https://docs.pypi.org/api/bigquery/">https://docs.pypi.org/api/bigquery/</a></span></li>
+<li id="ref-59"><strong>[59] ServiceNow adds agent kill switches to AI control tower</strong>. The Register, May 5, 2026. Says ServiceNow acquired Traceloop in March.<span class="source-url"><a href="https://www.theregister.com/2026/05/05/servicenow_clears_agents_for_landing/">https://www.theregister.com/2026/05/05/servicenow_clears_agents_for_landing/</a></span></li>
+<li id="ref-60"><strong>[60] ServiceNow quarterly report for the three months to September 30, 2026</strong>. ServiceNow, Form 10-Q. Note 5 covers its acquisitions.<span class="source-url"><a href="https://s205.q4cdn.com/916135447/files/content_files/NOW-2026-09-30-10-Q.pdf">https://s205.q4cdn.com/916135447/files/content_files/NOW-2026-09-30-10-Q.pdf</a></span></li>
+</ol>
+<h3 class="source-group">BQAA and Google Cloud</h3>
+<ol class="source-list" start="61">
+<li id="ref-61"><strong>[61] BigQuery Agent Analytics plugin</strong>. Agent Development Kit (ADK) documentation.<span class="source-url"><a href="https://adk.dev/integrations/bigquery-agent-analytics/">https://adk.dev/integrations/bigquery-agent-analytics/</a></span></li>
+<li id="ref-62"><strong>[62] BigQuery Agent Analytics plugin for TypeScript</strong>. GitHub, ADK for JavaScript.<span class="source-url"><a href="https://github.com/google/adk-js/blob/main/docs/guides/integrations/plugins/bigquery_agent_analytics_plugin/index.md">https://github.com/google/adk-js/blob/main/docs/guides/integrations/plugins/bigquery_agent_analytics_plugin/index.md</a></span></li>
+<li id="ref-63"><strong>[63] BigQuery Agent Analytics SDK read-me</strong>. GitHub, Google Cloud.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK</a></span></li>
+<li id="ref-64"><strong>[64] BigQuery Agent Analytics SDK guide</strong>. GitHub, Google Cloud.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/SDK.md">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/SDK.md</a></span></li>
+<li id="ref-65"><strong>[65] BigQuery Agent Analytics SDK changelog</strong>. GitHub, Google Cloud.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/CHANGELOG.md">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/CHANGELOG.md</a></span></li>
+<li id="ref-66"><strong>[66] BQAA dashboard app read-me</strong>. GitHub, Google Cloud.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/dashboards/mcp_app/README.md">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/dashboards/mcp_app/README.md</a></span></li>
+<li id="ref-67"><strong>[67] BQAA Grafana dashboard read-me</strong>. GitHub, Google Cloud. Covers its placeholder prices, sample data and local setup.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/dashboards/grafana/README.md">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/dashboards/grafana/README.md</a></span></li>
+<li id="ref-68"><strong>[68] BQAA OpenTelemetry receiver read-me</strong>. GitHub, Google Cloud.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/deploy/otlp_receiver/README.md">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/deploy/otlp_receiver/README.md</a></span></li>
+<li id="ref-69"><strong>[69] BQAA continuous query templates read-me</strong>. GitHub, Google Cloud. Covers the alert template and what it needs.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/deploy/continuous_queries/README.md">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/deploy/continuous_queries/README.md</a></span></li>
+<li id="ref-70"><strong>[70] BQAA streaming evaluation read-me</strong>. GitHub, Google Cloud.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/deploy/streaming_evaluation/README.md">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/deploy/streaming_evaluation/README.md</a></span></li>
+<li id="ref-71"><strong>[71] Conversation logging overview</strong>. Google Cloud documentation. Covers BigQuery’s own data agents.<span class="source-url"><a href="https://docs.cloud.google.com/bigquery/docs/conversation-logging-overview">https://docs.cloud.google.com/bigquery/docs/conversation-logging-overview</a></span></li>
+<li id="ref-72"><strong>[72] Create alerts for scheduled queries</strong>. Google Cloud documentation.<span class="source-url"><a href="https://docs.cloud.google.com/bigquery/docs/create-alert-scheduled-query">https://docs.cloud.google.com/bigquery/docs/create-alert-scheduled-query</a></span></li>
+<li id="ref-73"><strong>[73] BigQuery pricing</strong>. Google Cloud.<span class="source-url"><a href="https://cloud.google.com/bigquery/pricing">https://cloud.google.com/bigquery/pricing</a></span></li>
+<li id="ref-74"><strong>[74] User simulation</strong>. Agent Development Kit (ADK) documentation.<span class="source-url"><a href="https://adk.dev/evaluate/user-sim/">https://adk.dev/evaluate/user-sim/</a></span></li>
+</ol>
+<h3 class="source-group">Langfuse features</h3>
+<ol class="source-list" start="75">
+<li id="ref-75"><strong>[75] Trace URLs</strong>. Langfuse documentation.<span class="source-url"><a href="https://langfuse.com/docs/observability/features/url">https://langfuse.com/docs/observability/features/url</a></span></li>
+<li id="ref-76"><strong>[76] Token and cost tracking</strong>. Langfuse documentation.<span class="source-url"><a href="https://langfuse.com/docs/observability/features/token-and-cost-tracking">https://langfuse.com/docs/observability/features/token-and-cost-tracking</a></span></li>
+<li id="ref-77"><strong>[77] Alerts</strong>. Langfuse documentation.<span class="source-url"><a href="https://langfuse.com/docs/observability/features/alerts">https://langfuse.com/docs/observability/features/alerts</a></span></li>
+<li id="ref-78"><strong>[78] OpenTelemetry endpoint</strong>. Langfuse documentation.<span class="source-url"><a href="https://langfuse.com/integrations/native/opentelemetry">https://langfuse.com/integrations/native/opentelemetry</a></span></li>
+<li id="ref-79"><strong>[79] User feedback</strong>. Langfuse documentation.<span class="source-url"><a href="https://langfuse.com/docs/observability/features/user-feedback">https://langfuse.com/docs/observability/features/user-feedback</a></span></li>
+<li id="ref-80"><strong>[80] Scoring with a model as judge</strong>. Langfuse documentation.<span class="source-url"><a href="https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge">https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge</a></span></li>
+<li id="ref-81"><strong>[81] Annotation queues</strong>. Langfuse documentation.<span class="source-url"><a href="https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues">https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues</a></span></li>
+<li id="ref-82"><strong>[82] Datasets</strong>. Langfuse documentation.<span class="source-url"><a href="https://langfuse.com/docs/evaluation/experiments/datasets">https://langfuse.com/docs/evaluation/experiments/datasets</a></span></li>
+<li id="ref-83"><strong>[83] Compare experiments</strong>. Langfuse documentation.<span class="source-url"><a href="https://langfuse.com/docs/evaluation/experiments/compare-experiments">https://langfuse.com/docs/evaluation/experiments/compare-experiments</a></span></li>
+<li id="ref-84"><strong>[84] Link prompts to traces</strong>. Langfuse documentation.<span class="source-url"><a href="https://langfuse.com/docs/prompt-management/features/link-to-traces">https://langfuse.com/docs/prompt-management/features/link-to-traces</a></span></li>
+<li id="ref-85"><strong>[85] Export to blob storage</strong>. Langfuse documentation.<span class="source-url"><a href="https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage">https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage</a></span></li>
+</ol>
+<h3 class="source-group">MLflow features</h3>
+<ol class="source-list" start="86">
+<li id="ref-86"><strong>[86] The trace screen</strong>. MLflow documentation.<span class="source-url"><a href="https://mlflow.org/docs/latest/genai/tracing/observe-with-traces/ui/">https://mlflow.org/docs/latest/genai/tracing/observe-with-traces/ui/</a></span></li>
+<li id="ref-87"><strong>[87] Token usage and cost</strong>. MLflow documentation.<span class="source-url"><a href="https://mlflow.org/docs/latest/genai/tracing/token-usage-cost/">https://mlflow.org/docs/latest/genai/tracing/token-usage-cost/</a></span></li>
+<li id="ref-88"><strong>[88] OpenTelemetry</strong>. MLflow documentation.<span class="source-url"><a href="https://mlflow.org/docs/latest/genai/tracing/opentelemetry/">https://mlflow.org/docs/latest/genai/tracing/opentelemetry/</a></span></li>
+<li id="ref-89"><strong>[89] Automatic evaluations</strong>. MLflow documentation.<span class="source-url"><a href="https://mlflow.org/docs/latest/genai/eval-monitor/automatic-evaluations/">https://mlflow.org/docs/latest/genai/eval-monitor/automatic-evaluations/</a></span></li>
+<li id="ref-90"><strong>[90] Evaluation datasets</strong>. MLflow documentation.<span class="source-url"><a href="https://mlflow.org/docs/latest/genai/datasets/">https://mlflow.org/docs/latest/genai/datasets/</a></span></li>
+<li id="ref-91"><strong>[91] Prompt registry</strong>. MLflow documentation.<span class="source-url"><a href="https://mlflow.org/docs/latest/genai/prompt-registry/">https://mlflow.org/docs/latest/genai/prompt-registry/</a></span></li>
+<li id="ref-92"><strong>[92] Search traces</strong>. MLflow documentation.<span class="source-url"><a href="https://mlflow.org/docs/latest/genai/tracing/search-traces/">https://mlflow.org/docs/latest/genai/tracing/search-traces/</a></span></li>
+</ol>
+<h3 class="source-group">Logfire features</h3>
+<ol class="source-list" start="93">
+<li id="ref-93"><strong>[93] Live view</strong>. Pydantic documentation.<span class="source-url"><a href="https://pydantic.dev/docs/logfire/observe/live/">https://pydantic.dev/docs/logfire/observe/live/</a></span></li>
+<li id="ref-94"><strong>[94] Model calls and cost</strong>. Pydantic documentation.<span class="source-url"><a href="https://pydantic.dev/docs/logfire/observe/llms/">https://pydantic.dev/docs/logfire/observe/llms/</a></span></li>
+<li id="ref-95"><strong>[95] Alerts</strong>. Pydantic documentation.<span class="source-url"><a href="https://pydantic.dev/docs/logfire/observe/alerts/">https://pydantic.dev/docs/logfire/observe/alerts/</a></span></li>
+<li id="ref-96"><strong>[96] Human review</strong>. Pydantic documentation.<span class="source-url"><a href="https://pydantic.dev/docs/logfire/evaluate/human-review/">https://pydantic.dev/docs/logfire/evaluate/human-review/</a></span></li>
+<li id="ref-97"><strong>[97] Prompt management</strong>. Pydantic documentation.<span class="source-url"><a href="https://pydantic.dev/docs/logfire/prompt-management/">https://pydantic.dev/docs/logfire/prompt-management/</a></span></li>
+<li id="ref-98"><strong>[98] Get started</strong>. Pydantic documentation.<span class="source-url"><a href="https://pydantic.dev/docs/logfire/get-started/">https://pydantic.dev/docs/logfire/get-started/</a></span></li>
+</ol>
+<h3 class="source-group">PostHog features</h3>
+<ol class="source-list" start="99">
+<li id="ref-99"><strong>[99] Traces</strong>. PostHog documentation.<span class="source-url"><a href="https://posthog.com/docs/ai-observability/traces">https://posthog.com/docs/ai-observability/traces</a></span></li>
+<li id="ref-100"><strong>[100] Calculating model costs</strong>. PostHog documentation.<span class="source-url"><a href="https://posthog.com/docs/ai-observability/calculating-costs">https://posthog.com/docs/ai-observability/calculating-costs</a></span></li>
+<li id="ref-101"><strong>[101] Get started with AI Observability</strong>. PostHog documentation.<span class="source-url"><a href="https://posthog.com/docs/ai-observability/start-here">https://posthog.com/docs/ai-observability/start-here</a></span></li>
+<li id="ref-102"><strong>[102] Data warehouse</strong>. PostHog documentation.<span class="source-url"><a href="https://posthog.com/docs/data-warehouse">https://posthog.com/docs/data-warehouse</a></span></li>
+<li id="ref-103"><strong>[103] Alerts</strong>. PostHog documentation.<span class="source-url"><a href="https://posthog.com/docs/alerts">https://posthog.com/docs/alerts</a></span></li>
+<li id="ref-104"><strong>[104] Collect user feedback</strong>. PostHog documentation.<span class="source-url"><a href="https://posthog.com/docs/ai-observability/collect-user-feedback">https://posthog.com/docs/ai-observability/collect-user-feedback</a></span></li>
+<li id="ref-105"><strong>[105] Patterns</strong>. PostHog documentation.<span class="source-url"><a href="https://posthog.com/docs/ai-observability/patterns">https://posthog.com/docs/ai-observability/patterns</a></span></li>
+<li id="ref-106"><strong>[106] Trace reviews</strong>. PostHog documentation.<span class="source-url"><a href="https://posthog.com/docs/ai-observability/trace-reviews">https://posthog.com/docs/ai-observability/trace-reviews</a></span></li>
+<li id="ref-107"><strong>[107] Prompt management</strong>. PostHog documentation.<span class="source-url"><a href="https://posthog.com/docs/prompt-management">https://posthog.com/docs/prompt-management</a></span></li>
+<li id="ref-108"><strong>[108] Link session replay</strong>. PostHog documentation.<span class="source-url"><a href="https://posthog.com/docs/ai-observability/link-session-replay">https://posthog.com/docs/ai-observability/link-session-replay</a></span></li>
+<li id="ref-109"><strong>[109] Install AI Observability</strong>. PostHog documentation.<span class="source-url"><a href="https://posthog.com/docs/ai-observability/installation">https://posthog.com/docs/ai-observability/installation</a></span></li>
+</ol>
+<h3 class="source-group">LangSmith features</h3>
+<ol class="source-list" start="110">
+<li id="ref-110"><strong>[110] View traces</strong>. LangChain documentation.<span class="source-url"><a href="https://docs.langchain.com/langsmith/view-traces">https://docs.langchain.com/langsmith/view-traces</a></span></li>
+<li id="ref-111"><strong>[111] Cost tracking</strong>. LangChain documentation.<span class="source-url"><a href="https://docs.langchain.com/langsmith/cost-tracking">https://docs.langchain.com/langsmith/cost-tracking</a></span></li>
+<li id="ref-112"><strong>[112] Alerts</strong>. LangChain documentation.<span class="source-url"><a href="https://docs.langchain.com/langsmith/alerts">https://docs.langchain.com/langsmith/alerts</a></span></li>
+<li id="ref-113"><strong>[113] Trace with OpenTelemetry</strong>. LangChain documentation.<span class="source-url"><a href="https://docs.langchain.com/langsmith/trace-with-opentelemetry">https://docs.langchain.com/langsmith/trace-with-opentelemetry</a></span></li>
+<li id="ref-114"><strong>[114] Log user feedback</strong>. LangChain documentation.<span class="source-url"><a href="https://docs.langchain.com/langsmith/attach-user-feedback">https://docs.langchain.com/langsmith/attach-user-feedback</a></span></li>
+<li id="ref-115"><strong>[115] Score live runs with a model as judge</strong>. LangChain documentation.<span class="source-url"><a href="https://docs.langchain.com/langsmith/online-evaluations-llm-as-judge">https://docs.langchain.com/langsmith/online-evaluations-llm-as-judge</a></span></li>
+<li id="ref-116"><strong>[116] Annotation queues</strong>. LangChain documentation.<span class="source-url"><a href="https://docs.langchain.com/langsmith/annotation-queues">https://docs.langchain.com/langsmith/annotation-queues</a></span></li>
+<li id="ref-117"><strong>[117] Filter traces</strong>. LangChain documentation.<span class="source-url"><a href="https://docs.langchain.com/langsmith/filter-traces-in-application">https://docs.langchain.com/langsmith/filter-traces-in-application</a></span></li>
+<li id="ref-118"><strong>[118] Usage, billing and data retention</strong>. LangChain documentation.<span class="source-url"><a href="https://docs.langchain.com/langsmith/usage-and-billing">https://docs.langchain.com/langsmith/usage-and-billing</a></span></li>
+<li id="ref-119"><strong>[119] Export trace data to BigQuery</strong>. LangChain documentation.<span class="source-url"><a href="https://docs.langchain.com/langsmith/big-query-bulk-export">https://docs.langchain.com/langsmith/big-query-bulk-export</a></span></li>
+</ol>
+<h3 class="source-group">Other tools’ features</h3>
+<ol class="source-list" start="120">
+<li id="ref-120"><strong>[120] Agent Analytics results</strong>. Amplitude documentation.<span class="source-url"><a href="https://amplitude.com/docs/amplitude-ai/agent-analytics/results">https://amplitude.com/docs/amplitude-ai/agent-analytics/results</a></span></li>
+<li id="ref-121"><strong>[121] Agent Analytics signals</strong>. Amplitude documentation.<span class="source-url"><a href="https://amplitude.com/docs/amplitude-ai/agent-analytics/signals">https://amplitude.com/docs/amplitude-ai/agent-analytics/signals</a></span></li>
+<li id="ref-122"><strong>[122] Import agent data from a warehouse</strong>. Amplitude documentation. Includes a template for BQAA’s table.<span class="source-url"><a href="https://amplitude.com/docs/amplitude-ai/agent-analytics/integrations/warehouse-import">https://amplitude.com/docs/amplitude-ai/agent-analytics/integrations/warehouse-import</a></span></li>
+<li id="ref-123"><strong>[123] Opik alerts</strong>. Comet documentation.<span class="source-url"><a href="https://www.comet.com/docs/opik/production/alerts/alerts">https://www.comet.com/docs/opik/production/alerts/alerts</a></span></li>
+<li id="ref-124"><strong>[124] Opik online evaluation rules</strong>. Comet documentation.<span class="source-url"><a href="https://www.comet.com/docs/opik/production/online-evaluation/rules">https://www.comet.com/docs/opik/production/online-evaluation/rules</a></span></li>
+<li id="ref-125"><strong>[125] Opik guardrails</strong>. Comet documentation.<span class="source-url"><a href="https://www.comet.com/docs/opik/guardrails/overview">https://www.comet.com/docs/opik/guardrails/overview</a></span></li>
+<li id="ref-126"><strong>[126] Laminar integrations</strong>. Laminar documentation.<span class="source-url"><a href="https://laminar.sh/docs/integrations">https://laminar.sh/docs/integrations</a></span></li>
+<li id="ref-127"><strong>[127] Laminar signals</strong>. Laminar documentation.<span class="source-url"><a href="https://laminar.sh/docs/signals/introduction">https://laminar.sh/docs/signals/introduction</a></span></li>
+<li id="ref-128"><strong>[128] Laminar debugger</strong>. Laminar documentation.<span class="source-url"><a href="https://laminar.sh/docs/debugger/introduction">https://laminar.sh/docs/debugger/introduction</a></span></li>
+<li id="ref-129"><strong>[129] Raindrop issues</strong>. Raindrop documentation.<span class="source-url"><a href="https://www.raindrop.ai/docs/platform/issues/">https://www.raindrop.ai/docs/platform/issues/</a></span></li>
+<li id="ref-130"><strong>[130] Braintrust patterns</strong>. Braintrust documentation.<span class="source-url"><a href="https://docs.braintrust.dev/observe/patterns/enable">https://docs.braintrust.dev/observe/patterns/enable</a></span></li>
+<li id="ref-131"><strong>[131] Braintrust online scoring</strong>. Braintrust documentation.<span class="source-url"><a href="https://docs.braintrust.dev/evaluate/score-online">https://docs.braintrust.dev/evaluate/score-online</a></span></li>
+<li id="ref-132"><strong>[132] LangWatch online evaluation</strong>. LangWatch documentation. Also covers blocking an answer.<span class="source-url"><a href="https://langwatch.ai/docs/evaluations/online-evaluation/overview">https://langwatch.ai/docs/evaluations/online-evaluation/overview</a></span></li>
+</ol>
+<h3 class="source-group">More on BQAA</h3>
+<ol class="source-list" start="133">
+<li id="ref-133"><strong>[133] BQAA Looker Studio user manual</strong>. GitHub, Google Cloud. Lists the hosted report’s eight pages and what each one shows.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/dashboards/looker_studio/USER_MANUAL.md">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/dashboards/looker_studio/USER_MANUAL.md</a></span></li>
+<li id="ref-134"><strong>[134] BQAA Looker Studio read-me</strong>. GitHub, Google Cloud. Says the public template uses made-up data and is still managed by contributors.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/dashboards/looker_studio/README.md">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/dashboards/looker_studio/README.md</a></span></li>
+<li id="ref-135"><strong>[135] BQAA Looker Block</strong>. GitHub, Looker. Its “Root Cause Inspector” lists failed tool calls.<span class="source-url"><a href="https://github.com/looker-open-source/agent-analytics-block">https://github.com/looker-open-source/agent-analytics-block</a></span></li>
+<li id="ref-136"><strong>[136] BQAA dashboard app price list</strong>. GitHub, Google Cloud. Code with the two built-in prices.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/dashboards/mcp_app/src/prices.ts">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/dashboards/mcp_app/src/prices.ts</a></span></li>
+<li id="ref-137"><strong>[137] BQAA OpenTelemetry receiver, row mapping</strong>. GitHub, Google Cloud. Code that turns log records into BQAA-style rows.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/producers/src/bigquery_agent_analytics_tracing/otlp/sql.py">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/producers/src/bigquery_agent_analytics_tracing/otlp/sql.py</a></span></li>
+<li id="ref-138"><strong>[138] BQAA Streamlit dashboard read-me</strong>. GitHub, Google Cloud. Covers the “Prompt contains” filter.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/dashboards/streamlit/README.md">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/dashboards/streamlit/README.md</a></span></li>
+<li id="ref-139"><strong>[139] Agent improvement cycle demo</strong>. GitHub, Google Cloud. Stores its prompt versions in Vertex AI Prompt Registry.<span class="source-url"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/examples/agent_improvement_cycle/README.md">https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/main/examples/agent_improvement_cycle/README.md</a></span></li>
+</ol>
+<h3 class="source-group">More on the Traceloop deal</h3>
+<ol class="source-list" start="140">
+<li id="ref-140"><strong>[140] ServiceNow expands AI Control Tower</strong>. ServiceNow press release, May 5, 2026. Says the Traceloop acquisition was recently completed.<span class="source-url"><a href="https://s205.q4cdn.com/916135447/files/doc_news/ServiceNow-expands-AI-Control-Tower-to-discover-observe-govern-secure-and-measure-AI-deployed-across-any-system-in-the-enterprise-2026.pdf">https://s205.q4cdn.com/916135447/files/doc_news/ServiceNow-expands-AI-Control-Tower-to-discover-observe-govern-secure-and-measure-AI-deployed-across-any-system-in-the-enterprise-2026.pdf</a></span></li>
 </ol>
 <div class="source-scope"><strong>Scope.</strong> All pages and counts were read on <time datetime="2026-12-27">December 27, 2026</time>. We read public pages and did not run any of these products. We have no public link for the six slides, so their numbers appear here only as slide figures.</div>
 </section>
