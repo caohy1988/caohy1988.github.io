@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent observability competitive study: ten tools by November 2026 downloads — Field Brief</title>
+<meta name="description" content="A plain-language competitive study of agent observability: ten tools from a November 2026 download ranking, checked against npm and PyPI, PostHog’s fast year, and how Langfuse, MLflow, Logfire and PostHog compare on price, license and self-hosting.">
+<meta property="og:title" content="Agent observability competitive study: ten tools by November 2026 downloads"><meta property="og:description" content="Ten tools compared: who is rising, and which to pick. Download figures checked against public data."><meta property="og:type" content="article"><meta property="og:url" content="https://caohy1988.github.io/research/agent-observability-competitive-study/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%231b2129'/%3E%3Cpath%20d='M6%2010h9M6%2016h12M6%2022h7'%20stroke='%2391c3e8'%20stroke-width='3'/%3E%3Cpath%20d='M20%209l6%207-6%207'%20fill='none'%20stroke='%23f2622e'%20stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://caohy1988.github.io/research/agent-observability-competitive-study/">
+<meta name="theme-color" content="#1b2129">
+<link rel="stylesheet" href="../../assets/site-nav.css" data-site-nav>
+<script defer src="../../assets/site-nav.js" data-site-nav></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#study">Skip to study</a>
+<!-- site-nav:start -->
+<div class="site-topbar" data-site-nav data-sticky="">
+  <div class="site-topbar-inner">
+    <a class="site-brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+    <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav-links site-nav" id="site-nav" aria-label="Primary">
+      <a href="/research/" aria-current="page">Research</a>
+      <a href="/research/stories/">BQAA</a>
+      <div class="site-nav-folder">
+        <button type="button" class="site-nav-folder-button" aria-haspopup="true" aria-expanded="false" aria-controls="site-nav-menu-bigquery">BigQuery</button>
+        <div class="site-nav-menu" id="site-nav-menu-bigquery">
+          <a href="/research/conversational-analytics/">Conversational Analytics</a>
+          <a href="/research/bqml-ai-operators/">BQ ML / AI Ops</a>
+          <a href="/research/bigquery-graph/">BQ Graph</a>
+          <a href="/research/bigquery-lakehouse/">BQ Lakehouse</a>
+          <a href="/research/bigquery-search/">BQ Search</a>
+        </div>
+      </div>
+      <a href="/research/usage/">Usage</a>
+      <a href="/research/harness/">Harness</a>
+      <a href="/research/harness-lab/">Lab</a>
+      <a href="/research/templates/">Templates</a>
+      <a href="/research/jev/">Jev</a>
+      <a href="/research/durable-agents/">Durable</a>
+      <a href="/research/tl-agent-era/">Leadership</a>
+      <a href="/research/profile/">Profile</a>
+      <div class="site-nav-folder">
+        <button type="button" class="site-nav-folder-button" aria-haspopup="true" aria-expanded="false" aria-controls="site-nav-menu-builds">Builds</button>
+        <div class="site-nav-menu" id="site-nav-menu-builds">
+          <a href="/rfc/">RFC</a>
+          <a href="/rfc/detailed-rfc/">Detailed RFC</a>
+          <a href="/evalbench/">EvalBench</a>
+          <a href="/research/builds/mcp-apps-feature-matrix/">MCP Apps matrix</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>
+<!-- site-nav:end -->
+<header class="topbar">
+<a class="brand" href="/research/" aria-label="Field notes, Agent observability (Research home)"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6"/><path class="bm-a" d="M6 10h9M6 16h12M6 22h7"/><path class="bm-cut" d="M20 9l6 7-6 7"/></svg><span class="brand-name">Field notes</span> <span class="brand-sub">Agent observability</span></a>
+<div class="top-actions"><a href="#pick">Which to pick</a><span class="top-sep" aria-hidden="true">·</span><a href="#sources">Sources</a></div>
+</header>
+
+<main id="study">
+<section class="hero" aria-labelledby="title">
+<div class="hero-copy">
+<p class="eyebrow">Competitive study · Updated <time datetime="2026-12-27">December 27, 2026</time></p>
+<h1 id="title">Agent observability: ten tools, who is rising, and which to pick</h1>
+<p class="deck">Six slides ranked ten agent observability tools by their downloads in November 2026. We checked each download figure against public data, then compared the top four of the ten on price, license and self-hosting.</p>
+<div class="plain-box" role="note" aria-labelledby="plain-h">
+<p class="plain-title" id="plain-h">Read this first</p>
+<ul>
+<li><strong>Langfuse is first among the ten tools on the slides.</strong> MLflow, Logfire and PostHog come next. The lower places are close and depend on what you count.</li>
+<li><strong>The slides leave out LangSmith.</strong> It has more than twice Langfuse’s downloads, though many of them probably arrive with LangChain.</li>
+<li><strong>Downloads are not users.</strong> One person can download a package many times, and so can an automated build. Read the ranking as interest, not as customers.</li>
+<li><strong>The slides’ download figures can be reproduced.</strong> All ten are within 1% of public data, once you count the packages that fit the slides best. <a href="#packages">Table 4</a> lists them.</li>
+<li><strong>PostHog is rising fast, and it is not alone.</strong> Its AI package went from 0.30 million to 6.06 million downloads a month in one year. Raindrop’s JavaScript package and Langfuse’s newer one grew even faster.</li>
+<li><strong>Which to pick:</strong> start from what you already use. If you are starting from nothing, try Langfuse first.</li>
+<li><strong>For BigQuery Agent Analytics (BQAA):</strong> being open source will not set it apart. Langfuse and MLflow already are.</li>
+</ul>
+</div>
+</div>
+
+<div class="hero-notes">
+<div class="move-strip" role="group" aria-label="Four headline numbers">
+<div class="move"><span class="move-date">60.2M</span><span class="move-label">Langfuse downloads in November, the most of the ten</span></div>
+<div class="move"><span class="move-date">3×</span><span class="move-label">as many downloads in third place (Logfire) as in fourth (PostHog)</span></div>
+<div class="move"><span class="move-date">20×</span><span class="move-label">growth of PostHog’s AI package in one year</span></div>
+<div class="move"><span class="move-date">Up 69%</span><span class="move-label">Amplitude AI’s daily downloads from October to November, the fastest growth of the ten</span></div>
+</div>
+<p>We wrote this for the BQAA team.</p>
+<p class="citation-key"><strong>How to read the numbers.</strong> “Slide” means the figure on the six slides. “We counted” means our own sum from npm and PyPI, the public libraries where developers get JavaScript and Python packages. M means million. Numbers in brackets link to the sources.</p>
+<p class="hero-meta">Public sources only, read on <time datetime="2026-12-27">December 27, 2026</time>. Part of the <a href="/research/">Field Brief research archive</a>.</p>
+</div>
+</section>
+
+<div class="study-layout">
+<nav class="contents" aria-label="Table of contents">
+<p class="small-label" aria-hidden="true">Jump to section</p>
+<ol>
+<li><a href="#what"><span class="toc-num">01</span> What it is</a></li>
+<li><a href="#ranking"><span class="toc-num">02</span> The ten tools</a></li>
+<li><a href="#posthog"><span class="toc-num">03</span> A fast riser</a></li>
+<li><a href="#top-four"><span class="toc-num">04</span> The top four up close</a></li>
+<li><a href="#pick"><span class="toc-num">05</span> Which to pick</a></li>
+<li><a href="#bqaa"><span class="toc-num">06</span> Why it matters for BQAA</a></li>
+<li><a href="#unconfirmed"><span class="toc-num">07</span> Unconfirmed</a></li>
+<li><a href="#sources"><span class="toc-num">08</span> Sources</a></li>
+<li><a href="#related"><span class="toc-num">—</span> Related</a></li>
+</ol>
+</nav>
+
+<div class="study">
+
+<section id="what" class="chapter" aria-labelledby="what-h">
+<p class="chapter-number" aria-hidden="true">01 / What it is</p>
+<h2 id="what-h"><span class="visually-hidden">1. </span>It shows you which step went wrong</h2>
+<p>An AI agent works in steps. It asks a model, looks something up, uses a tool, then asks the model again. When the final answer is wrong, the mistake could be in any of those steps.</p>
+<p>Agent observability records the steps so you can open them one at a time. In Figure 1, a customer service agent refunds the wrong amount.</p>
+
+<figure class="viz viz-refund" aria-labelledby="fig1-cap">
+<figcaption id="fig1-cap">Figure 1. The same wrong refund, seen two ways<span class="viz-sub">A made-up example.</span></figcaption>
+<div class="refund">
+<div class="rf-panel">
+<p class="rf-title">Without observability</p>
+<p class="rf-bubble">“Your refund is on its way.”</p>
+<p class="rf-note">You see the last message and nothing else.</p>
+</div>
+<div class="rf-panel is-with">
+<p class="rf-title">With observability</p>
+<ol class="rf-steps">
+<li><span class="rf-kind">Message</span><span>The customer asks for a refund.</span></li>
+<li class="is-tool is-wrong"><span class="rf-kind">Tool use</span><span>The agent looks up the order. <strong class="rf-flag">It went wrong here: the lookup returned the full price, not the amount that can be refunded.</strong></span></li>
+<li class="is-model"><span class="rf-kind">Model call</span><span>The agent asks the model how much to refund. The model uses the number it was given.</span></li>
+<li class="is-tool"><span class="rf-kind">Tool use</span><span>The agent sends the refund.</span></li>
+<li><span class="rf-kind">Message</span><span>“Your refund is on its way.”</span></li>
+</ol>
+<p class="rf-note">Each model call and tool use also shows how long it took. Model calls show what they cost.</p>
+</div>
+</div>
+</figure>
+
+<p>These tools do four things&#8288;<sup class="cite"><a href="#ref-20">[20]</a></sup><sup class="cite"><a href="#ref-32">[32]</a></sup>:</p>
+<ol>
+<li><strong>Record each model call:</strong> what went in and what came back.</li>
+<li><strong>Record each tool use:</strong> a lookup, a search, a payment.</li>
+<li><strong>Mark time and cost,</strong> so slow or expensive steps stand out.</li>
+<li><strong>Let you step back</strong> through the run when something fails.</li>
+</ol>
+<p>They tell you which step failed. The fix is still yours to make.</p>
+</section>
+
+<section id="ranking" class="chapter" aria-labelledby="ranking-h">
+<p class="chapter-number" aria-hidden="true">02 / The ten tools</p>
+<h2 id="ranking-h"><span class="visually-hidden">2. </span>Of these ten tools, Langfuse leads</h2>
+<p>The slides chose these ten tools. This is not a full market ranking: LangSmith, for one, has more downloads than any of them. <a href="#left-out">See who is missing</a>.</p>
+<p>Among the ten, third place has about three times the downloads of fourth. After that the numbers fall quickly.</p>
+
+<figure class="viz viz-rank" aria-labelledby="fig2-cap">
+<figcaption id="fig2-cap">Figure 2. Downloads in November 2026<span class="viz-sub">npm and PyPI together. <a href="#packages">Table 4</a> shows which packages we counted.</span></figcaption>
+<table class="rank" aria-labelledby="fig2-cap">
+<colgroup><col class="r-name"><col class="r-bar"><col class="r-num"><col class="r-num"><col class="r-chg"></colgroup>
+<thead><tr><th scope="col" class="is-left">Product</th><td aria-hidden="true"></td><th scope="col">We counted</th><th scope="col">Slide</th><th scope="col">Change from October</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="rank-no">1</span>Langfuse<span class="rank-sub">Python, plus older and newer JavaScript</span></th><td class="b" aria-hidden="true"><span class="bar"><span class="bar-main" style="--w:100.0%"></span></span></td><td class="n" data-label="We counted"><strong>60.20M</strong></td><td class="n" data-label="Slide">59.98M</td><td class="n" data-label="Change from October"><strong>up 8%</strong><span class="was">slide: up 8%</span></td></tr>
+<tr><th scope="row"><span class="rank-no">2</span>MLflow<span class="rank-sub">Tracing packages only</span></th><td class="b" aria-hidden="true"><span class="bar"><span class="bar-main" style="--w:31.7%"></span></span></td><td class="n" data-label="We counted"><strong>19.07M</strong></td><td class="n" data-label="Slide">19.07M</td><td class="n" data-label="Change from October"><strong>up 22%</strong><span class="was">slide: volatile</span></td></tr>
+<tr><th scope="row"><span class="rank-no">3</span>Logfire</th><td class="b" aria-hidden="true"><span class="bar"><span class="bar-main" style="--w:30.6%"></span></span></td><td class="n" data-label="We counted"><strong>18.41M</strong></td><td class="n" data-label="Slide">18.34M</td><td class="n" data-label="Change from October"><strong>up 3%</strong><span class="was">slide: volatile</span></td></tr>
+<tr><th scope="row"><span class="rank-no">4</span>PostHog AI Observability<span class="rank-sub">JavaScript only</span></th><td class="b" aria-hidden="true"><span class="bar"><span class="bar-main" style="--w:10.1%"></span></span></td><td class="n" data-label="We counted"><strong>6.06M</strong></td><td class="n" data-label="Slide">6.06M</td><td class="n" data-label="Change from October"><strong>up 25%</strong><span class="was">slide: up 25%</span></td></tr>
+<tr><th scope="row"><span class="rank-no">5</span>Traceloop</th><td class="b" aria-hidden="true"><span class="bar"><span class="bar-main" style="--w:5.6%"></span></span></td><td class="n" data-label="We counted"><strong>3.39M</strong></td><td class="n" data-label="Slide">3.38M</td><td class="n" data-label="Change from October"><strong>up 19%</strong><span class="was">slide: up 19%</span></td></tr>
+<tr><th scope="row"><span class="rank-no">6</span>Opik</th><td class="b" aria-hidden="true"><span class="bar"><span class="bar-main" style="--w:4.7%"></span></span></td><td class="n" data-label="We counted"><strong>2.86M</strong></td><td class="n" data-label="Slide">2.83M</td><td class="n" data-label="Change from October"><strong>up 14%</strong><span class="was">slide: up 14%</span></td></tr>
+<tr><th scope="row"><span class="rank-no">7</span>Raindrop</th><td class="b" aria-hidden="true"><span class="bar"><span class="bar-main" style="--w:1.9%"></span></span></td><td class="n" data-label="We counted"><strong>1.13M</strong></td><td class="n" data-label="Slide">1.13M</td><td class="n" data-label="Change from October"><strong>up 27%</strong><span class="was">slide: up 26%</span></td></tr>
+<tr class="is-differs"><th scope="row"><span class="rank-no">8</span>Arize Phoenix</th><td class="b" aria-hidden="true"><span class="bar"><span class="bar-main" style="--w:1.5%"></span></span></td><td class="n" data-label="We counted"><strong>0.93M</strong></td><td class="n" data-label="Slide">0.93M</td><td class="n" data-label="Change from October"><strong>down 4%</strong><span class="was">slide: up 3%</span></td></tr>
+<tr><th scope="row"><span class="rank-no">9</span>Amplitude AI</th><td class="b" aria-hidden="true"><span class="bar"><span class="bar-main" style="--w:1.5%"></span></span></td><td class="n" data-label="We counted"><strong>0.88M</strong></td><td class="n" data-label="Slide">0.88M</td><td class="n" data-label="Change from October"><strong>up 69%</strong><span class="was">slide: up 69%</span></td></tr>
+<tr><th scope="row"><span class="rank-no">10</span>LangWatch</th><td class="b" aria-hidden="true"><span class="bar"><span class="bar-main" style="--w:1.2%"></span></span></td><td class="n" data-label="We counted"><strong>0.73M</strong></td><td class="n" data-label="Slide">0.72M</td><td class="n" data-label="Change from October"><strong>up 36%</strong><span class="was">slide: up 35%</span></td></tr>
+</tbody>
+</table>
+<p class="viz-sources">Change compares the daily average in November with the daily average in October. We treat a one-point difference as a match. Amber marks the one growth figure we could not match&#8288;<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup>.</p>
+</figure>
+
+<h3>Which slide numbers held up</h3>
+<p>All ten download figures are within 1% of public data. Where a product has several packages, we used the ones that fit the slides best. PostHog’s 13 monthly figures are also within 1%. For seven tools, the growth figure matches as well: Langfuse, PostHog, Traceloop, Opik, Raindrop, Amplitude AI and LangWatch.</p>
+<p>Four of the ten need a note.</p>
+<ul>
+<li><strong>Langfuse: the total depends on which packages you count.</strong> Langfuse is moving its JavaScript users from an older package to newer ones&#8288;<sup class="cite"><a href="#ref-17">[17]</a></sup>, and both are still widely used. Add its Python package, the older JavaScript package and the main newer one, and you get 60.2 million, up 8%. Both figures match the slide. Leave out the newer package and you get 41.0 million. The slide does not say what it counted, so our choice is a best guess.</li>
+<li><strong>MLflow: the slide’s total fits its tracing packages, not the full one.</strong> The tracing packages&#8288;<sup class="cite"><a href="#ref-6">[6]</a></sup> had 19.07 million downloads, the same as the slide. The full MLflow package had 23.6 million.
+<p>Installing the full package brings in the Python tracing package too&#8288;<sup class="cite"><a href="#ref-5">[5]</a></sup>. So some of these downloads probably come from people who wanted MLflow for something else, such as model training.</p>
+<p>The slide calls MLflow volatile, and that is fair. Its count was 24.7 million in August, 15.5 million in September and 19.1 million in November&#8288;<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup>.</p></li>
+<li><strong>Logfire: the total matches, and the month was nearly flat.</strong> Over a longer stretch, the slide’s word, volatile, is fair. Its count was 26.5 million in July, 14.1 million in August and 18.4 million in November&#8288;<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup>. Some of its downloads also come along with Pydantic AI, which installs Logfire as standard&#8288;<sup class="cite"><a href="#ref-7">[7]</a></sup>.</li>
+<li><strong>Arize Phoenix: the total matches, but the trend does not.</strong> The slide says up 3%. We get down 4%.</li>
+</ul>
+<p>The lower places depend on which packages you count. Add LangWatch’s testing library, and it moves from tenth to eighth. Count Phoenix by its tracing packages, as we do for MLflow, and it moves from eighth to seventh. Add one more Raindrop package, and it nearly catches Opik. <a href="#other-counts">Table 5</a> has these counts.</p>
+
+<h3 id="left-out">Who the slides leave out</h3>
+<p>We also counted three well-known tools that are not on the slides. All three would make the ten. <a href="#other-counts">Table 5</a> has the exact counts.</p>
+<ul>
+<li><strong>LangSmith: 138.1 million.</strong> That is more than twice Langfuse’s count. It is LangChain’s observability and testing platform&#8288;<sup class="cite"><a href="#ref-52">[52]</a></sup>. LangChain’s core package installs it automatically&#8288;<sup class="cite"><a href="#ref-8">[8]</a></sup>, so many of these downloads are probably not a choice to use LangSmith.</li>
+<li><strong>Braintrust: 19.4 million.</strong> It calls itself “the observability agent”&#8288;<sup class="cite"><a href="#ref-54">[54]</a></sup>. It would sit just ahead of MLflow.</li>
+<li><strong>Laminar: 5.1 million.</strong> It is an open source observability platform for agents&#8288;<sup class="cite"><a href="#ref-55">[55]</a></sup>. It would sit between PostHog and Traceloop.</li>
+</ul>
+<p>We did not search the whole market, so other tools may be missing too.</p>
+</section>
+
+<section id="posthog" class="chapter" aria-labelledby="posthog-h">
+<p class="chapter-number" aria-hidden="true">03 / A fast riser</p>
+<h2 id="posthog-h"><span class="visually-hidden">3. </span>PostHog grew twentyfold in a year</h2>
+<p>PostHog is best known for showing teams how people use their app. Its AI package had about 298,000 downloads in November 2025. A year later it had 6.06 million.</p>
+
+<figure class="viz viz-cols" aria-labelledby="fig3-cap">
+<figcaption id="fig3-cap">Figure 3. PostHog AI package, downloads per month<span class="viz-sub">Millions of downloads from npm, November 2025 to November 2026&#8288;<sup class="cite"><a href="#ref-2">[2]</a></sup>.</span></figcaption>
+<div role="img" aria-label="Column chart. Monthly downloads rise every month, from 0.30 million in November 2025 to 6.06 million in November 2026. The exact counts are in the table below the chart.">
+<ol class="cols"><li class="col is-end"><span class="col-val">0.30</span><span class="col-bar" style="--h:4.9"></span></li><li class="col"><span class="col-val">0.37</span><span class="col-bar" style="--h:6.1"></span></li><li class="col"><span class="col-val">0.44</span><span class="col-bar" style="--h:7.2"></span></li><li class="col"><span class="col-val">0.56</span><span class="col-bar" style="--h:9.2"></span></li><li class="col"><span class="col-val">0.91</span><span class="col-bar" style="--h:15.0"></span></li><li class="col"><span class="col-val">1.07</span><span class="col-bar" style="--h:17.6"></span></li><li class="col"><span class="col-val">1.25</span><span class="col-bar" style="--h:20.7"></span></li><li class="col"><span class="col-val">1.66</span><span class="col-bar" style="--h:27.3"></span></li><li class="col"><span class="col-val">2.18</span><span class="col-bar" style="--h:35.9"></span></li><li class="col"><span class="col-val">2.74</span><span class="col-bar" style="--h:45.2"></span></li><li class="col"><span class="col-val">3.82</span><span class="col-bar" style="--h:63.1"></span></li><li class="col"><span class="col-val">5.02</span><span class="col-bar" style="--h:82.9"></span></li><li class="col is-end"><span class="col-val">6.06</span><span class="col-bar" style="--h:100.0"></span></li></ol>
+<div class="col-months"><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div>
+<div class="col-years"><span>2025</span><span>2026</span></div>
+</div>
+<details class="exact">
+<summary>Exact monthly counts</summary>
+<table class="compare" aria-label="PostHog AI package downloads by month">
+<thead><tr><th scope="col">Month</th><th scope="col">Downloads</th><th scope="col">From the month before</th></tr></thead>
+<tbody>
+<tr><th scope="row">November 2025</th><td class="num">298,457</td><td class="num">Start of chart</td></tr>
+<tr><th scope="row">December 2025</th><td class="num">367,863</td><td class="num">up 23%</td></tr>
+<tr><th scope="row">January 2026</th><td class="num">438,477</td><td class="num">up 19%</td></tr>
+<tr><th scope="row">February 2026</th><td class="num">559,063</td><td class="num">up 28%</td></tr>
+<tr><th scope="row">March 2026</th><td class="num">909,723</td><td class="num">up 63%</td></tr>
+<tr><th scope="row">April 2026</th><td class="num">1,069,089</td><td class="num">up 18%</td></tr>
+<tr><th scope="row">May 2026</th><td class="num">1,253,259</td><td class="num">up 17%</td></tr>
+<tr><th scope="row">June 2026</th><td class="num">1,656,523</td><td class="num">up 32%</td></tr>
+<tr><th scope="row">July 2026</th><td class="num">2,177,507</td><td class="num">up 31%</td></tr>
+<tr><th scope="row">August 2026</th><td class="num">2,740,208</td><td class="num">up 26%</td></tr>
+<tr><th scope="row">September 2026</th><td class="num">3,823,955</td><td class="num">up 40%</td></tr>
+<tr><th scope="row">October 2026</th><td class="num">5,022,622</td><td class="num">up 31%</td></tr>
+<tr><th scope="row">November 2026</th><td class="num">6,062,240</td><td class="num">up 21%</td></tr>
+</tbody>
+</table>
+</details>
+</figure>
+
+<p><strong>Every month beat the one before.</strong> November’s total was 21% above October’s. The daily average rose more, by 25%, because November is a day shorter.</p>
+<p><strong>This counts JavaScript only.</strong> PostHog’s Python AI code ships inside its general Python package. That package had 49.1 million downloads in November for all uses&#8288;<sup class="cite"><a href="#ref-9">[9]</a></sup>, and nothing public shows how many were for AI.</p>
+
+<h3>PostHog is not the only one</h3>
+<p>Five other JavaScript packages in <a href="#packages">Table 4</a> grew even faster over the same year:</p>
+<ul>
+<li><strong><a href="https://api.npmjs.org/downloads/range/2025-11-01:2026-11-30/raindrop-ai">Raindrop</a>:</strong> from 13,000 to 821,000 downloads a month, about 62 times as many.</li>
+<li><strong><a href="https://api.npmjs.org/downloads/range/2025-11-01:2026-11-30/@langfuse/tracing">Langfuse’s main newer package</a>:</strong> from 0.36 million to 19.2 million, about 54 times as many. Some of that is probably people moving from the older package. Count the two together, and it is about 13 times as many.</li>
+<li><strong><a href="https://api.npmjs.org/downloads/range/2025-11-01:2026-11-30/@amplitude/ai">Amplitude AI</a>:</strong> first published in March 2026, and already at 831,000 downloads a month.</li>
+<li><strong><a href="https://api.npmjs.org/downloads/range/2025-11-01:2026-11-30/logfire">Logfire</a> and <a href="https://api.npmjs.org/downloads/range/2025-11-01:2026-11-30/mlflow-tracing">MLflow</a>:</strong> about 29 and 24 times as many, but both of their JavaScript packages are still small.</li>
+</ul>
+<p>This covers JavaScript only. PyPI Stats, which we used for Python, keeps only 180 days&#8288;<sup class="cite"><a href="#ref-4">[4]</a></sup>.</p>
+
+<h3>How far ahead is Langfuse?</h3>
+<p>The slides say Langfuse has nearly 10 times PostHog’s downloads. That is right if you add Langfuse’s Python and JavaScript downloads together. But PostHog’s figure is JavaScript only. Compare JavaScript with JavaScript, and Langfuse has just under five times as many.</p>
+
+<figure class="viz viz-ways" aria-labelledby="fig4-cap">
+<figcaption id="fig4-cap">Figure 4. Langfuse’s downloads compared with PostHog’s, counted two ways<span class="viz-sub">Langfuse’s downloads divided by PostHog’s, November 2026. PostHog stays at 6.06M, all JavaScript.</span></figcaption>
+<ul class="ways">
+<li><strong>JavaScript only.</strong> Langfuse’s older and main newer JavaScript packages, 28.9M. This is the like-for-like count.<span class="way-line"><span class="way-num">4.8×</span><span class="bar" aria-hidden="true"><span class="bar-main" style="--w:47.6%"></span></span></span></li>
+<li><strong>Python and JavaScript together.</strong> 60.2M for Langfuse, against PostHog’s JavaScript alone.<span class="way-line"><span class="way-num">9.9×</span><span class="bar" aria-hidden="true"><span class="bar-main" style="--w:99.3%"></span></span></span></li>
+</ul>
+</figure>
+<p>Langfuse is well ahead either way.</p>
+</section>
+
+<section id="top-four" class="chapter" aria-labelledby="top-four-h">
+<p class="chapter-number" aria-hidden="true">04 / Up close</p>
+<h2 id="top-four-h"><span class="visually-hidden">4. </span>Four similar tools, four different deals</h2>
+<p>All four record what an agent does. They differ in what is free, how use is counted, and whether you can run them yourself.</p>
+
+<figure class="viz viz-deals" aria-labelledby="fig5-cap">
+<figcaption id="fig5-cap">Figure 5. What you get for free, and whether you can run it yourself<span class="viz-sub">Vendor pages on December 27, 2026. The large numbers use different units, so do not compare them directly. Full bar: free to run yourself. Half bar: free, but without support. Empty bar: paid only.</span></figcaption>
+<div class="deals">
+<div class="deal">
+<p class="deal-name">Langfuse</p>
+<p class="deal-big"><strong>50,000</strong> units a month</p>
+<p class="deal-row"><span class="deal-label">You can look back</span>30 days&#8288;<sup class="cite"><a href="#ref-10">[10]</a></sup></p>
+<p class="deal-row"><span class="deal-label">Run it yourself?</span><span class="deal-mark" aria-hidden="true"></span><strong>Yes, free.</strong> Some enterprise features need a paid license&#8288;<sup class="cite"><a href="#ref-14">[14]</a></sup>.</p>
+<p class="deal-row"><span class="deal-label">License</span>Open source core (MIT)&#8288;<sup class="cite"><a href="#ref-16">[16]</a></sup></p>
+</div>
+<div class="deal">
+<p class="deal-name">MLflow</p>
+<p class="deal-big"><strong>No limit</strong> you pay only for your own servers</p>
+<p class="deal-row"><span class="deal-label">You can look back</span>As long as you keep the data</p>
+<p class="deal-row"><span class="deal-label">Run it yourself?</span><span class="deal-mark" aria-hidden="true"></span><strong>Yes, free.</strong> You host it on your own servers&#8288;<sup class="cite"><a href="#ref-21">[21]</a></sup>.</p>
+<p class="deal-row"><span class="deal-label">License</span>Open source (Apache 2.0)&#8288;<sup class="cite"><a href="#ref-22">[22]</a></sup></p>
+</div>
+<div class="deal is-none">
+<p class="deal-name">Logfire</p>
+<p class="deal-big"><strong>10 million</strong> records a month</p>
+<p class="deal-row"><span class="deal-label">You can look back</span>30 days&#8288;<sup class="cite"><a href="#ref-26">[26]</a></sup></p>
+<p class="deal-row"><span class="deal-label">Run it yourself?</span><span class="deal-mark" aria-hidden="true"></span><strong>Paid only.</strong> It needs the Enterprise plan&#8288;<sup class="cite"><a href="#ref-28">[28]</a></sup>.</p>
+<p class="deal-row"><span class="deal-label">License</span>Open source SDK (the part you add to your code). Closed interface and backend&#8288;<sup class="cite"><a href="#ref-27">[27]</a></sup></p>
+</div>
+<div class="deal is-half">
+<p class="deal-name">PostHog AI Observability</p>
+<p class="deal-big"><strong>100,000</strong> AI events a month</p>
+<p class="deal-row"><span class="deal-label">You can look back</span>30 days for full prompts and answers&#8288;<sup class="cite"><a href="#ref-33">[33]</a></sup></p>
+<p class="deal-row"><span class="deal-label">Run it yourself?</span><span class="deal-mark" aria-hidden="true"></span><strong>Free, but unsupported.</strong> Paid features are cloud only&#8288;<sup class="cite"><a href="#ref-34">[34]</a></sup>.</p>
+<p class="deal-row"><span class="deal-label">License</span>Open source core (MIT)&#8288;<sup class="cite"><a href="#ref-35">[35]</a></sup></p>
+</div>
+</div>
+</figure>
+
+<p>A unit, a record and an event are not the same thing. Table 1 puts one customer question through each vendor’s counting rules. The question needs two model calls and two tool uses.</p>
+<div class="table-wrap">
+<table class="compare is-cards" aria-labelledby="tab1-cap">
+<caption id="tab1-cap">Table 1. The same question, counted three ways</caption>
+<colgroup><col class="c-15"><col class="c-35"><col class="c-25"><col class="c-25"></colgroup>
+<thead><tr><th scope="col">Product</th><th scope="col">What it counts</th><th scope="col">One question uses at least</th><th scope="col">Free plan covers each month, at most</th></tr></thead>
+<tbody>
+<tr><th scope="row">Langfuse</th><td data-label="What it counts">The run, each step inside it, and any scores or topic analysis&#8288;<sup class="cite"><a href="#ref-11">[11]</a></sup></td><td data-label="One question uses at least">5 units</td><td data-label="Free plan covers each month, at most">10,000 questions</td></tr>
+<tr><th scope="row">Logfire</th><td data-label="What it counts">Every step, log line and metric&#8288;<sup class="cite"><a href="#ref-26">[26]</a></sup></td><td data-label="One question uses at least">5 records</td><td data-label="Free plan covers each month, at most">2 million questions</td></tr>
+<tr><th scope="row">PostHog</th><td data-label="What it counts">Every AI event, including automatic evaluations&#8288;<sup class="cite"><a href="#ref-32">[32]</a></sup><sup class="cite"><a href="#ref-30">[30]</a></sup></td><td data-label="One question uses at least">4 events, or 5 if the run itself is sent</td><td data-label="Free plan covers each month, at most">20,000 to 25,000 questions</td></tr>
+</tbody>
+</table>
+</div>
+<p>The last two columns are our arithmetic. Real use is usually higher. Logfire, for example, also counts ordinary app logs and web requests if you send them. Our advice, and the slides’: run your own work for a month, then compare.</p>
+
+<h3>Langfuse</h3>
+<p>ClickHouse, a database company, announced on January 16, 2026 that it had acquired Langfuse&#8288;<sup class="cite"><a href="#ref-18">[18]</a></sup>. Neither company’s post gives a price&#8288;<sup class="cite"><a href="#ref-19">[19]</a></sup>.</p>
+<p>The core product is free to run yourself, with no usage limit. Audit logs, finer access control and scheduled data deletion need a paid license&#8288;<sup class="cite"><a href="#ref-14">[14]</a></sup>. Running it takes real work: it needs PostgreSQL, Redis, ClickHouse and file storage&#8288;<sup class="cite"><a href="#ref-15">[15]</a></sup>.</p>
+<p>On the free cloud plan, data older than 30 days is hidden, not deleted. It comes back if you upgrade&#8288;<sup class="cite"><a href="#ref-12">[12]</a></sup>.</p>
+
+<h3>MLflow</h3>
+<p>Databricks started MLflow, and it has been a Linux Foundation project since 2020&#8288;<sup class="cite"><a href="#ref-23">[23]</a></sup>. It covers recording, scoring and prompt management, along with model training&#8288;<sup class="cite"><a href="#ref-21">[21]</a></sup>. Databricks, AWS and others also offer hosted versions&#8288;<sup class="cite"><a href="#ref-21">[21]</a></sup><sup class="cite"><a href="#ref-24">[24]</a></sup>.</p>
+<p>You may see $236 billion quoted beside MLflow. That is the value of Databricks, the whole company, after its December 16, 2026 funding&#8288;<sup class="cite"><a href="#ref-25">[25]</a></sup>. It is not a value for MLflow.</p>
+
+<h3>Logfire</h3>
+<p>Logfire comes from Pydantic, which raised $12.5 million in October 2024&#8288;<sup class="cite"><a href="#ref-29">[29]</a></sup>. The announcement gives no valuation.</p>
+<p>The free plan allows a lot of data but few people: one full seat and two read-only guests. When you reach the limit, it stops taking new data instead of sending a bill&#8288;<sup class="cite"><a href="#ref-26">[26]</a></sup>.</p>
+
+<h3>PostHog AI Observability</h3>
+<p>PostHog raised $75 million in September 2025 at a value of $1.4 billion&#8288;<sup class="cite"><a href="#ref-36">[36]</a></sup>.</p>
+<p>The 100,000 free events&#8288;<sup class="cite"><a href="#ref-31">[31]</a></sup> are shared with automatic evaluations&#8288;<sup class="cite"><a href="#ref-30">[30]</a></sup>. After 30 days PostHog deletes the full prompts and answers. It keeps the rest of the event, such as cost and timing&#8288;<sup class="cite"><a href="#ref-33">[33]</a></sup>, for a year on the free plan&#8288;<sup class="cite"><a href="#ref-30">[30]</a></sup>.</p>
+
+<h3>The other six, briefly</h3>
+<div class="table-wrap">
+<table class="compare is-cards" aria-labelledby="tab2-cap">
+<caption id="tab2-cap">Table 2. Ranks five to ten</caption>
+<colgroup><col class="c-20"><col class="c-40"><col class="c-40"></colgroup>
+<thead><tr><th scope="col">Product</th><th scope="col">What it does</th><th scope="col">Good to know</th></tr></thead>
+<tbody>
+<tr><th scope="row">Traceloop</th><td data-label="What it does">Collects agent records and sends them to the monitoring tool you already have&#8288;<sup class="cite"><a href="#ref-37">[37]</a></sup>.</td><td data-label="Good to know">The collector is open source (Apache 2.0). In March 2026 Traceloop said it is joining ServiceNow&#8288;<sup class="cite"><a href="#ref-38">[38]</a></sup>.</td></tr>
+<tr><th scope="row">Opik</th><td data-label="What it does">Records, scores and monitors agents. Made by Comet&#8288;<sup class="cite"><a href="#ref-39">[39]</a></sup>.</td><td data-label="Good to know">The whole platform is open source (Apache 2.0) and free to self-host&#8288;<sup class="cite"><a href="#ref-39">[39]</a></sup>.</td></tr>
+<tr><th scope="row">Raindrop</th><td data-label="What it does">Finds problems in live agents and answers questions about them in Slack&#8288;<sup class="cite"><a href="#ref-41">[41]</a></sup>.</td><td data-label="Good to know">The free plan covers 1,000 events a month. The full list of detected issues is on the paid plan&#8288;<sup class="cite"><a href="#ref-40">[40]</a></sup>.</td></tr>
+<tr><th scope="row">Arize Phoenix</th><td data-label="What it does">Records and evaluates agent runs&#8288;<sup class="cite"><a href="#ref-42">[42]</a></sup>. Made by Arize, which Dynatrace agreed to buy for $915 million in August 2026&#8288;<sup class="cite"><a href="#ref-43">[43]</a></sup>. The deal closed in October&#8288;<sup class="cite"><a href="#ref-44">[44]</a></sup>.</td><td data-label="Good to know">Free to self-host&#8288;<sup class="cite"><a href="#ref-45">[45]</a></sup>. Arize&#8288;<sup class="cite"><a href="#ref-42">[42]</a></sup> and the slides both call it open source. But its license does not let you offer it as a hosted service&#8288;<sup class="cite"><a href="#ref-46">[46]</a></sup>, and it is not on the Open Source Initiative’s approved list&#8288;<sup class="cite"><a href="#ref-47">[47]</a></sup>.</td></tr>
+<tr><th scope="row">Amplitude AI</th><td data-label="What it does">Sends agent sessions, model calls and tool use into Amplitude&#8288;<sup class="cite"><a href="#ref-49">[49]</a></sup>.</td><td data-label="Good to know">Agent data sits beside product data, so you can ask whether good agent sessions keep users&#8288;<sup class="cite"><a href="#ref-48">[48]</a></sup>.</td></tr>
+<tr><th scope="row">LangWatch</th><td data-label="What it does">Records agents, and tests them with simulated users&#8288;<sup class="cite"><a href="#ref-51">[51]</a></sup>.</td><td data-label="Good to know">Open source core (Apache 2.0). The enterprise modules need a paid license&#8288;<sup class="cite"><a href="#ref-50">[50]</a></sup>.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="pick" class="chapter" aria-labelledby="pick-h">
+<p class="chapter-number" aria-hidden="true">05 / Which to pick</p>
+<h2 id="pick-h"><span class="visually-hidden">5. </span>Start from what you already use</h2>
+<p>Pick by fit, not by rank. These four picks come from the slides, and we found nothing in the vendor pages against them.</p>
+
+<figure class="viz viz-pick" aria-labelledby="fig6-cap">
+<figcaption id="fig6-cap">Figure 6. Four starting points<span class="viz-sub">The last column comes from the vendor pages cited in section 4.</span></figcaption>
+<div class="pick" role="table" aria-labelledby="fig6-cap">
+<div class="pick-row pick-head" role="row"><div role="columnheader">If this is you</div><div class="pick-go" role="columnheader">Start with</div><div role="columnheader">Know this first</div></div>
+<div class="pick-row" role="row"><div role="cell">You want open source, with a ready-made cloud service too</div><div class="pick-go" role="cell">Langfuse</div><div role="cell">The free cloud plan covers 2 users and shows the last 30 days.</div></div>
+<div class="pick-row" role="row"><div role="cell">You already manage model training with MLflow</div><div class="pick-go" role="cell">MLflow</div><div role="cell">You run the server yourself, or pay a cloud provider such as Databricks or AWS to host it.</div></div>
+<div class="pick-row" role="row"><div role="cell">You write Python, or you use Pydantic AI</div><div class="pick-go" role="cell">Logfire</div><div role="cell">The interface and backend are closed. The free plan is for one person.</div></div>
+<div class="pick-row" role="row"><div role="cell">You already use PostHog to see how people use your app</div><div class="pick-go" role="cell">PostHog AI Observability</div><div role="cell">Plan on its cloud. Save full prompts elsewhere if you need them after 30 days.</div></div>
+</div>
+</figure>
+
+<div class="evidence-note" role="note">
+<p class="evidence-note-title">Watch out with Logfire</p>
+<p>Its SDK, the part you add to your code, is open source. Its interface and backend are not. To run Logfire on your own servers, you need an enterprise license&#8288;<sup class="cite"><a href="#ref-27">[27]</a></sup><sup class="cite"><a href="#ref-28">[28]</a></sup>.</p>
+<p>The SDK can also send its data to other compatible tools&#8288;<sup class="cite"><a href="#ref-27">[27]</a></sup>, so the work of adding it is not lost if you leave.</p>
+</div>
+<p>If you are starting from nothing, try Langfuse first. It has both a free cloud plan and a free version you can run yourself.</p>
+</section>
+
+<section id="bqaa" class="chapter" aria-labelledby="bqaa-h">
+<p class="chapter-number" aria-hidden="true">06 / For BQAA</p>
+<h2 id="bqaa-h"><span class="visually-hidden">6. </span>Why this matters for BQAA</h2>
+<p>BQAA is an open source way to stream agent activity into BigQuery&#8288;<sup class="cite"><a href="#ref-56">[56]</a></sup>. It is not one of the ten tools on the slides. These four points are our reading, not findings.</p>
+<ol>
+<li><strong>Being open source is not enough.</strong> Langfuse and MLflow are already open source at the core and free to run yourself. Logfire and LangSmith charge you to run them yourself&#8288;<sup class="cite"><a href="#ref-28">[28]</a></sup><sup class="cite"><a href="#ref-53">[53]</a></sup>, and both still have more downloads than most of the ten. BQAA needs another reason to be chosen.</li>
+<li><strong>The better reason may be the business data already in BigQuery.</strong> PostHog and Amplitude AI both put agent data beside the product data a team already uses, and both are growing fast. BQAA can make the same case for business data: did the agent’s refunds cost us money?</li>
+<li><strong>Keeping data for longer may help.</strong> The free cloud plans in Figure 5 show full detail for 30 days. In a standard BigQuery project, a table stays until you delete it or set an end date&#8288;<sup class="cite"><a href="#ref-57">[57]</a></sup>. But this is not unique. Teams that run MLflow or Langfuse themselves can also keep their data&#8288;<sup class="cite"><a href="#ref-13">[13]</a></sup>, and Langfuse’s Pro plan shows three years&#8288;<sup class="cite"><a href="#ref-10">[10]</a></sup>. With BigQuery, the customer pays for the storage.</li>
+<li><strong>Download rankings will miss most of BQAA.</strong> Both of its logging add-ons ship inside larger, general packages&#8288;<sup class="cite"><a href="#ref-56">[56]</a></sup>, so public counts cannot show who turned them on. If we report adoption, we should count active use and say exactly what we counted.</li>
+</ol>
+</section>
+
+<section id="unconfirmed" class="chapter" aria-labelledby="unconfirmed-h">
+<p class="chapter-number" aria-hidden="true">07 / Gaps</p>
+<h2 id="unconfirmed-h"><span class="visually-hidden">7. </span>Unconfirmed, and where we looked</h2>
+<div class="table-wrap">
+<table class="compare is-cards" aria-labelledby="tab3-cap">
+<caption id="tab3-cap">Table 3. What we could not settle</caption>
+<colgroup><col class="c-half"><col class="c-half"></colgroup>
+<thead><tr><th scope="col">Not confirmed</th><th scope="col">Where we looked</th></tr></thead>
+<tbody>
+<tr><td data-label="Not confirmed">Exactly which Langfuse packages the slide added.</td><td data-label="Where we looked">npm counts for 13 Langfuse packages, PyPI Stats, and Langfuse’s install guide&#8288;<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup><sup class="cite"><a href="#ref-17">[17]</a></sup>. Three packages match its total and its growth, but other combinations also come close.</td></tr>
+<tr><td data-label="Not confirmed">Which other tools belong in the ten, beyond LangSmith, Braintrust and Laminar, and why the slides leave LangSmith out.</td><td data-label="Where we looked">We counted only those three&#8288;<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup>. We did not search the whole market, and the slides do not explain their choice.</td></tr>
+<tr><td data-label="Not confirmed">What rule the slides used for “volatile”.</td><td data-label="Where we looked">Monthly counts from July to November&#8288;<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup>. MLflow and Logfire both swung widely, which fits the label. Opik, Raindrop and Arize Phoenix swung too, but the slides do not mark them. Several Python packages dropped in September, and we could not find out why. Part of the swing may come from how PyPI Stats counts.</td></tr>
+<tr><td data-label="Not confirmed">Arize Phoenix growing 3%. We see a 4% fall.</td><td data-label="Where we looked">The packages in Table 4. We also tried its tracing packages in Table 5. They are up 6%, which does not match either.</td></tr>
+<tr><td data-label="Not confirmed">How many people use PostHog’s AI features from Python.</td><td data-label="Where we looked">PyPI has no separate PostHog AI package. The general one had 49.1 million November downloads for all uses&#8288;<sup class="cite"><a href="#ref-9">[9]</a></sup>.</td></tr>
+<tr><td data-label="Not confirmed">Whether PostHog’s AI Observability works fully when you run it yourself.</td><td data-label="Where we looked">PostHog’s self-hosting page&#8288;<sup class="cite"><a href="#ref-34">[34]</a></sup>. It covers PostHog as a whole and does not mention AI Observability.</td></tr>
+<tr><td data-label="Not confirmed">Why PostHog and Amplitude AI are growing so fast.</td><td data-label="Where we looked">Download data shows how many, never why. We found no public breakdown.</td></tr>
+<tr><td data-label="Not confirmed">What ClickHouse paid for Langfuse, and what Pydantic is worth.</td><td data-label="Where we looked">The two acquisition posts and Pydantic’s funding post. None gives a figure&#8288;<sup class="cite"><a href="#ref-18">[18]</a></sup><sup class="cite"><a href="#ref-19">[19]</a></sup><sup class="cite"><a href="#ref-29">[29]</a></sup>.</td></tr>
+<tr><td data-label="Not confirmed">A one-year trend for the Python-heavy tools.</td><td data-label="Where we looked">PyPI Stats keeps only 180 days&#8288;<sup class="cite"><a href="#ref-4">[4]</a></sup>. PyPI’s full download records go back years and are public in BigQuery&#8288;<sup class="cite"><a href="#ref-3">[3]</a></sup>, but we did not query them.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="sources" class="chapter" aria-labelledby="sources-h">
+<p class="chapter-number" aria-hidden="true">08 / Sources</p>
+<h2 id="sources-h"><span class="visually-hidden">8. </span>Sources, and how we counted</h2>
+<p>For most products we added one JavaScript package and one Python package. Where a product has several, we used the ones that best match the slides. Two cases matter most:</p>
+<ul>
+<li><strong>Langfuse:</strong> its Python package, plus the older and the main newer JavaScript packages. Both are in wide use.</li>
+<li><strong>MLflow:</strong> its tracing packages, not the larger main one.</li>
+</ul>
+<p>We left out add-ons and shared helper packages, which would count one install several times.</p>
+<div class="table-wrap" id="packages">
+<table class="compare is-cards" aria-labelledby="tab4-cap">
+<caption id="tab4-cap">Table 4. The packages behind Figure 2, November 1 to 30, 2026</caption>
+<colgroup><col class="c-20"><col class="c-35"><col class="c-25"><col class="c-20"></colgroup>
+<thead><tr><th scope="col">Product</th><th scope="col">JavaScript package (npm)</th><th scope="col">Python package (PyPI)</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Langfuse</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/langfuse"><code>langfuse</code></a><br>9,659,331<br><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@langfuse/tracing"><code>@langfuse/tracing</code></a><br>19,195,358</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/langfuse/overall"><code>langfuse</code></a><br>31,346,472</td><td class="num" data-label="Total">60,201,161</td></tr>
+<tr><th scope="row">MLflow</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/mlflow-tracing"><code>mlflow-tracing</code></a><br>51,972</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/mlflow-tracing/overall"><code>mlflow-tracing</code></a><br>19,014,538</td><td class="num" data-label="Total">19,066,510</td></tr>
+<tr><th scope="row">Logfire</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/logfire"><code>logfire</code></a><br>496,815</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/logfire/overall"><code>logfire</code></a><br>17,917,940</td><td class="num" data-label="Total">18,414,755</td></tr>
+<tr><th scope="row">PostHog AI Observability</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@posthog/ai"><code>@posthog/ai</code></a><br>6,062,240</td><td data-label="Python package (PyPI)">Not counted</td><td class="num" data-label="Total">6,062,240</td></tr>
+<tr><th scope="row">Traceloop</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@traceloop/node-server-sdk"><code>@traceloop/node-server-sdk</code></a><br>884,117</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/traceloop-sdk/overall"><code>traceloop-sdk</code></a><br>2,510,791</td><td class="num" data-label="Total">3,394,908</td></tr>
+<tr><th scope="row">Opik</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/opik"><code>opik</code></a><br>265,669</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/opik/overall"><code>opik</code></a><br>2,590,771</td><td class="num" data-label="Total">2,856,440</td></tr>
+<tr><th scope="row">Raindrop</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/raindrop-ai"><code>raindrop-ai</code></a><br>821,154</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/raindrop-ai/overall"><code>raindrop-ai</code></a><br>311,143</td><td class="num" data-label="Total">1,132,297</td></tr>
+<tr><th scope="row">Arize Phoenix</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@arizeai/phoenix-client"><code>@arizeai/phoenix-client</code></a><br>381,709</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/arize-phoenix/overall"><code>arize-phoenix</code></a><br>548,562</td><td class="num" data-label="Total">930,271</td></tr>
+<tr><th scope="row">Amplitude AI</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@amplitude/ai"><code>@amplitude/ai</code></a><br>830,916</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/amplitude-ai/overall"><code>amplitude-ai</code></a><br>49,787</td><td class="num" data-label="Total">880,703</td></tr>
+<tr><th scope="row">LangWatch</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/langwatch"><code>langwatch</code></a><br>278,073</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/langwatch/overall"><code>langwatch</code></a><br>447,440</td><td class="num" data-label="Total">725,513</td></tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap" id="other-counts">
+<table class="compare is-cards" aria-labelledby="tab5-cap">
+<caption id="tab5-cap">Table 5. Other packages we checked, November 1 to 30, 2026</caption>
+<colgroup><col class="c-20"><col class="c-35"><col class="c-25"><col class="c-20"></colgroup>
+<thead><tr><th scope="col">Product</th><th scope="col">JavaScript package (npm)</th><th scope="col">Python package (PyPI)</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">LangSmith</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/langsmith"><code>langsmith</code></a><br>42,832,922</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/langsmith/overall"><code>langsmith</code></a><br>95,256,461</td><td class="num" data-label="Total">138,089,383</td></tr>
+<tr><th scope="row">Braintrust</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/braintrust"><code>braintrust</code></a><br>11,335,579</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/braintrust/overall"><code>braintrust</code></a><br>8,112,266</td><td class="num" data-label="Total">19,447,845</td></tr>
+<tr><th scope="row">Laminar</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@lmnr-ai/lmnr"><code>@lmnr-ai/lmnr</code></a><br>578,585</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/lmnr/overall"><code>lmnr</code></a><br>4,487,622</td><td class="num" data-label="Total">5,066,207</td></tr>
+<tr><th scope="row">MLflow, full package</th><td data-label="JavaScript package (npm)">Not used</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/mlflow/overall"><code>mlflow</code></a><br>23,600,926</td><td class="num" data-label="Total">23,600,926</td></tr>
+<tr><th scope="row">MLflow, second JavaScript package</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@mlflow/core"><code>@mlflow/core</code></a><br>150,483</td><td data-label="Python package (PyPI)">Not used</td><td class="num" data-label="Total">150,483</td></tr>
+<tr><th scope="row">LangWatch, testing library</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@langwatch/scenario"><code>@langwatch/scenario</code></a><br>204,576</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/langwatch-scenario/overall"><code>langwatch-scenario</code></a><br>177,973</td><td class="num" data-label="Total">382,549</td></tr>
+<tr><th scope="row">Arize Phoenix, tracing packages</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@arizeai/phoenix-otel"><code>@arizeai/phoenix-otel</code></a><br>454,291</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/arize-phoenix-otel/overall"><code>arize-phoenix-otel</code></a><br>2,031,454</td><td class="num" data-label="Total">2,485,745</td></tr>
+<tr><th scope="row">Raindrop, extra JavaScript package</th><td data-label="JavaScript package (npm)"><a href="https://api.npmjs.org/downloads/point/2026-11-01:2026-11-30/@raindrop-ai/ai-sdk"><code>@raindrop-ai/ai-sdk</code></a><br>1,691,192</td><td data-label="Python package (PyPI)">Not used</td><td class="num" data-label="Total">1,691,192</td></tr>
+<tr><th scope="row">PostHog, general Python package</th><td data-label="JavaScript package (npm)">Not used</td><td data-label="Python package (PyPI)"><a href="https://pypistats.org/api/packages/posthog/overall"><code>posthog</code></a><br>49,132,094</td><td class="num" data-label="Total">49,132,094</td></tr>
+</tbody>
+</table>
+</div>
+<p>PyPI Stats keeps only 180 days of history&#8288;<sup class="cite"><a href="#ref-4">[4]</a></sup>, so its November 2026 counts will drop off in spring 2027.</p>
+<h3 class="source-group">Download counts</h3>
+<ol class="source-list" start="1">
+<li id="ref-1"><strong>[1] npm package download counts</strong>. npm documentation on GitHub. Explains the public download API.<span class="source-url"><a href="https://github.com/npm/registry/blob/master/docs/download-counts.md">https://github.com/npm/registry/blob/master/docs/download-counts.md</a></span></li>
+<li id="ref-2"><strong>[2] PostHog AI package, daily downloads from November 2025 to November 2026</strong>. npm download API.<span class="source-url"><a href="https://api.npmjs.org/downloads/range/2025-11-01:2026-11-30/@posthog/ai">https://api.npmjs.org/downloads/range/2025-11-01:2026-11-30/@posthog/ai</a></span></li>
+<li id="ref-3"><strong>[3] PyPI Stats: frequently asked questions</strong>. Explains the “without mirrors” count that we use, and where PyPI’s full records are.<span class="source-url"><a href="https://pypistats.org/faqs">https://pypistats.org/faqs</a></span></li>
+<li id="ref-4"><strong>[4] About PyPI Stats</strong>. States that it keeps 180 days of data, taken from PyPI’s public BigQuery records.<span class="source-url"><a href="https://pypistats.org/about">https://pypistats.org/about</a></span></li>
+<li id="ref-5"><strong>[5] MLflow package record</strong>. PyPI. Lists the packages that a full MLflow install brings in.<span class="source-url"><a href="https://pypi.org/pypi/mlflow/json">https://pypi.org/pypi/mlflow/json</a></span></li>
+<li id="ref-6"><strong>[6] MLflow Tracing package page</strong>. PyPI.<span class="source-url"><a href="https://pypi.org/project/mlflow-tracing/">https://pypi.org/project/mlflow-tracing/</a></span></li>
+<li id="ref-7"><strong>[7] Pydantic AI package record</strong>. PyPI. Lists Logfire among the parts of a standard install.<span class="source-url"><a href="https://pypi.org/pypi/pydantic-ai/json">https://pypi.org/pypi/pydantic-ai/json</a></span></li>
+<li id="ref-8"><strong>[8] LangChain Core package record</strong>. PyPI. Lists LangSmith among the packages it installs.<span class="source-url"><a href="https://pypi.org/pypi/langchain-core/json">https://pypi.org/pypi/langchain-core/json</a></span></li>
+<li id="ref-9"><strong>[9] PostHog Python package, daily downloads</strong>. PyPI Stats. Covers all uses of the package, not only AI.<span class="source-url"><a href="https://pypistats.org/api/packages/posthog/overall">https://pypistats.org/api/packages/posthog/overall</a></span></li>
+</ol>
+<h3 class="source-group">Langfuse</h3>
+<ol class="source-list" start="10">
+<li id="ref-10"><strong>[10] Langfuse pricing</strong>. Langfuse.<span class="source-url"><a href="https://langfuse.com/pricing">https://langfuse.com/pricing</a></span></li>
+<li id="ref-11"><strong>[11] Billable units</strong>. Langfuse documentation.<span class="source-url"><a href="https://langfuse.com/docs/administration/billable-units">https://langfuse.com/docs/administration/billable-units</a></span></li>
+<li id="ref-12"><strong>[12] Data access and data retention</strong>. Langfuse documentation.<span class="source-url"><a href="https://langfuse.com/faq/all/data-access-vs-data-retention">https://langfuse.com/faq/all/data-access-vs-data-retention</a></span></li>
+<li id="ref-13"><strong>[13] Data retention</strong>. Langfuse documentation.<span class="source-url"><a href="https://langfuse.com/docs/administration/data-retention">https://langfuse.com/docs/administration/data-retention</a></span></li>
+<li id="ref-14"><strong>[14] Self-hosted pricing</strong>. Langfuse.<span class="source-url"><a href="https://langfuse.com/pricing-self-host">https://langfuse.com/pricing-self-host</a></span></li>
+<li id="ref-15"><strong>[15] Self-hosting guide</strong>. Langfuse documentation.<span class="source-url"><a href="https://langfuse.com/self-hosting">https://langfuse.com/self-hosting</a></span></li>
+<li id="ref-16"><strong>[16] Langfuse license file</strong>. GitHub.<span class="source-url"><a href="https://github.com/langfuse/langfuse/blob/main/LICENSE">https://github.com/langfuse/langfuse/blob/main/LICENSE</a></span></li>
+<li id="ref-17"><strong>[17] Langfuse JavaScript packages</strong>. GitHub. States that the older <code>langfuse</code> package is deprecated.<span class="source-url"><a href="https://github.com/langfuse/langfuse-js">https://github.com/langfuse/langfuse-js</a></span></li>
+<li id="ref-18"><strong>[18] ClickHouse welcomes Langfuse</strong>. ClickHouse blog, January 16, 2026.<span class="source-url"><a href="https://clickhouse.com/blog/clickhouse-acquires-langfuse-open-source-llm-observability">https://clickhouse.com/blog/clickhouse-acquires-langfuse-open-source-llm-observability</a></span></li>
+<li id="ref-19"><strong>[19] Langfuse joins ClickHouse</strong>. Langfuse blog, January 2026.<span class="source-url"><a href="https://langfuse.com/blog/joining-clickhouse">https://langfuse.com/blog/joining-clickhouse</a></span></li>
+</ol>
+<h3 class="source-group">MLflow</h3>
+<ol class="source-list" start="20">
+<li id="ref-20"><strong>[20] MLflow Tracing</strong>. MLflow documentation.<span class="source-url"><a href="https://mlflow.org/docs/latest/genai/tracing/">https://mlflow.org/docs/latest/genai/tracing/</a></span></li>
+<li id="ref-21"><strong>[21] Self-hosting MLflow</strong>. MLflow documentation.<span class="source-url"><a href="https://mlflow.org/docs/latest/self-hosting/">https://mlflow.org/docs/latest/self-hosting/</a></span></li>
+<li id="ref-22"><strong>[22] MLflow license file</strong>. GitHub.<span class="source-url"><a href="https://github.com/mlflow/mlflow/blob/master/LICENSE.txt">https://github.com/mlflow/mlflow/blob/master/LICENSE.txt</a></span></li>
+<li id="ref-23"><strong>[23] The MLflow project joins Linux Foundation</strong>. Linux Foundation press release, June 25, 2020.<span class="source-url"><a href="https://www.linuxfoundation.org/press/press-release/the-mlflow-project-joins-linux-foundation">https://www.linuxfoundation.org/press/press-release/the-mlflow-project-joins-linux-foundation</a></span></li>
+<li id="ref-24"><strong>[24] Managed MLflow</strong>. Databricks.<span class="source-url"><a href="https://www.databricks.com/product/managed-mlflow">https://www.databricks.com/product/managed-mlflow</a></span></li>
+<li id="ref-25"><strong>[25] Databricks surpasses $8 billion revenue run-rate</strong>. Databricks press release, December 16, 2026.<span class="source-url"><a href="https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year">https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year</a></span></li>
+</ol>
+<h3 class="source-group">Logfire</h3>
+<ol class="source-list" start="26">
+<li id="ref-26"><strong>[26] Logfire pricing</strong>. Pydantic.<span class="source-url"><a href="https://pydantic.dev/pricing">https://pydantic.dev/pricing</a></span></li>
+<li id="ref-27"><strong>[27] Logfire SDK read-me</strong>. GitHub. Sets out which parts are open and which are closed.<span class="source-url"><a href="https://github.com/pydantic/logfire/blob/main/README.md">https://github.com/pydantic/logfire/blob/main/README.md</a></span></li>
+<li id="ref-28"><strong>[28] Self-hosted Logfire</strong>. Pydantic documentation.<span class="source-url"><a href="https://pydantic.dev/docs/logfire/deploy/self-hosted-deployment/overview/">https://pydantic.dev/docs/logfire/deploy/self-hosted-deployment/overview/</a></span></li>
+<li id="ref-29"><strong>[29] Pydantic Logfire launch and Series A funding</strong>. Pydantic, October 1, 2024.<span class="source-url"><a href="https://pydantic.dev/articles/logfire-announcement">https://pydantic.dev/articles/logfire-announcement</a></span></li>
+</ol>
+<h3 class="source-group">PostHog</h3>
+<ol class="source-list" start="30">
+<li id="ref-30"><strong>[30] PostHog pricing</strong>. PostHog.<span class="source-url"><a href="https://posthog.com/pricing">https://posthog.com/pricing</a></span></li>
+<li id="ref-31"><strong>[31] AI Observability pricing</strong>. PostHog.<span class="source-url"><a href="https://posthog.com/ai-observability/pricing">https://posthog.com/ai-observability/pricing</a></span></li>
+<li id="ref-32"><strong>[32] AI Observability basics</strong>. PostHog documentation. Explains what counts as an AI event.<span class="source-url"><a href="https://posthog.com/docs/ai-observability/basics">https://posthog.com/docs/ai-observability/basics</a></span></li>
+<li id="ref-33"><strong>[33] AI event data retention</strong>. PostHog documentation.<span class="source-url"><a href="https://posthog.com/docs/ai-observability/data-retention">https://posthog.com/docs/ai-observability/data-retention</a></span></li>
+<li id="ref-34"><strong>[34] Self-host PostHog</strong>. PostHog documentation.<span class="source-url"><a href="https://posthog.com/docs/self-host">https://posthog.com/docs/self-host</a></span></li>
+<li id="ref-35"><strong>[35] PostHog license file</strong>. GitHub.<span class="source-url"><a href="https://github.com/PostHog/posthog/blob/master/LICENSE">https://github.com/PostHog/posthog/blob/master/LICENSE</a></span></li>
+<li id="ref-36"><strong>[36] Series E announcement</strong>. PostHog blog, September 29, 2025.<span class="source-url"><a href="https://posthog.com/blog/series-e">https://posthog.com/blog/series-e</a></span></li>
+</ol>
+<h3 class="source-group">The other six</h3>
+<ol class="source-list" start="37">
+<li id="ref-37"><strong>[37] OpenLLMetry read-me</strong>. GitHub, Traceloop.<span class="source-url"><a href="https://github.com/traceloop/openllmetry">https://github.com/traceloop/openllmetry</a></span></li>
+<li id="ref-38"><strong>[38] Traceloop is joining ServiceNow</strong>. Traceloop blog, March 2026.<span class="source-url"><a href="https://www.traceloop.com/blog/traceloop-is-joining-servicenow">https://www.traceloop.com/blog/traceloop-is-joining-servicenow</a></span></li>
+<li id="ref-39"><strong>[39] Opik read-me</strong>. GitHub, Comet.<span class="source-url"><a href="https://github.com/comet-ml/opik">https://github.com/comet-ml/opik</a></span></li>
+<li id="ref-40"><strong>[40] Raindrop plans and limits</strong>. Raindrop documentation.<span class="source-url"><a href="https://www.raindrop.ai/docs/platform/plans/">https://www.raindrop.ai/docs/platform/plans/</a></span></li>
+<li id="ref-41"><strong>[41] Raindrop Triage Agent</strong>. Raindrop documentation.<span class="source-url"><a href="https://www.raindrop.ai/docs/platform/triage-agent/">https://www.raindrop.ai/docs/platform/triage-agent/</a></span></li>
+<li id="ref-42"><strong>[42] What is Arize Phoenix?</strong>. Arize documentation.<span class="source-url"><a href="https://arize.com/docs/phoenix">https://arize.com/docs/phoenix</a></span></li>
+<li id="ref-43"><strong>[43] Dynatrace to acquire Arize</strong>. Dynatrace press release, August 13, 2026.<span class="source-url"><a href="https://www.dynatrace.com/news/press-release/dynatrace-to-acquire-arize/">https://www.dynatrace.com/news/press-release/dynatrace-to-acquire-arize/</a></span></li>
+<li id="ref-44"><strong>[44] Dynatrace completes acquisition of Arize</strong>. Dynatrace press release, October 1, 2026.<span class="source-url"><a href="https://www.dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize/">https://www.dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize/</a></span></li>
+<li id="ref-45"><strong>[45] Phoenix self-hosting license page</strong>. Arize documentation.<span class="source-url"><a href="https://arize.com/docs/phoenix/self-hosting/license">https://arize.com/docs/phoenix/self-hosting/license</a></span></li>
+<li id="ref-46"><strong>[46] Phoenix license file</strong>. GitHub, Arize. Elastic License 2.0.<span class="source-url"><a href="https://github.com/Arize-ai/phoenix/blob/main/LICENSE">https://github.com/Arize-ai/phoenix/blob/main/LICENSE</a></span></li>
+<li id="ref-47"><strong>[47] OSI Approved Licenses</strong>. Open Source Initiative.<span class="source-url"><a href="https://opensource.org/licenses">https://opensource.org/licenses</a></span></li>
+<li id="ref-48"><strong>[48] Agent Analytics overview</strong>. Amplitude documentation.<span class="source-url"><a href="https://amplitude.com/docs/amplitude-ai/agent-analytics/overview">https://amplitude.com/docs/amplitude-ai/agent-analytics/overview</a></span></li>
+<li id="ref-49"><strong>[49] Amplitude AI SDK reference</strong>. Amplitude documentation.<span class="source-url"><a href="https://amplitude.com/docs/sdks/agent-analytics/sdk">https://amplitude.com/docs/sdks/agent-analytics/sdk</a></span></li>
+<li id="ref-50"><strong>[50] LangWatch read-me</strong>. GitHub, LangWatch.<span class="source-url"><a href="https://github.com/langwatch/langwatch">https://github.com/langwatch/langwatch</a></span></li>
+<li id="ref-51"><strong>[51] Test AI agents with simulated users</strong>. LangWatch documentation.<span class="source-url"><a href="https://langwatch.ai/docs/agent-testing/simulated-users">https://langwatch.ai/docs/agent-testing/simulated-users</a></span></li>
+</ol>
+<h3 class="source-group">Not on the slides</h3>
+<ol class="source-list" start="52">
+<li id="ref-52"><strong>[52] LangSmith package page</strong>. PyPI.<span class="source-url"><a href="https://pypi.org/project/langsmith/">https://pypi.org/project/langsmith/</a></span></li>
+<li id="ref-53"><strong>[53] Self-hosted LangSmith</strong>. LangChain documentation.<span class="source-url"><a href="https://docs.langchain.com/langsmith/self-hosted">https://docs.langchain.com/langsmith/self-hosted</a></span></li>
+<li id="ref-54"><strong>[54] Braintrust home page</strong>. Braintrust.<span class="source-url"><a href="https://www.braintrust.dev/">https://www.braintrust.dev/</a></span></li>
+<li id="ref-55"><strong>[55] Laminar home page</strong>. Laminar.<span class="source-url"><a href="https://laminar.sh/">https://laminar.sh/</a></span></li>
+</ol>
+<h3 class="source-group">BigQuery</h3>
+<ol class="source-list" start="56">
+<li id="ref-56"><strong>[56] Use BigQuery agent analytics</strong>. Google Cloud documentation.<span class="source-url"><a href="https://docs.cloud.google.com/bigquery/docs/bigquery-agent-analytics">https://docs.cloud.google.com/bigquery/docs/bigquery-agent-analytics</a></span></li>
+<li id="ref-57"><strong>[57] Manage tables</strong>. Google Cloud documentation.<span class="source-url"><a href="https://docs.cloud.google.com/bigquery/docs/managing-tables">https://docs.cloud.google.com/bigquery/docs/managing-tables</a></span></li>
+</ol>
+<div class="source-scope"><strong>Scope.</strong> All pages and counts were read on <time datetime="2026-12-27">December 27, 2026</time>. We read public pages and did not run any of these products. We have no public link for the six slides, so their numbers appear here only as slide figures.</div>
+</section>
+
+<section id="related" class="chapter" aria-labelledby="related-h">
+<p class="chapter-number" aria-hidden="true">Related</p>
+<h2 id="related-h">Related studies</h2>
+<ul>
+<li><a href="/research/outside-moves-agent-analytics-loop/">Outside moves in agent analytics</a>: how Datadog, Databricks and AWS go from finding an issue to fixing it.</li>
+<li><a href="/research/langfuse/">Langfuse, lessons for BQAA and the agent lake</a>: a deeper look at the first tool on the slides.</li>
+<li><a href="/research/smithdb-vs-bqaa/">SmithDB vs BQAA</a>: a database built for agent records.</li>
+<li><a href="/research/foundry-insights-vs-bqaa/">Foundry Insights vs BQAA</a>: another vendor’s approach to agent insights.</li>
+<li><a href="/research/bigquery-agent-lake/">Can BigQuery become the agent lake?</a>: the case for keeping agent data in BigQuery.</li>
+</ul>
+</section>
+
+</div>
+</div>
+</main>
+
+<footer class="footer">
+<div class="footer-inner">
+<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6"/><path class="bm-a" d="M6 10h9M6 16h12M6 22h7"/><path class="bm-cut" d="M20 9l6 7-6 7"/></svg>
+<div>
+<p class="footer-title">Agent observability competitive study</p>
+<p>Independent synthesis on <a href="https://caohy1988.github.io/research/agent-observability-competitive-study/">caohy1988.github.io/research/agent-observability-competitive-study/</a>, not a publication of any vendor. Return to <a href="/research/">Field Brief Research</a>. Updated <time datetime="2026-12-27">December 27, 2026</time>.</p>
+</div>
+<a class="back-top" href="#title">Back to top</a>
+</div>
+</footer>
+</body>
+</html>
