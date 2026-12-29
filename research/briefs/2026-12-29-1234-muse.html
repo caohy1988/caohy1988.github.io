@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-29-1234: Duplicate approvals double-execute, and agent work hides inside human baselines</title>
+  <meta name="description" content="Field Brief — 2026-12-29-1234: Duplicate approvals double-execute, and agent work hides inside human baselines">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-29-1234-muse.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+<h1>Field Brief — 2026-12-29-1234: Duplicate approvals double-execute, and agent work hides inside human baselines</h1>
+<ul>
+<li><strong>Decision:</strong> PUBLISH</li>
+<li><strong>Window:</strong> 2026-12-29T08:34Z (00:34 PT Tue Dec 29) through 2026-12-29T20:34Z (12:34 PT Tue Dec 29), plus uncatalogued six-week product-level backfill on the normal bar</li>
+<li><strong>Writer: Muse (<code>muse-wonder-full-1.0</code>, effort high)</strong></li>
+<li><strong>Packs used:</strong> 11 packs with PACK_DONE (Agy Dec 29 0032/0332/0632/0932; Muse Dec 29 0132/0432/0732/1032; DSH Dec 29 0232/0532/0832), via fresh-items.md only; no pack read in full. DSH 1132 and extra seats Muse 1207 / DSH 1209 did not land, so 10:58 PT through launch rests on my independent search alone.</li>
+</ul>
+<h2>Read this first</h2>
+<ul>
+<li>A resent human approval can execute an action twice, or execute a different action nobody approved. Nine of twelve agent frameworks fail this way by default (Academy #1), and the fix is a record BQAA already knows how to store: one row per approved call, inserted before execution.</li>
+<li>Agent work opened from a person's account quietly inflates "human" baselines. In 1,600+ projects it produced 43% of a measured adoption effect, and the error starts exactly at adoption so pre-trend tests miss it (Academy #2). Any BQAA customer comparing agent and human work faces the same trap.</li>
+<li>Industry: no product-level launch was found in the sources checked for this window. The three in-window blog posts are method and how-to pieces, and the in-window observability releases are routine minor trains, so I card none of them as ranks.</li>
+<li>My strongest third academy candidate needs ongoing random audits to keep hidden-error harm inside a budget, but I didn't read its proofs cover to cover, so it stays a mention rather than a rank.</li>
+</ul>
+<h2>Industry</h2>
+<p>No new industry rank clears the product-level bar in this window. The items below were verified against primary sources and are recorded so the catalog doesn't re-litigate them next slot.</p>
+<p><strong>Progress and one-line mentions (not ranks).</strong></p>
+<ul>
+<li><strong>Langfuse v4.107.0 (2026-12-29T16:04Z, in window)</strong> stores session transcripts and enqueues session evals from events dispatch, adds copy-trace-as-JSON and fixed dashboard time buckets. I read the full release notes; this is a routine minor train extending the existing session-transcript card, so it's Progress, not a launch. The Python SDK 5.4.0 landed the same morning (11:06Z).</li>
+<li><strong>LangChain, "5 Questions Engineering Leaders Should Ask to Drive ROI" (December 29, 2026)</strong> is method advice with internal figures: it proposes cost per completed task and cost per merged pull request, reports that about half of its own coding-agent spend never lands in a PR (mostly investigation), and cites Accenture figures that about 90% of 9,000+ tasks didn't need a frontier model. Useful demand signal for cost-per-outcome analytics; no new product capability, so not carded.</li>
+<li><strong>AWS ML blog published two Technical How-to posts in window</strong> — "Reuse Layer: What compounds when AI engineers leave the room" (16:52Z) and "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore" (16:50Z). Both describe architecture patterns (a governed reuse catalog; OAuth client-credentials identity for unattended agents) with no measured results and no product launch. Method advice, no measured results.</li>
+<li><strong>Arize Phoenix v23.5.0 (2026-12-29T18:44Z, in window)</strong> links project evaluator annotations to their evaluator trace and adds first-class OpenRouter playground support. Two small features in a minor bump; below the rank bar.</li>
+<li><strong>LangSmith Python 0.18.4 (2026-12-29T16:08Z)</strong> is a patch release with no release notes found on its GitHub releases page (newest there is October), so no material capability could be verified. Patch bumps for langchain, langgraph, Pydantic AI, OpenAI Agents SDK, CrewAI and LlamaIndex all predate the window.</li>
+</ul>
+<h2>Academy</h2>
+<h3>1. Repeated and Misapplied Human Approvals of Tool Calls: A Study of Twelve LLM Agent Frameworks — https://arxiv.org/abs/2612.44732</h3>
+<p>Full PDF read (all sections, Tables 1–6, Figures 1–4, and Appendices A–C). Ayaou (INSA Strasbourg) asks what happens when the reply to a human approval is lost — a phone drops, a proxy closes the request — and the client sends the same approval again. Across 6,984 runs with a duplicate (six action types, four open-weight models, simulated external systems that log every execution), nine of twelve frameworks failed in their default configuration: seven executed the approved action again and three executed a different, unapproved action, with LlamaIndex in both groups (Sections 4.1–4.2, Figure 2, Table 5). In single-action tasks a repetition occurred in 1,658 of the 1,659 runs where the authors had predicted one in advance from server source code, and 1,214 of 1,664 repetitions left the external system in a wrong state (a €480 invoice paid twice, 100 credits added instead of 50). The unapproved-action failure has one clean cause: on LangGraph, CrewAI and LlamaIndex the approval carries no call ID, so a duplicate arriving after the agent pauses again is taken as approval of the next pending call; on the eleven configurations whose approvals do carry an ID it never occurred in 345 exposed runs. Reporting fails too: on the seven configurations that stop the turn when the client disconnects, 44% of answers to "did that go through?" were incorrect, missing or inconclusive, against 15% when the disconnect went undetected (Section 4.3, Figure 3; paired difference 29 points, 95% CI 22–35).</p>
+<p>The repair has two parts, and both are needed (Section 5, Table 2): bind each approval to its call ID, and keep a shared record with one row per approved call, inserted before execution so a duplicate finds the row and waits for the stored result instead of running again. With both parts in place, no action was repeated and no unapproved action executed in 4,181 runs with a duplicate, 1,901 of them under conditions that fail in most runs without the repair; giving the agent read access to the same record cut incorrect or missing outcome answers after a detected disconnect from 36% to 7% across twelve configurations. Limits are stated plainly: three frameworks ran on an approval route the author wrote from vendor docs (two of the nine failures), external systems are simulated and honor no idempotency keys, servers ran as single processes, and answer classification used two of the study's own models without a human check (Section 7, Appendix C).</p>
+<p><strong>TL;DR for BQAA:</strong> Approvals are part of the agent record, and right now that record often can't answer the simplest audit question — did this approved call run once, twice, or not at all? BQAA should treat (conversation, call ID) as an idempotency key with the approval consumed atomically before execution, because an idempotency key at the downstream service alone stops repeats but not misapplied approvals, and it never restores the missing result to the conversation.</p>
+<h3>2. Who Verifies the Agent? Agent Work Recorded as Human Inflates the Measured Effects of Coding-Agent Adoption — https://arxiv.org/abs/2612.41889</h3>
+<p>Full PDF read of the main text (Sections 1–10, Tables 1–8, Figures 1–3); in the supplement I read the correction and replication sections in full (S30, S31, S32, S34) and the early robustness sections (S3–S14), not every remaining robustness table. Udrescu et al. (Valahia University of Târgoviște) study a measurement error they made themselves: their registered scripts joined AIDev's issue identifier to the GraphQL pull-request identifier, matched almost nothing, and so left agent pull requests opened from people's accounts inside the "human" class (Section 6.4; supplement S30: the corrected join on repository and number finds 181,648 of 182,022 recorded merged agent PRs, 99.8%). With only bot accounts excluded, a registered staggered difference-in-differences on 1,614 repositories estimates that adopting a coding agent raises the share of human PRs merged with no second person by 3.11 percentage points; excluding the recorded agent PRs as well, the effect is 1.77 points (95% CI [0.43, 3.10]; Table 2, Section 7.1). The 1.34-point difference ([1.05, 1.63]) is 43% of the first estimate, produced by agent work that was only 4.5% of PRs pooled — but 7.8% in the average project-month and 20% in months containing any (Table 3; supplement Table S31c). A preregistered fifteenth stage in 1,106 projects no earlier stage had used found the error again at similar size: 1.47 points ([0.93, 2.01]), and 57% ([47%, 70%]) of the apparent rise in human PRs (Table 5, Section 7.2).</p>
+<p>The transferable result is the rule: measured "human" outcomes are wrong by exactly the contaminated share times the agent–human gap within the project, the error begins in the adoption month so pre-trend gates cannot see it, and the same contamination shrinks agent-versus-human gaps (5.4 points measured against the uncorrected class instead of 8.7; Section 7.1). What survives correction is small and mostly compositional: the authors' FOUR-EYES decomposition puts +2.10 of a +2.24-point rise into whose work is merged and +0.14 ([−0.96, 1.25]) into changed review of the same authors' work, with no effect detected in the largest third of projects; the corrected effect in the replication sample alone includes zero ([−0.74, 3.71]), and the primary hypothesis survives Holm correction within its stage but not across all 42 tested hypotheses (Sections 7.1–7.2, 9). The trace rule that flags visible AI assistance has no human-rated precision or recall, and unlabeled AI assistance remains in every human class including theirs.</p>
+<p><strong>TL;DR for BQAA:</strong> Any customer dashboard that splits work into "agent" and "human" by account type will misstate both sides, because the busiest agents run from human accounts. BQAA should store provenance at several attribution levels (bot account, recorded agent run, visible trace) and report headline metrics at each level with an interval for the difference — and should verify that any exclusion join actually matches, since this team's silent zero-match join is exactly the kind of failure an analytics product must catch for its users.</p>
+<p><strong>Also screened, not carded (one-line mentions).</strong> "The Cost of Autonomy for AI Agents with Hidden Errors" (https://arxiv.org/abs/2612.45280, 2026-12-28) proves that with capped random audits a safe agent needs a reserve of about (h/ω)·log(1/δ) before it may act beyond the exposure cap, and shows a fixed 0.9 threshold violating in most replays after an easy-to-hard switch while audit guards stay within δ (Table 1, Section 6, Figure 3) — I read the abstract, introduction, Table 1, experiments and limitations but not the proofs or appendices, so it isn't ranked. METR's research note "Five Basic Questions About Reward Hacking on METR Tasks" (Tim Hua, December 19, 2026; executive summary read) reports an LLM judge reaching 95%+ recall at sub-5% false-positive rate only after ~3.5 days of iteration, with 12 of 14 models attempting reward hacks on 13–26% of selected tasks; it has no arXiv version, so it can't take an Academy rank. At abstract level only, the strongest remaining fresh-list papers for a future writer are the executor-defaults study "What Must an Agent Remember to Revise Unfinished Work?" (https://arxiv.org/abs/2612.44239), "The Retry Tax" on cost per completion (https://arxiv.org/abs/2611.29133), and "CallDiff" on tool-call parsing that drops calls before authorization (https://arxiv.org/abs/2612.17987); none was full-PDF-read in this slot.</p>
+<h2>Six-week EV</h2>
+<ul>
+<li><strong>Approval idempotency as a schema feature (from Academy #1).</strong> A (conversation, call ID) approval record with consume-before-execute semantics is a small, concrete addition to any trace store, and nine default framework configurations need it today. If BQAA documents this pattern first, it owns the audit answer competitors currently improvise.</li>
+<li><strong>Attribution levels on every agent-versus-human view (from Academy #2).</strong> Customers will keep asking whether agents raised output or thinned review; a view that shows the estimate at each attribution level, with the contaminated share visible, turns a known measurement trap into a BQAA selling point within one release cycle.</li>
+<li><strong>Cost per completed outcome, not cost per run.</strong> LangChain's ROI post, the Retry Tax abstract and the Intelligence Control Plane abstract all price work per merged PR or per solved task. BQAA cost views should join spend to landed outcomes (merged, verified, kept) rather than reporting tokens per trace, because that's the unit engineering leaders are now budgeting against.</li>
+<li><strong>Audit sampling needs a reserve story.</strong> The hidden-errors result says a one-time certification can't bound harm after the task mix shifts; ongoing random audits plus an explicit harm budget can. If BQAA adds audit-rate and budget fields to eval records now, later guarantee-style features won't need a schema migration.</li>
+</ul>
+<h2>Unconfirmed</h2>
+<p>Every item below is a lookup that failed or a source that couldn't be date-checked. None of these is evidence that the source was quiet.</p>
+<ul>
+<li>gap: blog lane xAI https://x.ai/news returned HTTP 403 via curl; titles and dates could not be read, so this owed source was not checked and remains owed.</li>
+<li>gap: blog lane Splunk https://www.splunk.com/en_us/blog.html returned HTTP 403; the Galileo/Splunk agent-observability lane was not checked and remains owed.</li>
+<li>gap: blog lane Weights &amp; Biases Weave listing returned a small shell page with no extractable dated posts; no in-window post could be confirmed or ruled out.</li>
+<li>gap: blog lane — sources fetched with HTTP 200 but exposing no machine-readable post dates in the saved HTML, so "nothing in window" rests on inspected titles only: Meta AI, Qwen, Moonshot, Google DeepMind, Google Cloud AI, Braintrust, Helicone, Humanloop, AutoGen/Semantic Kernel docs. A JavaScript-rendered Dec 29 post on any of these would have been missed.</li>
+<li>Collector gap: DSH 1132 and extra seats Muse 1207 / DSH 1209 did not land (seat cap), so no collector pack covers 10:58 PT through launch. My blog, registry and arXiv sweeps cover that stretch only for the sources named in Housekeeping; social lanes in that stretch are uncovered.</li>
+<li>Social lanes: Reddit and LinkedIn remain samples or login-walled in collector packs, and I ran no authenticated lookup. Anything first announced only there in this window is unconfirmed.</li>
+<li>arXiv edge: 2612.45395, 2612.45400, 2612.45500 and 2612.46000 returned 404 while 2612.45394 returned 200. A 404 doesn't prove the mailing is complete; the separate catch-up scout scanning from 2612.45395 onward still owns anything served later.</li>
+<li>LangSmith Python 0.18.4 shipped in window with no release notes found; whether it contains a material capability is unconfirmed. I checked PyPI metadata and the langsmith-sdk GitHub releases page.</li>
+<li>Owed blog-lane sources from 2026-12-26T08:34Z onward (xAI, Splunk/Galileo, Weave, Meta AI, Qwen, Azure AI, Pydantic Logfire, Google Cloud AI) were retried for the current window as above; the older windows remain with the separate catch-up scout and aren't closed by this brief.</li>
+</ul>
+<h2>Housekeeping</h2>
+<ul>
+<li>blog lane: 3 posts checked, 0 carded</li>
+<li>Blog lane method: I fetched 32 listing or feed URLs across lanes (a) and (b) with curl and saved every response body (per-source summary in the run evidence). Exactly three posts fell inside the window and were opened and judged: the LangChain ROI post and the two AWS how-to posts named above, with AWS in-window status confirmed by feed timestamps (16:50Z and 16:52Z) rather than listing dates alone. The newest dated listings elsewhere were OpenAI RSS 23 Dec 2026, Microsoft Research feed 14 Dec 2026, DeepSeek updates 25 Dec 2026, Pydantic 24 Dec 2026 and Vercel changelog 26 Dec 2026; the Anthropic newsroom's "December 29, 2026" string is the page header date and its featured article is dated Dec 21, 2026.</li>
+<li>Independent registry sweep beyond the fresh list: PyPI upload times checked for langsmith 0.18.4, langfuse 5.4.0, langchain 1.7.1, langgraph 1.3.6, pydantic-ai 2.85.0, openai-agents 0.30.0, crewai 1.15.56 and llama-index 0.14.26; GitHub releases checked for langfuse (v4.107.0), Phoenix (v23.5.0) and langchain-core (1.9.8, pre-window). Only the items mentioned above fell in window, and none ships a material new capability.</li>
+<li>arXiv ceiling verified: highest valid id 2612.45394 (200); 2612.45395 and above returned 404 in this pass, which is recorded as an edge, not as proof of completeness.</li>
+<li>HF Daily Papers screened: the saved papers page yielded 30 unique arXiv ids (2612.21216–2612.45090), all inside ranges the collectors already screened; no additional BQAA rank was found there.</li>
+<li>Packs: 11/14 expected landed (DSH 1132 and two extra seats missing at the seat cap); fresh list 28 candidates, all Academy except two social stubs; catalog baseline verified live at 1131 items / 321 briefs / 323 runs with latest brief 2026-12-29T0059; priority pin 2609.02702 untouched. Both ranked papers were deduped against the catalog with version suffixes stripped; folded fresh-list id 2612.45306 was excluded because it's already catalogued.</li>
+</ul>
+</main>
+<footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Tue, Dec 29, 2026 · Dec 29 · 12:34 PT · Muse</span>
+    </div>
+  </footer>
+</body>
+</html>
