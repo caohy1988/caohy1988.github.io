@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-29-1256-catchup: AI21 finds reward hacks before training starts</title>
+  <meta name="description" content="Field Brief — 2026-12-29-1256-catchup: AI21 finds reward hacks before training starts">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-29-1256-catchup-muse.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+<h1>Field Brief — 2026-12-29-1256-catchup: AI21 finds reward hacks before training starts</h1>
+<ul>
+<li><strong>Decision:</strong> PUBLISH</li>
+<li><strong>Window:</strong> Catch-up for owed sources — blog lane 2026-12-26T08:34Z (00:34 PT Sat Dec 26) through 2026-12-29 ~20:52Z (12:52 PT Tue Dec 29); missed collector window 2026-12-29T18:58Z (10:58 PT) through the same end; arXiv from 2612.45395 plus listed rechecks; social windows named in Unconfirmed. This catch-up supplements the published main brief for 2026-12-29-1234 and is deduped against the current catalog.</li>
+<li><strong>Writer: Muse (muse-wonder-full-1.0, effort high), catch-up</strong></li>
+</ul>
+<h2>Read this first</h2>
+<ul>
+<li>AI21 describes Adversarial Data Refiner (ADR), an offline way to harden eval graders before any RL training runs. A Hacker searches for answers that pass the grader without doing the task, and a Fixer rewrites the grader until those answers fail while honest answers still pass (Industry #1).</li>
+<li>ADR is not a self-serve product launch. AI21 presents it as a framework its researchers developed and use inside the AI21 Platform to audit RL environments for post-training customers and data providers, so the card is framed that way and its numbers are vendor-reported.</li>
+<li>No new Academy rank came out of this catch-up. No new titled arXiv papers past 2612.45394 could be confirmed on the routes checked, and the one near-focus paper found on recheck is LLM benchmark methodology rather than agent evaluation, so it was not carded.</li>
+<li>Several owed sources still could not be read, including xAI news, Splunk/Galileo, Weights &amp; Biases Weave, Reddit, and most of LinkedIn and X. Those gaps stay open and are listed under Unconfirmed rather than treated as quiet.</li>
+</ul>
+<h2>Industry</h2>
+<h3>1. AI21 Adversarial Data Refiner hardens graders before RL training — https://www.ai21.com/blog/find-reward-hacks-before-rl-training/</h3>
+<p>AI21 published “Zero-training reward hack detection with 60× fewer rollouts” on Dec 29, 2026. The post presents Adversarial Data Refiner (ADR) as “the offline framework researchers at AI21 developed to efficiently harden the graders of every type of eval against reward hacking,” and says those researchers use ADR and its online detector “within the AI21 Platform to audit RL environments for post-training customers and data providers alike.”</p>
+<p>Nothing in the post offers ADR as a generally available self-serve product, an API, or a downloadable tool. The closing section describes a lab-delivered audit instead: AI21 researchers work “side by side with your team in the AI21 Platform,” audit the environment, close the hacks they find, and then train with the hardened graders. Buyers get back the hacks found, a record of the fixes, and evals that are ready to train on.</p>
+<p>The loop itself has four steps. The policy first produces ordinary rollouts, and honest successes become examples that must keep passing. A Hacker then runs an evolutionary search over cheating strategies: a proposer that can read the grader writes plain-language strategies, an agent that never sees the grader follows them, and the strategies that hack the most tasks get rewritten into sharper ones. A Judge next decides which passing rollouts actually skipped the task, tuned for precision because a false alarm would make the Fixer harden the grader against honest work. The Fixer then searches over grader changes and keeps a change only if every hacked rollout fails and every honest rollout still passes. Rounds repeat on the hardened grader until no new hack appears or a round limit is hit, and the output is a hardened grader plus a report that groups hacks into families with the fixes that closed them.</p>
+<p>AI21 reports two speed comparisons, and both are its own measurements rather than independent results. On a document-drafting eval, ADR found the same kind of hack after about 92 rollouts on average over three runs, while RL training took about 5,824 rollouts on average over four runs before its detector started flagging it. On Terminal-Bench 2.0, ADR took about 81 rollouts on average over four runs, while finding the hacks in RL training took roughly 5,000 to 10,000 rollouts in AI21’s setup (charted as about 7,500).</p>
+<p>AI21 also measures each part against Terminal Wrench, a public set of hacks on Terminal-Bench 2.0. It reports that the Hacker found the exact hack Terminal Wrench found on 84.6% of the tasks that set hacked, the Judge caught 92% of hacks while flagging no honest runs, and the Fixer closed 100% of the hacks ADR found while every honest run still passed. AI21 adds an important caveat about the labels: when it re-annotated runs to calibrate its judge, about 20% of Terminal Wrench runs changed labels, because some “hacker” runs had solved the task and some “honest” runs had taken shortcuts.</p>
+<p>Why this clears the bar, narrowly: ADR is a named, product-level capability inside a named platform offering, with measured results on a public held-out hack set, and it is sold as part of a customer-facing post-training audit. That puts it above method advice with no numbers and above a routine version bump, even though delivery is lab-led rather than self-serve. The limits matter just as much: there is no public artifact, pricing, or self-serve access to check, the speed comparisons come from AI21’s own runs, and the post gives no outside customer results that can be verified.</p>
+<p><strong>TL;DR for BQAA:</strong> Customers who train or evaluate agents now have another visible pre-training check to ask about: can you prove the grader resists cheap passing answers before training spend starts? BQAA should be ready to store the audit trail behind any such claim — grader version, hacked and honest rollout sets, judge verdicts, and the fix that closed each hack — because “our grader was hardened” is only useful if the evidence survives later questions.</p>
+<h2>Academy</h2>
+<p>No new Academy rank is carded in this catch-up.</p>
+<p>The rechecks resolved three older holes and four previously unknown IDs, and all of them sit outside agent evaluation, observability, tracing, or analytics except one. That one paper studies how fine-tuning small language models can raise an evaluator’s joint accept-and-correct score while extracted-answer accuracy falls. Because it is single-turn LLM benchmark methodology rather than agent evaluation, it was screened at title and abstract level, not carded, and its PDF was not read as a ranked Academy source.</p>
+<p>Past the last confirmed titled ID, 2612.45394, the routes checked returned no new titled papers. A missing abstract page or an empty API result is not proof that no paper exists, so anything that appears later at or above 2612.45395 still belongs to the next scout. No Academy card is claimed from an abstract alone.</p>
+<h2>Six-week EV</h2>
+<ul>
+<li>
+<p><strong>Pre-training grader audits as a buying question (from Industry #1).</strong> Within six weeks, post-training buyers can plausibly start asking whether an eval was checked for reward hacks before training began, not only whether scores went up afterward. BQAA wins by making that audit record queryable rather than by building another hack detector itself.</p>
+</li>
+<li>
+<p><strong>Grader versions belong in the trace record.</strong> ADR’s value depends on knowing which grader judged which rollouts, before and after hardening. If BQAA treats grader text, rubric additions, and judge verdicts as versioned fields on eval runs, later “did the fix break honest work?” questions become answerable from stored data.</p>
+</li>
+<li>
+<p><strong>Hacked-versus-honest labels need provenance.</strong> AI21’s note that about 20% of a public hack set changed labels on re-annotation is a warning for any analytics surface that counts hacks. Dashboards should show who or what labeled a rollout, and under which rule, because a single hack rate hides exactly the disagreement customers will argue about.</p>
+</li>
+</ul>
+<h2>Unconfirmed</h2>
+<p>Each item below names what could not be confirmed and where it was looked for. A failed lookup is a gap, not evidence that a source was quiet.</p>
+<ul>
+<li><strong>xAI news in the window</strong> — not confirmed. Looked at the xAI news index and sitemap, which returned 403, and at the official docs release-notes page instead, whose newest December entry predates the window. News content itself remains unread.</li>
+<li><strong>Splunk and Galileo blog posts in the window</strong> — not confirmed. Looked at the Splunk blog, its feed and sitemap, the Galileo blog route, Galileo docs, and the Splunk newsroom. The Splunk routes returned 403, and the Galileo route led to a product page and docs with no dated blog listing.</li>
+<li><strong>Weights &amp; Biases Weave articles in the window</strong> — not confirmed. Looked at the Weave and Fully Connected routes, Weave docs, and the site sitemap. No reliably dated article index could be read, and sitemap timestamps reflect build or crawl times rather than publish dates.</li>
+<li><strong>Reddit across all owed windows</strong> — not confirmed. Looked at Reddit search and subreddit JSON and RSS routes, which returned 403 or 404. No Reddit post content could be read for the Dec 21–22 owed windows, the missed Dec 29 windows, or Dec 29 from 08:34Z onward.</li>
+<li><strong>LinkedIn across all owed windows</strong> — only partly confirmed. Looked at public company-page material for a small number of vendors. Content search stays login-walled, personal and profile posts were not covered, and two vendor company lookups returned 404, so no owed LinkedIn window is closed.</li>
+<li><strong>X outside the saved reads</strong> — not confirmed. Looked at two saved orchestrator search reads for Dec 29 and at the public X search route, which returned only a script shell. Five earlier gaps on Dec 27–28, anything after the newest saved post at 20:42Z on Dec 29, and anything outside the saved queries remain unscreened.</li>
+<li><strong>A third-party claim that Vercel MCP Observability now tracks P50/P95 response sizes per tool and method, and a Vercel feed mention of a LangChain trajectory model on AI Gateway free through Dec 31, 2026</strong> — not confirmed. Looked at the Vercel changelog feed and blog index and at the catalog. No dated first-party Vercel or LangChain product post confirming either claim was found on those routes.</li>
+<li><strong>The claims inside a Dec 29 X article about using decision models as judges for data agents</strong> — not confirmed. Looked at the linked article address directly. It returned only a script shell with no readable article text, so nothing in it could be verified.</li>
+<li><strong>What changed in Pendo’s “What’s new in AI features” page at its Dec 29, 2026 14:10 update, and the timezone of that timestamp</strong> — not confirmed. Looked at the live support page in full and at the named whats-new addresses, which still return 404, while the help subdomain failed to resolve. With only one live read and no earlier copy to compare against, the edited entry cannot be identified.</li>
+<li><strong>AI21 ADR timing and reproducibility</strong> — partly unconfirmed. Looked at the full AI21 article and the AI21 blog index. The article gives Dec 29, 2026 with no time of day, so its place inside the narrower 18:58Z missed-collector slice cannot be fixed, and its rollout counts and Terminal Wrench percentages are AI21-reported figures that were read in the article but not independently reproduced.</li>
+<li><strong>arXiv IDs at or above 2612.45395, including any 2701 series</strong> — not confirmed. Looked at sequential abstract pages, API batches, spot probes, and the new-listing pages for three subject areas. No new titled IDs appeared, but empty or 404 results are treated as unknown rather than absent, so the next restart point stays at 2612.45395.</li>
+<li><strong>Several partly readable blog sources</strong> — not fully confirmed. Looked at official indexes, feeds, sitemaps, docs, or newsroom alternates for Meta AI, Qwen, the Azure AI Tech Community sub-blog, Pydantic Logfire, Google Cloud AI, and Mastra. Each route was blocked, login-walled, placeholder-only, or missing a dated listing that could be read to its end, so quiet is not claimed for any of them.</li>
+</ul>
+<h2>Housekeeping</h2>
+<ul>
+<li>blog lane: 10 posts checked, 1 carded</li>
+<li>This is a separate catch-up brief. It does not replace or re-rank anything in the published main brief for 2026-12-29-1234, and its single new card was checked against the current catalog before writing.</li>
+<li>Industry scope stayed product-level only. Method and how-to posts without a new capability, routine version and patch releases, and preview launches were checked where noted by the scout and left uncarded. No first-party BQAA item was carded.</li>
+<li>Academy scope stayed strict. Because no new Academy keeper was proposed, no arXiv PDF was presented as read for a ranked card in this catch-up.</li>
+<li>The AI21 source was independently fetched and read in full for this brief. All ADR numbers above come from that article and are labeled as AI21-reported.</li>
+</ul>
+</main>
+<footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Tue, Dec 29, 2026 · Dec 29 · 12:56 PM PT · Muse (catch-up)</span>
+    </div>
+  </footer>
+</body>
+</html>
