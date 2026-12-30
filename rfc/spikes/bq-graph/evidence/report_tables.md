@@ -81,7 +81,7 @@ GQL status OK, parity {'same_set': True, 'same_min_hops': True}, 4,389 ms; oracl
 
 ## Cost reconciliation (provisional)
 
-Window 2026-09-05T23:40:00Z → 2026-09-06T00:35:00Z. Named reservation `test-project-0728-467323:US.okf-graph-spike-20260905`: 323 jobs, 1,988,844 slot-ms → attribution $0.0331. Other pool(s) ['default-pipeline']: 26 jobs, 86,674 slot-ms (not billed at the Enterprise rate here). On-demand: 171 jobs, 1,293,942,784 bytes billed → $0.0074 at list rate (free tier not applied). Charged autoscale slot-seconds from RESERVATIONS_TIMELINE: 21,750 → **$0.3625** capacity bill estimate (baseline slot-seconds 0); legacy snapshot sum 850 slot-minutes shown for comparison only. Timeline last row: 2026-09-06 00:27:00+00:00.
+Window 2026-09-05T23:40:00Z → 2026-09-06T00:35:00Z. Named reservation `example-gcp-project:US.okf-graph-spike-20260905`: 323 jobs, 1,988,844 slot-ms → attribution $0.0331. Other pool(s) ['default-pipeline']: 26 jobs, 86,674 slot-ms (not billed at the Enterprise rate here). On-demand: 171 jobs, 1,293,942,784 bytes billed → $0.0074 at list rate (free tier not applied). Charged autoscale slot-seconds from RESERVATIONS_TIMELINE: 21,750 → **$0.3625** capacity bill estimate (baseline slot-seconds 0); legacy snapshot sum 850 slot-minutes shown for comparison only. Timeline last row: 2026-09-06 00:27:00+00:00.
 
 | minute (UTC) | baseline slots | autoscaled slots (snapshot) | charged autoscale slot-seconds |
 |---|---|---|---|

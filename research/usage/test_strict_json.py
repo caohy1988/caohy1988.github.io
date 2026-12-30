@@ -26,7 +26,7 @@ import collect_and_build as cab  # noqa: E402
 REAL = {name: getattr(cab, name) for name in ("collect_kimi", "main")}
 PT = cab.PT
 NOW = datetime(2026, 10, 24, 12, 0, tzinfo=PT)
-MODEL = "qwen/qwen3.8-max-0902"
+MODEL = "qwen-backup-model"
 NAN, INF = float("nan"), float("inf")
 
 

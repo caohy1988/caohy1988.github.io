@@ -10,7 +10,7 @@ import pytest
 
 import okf_bq_graph.authz as AZ
 
-SA = "okf-receipt-restricted@test-project-0728-467323.iam.gserviceaccount.com"
+SA = "okf-receipt-restricted@example-gcp-project.iam.gserviceaccount.com"
 OP = AZ.operator(refresh=True).split(":", 1)[-1]
 PUB = "pub_190192147fd7fd78"
 B = "acme_retail"

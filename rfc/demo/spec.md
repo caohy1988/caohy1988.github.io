@@ -13,7 +13,7 @@ SDK CLI. This spec is the editorial + tape rewrite.
 | Session | `f21ee192-d989-4c38-894f-66b6b82eaf18` |
 | Trace | `e-c7214361-4017-43d7-af4e-cddfe51b09a4` |
 | Events | **180** (histogram only in collapsed IDs / How this was built) |
-| Table | `test-project-0728-467323.okf_rfc_demo.agent_events` |
+| Table | `example-gcp-project.okf_rfc_demo.agent_events` |
 | Model | `gemini-3.8-flash` · Vertex `global` |
 | context_ref | `okf:env-observe#674153c572f6` |
 | observation_id | `sha256:85ea62a96e5076a292572a996f0408865c4c56aac696bbeb79a73bbc5eda8af6` |
@@ -66,7 +66,7 @@ Walkthrough captions (one sentence per beat, matching the tape):
 
 ## Tape (recut, 20–40s, 1280×720 H.264)
 
-Record from `/Users/haiyuancao/BigQuery-Agent-Analytics-SDK-okf-adapter` @ `476d37dc`. Stdlib, no GCP, nothing `--live`. Real `python3 examples/okf_bqaa_adapter/run.py`.
+Record from `/path/to/local/BigQuery-Agent-Analytics-SDK-okf-adapter` @ `476d37dc`. Stdlib, no GCP, nothing `--live`. Real `python3 examples/okf_bqaa_adapter/run.py`.
 
 On-screen comments in **plain English** between commands. Beats on the tape match the page:
 

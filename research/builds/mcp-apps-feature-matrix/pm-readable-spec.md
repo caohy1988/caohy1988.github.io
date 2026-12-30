@@ -1,6 +1,6 @@
 # Spec — copy contract and field definitions (PR1)
 
-Authoritative detail: Haiyuan-approved PLAN_v2 §3–§4 and §7 PR1. This file is the in-repo copy contract summary.
+This file is the in-repo copy contract summary for the readable edition.
 
 ## Inputs (ownership)
 | Input | Owns |

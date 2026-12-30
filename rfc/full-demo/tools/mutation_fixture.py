@@ -238,7 +238,7 @@ def m11(d):
     sql = d / "sql" / "sessions_summary.sql"
     prov_p = d / "live" / "provenance_sessions_summary.json"
     prov = json.loads(prov_p.read_text("utf-8"))
-    q = ("-- FROM `test-project-0728-467323.okf_rfc_demo.agent_events` COUNT(*) TOOL_COMPLETED GROUP BY 1, 2\n"
+    q = ("-- FROM `example-gcp-project.okf_rfc_demo.agent_events` COUNT(*) TOOL_COMPLETED GROUP BY 1, 2\n"
          "-- session_id agent rows_in_table tool_completed t0 t1\n"
          "SELECT 'x' AS session_id, 'y' AS agent, 1 AS rows_in_table, 0 AS tool_completed, 1 AS t0, 2 AS t1;\n")
     sql.write_text(q, "utf-8")

@@ -4,7 +4,7 @@
 of it stability waits).
 
 It closes the RFC's still-open bar in one run on synthetic data. Every stage below ran against live GCP APIs in
-`test-project-0728-467323`, and every access check held throughout. It is **not** readiness: one run, relational SQL
+`example-gcp-project`, and every access check held throughout. It is **not** readiness: one run, relational SQL
 rather than BigQuery Graph, the SDK's own verifier, and no customer data. See "What this run does not establish".
 
 - **Runner:** `okf_bq_graph.connected/0.1.0` at spike commit `9ace988`.

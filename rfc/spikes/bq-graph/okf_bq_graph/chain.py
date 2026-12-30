@@ -58,7 +58,7 @@ from .seed import ConceptSeed
 from .authz import HIDDEN, SA_ALIAS, leaks
 from .principal import ALLOWED, DENIED, HermeticBroker, RestrictedBroker, policy as _policy
 
-SDK_ROOT_DEFAULT = "/Users/haiyuancao/BigQuery-Agent-Analytics-SDK-receipt-spike"
+SDK_ROOT_DEFAULT = "/path/to/local/BigQuery-Agent-Analytics-SDK-receipt-spike"
 SDK_PIN = "6719eb535667963fa640dd4535e508b550eb6cb1"
 EXAMPLE_REL = "examples/okf_attested_computation"
 PUBLICATION_PIN = "pub_190192147fd7fd78"                 # evidence/projection_acme.json, deterministic from the source bytes
@@ -819,7 +819,7 @@ def run_chain(engine: str, live: bool, sdk_root: str, out_dir: str, clients: Opt
         raise ValueError("catalog seed mode with the restricted requester is not a mode in Slice A (the broker runs the fixture seed)")
     if catalog and catalog_reader is None:
         raise ValueError("catalog seed mode needs a Catalog reader (HttpReader live; an injected reader hermetic)")
-    acme_root = acme_root or os.environ.get("OKF_ACME_ROOT", "/Users/haiyuancao/knowledge-catalog/okf/bundles/acme_retail")
+    acme_root = acme_root or os.environ.get("OKF_ACME_ROOT", "/path/to/local/knowledge-catalog/okf/bundles/acme_retail")
     as_of = as_of or _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     mode = "live" if live else "hermetic"
     tag = "_restricted" if restricted else ""
@@ -1632,7 +1632,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                 ap.error("--seed-mode catalog without --live needs --catalog-responses (injected responses; labelled catalog-mock)")
             reader = _mock_reader_from_file(a.catalog_responses)
             from .compile import compile_bundle
-            proj = compile_bundle(a.acme_root or os.environ.get("OKF_ACME_ROOT", "/Users/haiyuancao/knowledge-catalog/okf/bundles/acme_retail"), BUNDLE_ID, SOURCE_PIN)
+            proj = compile_bundle(a.acme_root or os.environ.get("OKF_ACME_ROOT", "/path/to/local/knowledge-catalog/okf/bundles/acme_retail"), BUNDLE_ID, SOURCE_PIN)
             store = ProjectionStore(journal=None, dataset="hermetic-store (clean pinned compile as READY head)")
             store.add(proj); store.set_head(BUNDLE_ID, proj["publication_id"])
     elif a.catalog_group or a.catalog_entry or a.catalog_responses:

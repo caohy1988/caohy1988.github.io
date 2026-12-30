@@ -919,7 +919,7 @@ class CursorTests(Sandbox):
             if installed:
                 self.install("echo 2027.01.02-abc1234")
             _, card = self.card()
-            line = re.search(r'LOGGED IN</div>\s*<div class="metric-reset">([^<]+)</div>', card).group(1)
+            line = re.search(r'REDACTED</div>\s*<div class="metric-reset">([^<]+)</div>', card).group(1)
             self.assertIn(f"login last checked {cab.CURSOR_CHECKED_AT}", line)
             self.assertIn("not by this build", line)
 

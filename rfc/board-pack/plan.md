@@ -10,7 +10,7 @@ execution: code
 
 # Board pack after spike merges - Plan
 
-Prepared by Astra for Fable 5.1; implemented by Fable 5.1 on 2026-09-06 UTC (2026-09-05 PT). Evidence date: 2026-09-06 UTC. Target repo: `caohy1988/caohy1988.github.io`. Read with sibling `intent.md` and `spec.md`. Supersedes the earlier diagram-only plan, whose 2026-09-05 validation record is historical and not reused here.
+Prepared by Astra for primary-coding-model; implemented by primary-coding-model on 2026-09-06 UTC (2026-09-05 PT). Evidence date: 2026-09-06 UTC. Target repo: `caohy1988/caohy1988.github.io`. Read with sibling `intent.md` and `spec.md`. Supersedes the earlier diagram-only plan, whose 2026-09-05 validation record is historical and not reused here.
 
 ## Goal Capsule
 
@@ -132,7 +132,7 @@ No SDK/graph test suite, cloud benchmark, paid reservation or new unit test suit
 
 The three comparisons and hypothetical story remain recognizable; the full-demo and spike evidence are clearly separated; opportunity/delivery labels follow JOINT; technical details and diagram agree; all Verification Contract checks pass or their concrete limitations are reported for review. The diff has no abandoned experiments or unrelated changes. One PR, its actual QA record and a vault note are available to EM/Haiyuan. The PR is unmerged.
 
-Planning handoff sources: JOINT final at `/tmp/okf-bqgraph-debate/JOINT_final.md` (identical to `/tmp/okf-spikes/JOINT_final.md`); vault `Ship/rfc/2026-09-06-spike-*`, final receipt review at `6719eb5`, graph fix-pass-4 note, and `Ship/builds/2026-09-06-spike-graph-pr28-merged.md`. Public evidence URLs are indexed in `spec.md` E1–E6. The requested local paths are intentional EM handoff pointers; production page links use only public URLs.
+Planning handoff sources: JOINT final summary, 2026-09-06 spike RFC notes, final receipt review at `6719eb5`, graph fix-pass-4 note, and PR 28 merge note. Public evidence URLs are indexed in `spec.md` E1–E6; production page links use only public URLs.
 
 ---
 
@@ -166,7 +166,7 @@ Scope: `rfc/board-pack/{index.html,STORY.md,intent.md,spec.md,plan.md}` only. `s
 
 Not done: no cloud run, no experiment rerun, no merge. Haiyuan retains the merge gate.
 
-## Later questions slice (Fable 5.1, 2026-09-06 PT, `feat/board-pack-ask-later` from `origin/main` `9182405`)
+## Later questions slice (primary-coding-model, 2026-09-06 PT, `feat/board-pack-ask-later` from `origin/main` `9182405`)
 
 **Scope:** Astra's Slice 1 ("Three later questions in the board pack"), chosen first by Haiyuan over the full-RFC §07 table. Files: `rfc/board-pack/{index.html,STORY.md,intent.md,spec.md,plan.md}`. Unchanged: `styles.css`, SVGs, `rfc/index.html`, `rfc/bq-vp/`, `rfc/full-demo/`, `rfc/spikes/`. No authored JavaScript, external assets, build steps, cloud runs or experiment reruns.
 
@@ -184,7 +184,7 @@ Static checks served from the worktree with Playwright-managed Chromium, Firefox
 
 Not done: no cloud run, no experiment rerun, no merge. Haiyuan retains the merge gate. Full-RFC evidence map (Slice 2) and auditor acceptance cases (Slice 3) are separate later work.
 
-## PR 33 honesty slice (Fable 5.1, 2026-09-06 PT, `feat/board-pack-pr33-honesty` from `origin/main` `bb88df4`)
+## PR 33 honesty slice (primary-coding-model, 2026-09-06 PT, `feat/board-pack-pr33-honesty` from `origin/main` `bb88df4`)
 
 **Why:** PR 33 (merge `bb88df4`, head `114e81a`) was a fresh live pass: five distinct-principal negatives MEASURED under the impersonated `sa:okf-receipt-restricted` on the relational fallback engine, teardown VERIFIED. The board pack and three full-RFC sentences still said the two-requester tests "could not run". Spec R5 forbids treating merge status as a live pass; this was a live pass, so the pack was wrong, not merely incomplete. JOINT (Fable + Astra, 2026-09-06 ~13:43 PT) ranked this correction first, ahead of the connected graph→receipt chain.
 
@@ -207,7 +207,7 @@ Link pins: every graph link inside the touched paragraphs now points at merge `b
 
 Earlier validation records above (2026-09-06 UTC post-spike, tone pass, later-questions slice) are historical for this branch; their "distinct-principal BLOCKED" content audit lines describe the page as it was at those commits and are not restated as current.
 
-### Validation record (Fable 5.1, 2026-09-06 PT)
+### Validation record (primary-coding-model, 2026-09-06 PT)
 
 Static checks served from the worktree with Playwright-managed Chromium, Firefox and WebKit (Playwright 1.58.2); artifacts under `/tmp/okf-bp-pr33/qa/` (`check.cjs`, `results.json`, `run.log`, Chromium PNGs at 1280/320 closed/open, `chromium-closed-print.pdf`, print-media screenshot).
 
@@ -220,7 +220,7 @@ Static checks served from the worktree with Playwright-managed Chromium, Firefox
 
 Not done: no cloud run, no experiment rerun, no merge. Reviewers: Astra (mandatory, claim review against `report.md` / `authz_cases.json`) and Opus; Haiyuan retains the merge gate.
 
-### Review fix pass (Fable 5.1, 2026-09-06 PT, same branch)
+### Review fix pass (primary-coding-model, 2026-09-06 PT, same branch)
 
 Astra (4 P2) and Opus (APPROVE, 4 P2) reviewed `9a95197`; both found no P0/P1. All eight P2s applied as wording and link corrections, no spike rerun:
 
@@ -233,7 +233,7 @@ Astra (4 P2) and Opus (APPROVE, 4 P2) reviewed `9a95197`; both found no P0/P1. A
 
 Re-verification after the fixes: three-engine Playwright at 1280/320 closed/open passed again (813 closed-state words in all engines, 2,181 px Chromium; open 4,134 px; no overflow, duplicate IDs or console errors; Enter/Space toggle and closed-state print intact). Visible-prose banned-label grep: zero hits. Seven distinct `bb88df4` URLs across the changed pages. `git diff --check` clean. Protected blocks unchanged. Not done: no cloud run, no merge; Haiyuan retains the merge gate.
 
-## PR 35 chain honesty slice (Fable 5.1, 2026-09-06 PT, `feat/board-pack-chain-honesty` from `origin/main` `157ec6d`)
+## PR 35 chain honesty slice (primary-coding-model, 2026-09-06 PT, `feat/board-pack-chain-honesty` from `origin/main` `157ec6d`)
 
 **Why:** PR 35 (merge `157ec6d`, head `59fada0`) ran the graph → receipt chain as one path on Acme: fixture seed → pinned publication → governed retrieval (declaration + SQL) → bind by data files → SDK receipt CLI under the caller → consumer, with two substitutions refused; live `CHAIN_CONNECTED` on the relational fallback engine, same requester. The board pack still said "nothing has yet run as one connected path" and "no part of it has run as one connected path". Those were true at `bb88df4` and are stale now. JOINT ordered this correction next after (B).
 
@@ -256,11 +256,11 @@ Re-verification after the fixes: three-engine Playwright at 1280/320 closed/open
 | "This run does not change the assessment above"; "Neither clears that bar, and together they do not yet either" | report addendum: "the combined-delivery verdict in the outcome section is for the JOINT checkpoint to revise, not this addendum"; `comparison.md` row 2 "connected KC evidence is unproven" |
 | "adds nothing to these access questions" (`#design-access`); "the retrieval and calculation steps above as one chain … under one requester asking for its own data, so the access step was not exercised against a second identity or a policy decision" (`#design-chain`) | README: "`sa:okf-receipt-restricted` is not exercised by this chain"; `chain_live.json` `requester.mode: same-requester`, no negative access case in `cases` |
 | "Retrieval read Acme's publication in BigQuery; the receipt ran on the receipt example's own small fixture dataset; the declaration file's hash is what joined the two" | `chain_live.json` `publication` (Acme projection, pointer `pub_190192147fd7fd78`), `sdk.synthetic_fixture: true`, `bind.checks.file_sha256` graph = sdk_bytes = sdk_manifest `5e96ae11…` |
-| "All three experiments are merged and were reviewed" | PR 35 merged `157ec6d`; vault `Ship/rfc/2026-09-06-pr35-{astra,opus}-rereview*.md` |
+| "All three experiments are merged and were reviewed" | PR 35 merged `157ec6d`; PR 35 review notes |
 
 Link pins: the three new chain links point at merge `157ec6d` (`evidence/chain/chain_live.json`, `README.md#connected-chain-2026-09-06`, `evidence/report.md#addendum-2026-09-06-connected-chain-fixture-seed-same-requester`). Existing `bb88df4` graph links and `6719eb5` receipt links in untouched sentences stay as dated history; the `evidence/chain/` tree is byte-identical between `59fada0` and `157ec6d`.
 
-### Validation record (Fable 5.1, 2026-09-06 PT)
+### Validation record (primary-coding-model, 2026-09-06 PT)
 
 Static checks served from the worktree with Playwright-managed Chromium, Firefox and WebKit (the PR 33 `check.cjs` re-pointed at this worktree); artifacts under `/tmp/okf-bp-chain/qa/`.
 
@@ -273,21 +273,21 @@ Static checks served from the worktree with Playwright-managed Chromium, Firefox
 
 Not done: no cloud run, no experiment rerun, no merge, no `rfc/index.html` edit. Reviewers: Astra (claim review against `chain_live.json` / README / report addendum) and Opus; Haiyuan retains the merge gate.
 
-### Review fix pass (Fable 5.1, 2026-09-06 PT, same branch)
+### Review fix pass (primary-coding-model, 2026-09-06 PT, same branch)
 
 Astra (CHANGES: 1 P1, 1 P2) and Opus (APPROVE: 4 P2, 3 P3) reviewed `8d1b74f`. All P1/P2 and two P3s applied as wording corrections, no spike rerun:
 
-- **Every-job identity** (Astra P1, Opus P2 #3; `#design-chain`, `STORY.md`, claim map, PR body): "every job under one known identity" became "the 14 retrieval and receipt jobs we checked shared one requester". The live artifact is runner `chain/0.2.0`, whose identity set is the 14 case jobs; the pointer-lookup job before the provenance gate joined the set only in `chain/0.3.0`, and hermetic coverage cannot supply the missing live identity.
+- **Every-job identity** (Astra P1, review-model P2 #3; `#design-chain`, `STORY.md`, claim map, PR body): "every job under one known identity" became "the 14 retrieval and receipt jobs we checked shared one requester". The live artifact is runner `chain/0.2.0`, whose identity set is the 14 case jobs; the pointer-lookup job before the provenance gate joined the set only in `chain/0.3.0`, and hermetic coverage cannot supply the missing live identity.
 - **Local qualifiers on short mentions** (Astra P2; `#execution-point` note, `.plot-note`): both now carry the fixture seed, the single requester and the plain-SQL engine in the same sentence. R18 was tightened to name the short mentions and the checked identity set, and the validation "Claims" bullet above was corrected: the first pass had asserted R18 held when the two short mentions lacked the requester.
-- **Graph walk is not part of the chain** (Opus P2 #1; `.runtime-assessment`, `.design-intro`, `#design-context` parenthetical, both SVG `<desc>`): "joins the two" became "joins governed retrieval to the receipt check"; every site now says retrieval used plain SQL rather than the graph walk (`engine: fallback`, `concept_hops: 1`), and "inside graph queries" is back on the closed-skim still-to-prove list.
-- **Access step not exercised** (Opus P2 #2; `#design-chain`, `STORY.md`): "the three steps above as one chain" became "the retrieval and calculation steps above as one chain, under one requester asking for its own data, so the access step was not exercised against a second identity or a policy decision", agreeing with the `#design-access` closing sentence.
-- **Copy-map drift** (Opus P2 #4; `spec.md`): the Combined-delivery and graph-score rows are marked historical with the R18/R19 wording that supersedes them; the `NOT_EXECUTED` row notes the current index wording.
+- **Graph walk is not part of the chain** (review-model P2 #1; `.runtime-assessment`, `.design-intro`, `#design-context` parenthetical, both SVG `<desc>`): "joins the two" became "joins governed retrieval to the receipt check"; every site now says retrieval used plain SQL rather than the graph walk (`engine: fallback`, `concept_hops: 1`), and "inside graph queries" is back on the closed-skim still-to-prove list.
+- **Access step not exercised** (review-model P2 #2; `#design-chain`, `STORY.md`): "the three steps above as one chain" became "the retrieval and calculation steps above as one chain, under one requester asking for its own data, so the access step was not exercised against a second identity or a policy decision", agreeing with the `#design-access` closing sentence.
+- **Copy-map drift** (review-model P2 #4; `spec.md`): the Combined-delivery and graph-score rows are marked historical with the R18/R19 wording that supersedes them; the `NOT_EXECUTED` row notes the current index wording.
 - **Hermetic wording** (Opus P3 #5): "against an emulated BigQuery" became "with local stand-ins in place of BigQuery" (oracle graph engine + SDK SYNTHETIC API emulation; nothing emulated BigQuery on the retrieval leg). **SVG gap attribution** (Opus P3 #6): "the full design with live catalog discovery has not" now lists discovery, a second identity and graph queries as all unrun. Added Opus's non-finding as prose: retrieval read Acme's publication in BigQuery, the receipt ran on the receipt example's own fixture dataset, and the declaration file's hash joined the two.
 - Not applied: Opus P3 #7 (`rfc/index.html` still says "two separate worked examples") stays JOINT item C, outside this slice.
 
 Re-verification after the fixes: three-engine Playwright at 1280/320 closed/open passed again (900 closed-state words in all engines, 2,241 px Chromium; open 4,755 px; no overflow, duplicate IDs or console errors; Enter/Space toggle and closed-state print intact). Visible-prose banned-label grep: zero hits. A grep for "every job", "three steps", "joins the two", "emulated" and "with live discovery" over the five board-pack files matches only self-describing rows in `plan.md` / `spec.md` and the untouched graph-walk bullet in `STORY.md`. Protected blocks byte-identical to `157ec6d`. `git diff --check` clean. Word ceiling amended to 920 in `spec.md`. Not done: no cloud run, no merge; Haiyuan retains the merge gate.
 
-### Review fix pass 2 (Fable 5.1, 2026-09-06 PT, same branch)
+### Review fix pass 2 (primary-coding-model, 2026-09-06 PT, same branch)
 
 Astra re-review of `81eb7d1` (CHANGES: 0 P0 / 0 P1 / 1 P2) and Opus re-review (APPROVE, 2 cosmetic P3). The P2 was a requirement/validation mismatch, not an evidence finding: R18 as tightened in the first fix pass demanded fixture seed, one requester and plain SQL in the same or next sentence of every chain mention, and the validation record claimed that held, but the `#design-chain` opening and the `STORY.md` chain bullet placed plain SQL several sentences later. Applied, wording only, no spike rerun:
 
@@ -297,7 +297,7 @@ Astra re-review of `81eb7d1` (CHANGES: 0 P0 / 0 P1 / 1 P2) and Opus re-review (A
 
 Re-verification: three-engine Playwright at 1280/320 closed/open passed again (900 closed-state words in all engines, unchanged because the closed-skim edits were inside SVG `<desc>` text; 2,241 px Chromium; open 4,776 px; no overflow, duplicate IDs or console errors; Enter/Space toggle and closed-state print intact). Visible-prose banned-label grep: zero hits. Protected blocks (`.hero`, `#later-questions`, capacity line, `.punchline`, `.ask`, the "call it proven" bar sentence) byte-identical to `157ec6d`. `git diff --check` clean. Not done: no cloud run, no merge; `rfc/index.html` stays JOINT item C; Haiyuan retains the merge gate.
 
-### Review fix pass 3 (Fable 5.1, 2026-09-06 PT, same branch)
+### Review fix pass 3 (primary-coding-model, 2026-09-06 PT, same branch)
 
 Astra re-review 2 of `1ff8a93` (CHANGES: 0 P0 / 0 P1 / 1 P2) and Opus re-review 2 (APPROVE, 2 cosmetic P3). The P2 was again a coverage/validation mismatch: R18's site list omitted the `STORY.md` "Optional design detail" diagram sentence ("a narrower version of its arrows … has been exercised once on Acme"), which describes the recorded chain with fixture and requester but without plain SQL, and which the word-only audit could not find because it does not contain "chain"; and the main validation record still said the only unqualified sentences were the pointers and bar text while the fix-pass-2 record listed more. Applied, wording only, no spike rerun, `index.html` untouched:
 
@@ -307,7 +307,7 @@ Astra re-review 2 of `1ff8a93` (CHANGES: 0 P0 / 0 P1 / 1 P2) and Opus re-review 
 
 Re-verification: the paraphrase-plus-keyword audit over `index.html` and `STORY.md` returns no describing site without all three qualifiers and no residual outside the enumerated carve-outs. `index.html` is byte-identical to `1ff8a93`, so the three-engine result recorded for fix pass 2 (900 closed-state words, no overflow, no duplicate IDs, keyboard toggle and print) stands, and the protected blocks remain byte-identical to `157ec6d`. Visible-prose banned-label grep on `STORY.md`: zero hits. `git diff --check` clean. Not done: no cloud run, no merge; `rfc/index.html` stays JOINT item C; Haiyuan retains the merge gate.
 
-### Leadership readability pass (Fable 5.1, 2026-09-06 PT, `feat/lead-human-readability` from `aeee7b7`)
+### Leadership readability pass (primary-coding-model, 2026-09-06 PT, `feat/lead-human-readability` from `aeee7b7`)
 
 Wording only, both pages, one PR. No spike rerun, no cloud, no `styles.css` or SVG geometry change. Applied by exact-match replacement (each old string asserted to occur once): 14 replacements in `rfc/board-pack/index.html`, 10 in `rfc/index.html`. The full before/after map is in `spec.md`.
 
@@ -321,18 +321,18 @@ Wording only, both pages, one PR. No spike rerun, no cloud, no `styles.css` or S
 
 Not done: no cloud run, no experiment rerun, no merge. Haiyuan retains the merge gate.
 
-### Review fix pass (Fable 5.1, 2026-09-06 PT, same branch)
+### Review fix pass (primary-coding-model, 2026-09-06 PT, same branch)
 
 Opus (CHANGES: 1 P1, 2 P2) and Astra (CHANGES) reviewed `65fde6b`. Applied, wording only, no spike rerun:
 
 - **Graph-walk overclaim** (Opus P1, Astra P1; `#context-point` note, `spec.md` map row): "it found the linked rules in every tested case" became "it behaved correctly in every case we tested". The record includes correct empty and ambiguous outcomes (a mismatched seed returns no content, a deprecated anchor on the test bundle is ambiguous, a hidden intermediate yields no paths), so a universal positive find was stronger than the evidence and contradicted the graph-walk paragraph below it.
 - **Access line** (Astra P2; `#access-point` note, `spec.md` map row): "was correctly refused in five checks" became "passed five access-denial checks on the SQL path", matching the prior honesty construction (denial direction kept via access-denial); "not yet inside graph queries" kept.
-- **Conditional mood** (Opus P2; `rfc/index.html` masthead subtitle, §01 lede, §07 opener): "is then published" → "would then be published"; "connects three things" → "would connect three things"; "These guarantees hold" → "These proposed guarantees would hold".
-- **Checkpoint claim** (Opus P2; this file): the "zero lines in the diff" sentence above is rescoped to the two HTML pages; the companion Markdown sentences that mention the checkpoint are the only other hits.
+- **Conditional mood** (review-model P2; `rfc/index.html` masthead subtitle, §01 lede, §07 opener): "is then published" → "would then be published"; "connects three things" → "would connect three things"; "These guarantees hold" → "These proposed guarantees would hold".
+- **Checkpoint claim** (review-model P2; this file): the "zero lines in the diff" sentence above is rescoped to the two HTML pages; the companion Markdown sentences that mention the checkpoint are the only other hits.
 
 Re-verification: protected-region hashes on both pages unchanged; no changed HTML line contains the checkpoint date; closed-state word count re-measured after the fix: 910 in Chromium, Firefox and WebKit at 1280 and 320 px (913 before the fix; ceiling 920), overflow 0 closed and open, toggle and closed-state print intact; `rfc/index.html` overflow 0 at 1280/768/320 with the ask-later table at 876/876, 724/724 and scrolling inside its wrapper at 320; `git diff --check` clean. Not done: no cloud run, no merge; Haiyuan retains the merge gate.
 
-### Catalog live honesty slice (Claude Opus 5, 2026-09-07 PT, `feat/board-pack-post42` from `50ecaa8`)
+### Catalog live honesty slice (primary-coding-model, 2026-09-07 PT, `feat/board-pack-post42` from `50ecaa8`)
 
 Wording and links only, both pages, one PR. No spike rerun, no cloud, no `styles.css` or SVG geometry change, no merge. Applied by exact-match replacement with an occurrence assertion on every old string: 15 replacement groups plus one block rewrite (the `#design-chain` body) in `rfc/board-pack/index.html`, 10 groups plus one block rewrite (the `#current-evidence` chain and what-remains paragraphs) in `rfc/index.html`, 6 groups plus one bullet rewrite in `STORY.md`, 6 copy-map rows plus an addendum in `spec.md`, an addendum in `intent.md`.
 
@@ -358,7 +358,7 @@ Wording and links only, both pages, one PR. No spike rerun, no cloud, no `styles
 
 Link pins: four new URLs at **E9** `50ecaa8976cb5fb633fb1c2b11b70eba3bbcd939` (`README.md#catalog-seeded-chain-live-2026-09-07-slice-b`, B1 `chain_live.json`, B2 `b2_summary.md`, B2 `job_identity_followup.json`). Every earlier `157ec6d` chain link is replaced; `bb88df4` graph links and `6719eb5` receipt links stay as dated history.
 
-**Validation record (Claude Opus 5, 2026-09-07 PT).** Static checks served from the worktree with Playwright-managed Chromium, Firefox and WebKit; artifacts under `/tmp/okf-bp-post42/`.
+**Validation record (primary-coding-model, 2026-09-07 PT).** Static checks served from the worktree with Playwright-managed Chromium, Firefox and WebKit; artifacts under `/tmp/okf-bp-post42/`.
 
 - **Claims.** The R18/R21 paraphrase-plus-keyword audit (`/tmp/okf-bp-post42/audit_r21.py`) prints every sentence in the visible prose of `index.html` and `STORY.md` (href values and Markdown link targets stripped, SVG `<desc>` included) that contains "chain" or one of R18's paraphrases, with its neighbouring sentence, and grades it for the operator and engine qualifiers. All describing sites pass within the same or next sentence. **15 residual hits, each an enumerated carve-out:** the `.runtime-assessment` still-to-prove clause and the `.design-intro` pointer "The chain section below has the detail." (pointers/forward statements after a qualified opening); the `#design-access` sentence "A rule hidden in the middle of the chain stayed hidden" (about the graph's links, not the run); four mid-narrative sentences inside `#design-chain` and two inside the `STORY.md` chain bullet, all after their qualified openings; the bold lead-in "What these chains do not show." whose next sentence carries the operator; the two dated 2026-09-06 history sentences; the unchanged "call it proven" bar text; the "separate-identity checks … outside any chain" sentence; and the protected pilot ask "in one path". A banned-label scan of the same visible prose returns **0 hits** in `index.html` and 1 in `STORY.md` — the self-describing tone note that lists the banned categories.
 - **Protected content.** Board pack `.hero`, `#later-questions`, the capacity line, `.punchline`, `.ask` and the "call it proven" bar sentence hash identically to `50ecaa8`. Full RFC: all `<pre>` blocks, all SVG geometry lines, `#decision`, the `#accept` checklist region and `#motivation` hash identically to `50ecaa8`; the only changed table rows are the Phase 2 and Phase 3 gate cells, and the only changed phase card is the Phase 2 "Added" cell. No new ID or class on either page; `styles.css` untouched.
@@ -369,7 +369,7 @@ Link pins: four new URLs at **E9** `50ecaa8976cb5fb633fb1c2b11b70eba3bbcd939` (`
 
 Not done: no cloud run, no experiment rerun, no merge, no change to §07 ask-later, `rfc/bq-vp/`, `rfc/full-demo/` or spike artifacts. Reviewers: Astra. Haiyuan retains the merge gate.
 
-### Review fix pass — Astra PR 44 P2 (Claude Opus 5, 2026-09-07 PT, same branch)
+### Review fix pass — Astra PR 44 P2 (primary-coding-model, 2026-09-07 PT, same branch)
 
 Astra reviewed `74a34ff` (**REQUEST_CHANGES verdict, 0 P0 / 0 P1 / 1 P2**, posted as a comment review because the owner account cannot formally request changes on its own PR). The single finding was a documentation mismatch, not an evidence problem, and no experiment was rerun.
 
@@ -409,6 +409,6 @@ Astra reviewed `ccff2dc` (**REQUEST_CHANGES verdict, 0 P0 / 1 P1 / 0 P2**, poste
 
 Unchanged by the fix: the offline-wiring, closed-gate and unreconciled-window qualifications; the E10 link; `.hero`, `#later-questions`, capacity line, `.punchline`, `.ask`, both "call it proven" bar sentences, Sep19 envelope, phase tables, `styles.css`, SVG geometry and all spike artifacts. Docs only; no cloud run, no merge.
 
-### Pass 2 honesty (Claude Fable 5.1, 2026-09-09 PT, `feat/board-pack-pass2-honesty` from `16d20ab`)
+### Pass 2 honesty (primary-coding-model, 2026-09-09 PT, `feat/board-pack-pass2-honesty` from `16d20ab`)
 
 PR 57 merged Pass 2 of the ordinary-SQL baseline: campaign `sqlbase-20260909-065734-c50d0411` filled all four retrieval cells on-demand (card `RETRIEVAL_MEASURED`); consumer cells `NOT_IMPLEMENTED` + `FACTS_UNSELECTED`, cost cells `UNMEASURED`, GQL `OPTIONAL_LATER`, graph benchmark 0/9, thresholds `PROPOSED`. Edit list, rules R34–R40 and the validation record are in `plan-pass2-honesty.md` / `spec-pass2-honesty.md`; evidence pin E12 = `16d20ab`. Closed-state words 1,948 → 2,070 across three engines; protected regions unchanged; 58 offline tests pass; no cloud run, no merge.

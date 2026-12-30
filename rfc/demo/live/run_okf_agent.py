@@ -18,7 +18,7 @@ from google.adk.plugins.bigquery_agent_analytics_plugin import BigQueryLoggerCon
 from google.adk.runners import InMemoryRunner
 from google.genai import types
 
-PROJECT = os.environ.get("GOOGLE_CLOUD_PROJECT", "test-project-0728-467323")
+PROJECT = os.environ.get("GOOGLE_CLOUD_PROJECT", "example-gcp-project")
 DATASET = os.environ.get("OKF_DEMO_DATASET", "okf_rfc_demo")
 TABLE = os.environ.get("OKF_DEMO_TABLE", "agent_events")
 LOCATION = os.environ.get("OKF_DEMO_BQ_LOCATION", "US")

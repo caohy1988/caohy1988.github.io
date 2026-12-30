@@ -5,9 +5,9 @@
 > is a future deliverable, and `/rfc/full-demo/` labels each one `RFC text only`. The only writes made for PR 16 were the
 > operator-run sample `setup.ts` + `push.ts` (Catalog) and `sql/setup_runtime_tables.sql` (DDL + seeds).
 
-Implement from this file after Haiyuan merges the plan PR. Repo `caohy1988/caohy1988.github.io`;
+Implement from this file after maintainer merges the plan PR. Repo `caohy1988/caohy1988.github.io`;
 syncer code lives in the RFC's `toolbox/okf-context` package (location per RFC §04; name is
-bikeshed) and is **not** part of this PR. Implementer: Fable 5.1. Reviewers: Codex + Kimi on
+bikeshed) and is **not** part of this PR. Implementer: primary-coding-model. Reviewers: review-model on
 GitHub. Do not merge anything below yourself.
 
 v1 direction, restated so no phase contradicts it: **bundle on disk → BigQuery commit → Catalog
@@ -17,7 +17,7 @@ as a deliverable.
 ## Phase A — `okf-context sync` CLI, identities, and shipped Catalog types (needs real GCP)
 
 Deliverable: a CLI that runs steps 1–7 of `spec.md` §1.1 end to end against
-`test-project-0728-467323` under the identities of `spec.md` §1.3.
+`example-gcp-project` under the identities of `spec.md` §1.3.
 
 | Item | Detail |
 |---|---|
@@ -60,7 +60,7 @@ Deliverable: a CLI that runs steps 1–7 of `spec.md` §1.1 end to end against
 | RFC wiring | One clause added to the existing Prototype callout on `rfc/index.html` linking `./full-demo/`. No restyle. |
 | Gate | Checker exits 0; `node --check` on the page JS; manual six-beat click-through with no console errors. |
 
-## Phase D — recording (after Codex + Kimi dual LGTM on the Phase C PR)
+## Phase D — recording (after dual reviewer LGTM on the Phase C PR)
 
 - One asciinema cast of beats 3 → 6 (`entries.get` / `lookupContext`, `okf-context sync` twice,
   the negative checks, the serve queries, the attribution query), rendered to gif and a ~90 s H.264
@@ -73,7 +73,7 @@ Deliverable: a CLI that runs steps 1–7 of `spec.md` §1.1 end to end against
 | Concern | Answer |
 |---|---|
 | Stays CLI | `kcmd push` (Catalog), `run.py` (adapter), `okf-context sync` (bridge), `bq query` (serve and attribution). |
-| Needs real GCP | A human bootstrap operator with time-boxed policy-owner roles; service accounts and resource-specific IAM bindings (type-level, EntryGroup-level, table-level); a disposable boundary EntryGroup; BigQuery DDL/DML for the runtime, legacy-binding, evidence tables and the resolution view; Catalog aspect-type creation and entry stamping; sample `setup.ts` + `push.ts` for shipped types. All in `test-project-0728-467323`, `us-central1`, dataset `okf_rfc_demo`. |
+| Needs real GCP | A human bootstrap operator with time-boxed policy-owner roles; service accounts and resource-specific IAM bindings (type-level, EntryGroup-level, table-level); a disposable boundary EntryGroup; BigQuery DDL/DML for the runtime, legacy-binding, evidence tables and the resolution view; Catalog aspect-type creation and entry stamping; sample `setup.ts` + `push.ts` for shipped types. All in `example-gcp-project`, `us-central1`, dataset `okf_rfc_demo`. |
 | Stubbed in demo | Attester and `ATTESTED` verdict; scheduler. |
 | Future / `RFC text only` | `sync --from-catalog`; numerical execution (comparison, roll-up); caller-delegated policy authorization, `policy_context_commitment`, mixed-policy fail-closed; permission-filtered empty LookupContext response. |
 | Never | Re-run the observe agent; pad `agent_events`; rewrite the authored Cymbal fixture; change OKF v0.2 core, `PROFILE.md`, or SDK PR 474; start #435; claim a Dataplex built-in or roadmap item. |
@@ -82,7 +82,7 @@ Deliverable: a CLI that runs steps 1–7 of `spec.md` §1.1 end to end against
 
 1. Phase A (largest; identities, shipped types, seeds, the syncer). Own PR in the toolbox repo; link from here.
 2. Phase B queries and snapshots. Small; can start once Phase A tables exist.
-3. Phase C page. One PR here. Reviewers: Codex + Kimi.
+3. Phase C page. One PR here. Reviewers: independent reviewers.
 4. Phase D recording. Follow-up after dual LGTM.
 
 ## Risks

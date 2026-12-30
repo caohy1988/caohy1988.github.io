@@ -1,8 +1,8 @@
 # Legacy window job-cleanup reconciliation — all five openings
 
-Date: 2026-09-08 UTC. Worktree `/Users/haiyuancao/caohy1988.github.io-legacy-reconcile`, branch
+Date: 2026-09-08 UTC. Worktree `/path/to/local/caohy1988.github.io-legacy-reconcile`, branch
 `feat/legacy-window-reconcile`, baseline `d002447f54d5d3bad06fdc2fc6cdf7e28f2966fe` (PR47 merged).
-Project `test-project-0728-467323`, location `US`. Read-only throughout: `jobs.list` and `jobs.get` and nothing else.
+Project `example-gcp-project`, location `US`. Read-only throughout: `jobs.list` and `jobs.get` and nothing else.
 
 ## Verdict
 
@@ -137,7 +137,7 @@ blocks the window instead of being silently dropped.
   when the signal was sent, not when submission stopped, and is deliberately not used.
 * **`cost.json` under-counts `all-0017`, and the missing job is the interesting one.** The plan derived 313
   candidates within that span from `cost.json`; the all-users listing shows **314** inside the capacity interval, of
-  which 313 are `raincoatrun@gmail.com` and one is `scheduled_query_6b0f5992…` owned by `bqaa-otlp-consumer@`.
+  which 313 are `operator@example.com` and one is `scheduled_query_6b0f5992…` owned by `bqaa-otlp-consumer@`.
   `cost.json` carries no principal column and its count matches the operator's rows exactly, so it was scoped to one
   user; the historical cost accounting never saw a job that ran on the window's Enterprise slots. That transfer is
   excluded (the transfer service owns it) and listed in `reconcile_all-0017.json#/result/excluded`. The journal's 314

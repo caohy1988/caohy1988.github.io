@@ -18,7 +18,7 @@ from . import PROJECT, LOCATION, DATASET, SOURCE_PIN
 from .compile import compile_bundle
 from .publish import run, _load, EMBEDDING_MODEL
 
-ACME_ROOT = "/Users/haiyuancao/knowledge-catalog/okf/bundles/acme_retail"
+ACME_ROOT = "/path/to/local/knowledge-catalog/okf/bundles/acme_retail"
 
 
 def ensure_corpus_dataset(client: bigquery.Client, ds: str) -> None:

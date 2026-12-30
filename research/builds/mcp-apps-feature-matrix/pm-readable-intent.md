@@ -1,7 +1,7 @@
 # Intent — MCP Apps matrix, UTL/PM-readable edition
 
 - **Page (unchanged URL):** https://caohy1988.github.io/research/builds/mcp-apps-feature-matrix/
-- **Contract:** Haiyuan-approved `PLAN_v2.md` (2026-09-14), dual-aligned after Astra plan review.
+- **Contract:** Readable-edition copy contract (2026-09-14).
 - **This file:** why the redesign exists. Spec and plan siblings: `pm-readable-spec.md`, `pm-readable-plan.md`.
 
 ## Problem

@@ -32,7 +32,7 @@ from .seed import ConceptSeed
 
 CATALOG_API = "https://dataplex.googleapis.com/v1/"
 SUPPORTED_CONTRACTS = ("graph-spike-v1",)
-PROJECT_NUMBER = "201486563047"
+PROJECT_NUMBER = "123456789012"
 DEFAULT_GROUP = f"projects/{PROJECT}/locations/us-central1/entryGroups/okf-rfc-demo"
 DEFAULT_ENTRY = f"{DEFAULT_GROUP}/entries/acme-retail-kc-unblock/metrics/gross-margin"
 DEFAULT_ASPECT_KEY = f"{PROJECT_NUMBER}.us-central1.okf-context-runtime"

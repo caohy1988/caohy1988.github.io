@@ -23,7 +23,7 @@ import pytest
 
 from okf_bq_graph import receipt_window as RW
 
-SDK_ROOT = os.environ.get("OKF_SDK_ROOT", "/Users/haiyuancao/BigQuery-Agent-Analytics-SDK-receipt-spike")
+SDK_ROOT = os.environ.get("OKF_SDK_ROOT", "/path/to/local/BigQuery-Agent-Analytics-SDK-receipt-spike")
 
 
 def sdk_available():

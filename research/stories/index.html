@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Customer posts, talks, and essays that explicitly feature BigQuery Agent Analytics, plus a short product progress check (checked 2026-12-29) and a PM view — companion to the Field Brief.">
+  <meta name="description" content="Customer posts, talks, and essays that explicitly feature BigQuery Agent Analytics, plus a short product progress check (checked 2026-12-29) and an ecosystem digest.">
   <meta name="theme-color" content="#101828">
   <title>BigQuery Agent Analytics — Stories</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -155,15 +155,15 @@
   <div class="shell">
     <div class="page-tabs" role="tablist" aria-label="BQAA page views">
       <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" tabindex="0">Overview</button>
-      <button type="button" role="tab" id="tab-pm" aria-controls="panel-pm" aria-selected="false" tabindex="-1">PM</button>
+      <button type="button" role="tab" id="tab-pm" aria-controls="panel-pm" aria-selected="false" tabindex="-1">Digest</button>
     </div>
   </div>
 
   <main class="shell" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" data-board="stories" data-entries="/research/stories/stories.json" data-board-url="https://caohy1988.github.io/research/stories/" data-entry-noun="stor">
     <header class="hero">
-      <p class="kicker">Field Brief · companion</p>
+      <p class="kicker">Ecosystem digest · companion</p>
       <h1>BigQuery Agent Analytics</h1>
-      <p class="lede" id="lede">Customer posts, talks, and essays in the wild. Pointers only — open the source. Select cards to copy a leadership list.</p>
+      <p class="lede" id="lede">Customer posts, talks, and essays in the wild. Pointers only — open the source. Select cards to copy a reading list.</p>
       <p class="meta" id="meta"></p>
       <div class="filters" id="filters" role="group" aria-label="Filter by type"></div>
     </header>
@@ -241,9 +241,9 @@
 
   <section class="shell pm" id="panel-pm" role="tabpanel" aria-labelledby="tab-pm" tabindex="0" hidden>
     <header class="hero">
-      <p class="kicker">BQAA · PM view</p>
-      <h1>What PMs should know</h1>
-      <p class="lede">A short, sourced read for product managers: what shipped, what it lets customers do, open asks from the community, outside moves worth knowing, and what to watch next. Public sources only (checked 2026-12-29).</p>
+      <p class="kicker">BQAA · Ecosystem digest</p>
+      <h1>Recent ecosystem updates</h1>
+      <p class="lede">A sourced summary from public release notes and repositories: recent releases, capabilities, open community issues, market updates, and items to watch. Public sources only (checked 2026-12-29).</p>
     </header>
 
     <section class="progress" aria-labelledby="pm-shipped">
@@ -251,7 +251,7 @@
       <ul>
         <li><strong>No new BQAA release since the Dec 26 update.</strong> The SDK, the PyPI package and ADK Python are all where they were, and no BigQuery plugin change has landed on ADK's main branch since Dec 18. <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/releases">SDK releases</a>, <a href="https://github.com/google/adk-python/releases">ADK Python releases</a> (checked 2026-12-29).</li>
         <li><strong>Ready on SDK main, not released.</strong> Teams will be able to look up whether an error has happened before, and to see which sessions are missing token counts, because those sessions can look cheaper than they are. New since Dec 26: they will also be able to keep a list of recurring failures, rank them by business result, such as lost orders, and record the fix that shipped. <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/pull/1029">SDK #1029</a>, <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/pull/1039">SDK #1039</a>, <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/pull/1138">SDK #1138</a>, <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/pull/1185">SDK #1185</a> (checked 2026-12-29).</li>
-        <li><strong>ADK Python v2.17.0 (Dec 17).</strong> Fixes the two plugin problems at the top of the Dec 3 asks. The logged prompt now includes changes made by later plugins and callbacks, and a restart no longer recreates all 27 analytics views, which could delay the first request by about a minute. <a href="https://github.com/google/adk-python/releases/tag/v2.17.0">Release notes</a> (checked 2026-12-22).</li>
+        <li><strong>ADK Python v2.17.0 (Dec 17).</strong> Fixes the two plugin problems noted on Dec 3. The logged prompt now includes changes made by later plugins and callbacks, and a restart no longer recreates all 27 analytics views, which could delay the first request by about a minute. <a href="https://github.com/google/adk-python/releases/tag/v2.17.0">Release notes</a> (checked 2026-12-22).</li>
         <li><strong>Agents CLI 2.0 alpha (Dec 18).</strong> New <code>agents-cli observability enable</code>, <code>disable</code> and <code>status</code> commands turn BQAA on or off per environment and create the dataset and access. It is a pre-release, and new Python projects keep BigQuery logging off until someone turns it on. A second alpha the same day fixed a setup failure and is still the newest. <a href="https://github.com/google/agents-cli/releases/tag/v2.0.0a1">v2.0.0a1</a>, <a href="https://github.com/google/agents-cli/releases/tag/v2.0.0a2">v2.0.0a2</a> (checked 2026-12-29).</li>
         <li><strong>SDK v0.8.0 (GitHub, Dec 3) is still the latest.</strong> It adds failure diagnosis for failed sessions: rules label why a session failed, an LLM judge must quote its evidence, and a label is kept only when both agree. It also adds a dry-run preview of the analytics views and a Knowledge Catalog (Dataplex) glossary import. <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/releases/tag/v0.8.0">Release notes</a> (checked 2026-12-29).</li>
         <li><strong>PyPI is still one release behind.</strong> PyPI lists 0.7.0 as the latest <code>bigquery-agent-analytics</code>, so customers who install from PyPI do not get v0.8.0 yet. <a href="https://pypi.org/project/bigquery-agent-analytics/">PyPI</a> (checked 2026-12-29).</li>
@@ -261,7 +261,7 @@
     </section>
 
     <section class="progress" aria-labelledby="pm-customers">
-      <h2 id="pm-customers">What it lets customers do</h2>
+      <h2 id="pm-customers">Capabilities and caveats</h2>
       <p>Log agent events from ADK, or from LangGraph and LangChain, into a BigQuery table the customer owns, then reconstruct multi-turn sessions, run rule-based and LLM-as-a-judge evaluations, and build dashboards in Data Studio or the Looker Block. <a href="https://docs.cloud.google.com/bigquery/docs/bigquery-agent-analytics">BQAA docs</a> (checked 2026-12-22).</p>
       <p>With SDK v0.8.0, teams can ask why a session failed and get a label they can trust more, because the rules and a quote-checked LLM judge have to agree. They can also preview which analytics views would be deployed before anything changes in BigQuery, and bring a Knowledge Catalog business glossary into their ontology. <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/releases/tag/v0.8.0">SDK v0.8.0</a> (checked 2026-12-22).</p>
       <p><strong>Watch-out: the default judge model is retired.</strong> SDK 0.8.0 and 0.7.0 use <code>gemini-2.5-flash</code> for LLM-judge evaluations unless the customer names another model, and Google lists that model as retired on October 20, 2026. The switch to <code>gemini-3.8-flash</code> is on main but not released, so customers should name a current model for now. <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/pull/765">SDK #765</a>, <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions">Google model versions</a> (checked 2026-12-22).</p>
@@ -279,7 +279,7 @@
     </section>
 
     <section class="progress" aria-labelledby="pm-asks">
-      <h2 id="pm-asks">Open asks and gaps from the community</h2>
+      <h2 id="pm-asks">Open community issues and PRs</h2>
       <ul>
         <li><strong>The TypeScript plugin can lose text and misread failed tool calls (fixes proposed Dec 28–29 UTC, open).</strong> When a Cloud Storage bucket is set but multimodal logging is off, text over 32 KiB never reaches BigQuery, and nothing in the row points to the stored copy. In the evaluation views, a failed tool call has no response, and a turn with missing parts can still be marked ready to score. Community fixes are open. The Go plugin has a similar open fix, so that requests for human input no longer count as tool calls. <a href="https://github.com/google/adk-js/pull/1776">adk-js PR #1776</a>, <a href="https://github.com/google/adk-js/pull/1775">#1775</a>, <a href="https://github.com/google/adk-js/pull/1771">#1771</a>, <a href="https://github.com/google/adk-go/pull/3231">adk-go PR #3231</a> (checked 2026-12-29).</li>
         <li><strong>Another plugin can stop BQAA from logging a tool result (Dec 25, open).</strong> If a plugin placed before BQAA changes a tool's output, for example to redact it, ADK stops there and BQAA never records that the tool call finished. Putting BQAA first avoids the gap, but then it logs the original output. ADK's new output-clipping plugin, on main but not released, has the same effect. A repo collaborator confirmed the gap, and an opt-in fix is under review in <a href="https://github.com/google/adk-python/pull/8972">PR #8972</a>. Plugins that change tool output, including the clipping plugin, would still have to adopt it. <a href="https://github.com/google/adk-python/issues/8958">adk-python #8958</a>, <a href="https://github.com/google/adk-python/issues/8988">adk-python #8988</a> (checked 2026-12-29).</li>
@@ -346,7 +346,7 @@
   </section>
 
   <footer>
-    <div class="shell">Every card explicitly features BigQuery Agent Analytics. Companion to the Field Brief — not catalog ranks. Use the checkbox to select cards, then Copy for Google Docs / plain text.</div>
+    <div class="shell">Every card explicitly features BigQuery Agent Analytics. Public sources only — independent reading list. Use the checkbox to select cards, then Copy list as plain text.</div>
   </footer>
 
 

@@ -104,7 +104,7 @@ check("gemini-2.5" not in texts, "no gemini-2.5 anywhere")
 
 for k, want in (("session_id", SESSION), ("trace_id", TRACE), ("context_ref", CONTEXT_REF), ("model", MODEL),
                 ("agent", "okf_rfc_consume_agent"), ("dataset", "okf_rfc_demo"), ("table", "agent_events"),
-                ("project", "test-project-0728-467323"), ("publication_id", pinned["publication_id"])):
+                ("project", "example-gcp-project"), ("publication_id", pinned["publication_id"])):
     check(meta.get(k) == want, "live.json %s == %s" % (k, want))
 check(meta.get("kc_entry", "").endswith("/entryGroups/okf-rfc-demo/entries/okf-derived-germany"), "live.json kc_entry is the okf-derived-germany entry")
 check(meta.get("bq_console", "").startswith("https://console.cloud.google.com/bigquery?") and meta.get("kc_console", "").startswith("https://console.cloud.google.com/dataplex/search?"),

@@ -1,11 +1,11 @@
 # Plan — why-slice rewrite of `/rfc/demo/`
 
 Implement from this file. Branch `feat/okf-why-demo`, worktree
-`/Users/haiyuancao/caohy1988.github.io-okf-why-demo` (from `origin/main` @
+`/path/to/local/caohy1988.github.io-okf-why-demo` (from `origin/main` @
 `47575a4`, PR 11 already merged). PR against `main`. Do not merge. Do not
 touch SDK PR 474 (historical: it has since merged, 2026-09-03). Do not re-run the live ADK agent. Off #435.
 
-SDK read-only: `/Users/haiyuancao/BigQuery-Agent-Analytics-SDK-okf-adapter`
+SDK read-only: `/path/to/local/BigQuery-Agent-Analytics-SDK-okf-adapter`
 @ `476d37dc9d4210a335c2f77e78003f6a5ebe2878`.
 
 ## Order
@@ -36,7 +36,7 @@ SDK read-only: `/Users/haiyuancao/BigQuery-Agent-Analytics-SDK-okf-adapter`
    `computed in-browser` / `gemini-2.5`.
 7. Serve `python3 -m http.server 8000` from the worktree root and spot-check
    beats 1–4 (no console errors). Do not re-run `--live`.
-8. Commit as Haiyuan Cao `<raincoatrun@gmail.com>` (already git config).
+8. Commit as Haiyuan Cao `<operator@example.com>` (already git config).
    Do not amend `47575a4`. Message:
 
    `feat(rfc): retell /rfc/demo/ as why BQAA→OKF helps the next agent`

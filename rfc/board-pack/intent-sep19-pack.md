@@ -1,6 +1,6 @@
 # Intent — September 19 2026 decision pack (Slice A)
 
-Implemented by Claude Opus 5 on `feat/sep19-pack-envelope` from `origin/main` `ad18b07` (PR 45 merged), 2026-09-07 PT. Source: Astra R1 post-PR-39, priority P1 — "make September 19 a workload decision."
+Implemented by primary-coding-model on `feat/sep19-pack-envelope` from `origin/main` `ad18b07` (PR 45 merged), 2026-09-07 PT. Source: review pass R1 post-PR-39, priority P1 — "make September 19 a workload decision."
 
 ## The problem this slice fixes
 

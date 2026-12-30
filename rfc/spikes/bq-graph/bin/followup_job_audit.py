@@ -11,7 +11,7 @@ under its own (project, location, job id), and applies the same `identity_gate` 
 import json, sys, time
 from pathlib import Path
 
-sys.path.insert(0, "/Users/haiyuancao/caohy1988.github.io-catalog-live/rfc/spikes/bq-graph")
+sys.path.insert(0, "/path/to/local/caohy1988.github.io-catalog-live/rfc/spikes/bq-graph")
 from google.cloud import bigquery
 from okf_bq_graph import LOCATION, PROJECT
 from okf_bq_graph.authz import redact

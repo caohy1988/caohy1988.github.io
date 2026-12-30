@@ -22,7 +22,7 @@ import okf_bq_graph.principal as PR
 import okf_bq_graph.publish as PUB
 from okf_bq_graph import LOCATION, PROJECT
 
-SA = "okf-receipt-restricted@test-project-0728-467323.iam.gserviceaccount.com"
+SA = "okf-receipt-restricted@example-gcp-project.iam.gserviceaccount.com"
 OP = "operator@example.test"
 DDL = "CREATE OR REPLACE ROW ACCESS POLICY p ON `x.y.z` GRANT TO ('user:a@b.co') FILTER USING (TRUE)"
 

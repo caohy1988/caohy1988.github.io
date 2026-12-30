@@ -1,7 +1,7 @@
 # Intent — the full-version OKF demo (bundle → BigQuery → Catalog-stamp sync, KC gaps, real customer stories)
 
-Status: plan only, from Haiyuan's ask of 2026-09-03. No syncer code, no re-recording, no
-SDK change in this PR. Haiyuan merges; Codex + Kimi review on GitHub after the PR URL exists.
+Status: plan only (2026-09-03). No syncer code, no re-recording, no
+SDK change in this PR. Maintainer merges after independent review on GitHub.
 
 ## Problem
 
@@ -43,7 +43,7 @@ questions a cold customer asks after watching it are still answered only in RFC 
   180-row export, do not re-record `okf-bqaa-cli.mp4` in this PR.
 - Honesty labels on every pane: live GCP vs recorded vs stubbed vs `RFC text only`.
 - The bridge runs under least-privilege identities scoped to one dataset and one EntryGroup
-  (`spec.md` §1.3); nothing relies on a Dataplex built-in or an unannounced roadmap item.
+  (`spec.md` §1.3); nothing relies on a Dataplex built-in or an unreleased roadmap item.
 
 ## Non-goals
 
@@ -60,4 +60,4 @@ back: "sync is an external CLI I run (or schedule) that commits the bundle to Bi
 the Catalog entry with the publication it committed; Catalog finds, BigQuery serves; here are three
 things I saw shipped OKF-in-Catalog stop at and BigQuery answer with a SQL query, and here is what the
 page marked as RFC text only." Every number on the page traces to
-`test-project-0728-467323.okf_rfc_demo.agent_events` or to a Catalog entry we can `gcloud` today.
+`example-gcp-project.okf_rfc_demo.agent_events` or to a Catalog entry we can `gcloud` today.

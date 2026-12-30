@@ -1,6 +1,6 @@
 # Plan — September 19 2026 decision pack (Slice A)
 
-1. Read the vault contract, `forbidden.md`, Astra R1 §3 and `/tmp/okf-sep19-pack/OWNER.md`; confirm `origin/main` = `ad18b07` and branch from it.
+1. Read the vault contract, `lessons-learned.md`, Astra R1 §3 and `/tmp/okf-sep19-pack/OWNER.md`; confirm `origin/main` = `ad18b07` and branch from it.
 2. Add `fixtures/sql_baseline.json` (predeclared cells, samples, budget, stop rule) and `okf_bq_graph/sql_baseline.py` (validate → read recorded priors → project budget → build card → render). The module opens no client.
 3. Generate `evidence/sql-baseline/{plan.json,baseline.md}` with `python3 -m okf_bq_graph.sql_baseline`.
 4. Add `tests/test_sql_baseline.py`: plan validation gates, the edition-from-jobs correction, no prior fills a cell, a tampered cell fails the build, both latencies stay separate cells, cost cells stay listed and unmeasured, budget projection fits and a tighter ceiling does not, and the committed artifacts match their generator.

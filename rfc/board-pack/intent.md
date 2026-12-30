@@ -1,6 +1,6 @@
 # Intent — board pack after the two spike merges
 
-Prepared by Astra for Fable 5.1, 2026-09-06 UTC / 2026-09-05 PT; implemented by Fable 5.1 on `feat/board-pack-post-spike` from `origin/main` `b05e278` the same day. Target: `caohy1988/caohy1988.github.io`, `/rfc/board-pack/`. Supersedes the earlier diagram-only intent (implemented 2026-09-05 on `feat/rfc-board-pack-diagram`).
+Prepared by Astra for primary-coding-model, 2026-09-06 UTC / 2026-09-05 PT; implemented by primary-coding-model on `feat/board-pack-post-spike` from `origin/main` `b05e278` the same day. Target: `caohy1988/caohy1988.github.io`, `/rfc/board-pack/`. Supersedes the earlier diagram-only intent (implemented 2026-09-05 on `feat/rfc-board-pack-diagram`).
 
 ## Reader outcome
 
@@ -38,15 +38,15 @@ Fable implemented one PR from `origin/main` `b05e278` on `feat/board-pack-post-s
 
 Evidence URLs and exact revisions are in `spec.md`.
 
-## Tone pass (2026-09-06, Fable 5.1, `feat/board-pack-human-tone`)
+## Tone pass (2026-09-06, primary-coding-model, `feat/board-pack-human-tone`)
 
 Haiyuan asked for the board pack to read as a human brief: no scoreboard labels (HIGH / MODERATE / LOW, PARTIAL, BLOCKED, INCOMPLETE, UNVERIFIABLE) on the closed skim or comparison notes, no engineering shorthand (PR numbers, "spike", JOINT, gate codes, commit hashes, reviewer names, SDK, HMAC) in visible prose, and evidence links with friendly text. The **position above is unchanged in substance**: the opportunity is strongest for facts-already-in-BigQuery customers on Enterprise capacity within an agreed budget; the receipt check and graph walk are recorded examples; the connected path is still to prove and is the pilot's job. The page now says that in plain words. This addendum records the mapping; the sections above remain the dated source of the underlying assessment.
 
-## Later questions slice (2026-09-06, Fable 5.1, `feat/board-pack-ask-later`)
+## Later questions slice (2026-09-06, primary-coding-model, `feat/board-pack-ask-later`)
 
 Haiyuan chose Astra's board-pack-first order for the "what evidence lets us account for this number later?" idea. This slice adds one compact, visible panel after the three comparisons and before the capacity line: three questions Maya could ask later, one per comparison, each answered conditionally by evidence the proposed runtime would keep (saved context, protected access record, checked execution receipt), plus one boundary sentence. It is a reader-facing question, not a fourth outcome, a new product claim or a new score. The position, evidence and boundaries recorded above are unchanged; the closed skim, hero, arithmetic, three comparisons, Technical design, punchline and pilot ask are preserved. Retention and current permission are stated as conditions; nothing promises a retention horizon, and nothing claims the runtime explains the model's private reasoning. Full-RFC evidence mapping and auditor acceptance cases are later slices, not part of this PR.
 
-## PR 33 honesty update (2026-09-06, Fable 5.1, `feat/board-pack-pr33-honesty`)
+## PR 33 honesty update (2026-09-06, primary-coding-model, `feat/board-pack-pr33-honesty`)
 
 Site PR 33 (`spike/bq-graph-second-principal-20260906`) merged at `bb88df4`, head `114e81a`; the live artifact `evidence/authz_cases.json` was produced by the harness at `0d07e47`; the later fix passes through head `114e81a` were hermetic-only and produced no new live measurements. It ran the distinct-principal negatives that the 2026-09-05 record left BLOCKED. Result: **5/5 MEASURED under the receipt spike's existing restricted service account (`sa:okf-receipt-restricted`, via impersonation, no new principal) on the relational fallback engine** over the same RLS tables, each case graded only behind a working allowed control under the same principal; teardown VERIFIED step by step. Cases: hidden intermediate ENFORCED, denied bundle DENIED_NO_LEAK (zero denied node or section identifiers in the response and in the API error text; the judge checks the denied content-id set, so bundle, publication, project, dataset and table names can still appear), output denied with the seed store readable by a row count of `section_vectors` under the SA (not `VECTOR_SEARCH`; forced seed NO_SEED, natural-language seed DENIED), owner-credential fallback NO_FALLBACK, revocation before cached replay FAIL_CLOSED, plus an owner-stored cache entry replayed under the SA DENIED.
 
@@ -58,7 +58,7 @@ What did **not** change, and what this update must not imply:
 
 Reader-facing effect: the board pack no longer says the two-requester tests "could not run". It says a separate restricted identity passed five denial checks on the SQL path, not yet inside graph queries, and keeps the remaining gaps. The full RFC's matching sentences (§ explainable-access evidence paragraph, § current-evidence note, and the Phase 3 evidence cells) received the same correction and nothing else. Later-questions panel, hero, arithmetic, punchline, pilot ask, 2026-09-19 checkpoint and `styles.css` are unchanged.
 
-## PR 35 chain honesty update (2026-09-06, Fable 5.1, `feat/board-pack-chain-honesty`)
+## PR 35 chain honesty update (2026-09-06, primary-coding-model, `feat/board-pack-chain-honesty`)
 
 Site PR 35 (`spike/bq-graph-receipt-chain-20260906`) merged at `157ec6d`, head `59fada0`. JOINT (B) ran the graph → receipt chain the sections above called missing, and the board pack still said "nothing has yet run as one connected path" / "no part of it has run as one connected path". That was true at `bb88df4` and is stale now. What ran (`evidence/chain/chain_live.json`, runner `chain/0.2.0`, 2026-09-06 21:52Z, one foreground pass, 23 s; `chain_hermetic.json`, runner `chain/0.4.0`): **fixture seed** (`forced:metrics/gross-margin.md`, harness override, no KC endpoint called) → pinned publication (pointer = pin, provenance gate) → governed retrieval returns the Attested Computation declaration + SQL (`NOT_EXECUTED`) → bind to the SDK receipt example's pinned publication by data files (file SHA-256, SQL text, parameters, source pin `31da799`, ten checks) → SDK CLI at `6719eb5` as a subprocess executes under the caller and independently verifies → consumer releases only on VERIFIED / MATCH with the `computation_digest` recomputed from the bound bytes. Live verdict **CHAIN_CONNECTED**: `approved` RELEASED `$400.00 USD` on the SDK synthetic fixture dataset; `sql-substitution` REFUSED (`REJECTED sql_mismatch`, exit 2); `declaration-mismatch` REFUSED at bind (CLI never invoked); every case's acceptance `MET`; `same_requester = SAME` by `jobs.get user_email` over 14 case jobs (12 graph + 2 receipt). Engine: **relational fallback, on-demand, not BigQuery Graph**.
 
@@ -72,11 +72,11 @@ What did **not** change, and what this update must not imply:
 
 Reader-facing effect: the board pack now says one chain joined retrieval and the receipt check on invented Acme data and refused a swapped query, names the fixture seed and single requester in the same breath, and keeps every remaining gap. Later-questions panel, hero, arithmetic, punchline, pilot ask, checkpoint and `styles.css` are unchanged. `rfc/index.html` is not touched in this slice (full-RFC chain wording is JOINT item C).
 
-## Leadership readability pass (2026-09-06, Fable 5.1, `feat/lead-human-readability`)
+## Leadership readability pass (2026-09-06, primary-coding-model, `feat/lead-human-readability`)
 
 Haiyuan asked for a final pass so the board pack and the full RFC read as a briefing a person wrote for leadership: warm, plain, scannable. No evidence changed and nothing re-ran. Every claim, qualifier and link from the PR 33, PR 35 and PR 38 honesty passes stays: fixture seed rather than live catalog discovery, one requester, plain SQL rather than the graph walk, the two-dataset seam joined by the declaration file's hash, the 2026-09-19 checkpoint, and the unproven full design. What changed is sentence length and order: each chain description now states its three qualifiers once in one clean sentence; the `#design-chain` heading matches its body ("Retrieval and calculation as one chain"); the RFC masthead says what the proposal is in plain English instead of "compile an authored bundle into two derived projections"; the ask-later table's headers and intro read at a skim. Scores, order, panels, checkpoint, `styles.css`, SVG geometry and the protected blocks are unchanged. `spec.md` carries the before/after map; `plan.md` carries the measurements.
 
-## Catalog live honesty update (2026-09-07, Claude Opus 5, `feat/board-pack-post42`)
+## Catalog live honesty update (2026-09-07, primary-coding-model, `feat/board-pack-post42`)
 
 Three site PRs merged after the leadership pass, and only one of them produced live evidence:
 
@@ -109,6 +109,6 @@ What this changes on the page, and what it must not imply:
 
 Reader-facing effect: one sentence added to the runtime-assessment, the SVG descriptions and the evidence section; the sentence says offline tooling exists, live chains still use plain SQL, and the live gate is closed. Hero, arithmetic, later-questions panel, capacity line, punchline, pilot ask, checkpoint, Sep19 envelope and `styles.css` are unchanged.
 
-## Pass 2 honesty (2026-09-09, Claude Fable 5.1, `feat/board-pack-pass2-honesty`)
+## Pass 2 honesty (2026-09-09, primary-coding-model, `feat/board-pack-pass2-honesty`)
 
 Pass 2 of the 2026-09-19 Slice B work (PR 57, merged as `16d20ab`) filled all four retrieval cells of the ordinary-SQL comparison from one on-demand campaign, and the card now reads `RETRIEVAL_MEASURED`. The board pack still said the comparison was a declared plan with no numbers and that none of the nine planned cells was complete in a way that read as zero retrieval fill. This slice corrects those sentences and nothing else: retrieval time only, on on-demand capacity, on Acme's invented corpus; the two request-to-consumer cells stay `NOT_IMPLEMENTED` + `FACTS_UNSELECTED`, the five cost cells stay `UNMEASURED`, the GQL comparison stays `OPTIONAL_LATER`, the graph benchmark stays 0/9, every threshold stays `PROPOSED`, C=5 is measured rather than accepted, and the C=5 slowdown has no established cause. Full statement in `intent-pass2-honesty.md`; rules in `spec-pass2-honesty.md`; edit list and validation in `plan-pass2-honesty.md`.

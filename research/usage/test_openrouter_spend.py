@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""OpenRouter spend card: GET /api/v1/key with the key from ~/.dsh/.env (shared by DSH, Qwen Code and OpenCode GLM-5.4).
+"""OpenRouter spend card: GET /api/v1/key with the key from local dsh env (shared by DSH, Qwen Code and OpenCode GLM-5.4).
 
     python3 test_openrouter_spend.py
 
-A fake key in a temp HOME and a stubbed HTTP call; never reads the real ~/.dsh/.env, never touches the
+A fake key in a temp HOME and a stubbed HTTP call; never reads the real local dsh env, never touches the
 network, the real CLIs, or the real snapshot.json / index.html. The fake key must never reach the
 output, the page, an error string or stdout.
 """
@@ -46,7 +46,7 @@ def card(html):
 
 
 class Home:
-    """A temp HOME whose ~/.dsh/.env holds `env_text` (None: no file)."""
+    """A temp HOME whose local dsh env holds `env_text` (None: no file)."""
 
     def __init__(self, env_text):
         self.env_text = env_text
@@ -131,8 +131,8 @@ class CollectTests(unittest.TestCase):
     def test_failures_are_unavailable_never_zero(self):
         http401 = urllib.error.HTTPError(cab.OPENROUTER_KEY_URL, 401, "Unauthorized " + KEY, {}, None)
         cases = [
-            (dict(env_text=None), "OPENROUTER_API_KEY not found in ~/.dsh/.env"),
-            (dict(env_text="DEEPSEEK_API_KEY=x\n"), "OPENROUTER_API_KEY not found in ~/.dsh/.env"),
+            (dict(env_text=None), "OPENROUTER_API_KEY not found in <local-config>"),
+            (dict(env_text="DEEPSEEK_API_KEY=x\n"), "OPENROUTER_API_KEY not found in <local-config>"),
             (dict(raises=http401), "HTTP 401"),
             (dict(raises=urllib.error.URLError("no route " + KEY)), "request failed"),
             (dict(raises=socket.timeout("timed out")), "request failed"),

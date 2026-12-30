@@ -12,7 +12,7 @@ run-owned, relational-only dataset (`okf_kp_publish_<run>`) and a run-owned entr
 `connected.run_connected` whose `CatalogConfig` names exactly that entry and dataset. Everything owned is deleted at the
 end with absence read back. See docs/{intent,spec,plan}-publish-author-bq.md.
 
-Modes. `--live` touches test-project-0728-467323 (live BigQuery, Dataplex Catalog, IAM, SDK receipt CLI). `--hermetic`
+Modes. `--live` touches example-gcp-project (live BigQuery, Dataplex Catalog, IAM, SDK receipt CLI). `--hermetic`
 publishes into `HermeticCloud` (an in-memory CloudOps) and the consumer is built ONLY from what that publish wrote.
 
 Honest limits: synthetic data; relational fallback, not GQL; content-addressed publication id (same id as the long-lived
@@ -541,11 +541,11 @@ def print_summary(s: dict) -> None:
 def main(argv: Optional[list[str]] = None) -> int:
     from . import chain as CH
     ap = argparse.ArgumentParser(description="publish in BigQuery, then the connected run against that publication (RFC full path)")
-    ap.add_argument("--live", action="store_true", help="live GCP (test-project-0728-467323); default hermetic")
+    ap.add_argument("--live", action="store_true", help="live GCP (example-gcp-project); default hermetic")
     ap.add_argument("--hermetic", action="store_true")
     ap.add_argument("--out", default=str(OUT_DIR))
     ap.add_argument("--sdk-root", default=CH.sdk_root())
-    ap.add_argument("--acme-root", default=os.environ.get("OKF_ACME_ROOT", "/Users/haiyuancao/knowledge-catalog/okf/bundles/acme_retail"))
+    ap.add_argument("--acme-root", default=os.environ.get("OKF_ACME_ROOT", "/path/to/local/knowledge-catalog/okf/bundles/acme_retail"))
     ap.add_argument("--as-of", default=None)
     ap.add_argument("--wait-s", type=int, default=600)
     ap.add_argument("--timeout-s", type=float, default=60.0, help="per publish cloud operation (harness limit)")

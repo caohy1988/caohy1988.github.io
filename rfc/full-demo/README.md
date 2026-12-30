@@ -25,7 +25,7 @@ only` labels, and the five customer stories with real session ids.
 
 ## What was done for this page, and what was deferred
 
-Done on 2026-09-03 as the operator (`raincoatrun@gmail.com`, project Owner): every capture in
+Done on 2026-09-03 as the operator (`operator@example.com`, project Owner): every capture in
 `live/` (see `live/README.md`); `sql/setup_runtime_tables.sql` run once (11 tables, 1 view, seeds);
 the sample `setup.ts` + `push.ts` run against the derived bundle the SDK adapter regenerated from
 the committed 180-row export (publication `sha256:53bd1651…` reproduced first).

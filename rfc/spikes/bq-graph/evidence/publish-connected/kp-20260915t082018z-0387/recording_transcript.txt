@@ -1,7 +1,7 @@
 $ DEMO_MODEL_ID=gemini-3.8-flash okf-e2e agent --live "What was Acme's gross margin for January 2026, and can I trust the number?"
 ┌─ OKF RFC full path · Author/Publish (BigQuery) → Catalog discovery → pin → retrieval → access + revocation → receipt → consumer
 │ model      gemini-3.8-flash (Vertex AI, global)
-│ project    test-project-0728-467323 · live GCP APIs: BigQuery, Dataplex Catalog, IAM
+│ project    example-gcp-project · live GCP APIs: BigQuery, Dataplex Catalog, IAM
 │ data       synthetic Acme fixture · no customer data
 │ publish    in BigQuery (authority): run-owned dataset, READY on full-row readback, atomic head MERGE; Catalog pin written after
 │ requester  restricted service account via IAM impersonation
@@ -39,9 +39,9 @@ agent ▸ tool call governed_gross_margin({"period": "2026-01"})
   [01:20:43] publish      detail=Catalog discovery projection: owned entry pinned to the READY rows (written after commit)
   [01:20:44] bq_job       role=pin_source_publication job=okf_cc_kp_20260915t082018z_0387_pin_source_publication_f4f9fcaf50e0 state=DONE rows=1
   [01:20:45] bq_job       role=pin_source_seed job=okf_cc_kp_20260915t082018z_0387_pin_source_seed_09bfac7145be state=DONE rows=1
-  [01:20:46] write        role=create_entry target=projects/test-project-0728-467323/locations/us-central1/entryGroups/okf-rfc-demo/entries/acme-retail-kp-publish/kp-20260915t082018z-0387/metrics/gross-margin state=DONE
-  [01:20:46] catalog_pin  entry=projects/test-project-0728-467323/locations/us-central1/entryGroups/okf-rfc-demo/entries/acme-retail-kp-publish/kp-20260915t082018z-0387/metrics/gross-margin readback=OK
-  [01:20:46] state        state=KC_APPLIED jobs=2 entry=projects/test-project-0728-467323/locations/us-central1/entryGroups/okf-rfc-demo/entries/acme-retail-kp-publish/kp-20260915t082018z-0387/metrics/gross-margin
+  [01:20:46] write        role=create_entry target=projects/example-gcp-project/locations/us-central1/entryGroups/okf-rfc-demo/entries/acme-retail-kp-publish/kp-20260915t082018z-0387/metrics/gross-margin state=DONE
+  [01:20:46] catalog_pin  entry=projects/example-gcp-project/locations/us-central1/entryGroups/okf-rfc-demo/entries/acme-retail-kp-publish/kp-20260915t082018z-0387/metrics/gross-margin readback=OK
+  [01:20:46] state        state=KC_APPLIED jobs=2 entry=projects/example-gcp-project/locations/us-central1/entryGroups/okf-rfc-demo/entries/acme-retail-kp-publish/kp-20260915t082018z-0387/metrics/gross-margin
   [01:20:47] bq_job       role=read_head job=okf_cc_kp_20260915t082018z_0387_read_head_85a953aabf4a state=DONE rows=1
   [01:20:47] state        state=COMPLETE jobs=1 head=pub_190192147fd7fd78
   [01:20:47] consume      detail=the restricted requester now discovers, pins, retrieves, is authorized, runs the receipt, and is revoked
@@ -71,7 +71,7 @@ agent ▸ tool call governed_gross_margin({"period": "2026-01"})
   [01:32:44] consumed     status=MATCH connected=E2E_CONNECTED
   [01:32:44] teardown     detail=originals re-read; owned entry + dataset deleted; absence read back
   [01:32:46] bq_job       role=reread_original_head job=okf_cc_kp_20260915t082018z_0387_reread_original_head_3196e0d747a7 state=DONE rows=1
-  [01:32:46] write        role=delete_entry target=projects/test-project-0728-467323/locations/us-central1/entryGroups/okf-rfc-demo/entries/acme-retail-kp-publish/kp-20260915t082018z-0387/metrics/gross-margin state=DONE
+  [01:32:46] write        role=delete_entry target=projects/example-gcp-project/locations/us-central1/entryGroups/okf-rfc-demo/entries/acme-retail-kp-publish/kp-20260915t082018z-0387/metrics/gross-margin state=DONE
   [01:32:46] write        role=delete_dataset target=okf_kp_publish_kp_20260915t082018z_0387 state=DONE
   [01:32:47] cleanup      status=COMPLETE
 tool result → model (validated: no identifiers, SQL, principals or paths)

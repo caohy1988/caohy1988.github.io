@@ -278,7 +278,7 @@ def test_interruption_before_ready_leaves_no_publication_row_and_never_head(lc, 
 def test_mutation_scope_is_owned_relational_only(lc, p1, derived):
     life, cloud, j = lc
     life.snapshot_originals(); life.provision(); life.publish_relational(p1); life.advance_head(p1["publication_id"])
-    life.write_pin("metrics/gross-margin", p1["publication_id"], GM, authored_aspects={"201486563047.us-central1.okf": {"okf_type": "Metric"}})
+    life.write_pin("metrics/gross-margin", p1["publication_id"], GM, authored_aspects={"123456789012.us-central1.okf": {"okf_type": "Metric"}})
     life.publish_relational(derived["projection"], derivation=derived["derivation"]); life.advance_head(derived["projection"]["publication_id"])
     life.withdraw(p1["publication_id"]); life.restore(p1["publication_id"])
     life.remove_runtime_aspect("metrics/gross-margin")
@@ -406,7 +406,7 @@ def test_every_operation_is_bounded_and_journaled(lc, p1):
 def test_owned_pin_round_trips_through_the_catalog_parser_and_adversaries_are_typed(lc, p1, derived):
     life, cloud, j = lc
     life.provision(); life.publish_relational(p1); life.advance_head(p1["publication_id"])
-    authored = {"201486563047.us-central1.okf": {"okf_type": "Metric", "status": "stable"}, "655216118709.global.overview": {"content": "# Definition"}}
+    authored = {"123456789012.us-central1.okf": {"okf_type": "Metric", "status": "stable"}, "655216118709.global.overview": {"content": "# Definition"}}
     rec = life.write_pin("metrics/gross-margin", p1["publication_id"], GM, authored_aspects=authored)
     assert rec["readback_status"] == "OK" and rec["authored_aspects_present"] and rec["adversarial_override"] == []
     cfg = CFG.catalog_config("metrics/gross-margin")
@@ -635,7 +635,7 @@ def test_running_ddl_job_is_reconciled_by_its_own_state_not_by_dataset_absence(l
 
 
 def p1_for(life):
-    return compile_bundle("/Users/haiyuancao/knowledge-catalog/okf/bundles/acme_retail", "acme_retail", SOURCE_PIN)
+    return compile_bundle("/path/to/local/knowledge-catalog/okf/bundles/acme_retail", "acme_retail", SOURCE_PIN)
 
 
 def test_unreadable_pending_write_blocks_completion(lc, p1):

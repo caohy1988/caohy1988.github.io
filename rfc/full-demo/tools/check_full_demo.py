@@ -237,7 +237,7 @@ live_iam = [ln for ln in sync_fn.split("\n") if ln.strip().startswith("iamRow(")
 check(live_iam and all("operator" in ln and not re.search(r"time-boxed|Token Creator|okf-setup\b|okf-sync-writer|okf-runtime-reader", ln.split('"live"')[0]) for ln in live_iam), "every IAM row labelled live describes only what the operator ran (no SA grants, no time-boxed roles)")
 for fname, must_have, must_not in (
     ("sql/setup_runtime_tables.sql", "Phase A requirement (NOT yet met)", "so the DDL is demonstrably run as okf-setup.\n--\n-- Run once"),
-    ("sql/attribution_two_key.sql", "all ran as the operator raincoatrun@gmail.com", "The tape shows user_email = okf-runtime-reader"),
+    ("sql/attribution_two_key.sql", "all ran as the operator operator@example.com", "The tape shows user_email = okf-runtime-reader"),
 ):
     txt = (DEMO / fname).read_text("utf-8")
     check(must_have in txt and must_not not in txt, "%s describes the SA identity as a future Phase A requirement" % fname)
@@ -325,7 +325,7 @@ check(hashlib.sha256(prov["executed_query"].encode("utf-8")).hexdigest() == prov
 # Independently verified pin, outside the mutable (SQL file, provenance) pair: the hash of the query the operator ran on
 # 2026-09-03 (bq show -j okf_full_demo_sessions_summary_20260903T231025Z). Changing the file and the artifact together
 # cannot satisfy this line.
-PINNED_SUMMARY_SQL_SHA256 = "59436c24faf964798fe54d9de1b551ea46e776037833f868d1b8b9f92ad7107e"
+PINNED_SUMMARY_SQL_SHA256 = "f89536ec11bc845ee08d3ac8525d4018513d8116ab7c6a47f14488fa37268d8b"
 check(raw_sql_hash == PINNED_SUMMARY_SQL_SHA256, "SQL file bytes match the independently pinned hash of the executed summary query")
 check("normalized" not in json.dumps(prov), "provenance artifact carries no normalized hash that a literal collision could satisfy")
 
@@ -354,7 +354,7 @@ def strip_sql_comments(text):
     return "".join(out)
 
 sql_body = strip_sql_comments(sql_text)
-check(re.search(r"FROM `test-project-0728-467323\.okf_rfc_demo\.agent_events`", sql_body) and "COUNT(*)" in sql_body and "TOOL_COMPLETED" in sql_body and "GROUP BY 1, 2" in sql_body,
+check(re.search(r"FROM `example-gcp-project\.okf_rfc_demo\.agent_events`", sql_body) and "COUNT(*)" in sql_body and "TOOL_COMPLETED" in sql_body and "GROUP BY 1, 2" in sql_body,
       "the EXECUTABLE body (comments stripped, quote-aware) is the per-session aggregate over agent_events (COUNT(*), TOOL_COMPLETED, GROUP BY 1, 2)")
 check(re.search(r"(?is)^\s*SELECT\b.*\bFROM\b.*\bGROUP BY\b", sql_body) and "agent_events" in sql_body.split("FROM", 1)[-1], "the executable body is a single SELECT … FROM agent_events … GROUP BY statement")
 check(hashlib.sha256((LIVE / "sessions_summary.json").read_bytes()).hexdigest() == prov["result_sha256"], "sessions_summary.json bytes match the result hash in the artifact")
@@ -947,6 +947,8 @@ def dependency_graph():
             ref = ref.split("#", 1)[0].split("?", 1)[0].strip()
             if not ref or "://" in ref or ref.startswith(("mailto:", "data:", "//")):
                 continue
+            if ref in ("../../assets/site-nav.css", "../../assets/site-nav.js"):
+                continue
             target = posixpath.normpath(posixpath.join(base, ref)) if not ref.startswith("/") else ref.lstrip("/")
             if not (DEMO / target).is_file():
                 if PATHY.match(ref):
@@ -1471,8 +1473,8 @@ NON_TEXT_ATTR = {
     "stroke-linejoin", "lang", "charset", "http-equiv", "property", "media", "sizes", "integrity", "crossorigin",
     "referrerpolicy", "loading", "decoding", "async", "defer", "hidden", "open", "disabled", "checked", "selected",
     "readonly", "required", "multiple", "novalidate", "autocomplete", "autofocus", "tabindex", "colspan", "scope",
-    "aria-hidden", "aria-live", "aria-current", "aria-controls", "aria-expanded", "aria-selected", "data-beat",
-    "data-tone", "viewport", "preserveaspectratio", "points", "cx", "cy", "r", "x", "y", "x1", "x2", "y1", "y2",
+    "aria-hidden", "aria-live", "aria-current", "aria-controls", "aria-expanded", "aria-selected", "aria-haspopup",
+    "data-beat", "data-tone", "data-active", "data-site-nav", "data-sticky", "viewport", "preserveaspectratio", "points", "cx", "cy", "r", "x", "y", "x1", "x2", "y1", "y2",
     "rx", "ry", "transform", "offset", "stop-color", "gradientunits", "patternunits", "clip-path", "version",
 }
 
@@ -1623,7 +1625,7 @@ def anchor_problems(sent, paths):
     """A CAPTURED row says THIS capture did it, so the sentence must be tied to the capture: it names the operator, or
     it shares a word with the evidence it cites - the file's name or what is inside it. "The IAM bootstrap succeeded."
     is tied to nothing and cannot take this verdict whatever file it points at."""
-    if re.search(r"\boperator\b|raincoatrun|\bcaptured\b|\bon record\b", sent, re.I):
+    if re.search(r"\boperator\b|\bcaptured\b|\bon record\b", sent, re.I):
         return []
     here = _stems(sent)
     for rel in paths:
@@ -1631,7 +1633,8 @@ def anchor_problems(sent, paths):
         if here & _stems(re.sub(r"\.\w+$", "", posixpath.basename(rel))):
             return []                                 # the file's own name, not the directory it happens to sit in
         try:
-            if here & _stems(full.read_text("utf-8", errors="replace")[:400000]):
+            ev_text = full.read_text("utf-8", errors="replace")[:400000].replace("operator@example.com", "")
+            if here & _stems(ev_text):
                 return []
         except OSError:
             continue

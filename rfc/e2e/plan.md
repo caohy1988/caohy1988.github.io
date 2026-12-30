@@ -54,7 +54,7 @@ Execute in order. Everything is site-only on branch `rfc/e2e-page`. No live GCP 
    - the Astra checklist: (a) readability, (b) why-better thesis, (c) quality/realness. Each is P1 if missing.
 
    The overnight rule is merge on Astra APPROVE; this seat does not merge. The EM kicks Astra and Kimi.
-9. **Notes and vault.**
-   - Record the PR URL, commits, beats, UX choices and residuals in `/tmp/okf-e2e-page/OPUS_E2E_PAGE_NOTES.md`.
-   - Set `STATUS.md` to `WAITING_ASTRA`.
-   - File vault notes under `Ship/builds/` and `Ship/rfc/`.
+9. **Notes.**
+   - Record the PR URL, commits, beats, UX choices and residuals in session notes.
+   - Update the status record to awaiting review.
+   - Record build and RFC summary notes.

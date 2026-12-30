@@ -1,7 +1,7 @@
 # Spec — full-version demo: sync architecture, KC vs BQ capability matrix, beats, success criteria
 
 Slice of `intent.md`. Normative. Evidence cited here was read live on 2026-09-03 from
-`test-project-0728-467323` (`bq query`, `gcloud dataplex`). See `CUSTOMER_STORIES.md` for the
+`example-gcp-project` (`bq query`, `gcloud dataplex`). See `CUSTOMER_STORIES.md` for the
 transcripts and `ARCHITECTURE.md` for the diagram. Revised after Codex review of PR 15 (eight P1s):
 v1 is source-bundle-authoritative, the bridge has an IAM contract, beat 3 tests shipped
 OKF-in-Catalog, and everything Phase A/B does not implement is marked `RFC text only`.
@@ -82,7 +82,7 @@ has been recorded. Every capture behind `/rfc/full-demo/` ran as the operator (`
 sentence below says what the tape "must" show, that is the acceptance criterion for Phase A, labelled `RFC text only`
 on the page until it is met.
 
-Four principals in `test-project-0728-467323`: one human **bootstrap operator** and three service
+Four principals in `example-gcp-project`: one human **bootstrap operator** and three service
 accounts. Every grant below names the resource it is bound to; nothing is granted at a wider scope
 than the row says. Role and permission facts are from the Dataplex IAM roles page
 (`docs.cloud.google.com/dataplex/docs/iam-roles`): EntryGroup, EntryType and AspectType **creation**

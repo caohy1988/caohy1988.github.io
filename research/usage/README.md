@@ -6,18 +6,18 @@ Live page: **https://caohy1988.github.io/research/usage/**
 versioned copies; the Mac source of truth is:
 
 ```
-/Users/haiyuancao/Documents/agent-analytics-research/usage-dashboard/
-  collect_and_build.py            # collects Mac CLI usage + renders index.html / snapshot.json
-  collect_grok_box_activity.py    # box-side Grok activity collector (also imported by the above)
+<local-dashboard-dir>/
+  collect_and_build.py            # collects local CLI usage + renders index.html / snapshot.json
+  collect_grok_box_activity.py    # host-side Grok activity collector (also imported by the above)
   refresh.sh                      # build + copy index.html / snapshot.json into this folder
   test_*.py                       # see Tests below
 ```
 
-The two Python files here include the installed Mac's routine-proxy parsing and October 12
+The two Python files here include the installed routine-proxy parsing and October 12
 Manage schedule state (weekday refresh paused), plus the hub's collection and privacy fixes.
 To install this version, copy **both** `research/usage/collect_and_build.py` and
 `research/usage/collect_grok_box_activity.py` into
-`/Users/haiyuancao/Documents/agent-analytics-research/usage-dashboard/`, replacing those two
+`<local-dashboard-dir>/`, replacing those two
 files together. Keep that folder's `refresh.sh`, caches, inputs and other files. Then run its
 `refresh.sh` as usual. The sibling supplies `finite_tree` and the Grok normalization helpers
 required by the builder. Until both files are copied, refresh uses the older installed version.
@@ -57,11 +57,11 @@ real snapshot.json / index.html.
 
 ## Qwen Code (trial seat)
 
-- Model `qwen/qwen3.8-max-0902` via OpenRouter, CLI `/usr/local/bin/qwen` (`~/.qwen/settings.json`).
-- Launched through the wrapper `~/.local/bin/qwen-or`, which sources `OPENROUTER_API_KEY` from
-  `~/.dsh/.env` (shared by DSH, Qwen Code and OpenCode GLM-5.3). The card checks only that the key is present; it never reads
+- Model `backup-model` via OpenRouter, CLI `/usr/local/bin/qwen` (`<local-config>/qwen-settings.json`).
+- Launched through the wrapper `<local-bin>/qwen-or`, which sources `OPENROUTER_API_KEY` from
+  `<local-config>/dsh.env` (shared by DSH, Qwen Code and OpenCode). The card checks only that the key is present; it never reads
   it out.
-- Usage log: `~/.qwen/usage_record.jsonl`, one line per finished session; the last record per
+- Usage log: `<local-log>/qwen-usage_record.jsonl`, one line per finished session; the last record per
   sessionId wins, as in qwen's own reader. The card shows sessions, requests and tokens for 24h,
   7d and all time, plus an estimated cost at list price ($2/M uncached input, $0.25/M cached
   input, $6/M output). Session ids and project paths are never published.
@@ -83,7 +83,7 @@ real snapshot.json / index.html.
 ## Why Grok activity needs a box step
 
 CLI bars (Fable, Codex/Astra, Kimi, Agy, Muse, DSH, Qwen Code) are collected live on the Mac.
-Grok Bots activity comes from `/home/box/agent-data/agents` + `agent-transcripts`, which the
+Grok Bots activity comes from `<agent-host>/data/agents` + `agent-transcripts`, which the
 Mac **cannot see**. On the Mac, `collect_and_build.py` falls back to the cached
 `grok_box_activity.json` beside it. If nobody refreshes that cache, week-old last-activity
 dates used to render as if current.
@@ -105,7 +105,7 @@ because `collect_and_build.py` imports `normalize_bots` from it) before extra bo
 
 ## OpenRouter spend (shared-key totals: DSH, Qwen Code and OpenCode GLM-5.3)
 
-`collect_openrouter()` reads `OPENROUTER_API_KEY` from `~/.dsh/.env` on every build and calls
+`collect_openrouter()` reads `OPENROUTER_API_KEY` from `<local-config>/dsh.env` on every build and calls
 `GET https://openrouter.ai/api/v1/key` with it. The request uses urllib, with the key only in an
 unredirected `Authorization` header and redirects refused. The key never goes into argv, the
 snapshot, the page, logs or any file. The card shows that key's own usage counters in USD
@@ -130,5 +130,4 @@ every row, never $0. `/api/v1/credits` needs a management key, so it is not used
 with an amber **STALE** banner, and the pill always shows when box activity was collected.
 A STALE banner means step 1–2 above did not happen — fix the sync, do not hide the banner.
 
-Locks: vault `Maps/Decisions/2026-09-20-usage-grok-activity-sync.md`,
-handoff `Ship/builds/2026-09-20-usage-grok-stale-handoff.md`.
+Recorded in the decision log and build handoff notes.

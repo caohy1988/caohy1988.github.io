@@ -21,7 +21,7 @@ EM kicks Astra (primary review; APPROVE = overnight merge) and Kimi (second LGTM
   - Default full path, `--consume-only`, banner, progress, payload `publication` block and the withheld rule.
   - `SPIKE_REF` points at the U3 commit.
   - Tests green; commit and push.
-- **U5 Live.** On `test-project-0728-467323`, run `okf-e2e agent --live` under asciinema (tmux PTY, 160x50). The
+- **U5 Live.** On `example-gcp-project`, run `okf-e2e agent --live` under asciinema (tmux PTY, 160x50). The
   recording is the live run itself.
   - Pre-flight (read only): no leftover `okf_kp_publish_*` datasets or entries; group entry count under the page cap;
     ADC operator; SDK and Acme checkouts clean at their pins.
@@ -41,9 +41,8 @@ EM kicks Astra (primary review; APPROVE = overnight merge) and Kimi (second LGTM
 - **U8 PRs.**
   - Site PR (base `main`) and code PR. Each body carries the job ids, run id, RFC coverage table, residuals and a
     "Review requested: @Astra (primary, overnight APPROVE = merge), Kimi (second LGTM)" line.
-  - URLs go immediately to `/tmp/okf-publish-author/OPUS_PUBLISH_AUTHOR_NOTES.md` and `STATUS.md`
-    (`STATUS=WAITING_REVIEW`).
-- **U9 Vault.** `bin/vault-note Ship/builds` with learnings and pointers, no secrets.
+  - Record PR URLs in session notes and update `STATUS.md` (`STATUS=WAITING_REVIEW`).
+- **U9 Notes.** Record build learnings and pointers in project notes, no secrets.
 
 ## Risks and mitigations
 

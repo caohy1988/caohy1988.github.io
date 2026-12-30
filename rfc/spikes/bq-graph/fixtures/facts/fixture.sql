@@ -1,7 +1,7 @@
 -- Synthetic fixture for examples/okf_attested_computation (SYNTHETIC data).
 -- Provisioning path only. Runtime callers never need write access.
--- Dataset: test-project-0728-467323.okf_receipt_spike_20260905 (location US).
--- Run with: bq query --project_id=test-project-0728-467323 --location=US --nouse_legacy_sql < fixture.sql
+-- Dataset: example-gcp-project.okf_receipt_spike_20260905 (location US).
+-- Run with: bq query --project_id=example-gcp-project --location=US --nouse_legacy_sql < fixture.sql
 
 CREATE OR REPLACE TABLE `okf_receipt_spike_20260905.orders` (
   order_id STRING NOT NULL,

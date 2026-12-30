@@ -1,6 +1,6 @@
 # G1 capacity gate — measured 2026-09-05 (UTC)
 
-Principal: operator user account (project Owner; address redacted from committed evidence). Project `test-project-0728-467323` (number 201486563047), no parent folder/organization (`gcloud projects get-ancestors` returns only the project), so no inherited assignment is possible. Billing enabled. `bq 2.1.28`, `gcloud 559.0.0`.
+Principal: operator user account (project Owner; address redacted from committed evidence). Project `example-gcp-project` (number 123456789012), no parent folder/organization (`gcloud projects get-ancestors` returns only the project), so no inherited assignment is possible. Billing enabled. `bq 2.1.28`, `gcloud 559.0.0`.
 
 ## Inventory (read-only) — `capacity.json`
 
@@ -40,7 +40,7 @@ Job `okf_graph_smoke_ondemand_20260905234252` on a disposable 3-node/2-edge grap
 | `bq mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905` | 23:43:45 | created |
 | `bq mk --reservation_assignment … --job_type=QUERY` (assignee project) | 23:43:48 | assignment 6422525903903109563 |
 | GQL smoke job `okf_graph_smoke_ent_20260905234528_1` | 23:45:31 → 23:46:12 | DONE, 3 rows (a→b 1 hop, a→c 2 hops, b→c 1 hop) |
-| job statistics | | `reservation_id = test-project-0728-467323:US.okf-graph-spike-20260905`, `edition = ENTERPRISE`, `totalSlotMs = 21410`, bytes 29, cacheHit false |
+| job statistics | | `reservation_id = example-gcp-project:US.okf-graph-spike-20260905`, `edition = ENTERPRISE`, `totalSlotMs = 21410`, bytes 29, cacheHit false |
 | `bq rm --reservation_assignment okf-graph-spike-20260905.6422525903903109563` | 23:47:12 | deleted (first attempt at 23:46:33 used the wrong id format and failed; fixed in `reservation.py`) |
 | `bq rm --reservation okf-graph-spike-20260905` | 23:47:15 | deleted |
 | verify (`bq ls`, REST reservations.list, searchAssignments) | 23:47:21 | none / `{}` / `{}` |

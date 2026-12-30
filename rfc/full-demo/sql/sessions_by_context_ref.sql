@@ -6,7 +6,7 @@
 -- attested-computation rows (NULL publication) kept as a receipt-only band;
 -- adapter-tape / legacy-Catalog evidence read from demo_evidence.
 --
---   bq query --use_legacy_sql=false --project_id=test-project-0728-467323 < sessions_by_context_ref.sql
+--   bq query --use_legacy_sql=false --project_id=example-gcp-project < sessions_by_context_ref.sql
 --
 -- Result on 2026-09-03 (5 rows, 7 columns):
 --   session_id  agent                  tool                          context_ref                   publication_id    verdict       n
@@ -24,7 +24,7 @@ SELECT
            JSON_VALUE(content, '$.result.okf.publication_id')) AS publication_id,
   JSON_VALUE(content, '$.result.okf.verdict')      AS verdict,
   COUNT(*)                                         AS n
-FROM `test-project-0728-467323.okf_rfc_demo.agent_events`
+FROM `example-gcp-project.okf_rfc_demo.agent_events`
 WHERE event_type = 'TOOL_COMPLETED'
 GROUP BY 1, 2, 3, 4, 5, 6
 ORDER BY session_id, tool;

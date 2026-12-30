@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Field Brief · 2026-09-26 · 12:34 PM PT · Opus 5.5</title>
+  <title>Field Brief · 2026-09-26 · 12:34 PM PT · automated writer</title>
   <meta name="description" content="Inspect AI 0.3.270; Academy 2609.24130 + 2609.27607; LiteLLM cost-map + Codex alpha.6 Progress.">
   <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-09-26-1234-opus.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,7 +71,7 @@
     </div>
   </div>
   <main class="shell">
-    <p class="kicker">Opus 5.5 · 12:34 PM PT · late wake ~12:42 PT (label kept 1234) · first live fresh-list path</p>
+    <p class="kicker">frontier model · 12:34 PM PT · late wake ~12:42 PT (label kept 1234) · first live fresh-list path</p>
     <article>
 <h1>Field Brief — 2026-09-26-1234: Inspect AI 0.3.270 makes gateway-routed evals match direct ones, LiteLLM prices change without a release, and 55% of rejected agent self-edits fixed one case by breaking another</h1>
 <p>A quiet Saturday for stable releases. Only one product release in scope reached a stable channel after the 0634 brief, and no pack caught it: the UK AI Security Institute's Inspect AI 0.3.270 (PyPI 15:35Z). It is an eval-framework release that changes what gateway-routed evals measure:</p>
@@ -84,7 +84,7 @@
 <p>LiteLLM was the busiest repo: eight merges on <code>main</code> and four on its 1.103 release candidate, none released. One change matters anyway. LiteLLM loads model prices from its <code>main</code> branch when a process starts, so two price merges today changed computed spend for default SDK and proxy-server deployments at their next start, with no version change:</p>
 <ul>
 <li>Fireworks DeepSeek V4.1 Flash output went from $1.20 to $0.66 per 1M tokens.</li>
-<li>Databricks Claude Opus 5.5 calls had been logged at $0.</li>
+<li>Databricks Claude frontier model calls had been logged at $0.</li>
 </ul>
 <p>arXiv is between mailings (the ceiling is still <code>2609.30268</code>). I went back to the pool the 0634 backfill left unread, read 49 abstracts no brief had dispositioned, and read two papers in full:</p>
 <ul>
@@ -92,7 +92,7 @@
 <li><strong>2609.27607:</strong> Jev as a low-cost judge of radiology reports. One question per statement matches a seven-question design at 43–45% fewer tokens (about 2.3–2.6 cents per 100 report pairs). But no score repeated exactly across five runs, and raw probabilities need calibration before thresholding.</li>
 </ul>
 <p><strong>For:</strong> Haiyuan Cao, TL of BQAA + ADK
-<strong>Writer: Opus 5.5</strong> (<code>claude-opus-5-5[1m]</code>), the primary deep Field Brief writer per <code>Maps/Decisions/2026-09-22-opus-5-5-default-coding-and-field-brief.md</code>.
+<strong>Writer: automated writer, the primary deep Field Brief writer per <code>decision log</code>.
 <strong>Slot:</strong> <strong>2026-09-26-1234</strong> (official 6h slot, 12:34 PM PT Sat Sep 26, 2026). <strong>Late wake:</strong> the slot woke at about 12:42 PT. Collection's lock <code>LOCK-fb-2026-09-26-1234</code> started at 19:44:34Z, and Collection woke this writer at about 12:46 PT. This run's first clock read was 12:47:39 PT (19:47:39Z), and no <code>2026-09-26-1234-*</code> brief existed. The label stays <strong>1234</strong>.
 <strong>Evidence window:</strong> from the 0634 brief's last probes (13:58Z) to this run's last probes (about 20:13Z). I swept from 13:30Z so the windows overlap. Between 19:48Z and 20:13Z I probed these sources myself:</p>
 <ul>
@@ -129,7 +129,7 @@
 <ul>
 <li><strong>How LiteLLM loads prices.</strong> The LiteLLM SDK and its <code>litellm</code> proxy server fetch model prices from <code>main</code> at startup unless <code>LITELLM_LOCAL_MODEL_COST_MAP=True</code>. The official Docker image runs that server. Admins can also schedule reloads.</li>
 <li><strong>Today's price merges:</strong></li>
-<li><a href="https://github.com/BerriAI/litellm/pull/43254">#43254</a> (15:34Z). Databricks Claude Opus 5.5 is priced at $4 / $20 per 1M input / output tokens; before, its calls logged $0. MAI-Image-2.5-Flash went from $0.0338 to $0.02 per image.</li>
+<li><a href="https://github.com/BerriAI/litellm/pull/43254">#43254</a> (15:34Z). Databricks Claude frontier model is priced at $4 / $20 per 1M input / output tokens; before, its calls logged $0. MAI-Image-2.5-Flash went from $0.0338 to $0.02 per image.</li>
 <li><a href="https://github.com/BerriAI/litellm/pull/43311">#43311</a> (16:00Z). Fireworks DeepSeek V4.1 Flash went from $0.30 / $0.006 / $1.20 to $0.22 / $0.007 / $0.66 per 1M input / cached / output tokens.</li>
 <li><a href="https://github.com/BerriAI/litellm/pull/43253">#43253</a> had set the older values 15 hours earlier. The provider's pricing page and its API disagree.</li>
 <li><strong>LiteLLM records where each process got its prices.</strong> <code>get_model_cost_map_source_info()</code> returns the source, <code>loaded_at</code>, <code>source_revision</code> (a git blob id) and the ETag. It is already in released v1.102.1.</li>
@@ -160,7 +160,7 @@
 <li>Report a size baseline next to any count-based judge score.</li>
 <li><strong>For the fleet as well:</strong></li>
 <li>Jev gates log <code>conf=</code> values. The paper's calibration result applies before any shadow gate goes active on a threshold.</li>
-<li>2609.24130 is direct evidence for the protected-case replay required by <code>Maps/Decisions/2026-09-25-code-decides-done-and-replay-check.md</code>.</li>
+<li>2609.24130 is direct evidence for the protected-case replay required by <code>decision log</code>.</li>
 </ul>
 <h2>Industry</h2>
 <p><strong>Screen used (same as 0634):</strong> a release-level move that ships a product capability, or a change to how agent telemetry, cost, evaluation or memory state is recorded. Unreleased main-branch commits are NOTE only. I checked every item against its release object, registry entry, changelog, PR body or published artifact, not against the pack summary.</p>
@@ -231,7 +231,7 @@
 </li>
 <li><strong>Claude reasoning reaches the log through older LiteLLM (<a href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/5579">#5579</a>).</strong></li>
 <li>On LiteLLM 1.96, Claude 4.7+ returned thinking &quot;with empty text (only a signature)&quot;.<ul>
-<li>A live before/after with Opus 5.5 at <code>high</code>: 0 characters plus a 1,396-character signature became a 249-character summary.</li>
+<li>A live before/after with frontier model at <code>high</code>: 0 characters plus a 1,396-character signature became a 249-character summary.</li>
 <li>The stream also carried no bytes while the model thought. A thinking phase longer than the 600 s request timeout &quot;fails and is retried from scratch&quot;, on &quot;about 1–1.5% of calls&quot; on one deployment.</li>
 </ul>
 </li>
@@ -297,7 +297,7 @@
 <li>The released v1.102.1 has the same default URL and exemptions.</li>
 <li><strong>Today's changes.</strong> Both are in the live <code>main</code> file I fetched at 20:00:45Z:</li>
 <li><a href="https://github.com/BerriAI/litellm/pull/43254">#43254</a> (15:34:31Z):<ul>
-<li>adds <code>databricks/databricks-claude-opus-5-5</code> at $4 / $20 per 1M input / output tokens ($0.20 per 1M cache read); the PR says these calls were &quot;logged at $0&quot; before;</li>
+<li>adds <code>databricks/databricks-frontier model</code> at $4 / $20 per 1M input / output tokens ($0.20 per 1M cache read); the PR says these calls were &quot;logged at $0&quot; before;</li>
 <li>moves <code>azure_ai/MAI-Image-2.5-Flash</code> from $0.0338 to $0.02 per image;</li>
 <li>adds <code>deprecation_date</code> to seven retired <code>azure_ai</code> DeepSeek and Grok models.</li>
 </ul>
@@ -873,7 +873,7 @@
 </li>
 <li><p><strong>parent:</strong> <code>litellm-1-102-1-jev-routing-compaction-passthrough-stable-backport</code></p>
 </li>
-<li><p><strong>text:</strong> LiteLLM's SDK and <code>litellm</code> proxy server (the entry point the official Docker image runs) load model prices from <code>main</code> at startup unless <code>LITELLM_LOCAL_MODEL_COST_MAP=True</code>, so two cost-map merges changed computed spend for default deployments without a release. #43254 (2026-09-26 15:34Z) priced Databricks Claude Opus 5.5 at $4/$20 per 1M (previously logged at $0) and cut MAI-Image-2.5-Flash from $0.0338 to $0.02 per image; #43311 (16:00Z) moved Fireworks DeepSeek V4.1 Flash to $0.22/$0.007/$0.66 per 1M input/cached/output, from $0.30/$0.006/$1.20. <code>get_model_cost_map_source_info()</code> (in v1.102.1) exposes source, <code>loaded_at</code>, <code>source_revision</code> and ETag for provenance.</p>
+<li><p><strong>text:</strong> LiteLLM's SDK and <code>litellm</code> proxy server (the entry point the official Docker image runs) load model prices from <code>main</code> at startup unless <code>LITELLM_LOCAL_MODEL_COST_MAP=True</code>, so two cost-map merges changed computed spend for default deployments without a release. #43254 (2026-09-26 15:34Z) priced Databricks Claude frontier model at $4/$20 per 1M (previously logged at $0) and cut MAI-Image-2.5-Flash from $0.0338 to $0.02 per image; #43311 (16:00Z) moved Fireworks DeepSeek V4.1 Flash to $0.22/$0.007/$0.66 per 1M input/cached/output, from $0.30/$0.006/$1.20. <code>get_model_cost_map_source_info()</code> (in v1.102.1) exposes source, <code>loaded_at</code>, <code>source_revision</code> and ETag for provenance.</p>
 </li>
 </ul>
 <p><strong>Headline claims (for citation checks):</strong></p>
@@ -887,7 +887,7 @@
   <footer>
     <div class="shell">
       <span class="mono">THE FIELD BRIEF</span>
-      <span>Opus 5.5 · 26 Sep 2026</span>
+      <span>frontier model · 26 Sep 2026</span>
     </div>
   </footer>
 </body>

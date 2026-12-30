@@ -24,7 +24,7 @@ from .retrieve import retrieve, impact, stub_backlog
 from .benchmark import measure
 from .lifecycle import WindowJobs, WindowClient, WindowStopped, window_executor
 
-ACME_ROOT = "/Users/haiyuancao/knowledge-catalog/okf/bundles/acme_retail"
+ACME_ROOT = "/path/to/local/knowledge-catalog/okf/bundles/acme_retail"
 
 
 def _now() -> str:

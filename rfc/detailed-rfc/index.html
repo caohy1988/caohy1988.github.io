@@ -281,20 +281,20 @@
 <!-- site-nav:end -->
 
 
-<!-- skim-scan selectors (Opus P2): [data-rfc-skim], #summary, #current-evidence, open section intros; exclude pre>code, #motivation (byte-protected), closed fold bodies unless opened. PR body must not claim a fixed region count. -->
 <header data-rfc-skim>
   <div class="wrap masthead">
     <div class="eyebrow"><span class="dot"></span>Request for comments · GoogleCloudPlatform / knowledge-catalog</div>
     <h1>OKF runtime context projection<br><span class="thin">a proposed Knowledge Catalog + BigQuery runtime profile for OKF v0.2</span></h1>
     <p class="thesis">Proposed BigQuery Knowledge Publications would turn the OKF graph into replayable context for agents—with explainable access—and a later verified receipt would add evidence that the declared computation ran.</p>
     <p class="subtitle">A proposal, with a reference implementation, for an optional runtime layer. Teams keep authoring in the Open Knowledge Format (OKF); each bundle would be published to Knowledge Catalog for discovery and governance, and to BigQuery so an agent’s context can be replayed, its access checked against current policy, and its calculations backed by evidence. OKF itself does not change.</p>
+    <div class="status-note">Community design proposal (not a Google product roadmap, commitment, or staffing request). Examples use illustrative data and placeholder accounts.</div>
     <div class="status-note"><b>Status: a proposal, with recorded examples on invented data.</b> One example <a href="https://github.com/caohy1988/caohy1988.github.io/blob/b05e278b0c459f3dc035d7cae48841c75d6fa89f/rfc/spikes/bq-graph/evidence/report.md">finds linked rules with a graph walk</a>; another <a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/blob/6719eb535667963fa640dd4535e508b550eb6cb1/examples/okf_attested_computation/evidence/receipt/report.md">checks a query the caller owns</a> before release; recorded chains joined them, and one run retrieved through graph queries. Still to prove: all of it in one path on real cohort data. The <a href="#current-evidence">recorded examples</a> carry each run’s limits.</div>
     <div class="decision-brief" data-rfc-skim>
       <div class="tag">Decision brief · proposed BigQuery Knowledge Publications · nothing committed</div>
       <dl>
-        <div><dt>Decision requested</dt><dd>A BigQuery owner and a Knowledge Catalog counterpart to scope Knowledge Publications as a managed Preview, SQL first, the verified receipt as the follow-on; one Finance retention pilot with agreed data and budget.</dd></div>
+        <div><dt>Feedback requested</dt><dd>Community feedback on scoping Knowledge Publications (SQL first, verified receipt as follow-on) and interest in an illustrative pilot on public/synthetic cohort data.</dd></div>
         <div><dt>Status</dt><dd>Feasibility on invented data only, each recorded run reaching a different part of the path; access inside graph queries unproven; nothing committed.</dd></div>
-        <div><dt>Checkpoint 2026-09-19</dt><dd>Continue, narrow or stop against thresholds the owner has accepted; every threshold is proposed, none accepted.</dd></div>
+        <div><dt>Checkpoint 2026-09-19</dt><dd>Continue, narrow or stop against thresholds contributors agree on; every threshold is proposed, none accepted.</dd></div>
       </dl>
       <p>This page is the engineering companion of the 5-minute decision brief: architecture, contracts, protocol, phases and evidence artifacts, with the same decision and the same limits.</p>
     </div>
@@ -678,7 +678,7 @@
   </figure>
   <div class="wrap" style="padding:0">
     <ul>
-      <li><strong><code>KC_RECONCILING</code> is a legal resting state</strong>, but lag is a metric with an owner and an SLO per entry count; persistent reconciling is an incident.</li>
+      <li><strong><code>KC_RECONCILING</code> is a legal resting state</strong>, but lag is a metric with a service operator and an SLO per entry count; persistent reconciling is an incident.</li>
       <li><strong>Publication pinning.</strong> Every owned entry carries <code>publication_id</code> and <code>published_snapshot_id</code> on the profile-owned <code>okf-context-runtime</code> aspect. A Catalog-started request reads them through <code>entries.get</code> with <code>view=ALL</code>; the runtime serves that retained publication or fails stale. Agent tools never read Catalog for lifecycle decisions.</li>
       <li><strong>Captured API behavior, narrowly scoped.</strong> LookupContext omitted the <code>okf</code> fields that <code>view=ALL</code> reads exposed (<a href="../full-demo/live/lookup_context_shipped_metric.json">metric</a>, <a href="../full-demo/live/lookup_context_shipped_computation.json">computation</a>, <a href="../full-demo/live/catalog_shipped_entry_metric_viewALL.json">full metric entry</a>, <a href="../full-demo/live/catalog_shipped_entry_computation_viewALL.json">full computation entry</a>).</li>
       <li><strong>History.</strong> <code>deployment_heads</code> answers “what is current now”; <code>deployment_heads_history</code> answers “what was current for deployment D at time t”. Both are Phase 1 deliverables.</li>
@@ -878,7 +878,7 @@ envelope_equality_digest  = HMAC-SHA256(tenant_scoped_key,
     <div class="check new" data-rfc-skim><span class="box"></span><span><strong>Connected evidence before promotion:</strong> the combined claim upgrades only when one chain runs end to end with publication consistency and negative tests for denied intermediates, revoked cached replay, unauthorized output and a mislabeled shared service account.</span></div>
     <div class="check new" data-rfc-skim><span class="box"></span><span><strong>Parallel work and the evidence checkpoint:</strong> receipt enforcement never waits for graph results. The 2026-09-19 checkpoint needs a stated corpus and concurrency, latency, freshness, cost, comparison with ordinary KC/SQL retrieval, Neo4j and Spanner Graph, and a customer-accepted operating budget.</span></div>
     <div class="check"><span class="box"></span><span>BQAA is the observer: this RFC emits <code>context_ref</code> and receipts and specifies nothing else about telemetry.</span></div>
-    <div class="check"><span class="box"></span><span>Placement, package, convention order, Catalog types and identity are decided as in §04; the named-validator run and owner sign-offs remain open.</span></div>
+    <div class="check"><span class="box"></span><span>Placement, package, convention order, Catalog types and identity are decided as in §04; the named-validator run and maintainer sign-offs remain open.</span></div>
   </div>
   <p><strong>Deferred to their phase:</strong> body storage location, typed graph labels, the exact <code>attributes</code> key, the retrieval-manifest serialization, policy-resolver grants, benchmark corpus, historical-retrieval defaults, Property Graph compatibility.</p>
 </section>
@@ -897,7 +897,7 @@ envelope_equality_digest  = HMAC-SHA256(tenant_scoped_key,
     <tr><td>2 — Catalog projection</td><td><code>okf-bundle</code> entries and aspects via <code>kcmd</code>; ownership ledger; lag metric</td><td>Idempotent re-push; adversarial coexistence; pin-or-fail-stale through the full-entry read path</td><td><code>semantic-*</code> reuse, writeback, health aspect</td><td>Catalog, OKF maintainers</td></tr>
     <tr><td>3 — Retrieval + access</td><td>Four ADK/MCP tools; opaque <code>envelope_id</code>; retained manifest; requester binding; <code>context_ref</code></td><td>Authorization at every hop; fail-closed mixed policy; controlled retrieval repeats under fixed inputs; denied intermediate and revoked replay disclose nothing, including inside graph queries</td><td>Embeddings until lexical passes</td><td>BigQuery runtime, BQAA</td></tr>
     <tr><td>4 — Execution evidence</td><td><code>run_attested_computation</code>; independent attester; receipts binding job ↔ context ↔ result; consumer-enforced release; BQAA companion RFC</td><td>All negative tests fail attestation; missing evidence → <code>UNVERIFIABLE</code>; key lifecycle exercised; telemetry join</td><td>Attester data access, non-BQ executors</td><td>BQAA, BigQuery runtime</td></tr>
-    <tr><td>5 — Hardening + pilot</td><td>Optional Graph and embeddings; benchmarks; a Finance-owned pilot with drills</td><td>Relational ≡ GQL on the fixture if Graph is enabled; stated corpus and concurrency with latency, cost, freshness and upkeep; comparison with KC/SQL, Neo4j and Spanner Graph; customer-accepted budget; drills pass</td><td>RDF adapters, writeback, low-latency serving (parked)</td><td>Everyone; pilot owner</td></tr>
+    <tr><td>5 — Hardening + pilot</td><td>Optional Graph and embeddings; benchmarks; an illustrative Finance-stewarded pilot with drills</td><td>Relational ≡ GQL on the fixture if Graph is enabled; stated corpus and concurrency with latency, cost, freshness and upkeep; comparison with KC/SQL, Neo4j and Spanner Graph; agreed budget; drills pass</td><td>RDF adapters, writeback, low-latency serving (parked)</td><td>Everyone; data stewards</td></tr>
   </table></div>
 
 
@@ -917,7 +917,7 @@ envelope_equality_digest  = HMAC-SHA256(tenant_scoped_key,
     <div class="phase">
       <div class="ph" data-rfc-skim><span class="n">PHASE 0</span><span class="t">Contract + fixture</span></div>
       <div class="row"><div class="l">Outcome</div><div class="v"><code>PROFILE.md</code> (identity chain, hashing and canonicalization with golden vectors, retrieval modes, envelope schema, attester identity model, BQAA seam), one sample bundle modeling the Germany question with golden identifiers and a receipt specimen, and capability probes of <code>kcmd</code> and of the attester’s result-evidence path.</div></div>
-      <div class="row gate"><div class="l">Gate</div><div class="v">Sample passes OKF §11 unchanged; zero new required keys; two independent hash implementations agree; the BQAA owner agrees to the <code>context_ref</code> seam; maintainers agree to placement.</div></div>
+      <div class="row gate"><div class="l">Gate</div><div class="v">Sample passes OKF §11 unchanged; zero new required keys; two independent hash implementations agree; BQAA maintainers agree to the <code>context_ref</code> seam; maintainers agree to placement.</div></div>
       <div class="row out"><div class="l">Out</div><div class="v">Receipt-integrity mechanism, embeddings, Property Graph, Catalog, any telemetry model, new OKF syntax.</div></div>
     </div>
 
@@ -951,7 +951,7 @@ envelope_equality_digest  = HMAC-SHA256(tenant_scoped_key,
 
     <div class="phase">
       <div class="ph" data-rfc-skim><span class="n">PHASE 5</span><span class="t">Hardening + pilot</span></div>
-      <div class="row"><div class="l">Outcome</div><div class="v">Optional Property Graph over <code>nodes_current</code> / <code>edges_current</code>; versioned index builds and optional embeddings; benchmark corpus; CI gates; a limited Finance-owned production pilot with lag, rollback, key-revocation, purge, cost and DR drills and an on-call owner.</div></div>
+      <div class="row"><div class="l">Outcome</div><div class="v">Optional Property Graph over <code>nodes_current</code> / <code>edges_current</code>; versioned index builds and optional embeddings; benchmark corpus; CI gates; an illustrative Finance-stewarded pilot with lag, rollback, key-revocation, purge, cost and DR drills and an on-call service operator.</div></div>
       <div class="row gate"><div class="l">Gate</div><div class="v">If Graph is enabled, relational and GQL traversals return identical paths on the fixture; published seed + 2-hop latency, per-request and capacity cost, freshness and upkeep at a stated corpus and concurrency; comparison with KC/SQL, Neo4j and Spanner Graph; a customer-accepted budget; drills pass.</div></div>
       <div class="row out"><div class="l">Parked</div><div class="v">RDF/JSON-LD adapters; health-driven PR suggestions; Catalog→source writeback; a low-latency general serving layer.</div></div>
     </div>
@@ -960,7 +960,7 @@ envelope_equality_digest  = HMAC-SHA256(tenant_scoped_key,
   <h3>Risks, and where each is gated</h3>
   <div class="tscroll"><table data-rfc-skim>
     <tr><th>Risk</th><th>Mitigation</th><th>Gate</th></tr>
-    <tr><td>Catalog lag: one publication shown, another served</td><td><code>publication_id</code> on every owned entry; pin-or-fail-stale; lag SLO with owner</td><td>Phase 2</td></tr>
+    <tr><td>Catalog lag: one publication shown, another served</td><td><code>publication_id</code> on every owned entry; pin-or-fail-stale; lag SLO with service operator</td><td>Phase 2</td></tr>
     <tr><td>Two pushers in one EntryGroup</td><td>Ownership ledger and deterministic IDs; pins on an aspect a stock repush never stages; one EntryGroup per team</td><td>Phase 2</td></tr>
     <tr><td>“Pinned” retrieval still uses unstable inputs</td><td>Version selection inputs; stable ordering; separate discovery from controlled retrieval</td><td>Phases 1 and 3</td></tr>
     <tr><td>Historical context restores revoked access</td><td>Reevaluate current policy, cached output and intermediate nodes</td><td>Phase 3</td></tr>
@@ -981,8 +981,8 @@ envelope_equality_digest  = HMAC-SHA256(tenant_scoped_key,
   <h2>Give the agent context it can replay—and a number it can account for</h2>
   <p>OKF supplies the authored definition, relations and computation declaration; Catalog makes them discoverable and governed; the proposed BigQuery runtime would select a pinned context, explain current access and check execution evidence; BQAA observes.</p>
   <blockquote class="punch">Proposed BigQuery Knowledge Publications would turn the OKF graph into replayable context for agents—with explainable access—and a later verified receipt would add evidence that the declared computation ran.</blockquote>
-  <p><strong>Two asks.</strong> To BigQuery: an owner and a Knowledge Catalog counterpart to scope Knowledge Publications as a managed Preview, SQL first, receipt as the follow-on; neither committed. To a Finance owner: sponsor a retention pilot on real cohort data with an agreed operating budget, connecting catalog discovery, pinned retrieval, current access checks, caller-delegated computation and result-bound consumption in one path. Reassess at the 2026-09-19 evidence checkpoint: continue, narrow or stop against thresholds the owner has accepted; the opportunity narrows if budgets or Enterprise cost cannot be met, if simpler retrieval serves the need, or if result evidence cannot be trusted and enforced.</p>
-  <p><strong>Requested roles, nobody named:</strong> BigQuery owner · Knowledge Catalog counterpart · Finance pilot owner · BigQuery Agent Analytics integration counterpart. Staffing, budget and real data: pending.</p>
+  <p><strong>Open questions for community feedback.</strong> For BigQuery and Knowledge Catalog practitioners: how should Knowledge Publications be scoped (SQL first, verified receipt as follow-on), and which publication guarantees matter most? For Finance analytics teams: explore an illustrative retention pilot connecting catalog discovery, pinned retrieval, current access checks, caller-delegated computation and result-bound consumption in one path. Reassess at the 2026-09-19 evidence checkpoint: continue, narrow or stop against thresholds contributors agree on; the opportunity narrows if budgets or Enterprise cost cannot be met, if simpler retrieval serves the need, or if result evidence cannot be trusted and enforced.</p>
+  <p><strong>Interested perspectives:</strong> BigQuery contributors · Knowledge Catalog maintainers · Finance data stewards · BigQuery Agent Analytics maintainers. Scope and real-data validation remain open.</p>
 </section>
 
 <footer data-rfc-skim>

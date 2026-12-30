@@ -14,7 +14,7 @@ Branch `feat/rfc-shorten-both` from `21b87e5` (origin/main), worktree `caohy1988
    - cut: the summary's examples paragraph (→ pointer), motivation's fixture note (→ one sentence), the Alder-consequence paragraphs in 06, the three "where the evidence stands" paragraphs in 06 (→ one sentence each), the Phase 0 MVP inventory (→ three sentences), the earlier-demos bullet list (→ one sentence with its links), the phase intro's third paragraph (→ two sentences), footer history (→ one line)
    - names removed: the VP, the post's authors, the reviewing agents
 5. Verify: counter under both ceilings; link tests, fact-select tests, new ceiling test; full suite to a log file; `check_full_demo.py` exit 0; `check_cli_viewer.py` at 3 baseline FAILs; browser route check.
-6. Commit, push, open PR with before/after counts. Vault note under `Ship/rfc/`.
+6. Commit, push, open PR with before/after counts. Record RFC summary note.
 
 ## Result (2026-09-09)
 

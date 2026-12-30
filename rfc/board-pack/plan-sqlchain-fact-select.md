@@ -68,7 +68,7 @@ version; the copy is a materialization of it. Not required by any slice above.
 
 ## Reopen conditions
 
-- A customer or Finance owner selects real cohort data: a new `customer_data` record with its own version, owner
+- A contributor or Finance data steward selects real cohort data: a new `customer_data` record with its own version, steward
   and acceptance; the synthetic selection stays as the engineering comparison's version, not a stand-in.
 - The SDK spike branch holding the pin is rebased or deleted: the vendored copies and digests still identify the
   content; the `fixture_path` pin becomes a historical pointer and says so.

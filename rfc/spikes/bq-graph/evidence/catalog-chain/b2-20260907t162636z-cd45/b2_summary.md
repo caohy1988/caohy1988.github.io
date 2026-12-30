@@ -1,6 +1,6 @@
 # Slice B2 owned lifecycle — b2-20260907t162636z-cd45
 
-verdict `B2_ALL_MET` · P1 `pub_190192147fd7fd78` · P2 `pub_ae9b6cb130731d01` · elapsed 222.97 s · dataset `okf_catalog_chain_b2_20260907t162636z_cd45` · entry prefix `projects/test-project-0728-467323/locations/us-central1/entryGroups/okf-rfc-demo/entries/acme-retail-catalog-chain/b2-20260907t162636z-cd45/`
+verdict `B2_ALL_MET` · P1 `pub_190192147fd7fd78` · P2 `pub_ae9b6cb130731d01` · elapsed 222.97 s · dataset `okf_catalog_chain_b2_20260907t162636z_cd45` · entry prefix `projects/example-gcp-project/locations/us-central1/entryGroups/okf-rfc-demo/entries/acme-retail-catalog-chain/b2-20260907t162636z-cd45/`
 
 | case | gate | expected | status | detail |
 |---|---|---|---|---|

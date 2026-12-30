@@ -8,7 +8,7 @@ site copy.
 
 - `python3 -m okf_bq_graph.connected --hermetic | --live [--wait-s N]`
   - Hermetic mode runs fakes for Catalog, BigQuery, IAM and the SDK runner.
-  - Live mode touches `test-project-0728-467323` only.
+  - Live mode touches `example-gcp-project` only.
 - Run id: `e2e-<yyyymmddthhmmssz>-<hex8>`. It is lowercase because it seeds BigQuery job labels; the
   `live_` prefix is avoided because of secret scanning.
 - The run directory is `evidence/connected-e2e/<run_id>/`. It is created with `mkdir(exist_ok=False)` before any

@@ -8,7 +8,7 @@ record, the gates, the wording) and `plan-sqlchain-fact-select.md` (what comes n
 Source: the 2026-09-09 fact-data consult. Two independent analyses (an implementer lens and a reviewer/honesty lens)
 were asked which fact-data version the request-to-consumer comparison should pin and whether to pin one now. Both
 recommended selecting now, as the **digest of the synthetic fixture the receipt example loads**, rather than waiting
-for a customer cohort, a Finance owner, or snapshot tooling. The owner authorized the implementation. The two memos
+for a customer cohort, a Finance data steward, or snapshot tooling. Contributors authorized the implementation. The two memos
 differ in record shape (flat fields versus a nested content manifest); this slice takes the flat, renderer-compatible
 record and adds the reviewer lens's honesty fields.
 

@@ -10,7 +10,7 @@ Told once, in that order. Sections may keep their structure and the diagram; the
 
 ## Bans (visible prose only; link targets are not prose)
 
-- **S1 — no personal names or handles.** Ownership is a role: "the project owner", "a Finance owner". Repository
+- **S1 — no personal names or handles.** Stewardship is a role: "the project maintainer", "a Finance data steward". Repository
   URLs behind evidence links are unavoidable and are not prose.
 - **S2 — no lab calendar.** No dated run chronology. Describe what the system can do and what has not been shown,
   never on which day it happened. A single forward-looking decision checkpoint may be named as an event; prefer

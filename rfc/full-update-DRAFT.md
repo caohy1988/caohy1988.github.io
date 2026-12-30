@@ -256,7 +256,7 @@ For deeper evidence, use a small list or disclosure, not a second essay:
 - **Observed serving state:** [Head probe](./full-demo/live/beat5_serve_stmt1.json), [resolution probe](./full-demo/live/beat5_serve_stmt3.json) and [seeded publications](./full-demo/live/beat5_serve_stmt4.json). No recorded head advance establishes `BQ_COMMITTED`.
 - **Observed query provenance:** [Session-summary query evidence](./full-demo/live/provenance_sessions_summary.json) and [job identity capture](./full-demo/live/bq_jobs_identity.json) concern the operator's actual SELECT jobs. They are not validated OKF metric receipts or Alder execution evidence.
 
-Keep the existing Phase 0 note as a dated report of **off-site working files**, not freshly verified local evidence. Its pending named-validator, regenerated-vector rerun and owner sign-offs must remain pending. Main RFC numeric phases and full-demo's “Phase A” are different planning schemes; do not map their completion statuses onto one another.
+Keep the existing Phase 0 note as a dated report of **off-site working files**, not freshly verified local evidence. Its pending named-validator, regenerated-vector rerun and maintainer sign-offs must remain pending. Main RFC numeric phases and full-demo's “Phase A” are different planning schemes; do not map their completion statuses onto one another.
 
 **Closing H2:** Give the agent context it can replay—and a number it can account for
 
