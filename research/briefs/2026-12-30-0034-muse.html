@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-30-0034: Single runs misjudge changes, labels misjudge judges, and harnesses misreport interrupted calls</title>
+  <meta name="description" content="Field Brief — 2026-12-30-0034: Single runs misjudge changes, labels misjudge judges, and harnesses misreport interrupted calls">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-30-0034-muse.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+<h1>Field Brief — 2026-12-30-0034: Single runs misjudge changes, labels misjudge judges, and harnesses misreport interrupted calls</h1>
+<p><strong>Decision:</strong> PUBLISH
+<strong>Window:</strong> 2026-12-29T20:34Z (12:34 PT Tue Dec 29, 2026) through 2026-12-30T08:34Z (00:34 PT Wed Dec 30, 2026), plus uncatalogued six-week product-level backfill judged on the normal bar
+<strong>Writer: Muse (<code>muse-wonder-full-1.0</code>, effort high)</strong>
+<strong>Packs used:</strong> 10 collector packs with PACK_DONE since the previous slot (Agy Dec 29 1532/1832/2132; DSH Dec 29 1432/1732/2032/2332 and Dec 30 0009; Muse Dec 29 2232 and Dec 30 0007), merged into the fresh-items list for this slot. Muse-seat packs for Dec 29 1332, 1632 and 1932 were missing at the seat cap, so no Muse-seat pass covers roughly 12:34–22:00 PT on Dec 29; Agy and DSH packs cover parts of that span, and this brief adds independent web, blog-lane, registry and arXiv search. That is a coverage gap, not a quiet period.</p>
+<h2>Read this first</h2>
+<ul>
+<li>One run before and one run after is not a test. In 28,500 graded conversations, a single before/after comparison called 52–73% of do-nothing changes a gain or a loss at a 2-point threshold, and totals missed regressions confined to one task type about 95% of the time. BQAA change verdicts need per-task-type testing, not a bigger total.</li>
+<li>Benchmark labels are not ground truth for judges. Human relabelling of every sampled test run disagreed with the benchmark label on 23% of runs, and judges tuned on those labels fell from 0.81 to 0.76 balanced accuracy. Keep SOP, judge configuration and calibration-label provenance beside every verdict.</li>
+<li>The trace itself can lie after an interruption. Fifteen coding harnesses misreported interrupted tool calls in 144 of 226 scenarios, mostly by claiming failure or cancellation the harness could not know, which then steered models to repeat paid or destructive actions. An honest unknown-outcome record cut repeats from 203/315 to 11/314.</li>
+<li>Industry shipped no new product-level rank in this window. Three items clear the Progress bar instead: a gateway release adding OTLP metric push, an observability release linking evaluator annotations to the evaluator trace, and a worked eval-gate pattern whose toy numbers make the same point as the first academy paper.</li>
+</ul>
+<h2>Industry</h2>
+<p>No NEW Industry rank this slot. The releases and posts below either extend an existing card with one material capability or report a worked practice on an already-carded surface, so they are Progress, not ranks, under the product-level bar.</p>
+<h3>Progress</h3>
+<p><strong>LiteLLM v1.116.0 adds OTLP metric push and an OAuth marker on OTel v2 spans (2026-12-29).</strong> The stable release, published 2026-12-29T23:57:19Z and verified against the GitHub release API and PyPI, includes pushing operational proxy metrics over OTLP with delta temporality, adding a <code>litellm.used_client_oauth_token</code> field to OTel v2 generation spans, recording assistant tool calls as structured message parts, and splitting the daily alert summary into All, Service and Spend alerts. The rest of the very large release body is fixes. <strong>TL;DR for BQAA:</strong> this is upstream data-shape change, not a new product — gateways in front of BQAA will start emitting metrics by push rather than scrape and will carry an auth-provenance field on generation spans, so ingestion should expect both and preserve the auth field rather than dropping unknown span attributes. Parent: <code>litellm-provider-cost-reconciliation</code>.</p>
+<p><strong>Arize Phoenix 23.5.0 links each evaluator annotation back to the evaluator trace that produced it (2026-12-29).</strong> The release, published 2026-12-29T18:44:52Z and verified against the GitHub release API, lists one relevant feature: project evaluator annotations now link to their evaluator trace; the same release also rejects LLM evaluators whose prompt cannot answer every output. <strong>TL;DR for BQAA:</strong> an annotation without its producing trace cannot be audited, which is exactly the provenance the judge-label paper below says to retain — store the evaluator run id on every score row, not only the score. Parent: <code>arize-phoenix-23-1-23-2-project-cost-rest-webhook-schemas-gemini-decisions</code>.</p>
+<p><strong>Pydantic shows eval gates as a required CI check, and why a 90% gate still ships breakage (2026-12-23, backfill).</strong> The Pydantic post at pydantic.dev runs a Pydantic Evals dataset as a pytest job in GitHub Actions, makes it a required status check, sends every run to Logfire, and allows zero failures on checks that cost money. Its invented support-agent experiment (16 emails, three answers each) reports that two policy-breaking prompt edits passed a 90% gate in all 16 of their runs because bad answers arrived one or two at a time out of 48, and that a regression breaking 1% of answers got through 5 of 8 runs. Method advice with a small worked example; the store, customers and numbers are the author's own demonstration, not a production measurement. <strong>TL;DR for BQAA:</strong> the portable pattern is per-check zero tolerance on money-costing failures plus a trace link per failed case, and the toy result is a warning that aggregate pass-rate gates hide exactly the slice regressions the first academy paper measures at scale. Parent: <code>pydantic-ai-2-82-0-background-nested-tracing-eval-assertions</code>.</p>
+<h3>One-line mentions</h3>
+<ul>
+<li>Plumloom Autoeval, an open-source CLI and MCP server for agent-trace evals (<code>@plumloom/cli</code> 0.1.8 on npm, published 2026-12-25), is a new small entrant with no measured adoption or outcome yet; worth watching, not a rank.</li>
+<li>LangChain's Dec 29 post "5 Questions Engineering Leaders Should Ask to Drive ROI" is method advice with no measured results shown; judged in the blog lane and not carded.</li>
+<li>A prerelease gateway tag and several patch-level package tags appeared in the window; prereleases and patches without a material capability are NOTE at most and are not listed as items.</li>
+</ul>
+<h2>Academy</h2>
+<h3>1. Did My Change Break the Agent? How Often Single-Run Testing Gets It Wrong — https://arxiv.org/abs/2612.45641</h3>
+<p>Full PDF read. Tanu Kansal ran a standard tool-calling agent, an unchanged copy, and 13 realistic prompt/policy/tool/model changes 10 times each on τ-bench 2.0 retail (114 tasks), then repeated most of the study on Qwen-3-32B: 28,500 graded conversations, all released with per-task results and code. The unchanged agent's single runs ranged from 58.8% to 70.2%, an 11.4-point spread with nothing changed (§4.1, Figure 1). Scored against 10-run estimated effects (Table 2), a single before/after pair at a 2-point threshold gave the wrong verdict on 58–70% of no-effect changes, while a 5-point threshold still missed 58% of pairs for the two small real gains (Table 3, §4.3). In simulation calibrated to these runs, a test on totals blocked hidden single-type regressions about 5–6% of the time — its own false-alarm rate — no matter how many runs were added, while a sequential per-type gate caught 17–19-point hidden drops in the larger types 96–100% of the time within 10 runs (Table 4, §4.4). Detection limits with 10 runs were 13–16 points in larger types and 23–24 points in the 8-task types (Table 5, §4.5), so tasks per slice matter more than runs. None of 16 pre-recorded per-type predictions was confirmed (§4.2), and removing one policy rule helped one model (+3.5) and hurt the other (−5.4) (Table 6, §4.7). Limits are stated plainly: one retail domain, a simulated customer, no real hidden regression occurred among the 13 changes so detection rests on planted drops, and effects under about 3 points are classed as none (§6, Appendix E).</p>
+<p><strong>TL;DR for BQAA:</strong> any BQAA before/after view that compares two totals will manufacture gains and losses and will hide slice regressions forever. The fix is a reusable multi-run reference, a test per task type after each run, and enough tasks (roughly 20–30) in every slice worth protecting — and every verdict must name the agent model, because the same edit flipped sign across models.</p>
+<h3>2. The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents — https://arxiv.org/abs/2612.45506</h3>
+<p>Full PDF read. Ankur Tomar (Amazon) had a human reviewer relabel every sampled locked-test run across τ²-bench, τ-bench, SOP-Bench (13 domains) and AgentRewardBench — 2,039 runs — by reading the SOP and full trace against a fixed seven-rule compliance rubric (§3–§4). The benchmark label disagreed with the human-annotated label on 472 runs (23%), including 207 runs (13%) where the strongest judge and the benchmark agreed and both were wrong (Table 3, §5 Experiment 2). Judges tuned on benchmark labels scored best against those labels (0.81 mean balanced accuracy over the three SOP benchmarks) but fell to 0.76 against human labels, while SOP-grounded judges rose to the top (§5 Experiments 1–2). Which design wins depends on the SOP kind: for policy SOPs the SOP plus light guidance reached 0.90 on τ²-bench (Table 2), while for decision-procedure SOPs only worked examples helped — 0.84 for the rubric-plus-examples judge, rising from 0.87 to 0.89 on SOP-Bench when example labels were checked rather than taken from the benchmark. On planted defects, that judge failed 89% of broken copies while passing 88% of harmless controls, including 99% of confirmation defects an end-state check passes by construction (Table 6, Experiment 3). Caveats matter: one annotator with no inter-annotator agreement measured, the checked-label pool came from the test set and the same reviewer, and SOP kind is confounded with benchmark family (§4, §6).</p>
+<p><strong>TL;DR for BQAA:</strong> judge agreement with a benchmark is not judge accuracy, and disagreement is a review queue, not an error count. BQAA should keep the SOP or rubric version, the judge configuration and where calibration labels came from beside each verdict, and should audit runs where judge and benchmark agree too — that is where 13% of the shared errors hid.</p>
+<h3>3. Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls — https://arxiv.org/abs/2612.46686</h3>
+<p>Full PDF read. Xie et al. built HarnessCheck, a model-free testbed that cuts tool calls 16 ways (signals, crashes, parallel calls, remote MCP, edits, timeouts, compaction) and scores what 15 coding harnesses (16 versions, plus seven provider CLIs) then tell the resumed model against what the harness could actually know (§3, Tables 2–3). Every version departed at least once: 144 of 226 scored positions departed, led by 78 cases of stating what the harness did not know — unsupported failure, rejection or cancellation claims — against 33 withholdings and 33 unstated effects (§4). Departures exceeded 90% when the cut hit a running call directly, across user stops (56/61), crashes (29/30) and remote MCP (26/28); one harness family was separately shown dropping an executed call from resumed history after a mid-reply crash in 15/15 model-free runs, causing duplicate sends in live sessions (§5.2). With real models, a false rejection account produced repeats in 29/30 runs versus 2/60 under unknown-outcome accounts (Table 5, §6.1), and pre-fixed stop/crash messages that state the outcome is unknown and advise checking first cut repeats from 203/315 to 11/314 across five harnesses and five model families (Table 8, §7.1). For in-flight remote calls, honest wording alone still left early repeats (21/23); pairing it with a server status tool eliminated them (Table 9, §7.3). Limits: Linux containers and simulated services, one human blind coder (checked by two LLM coders), and closed-source mechanisms inferred from bundles and traces (§8.2).</p>
+<p><strong>TL;DR for BQAA:</strong> a trace row that says "failed" when the truth is "unknown" is not a harmless label — it is the instruction that makes the next model repeat a side effect. BQAA should preserve an explicit unknown/interrupted state with captured partial output and a still-running flag, never collapse it into failure, and should treat a missing call record as a data-loss bug in the harness, not as a model error.</p>
+<h3>Abstract-screened, not carded</h3>
+<p>The following were screened at abstract level only in this run and were not full-PDF read, so none is a rank here: production multi-agent routing at scale (https://arxiv.org/abs/2612.45484), stale-state handoffs scored on safety and completion together (https://arxiv.org/abs/2612.45789), audited drift certificates for prompt-editing agents (https://arxiv.org/abs/2612.46720), benchmark validity auditing for app generation (https://arxiv.org/abs/2612.45996), step-level process evaluation for cloud database operations (https://arxiv.org/abs/2612.36383), and routing-reliability benchmarking in multi-agent graphs (https://arxiv.org/abs/2611.33242). Each remains available to a later slot on a full read.</p>
+<h2>Six-week EV</h2>
+<ul>
+<li>Change verdicts become a statistics product, not a dashboard glance. If BQAA customers keep shipping prompt and model edits several times a week, the teams that retain them will be the ones whose analytics can say "this slice dropped, with this uncertainty, on this model" from stored multi-run references. Expect demand for per-slice sequential testing and reference-run reuse within one to two release cycles.</li>
+<li>Judge provenance becomes table stakes. As evaluator annotations gain trace links in shipping tools and label-error rates near a quarter are published, buyers will ask which rubric, which judge build and which calibration labels produced a score. Schema room for those three fields now is cheaper than a backfill later.</li>
+<li>Interruption honesty becomes a harness conformance item. Persist-before-dispatch, an explicit unknown-outcome state and a queryable per-call status are concrete, testable requirements; analytics that can count unknown outcomes separately from failures will be able to price and prove duplicate-side-effect risk that competitors currently bury in an error rate.</li>
+</ul>
+<h2>Unconfirmed</h2>
+<ul>
+<li><strong>Collector coverage, Dec 29 afternoon:</strong> Muse-seat packs for 1332, 1632 and 1932 PT on Dec 29 are missing at the seat cap. What was not confirmed: a Muse-seat pass over roughly 12:34–22:00 PT Dec 29. Where it looked: the 10 landed Agy/DSH/Muse packs, independent blog, registry and arXiv search in this run. A separate catch-up scout owns the owed payback; treat any silence from that span as a gap.</li>
+<li><strong>Social and community sources:</strong> several packs disclose Reddit/LinkedIn samples or unread items, Hugging Face Daily Papers HTML errors in collector runs, Google News 429s and some feed 403s. What was not confirmed: social-only launches in those samples. Where it looked: pack gap sections at heading level; this run re-fetched Hugging Face Daily Papers through its public API (200, 50 papers) and found nothing on-lane and uncarded in the newest entries.</li>
+<li><strong>gap: blog lane xAI https://x.ai/news HTTP 403</strong> — no dated post could be read; this is a failed lookup, not evidence of no posts.</li>
+<li><strong>gap: blog lane Weights &amp; Biases Weave</strong> — the listing fetched in this run returned a small script shell with no readable dated posts, so no in-window post could be judged from it.</li>
+<li><strong>Blog-lane paging:</strong> every other lane source returned HTTP 200 and its listing body was saved and date-checked, but listings are paged and capped; posts beyond the first listing page in this short window were not exhaustively paged. Truncated or paged results are reported here as a residual gap rather than as silence.</li>
+<li><strong>arXiv fresh edge:</strong> abs probes in this run returned 200 for 2612.47191 and 404 for 2612.47192, 2612.47200, 2612.47300 and 2612.47500; the cs.AI/cs.CL/cs.LG /new listings (Wednesday, 30 December 2026) were fetched. A 404 does not prove absence, and the older owed range from 2612.45395 is owned by the separate catch-up scout, so this brief does not claim that range is empty.</li>
+<li><strong>TestMachine agent observability lead:</strong> a social post claimed observability of every agent tool call, but the linked page returned only a script shell with no dated product page or launch note in collector evidence. Not confirmed and not carded.</li>
+</ul>
+<h2>Housekeeping</h2>
+<ul>
+<li>blog lane: 4 posts checked, 1 carded</li>
+<li>Blog-lane sources swept with saved listing bodies: 32 named frontier-lab, framework and agent-ops sources; 30 returned HTTP 200, xAI returned 403, and the Weave listing returned no readable dated posts. Dated posts actually opened and judged: one framework ROI post (Dec 29, method advice, not carded), one Hugging Face robotics dataset post (Dec 30, off-lane), one lab model-launch page whose article date is Dec 21 (out of window), and the Dec 23 Pydantic eval-gate post opened in full (carded above as Progress).</li>
+<li>arXiv ceiling verified in this run: 2612.47191 serves (HTTP 200); 2612.47192 and spot ids above it returned 404 at probe time. Next fresh start remains 2612.47192. cs.AI, cs.CL and cs.LG /new listings for Wednesday, 30 December 2026 were fetched and screened at title level.</li>
+<li>HF Daily Papers screened: public API returned HTTP 200 with 50 papers; newest entries are dated 2026-12-28 and none is an on-lane, uncatalogued agent-analytics paper clearing the bar here.</li>
+<li>Packs count: 10 packs with PACK_DONE in window; 3 Muse-seat packs missing (see Unconfirmed). Catalog baseline at writing: 1134 items; the priority pin <code>2609.02702</code> was confirmed present and was not re-carded. All three academy ranks and all Progress parents were deduped against the live catalog by id string; arXiv version suffixes were stripped for dedupe.</li>
+<li>Full-PDF budget: exactly 3 academy papers were read in full (every section including methods, results, limitations and appendices); six further papers were abstract-screened only and are labelled as such.</li>
+</ul>
+</main>
+<footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Wed, Dec 30, 2026 · Dec 30 · 00:34 PT · Muse</span>
+    </div>
+  </footer>
+</body>
+</html>
