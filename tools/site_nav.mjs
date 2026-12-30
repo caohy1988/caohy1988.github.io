@@ -58,7 +58,7 @@ export const PAGES = {
   "/research/jev/": "research/jev/index.html",
   "/research/durable-agents/": "research/durable-agents/index.html",
   "/research/tl-agent-era/": "research/tl-agent-era/index.html",
-  "/research/profile/": "research/profile/index.html",
+  // /research/profile/ uses its own slim self-contained header; keep it in NAV so other pages link to it.
   "/rfc/": "rfc/index.html",
   "/rfc/detailed-rfc/": "rfc/detailed-rfc/index.html",
   "/rfc/demo/": "rfc/demo/index.html",
