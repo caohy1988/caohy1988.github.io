@@ -3,160 +3,473 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Haiyuan Cao works at Google on agent observability and BigQuery Agent Analytics. Areas of technical leadership, selected open-source projects, his two GitHub accounts, links, and a one-page r&eacute;sum&eacute; (PDF).">
+  <meta name="description" content="Haiyuan Cao &mdash; Staff Software Engineer at Google and tech lead for BigQuery Agent Analytics. Agent observability, evaluation, open-source tools, writing, and two-page résumé.">
   <meta name="theme-color" content="#101828">
-  <title>Haiyuan Cao — Profile — Field Brief</title>
+  <meta property="og:title" content="Haiyuan Cao">
+  <meta property="og:description" content="Staff Software Engineer at Google and tech lead for BigQuery Agent Analytics. Agent observability, evaluation, open-source tools, writing, and two-page résumé.">
+  <meta property="og:type" content="profile">
+  <meta property="profile:first_name" content="Haiyuan">
+  <meta property="profile:last_name" content="Cao">
+  <meta property="og:url" content="https://caohy1988.github.io/research/profile/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Haiyuan Cao">
+  <meta name="twitter:description" content="Staff Software Engineer at Google and tech lead for BigQuery Agent Analytics. Agent observability, evaluation, open-source tools, writing, and two-page résumé.">
+  <title>Haiyuan Cao</title>
   <link rel="canonical" href="https://caohy1988.github.io/research/profile/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/site-nav.css" data-site-nav>
-  <script defer src="../../assets/site-nav.js" data-site-nav></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #101828; --paper: #f4efe6; --ink: #161410; --ink-soft: #5c564c; --ink-faint: #6f685d;
-      --line: #d9d0c3; --accent: #e87324; --accent-dark: #b7480d;
-      /* --ink-faint is the Harness Lab value (#6f685d), so small labels pass 4.5:1 on paper */
+      --navy: #101828;
+      --paper: #f4efe6;
+      --paper-raised: #fbf7f0;
+      --ink: #161410;
+      --ink-soft: #5c564c;
+      --ink-faint: #6f685d; /* meets 4.5:1 contrast for small labels on --paper */
+      --line: #d9d0c3;
+      --accent: #e87324;
+      --accent-dark: #b7480d;
+      --accent-deep: #983908;
+      --error-bg: #f8ebe1;
+      --nav-fg: #f4efe6;
+      --nav-muted: #c2cbd8;
       --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
       --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, monospace;
-      --label: 200px; --gutter: 40px; --name: 300px;
+      --label: 200px;
+      --gutter: 40px;
+      --name: 280px;
     }
+
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-    a { color: var(--accent-dark); text-underline-offset: 2px; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-dark); text-underline-offset: 3px; text-decoration-thickness: 1px; }
     a:hover { color: var(--ink); }
     a:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; border-radius: 3px; }
-    code { font-family: var(--mono); font-size: 0.88em; }
-    time, .repo { white-space: nowrap; }
-    h2, h3 { text-wrap: balance; }
+    code { font-family: var(--mono); font-size: 0.87em; }
+    .nowrap { white-space: nowrap; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1, h2, h3 { text-wrap: balance; }
     p { text-wrap: pretty; }
-    h1, h2, h3, p, ul { margin: 0; padding: 0; }
+    h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
     ul { list-style: none; }
-    .skip-link { position: absolute; left: 12px; top: -64px; z-index: 60; padding: 9px 14px; background: #fbf7f0; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-weight: 600; }
+
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -64px;
+      z-index: 60;
+      padding: 9px 14px;
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
     .skip-link:focus { top: 8px; }
 
-    /* One shell as wide as the top bar. Every block is a row: a label column, then the content. */
-    .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
-    .row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); column-gap: var(--gutter); padding: 34px 0 38px; border-top: 1px solid var(--line); }
-    .row > h2 { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; }
+    .shell { width: min(1140px, calc(100% - 40px)); margin: 0 auto; }
 
-    .hero { border-top: 0; padding: 58px 0 30px; }
-    .kicker { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-dark); padding-top: 0.95em; }
-    h1 { font-family: var(--serif); font-size: clamp(2.5rem, 5.4vw, 3.6rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.022em; }
-    .statement { font-family: var(--serif); font-size: clamp(1.35rem, 2.5vw, 1.8rem); font-weight: 500; line-height: 1.26; letter-spacing: -0.012em; margin-top: 18px; }
-    .lede { font-size: 1.08rem; color: var(--ink-soft); max-width: 62ch; margin-top: 18px; }
-    .resume { margin-top: 24px; }
-    .resume a { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 10px 18px 9px; border: 1px solid var(--ink); border-radius: 4px; color: var(--ink); text-decoration: none; }
-    .resume .doc { font-weight: 600; }
-    .resume .fmt { font-family: var(--mono); font-size: 0.82rem; font-weight: 500; color: var(--accent-dark); }
-    .resume a:hover { border-color: var(--accent); }
-    .resume a:hover .doc { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+    /* Slim, self-contained top bar (zero JS, isolated from the wider site menu). */
+    .topbar {
+      background: var(--navy);
+      color: var(--nav-fg);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .topbar-inner {
+      width: min(1140px, calc(100% - 40px));
+      min-height: 56px;
+      margin: 0 auto;
+      padding: 10px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 24px;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--nav-fg);
+      text-decoration: none;
+    }
+    .brand:hover { color: #ffffff; }
+    .brand:focus-visible,
+    .topnav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .topnav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 20px;
+    }
+    .topnav a {
+      color: var(--nav-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .topnav a:hover { color: #ffffff; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; }
 
+    /* Main editorial grid: label rail on the left, content column on the right. */
+    .row {
+      display: grid;
+      grid-template-columns: var(--label) minmax(0, 1fr);
+      column-gap: var(--gutter);
+      padding: 36px 0 40px;
+      border-top: 1px solid var(--line);
+    }
+    section[id] { scroll-margin-top: 24px; }
+    .row > h2 {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.32;
+      letter-spacing: -0.005em;
+    }
+    @media (min-width: 901px) {
+      .row > h2 { position: sticky; top: 24px; align-self: start; }
+    }
+
+    /* Hero */
+    .hero { border-top: 0; padding: 60px 0 32px; }
+    .hero-body { grid-column: 2; }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--accent-dark);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5.2vw, 3.65rem);
+      font-weight: 600;
+      line-height: 1.03;
+      letter-spacing: -0.024em;
+    }
+    .statement {
+      font-family: var(--serif);
+      font-size: clamp(1.32rem, 2.35vw, 1.72rem);
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: -0.012em;
+      max-width: 34ch;
+      text-wrap: balance;
+      margin-top: 18px;
+    }
+    .lede {
+      font-size: 1.05rem;
+      line-height: 1.66;
+      color: var(--ink-soft);
+      max-width: 62ch;
+      margin-top: 18px;
+    }
+    .cta-row { margin-top: 26px; }
+    .cta-resume {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 14px;
+      padding: 11px 20px 10px;
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: 4px;
+      color: var(--paper);
+      text-decoration: none;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .cta-resume .doc { font-weight: 600; color: var(--paper); }
+    .cta-resume .fmt {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #f6b27e; /* ~10:1 on #161410 */
+    }
+    .cta-resume:hover { background: #26221b; border-color: #26221b; color: var(--paper); }
+    .cta-resume:hover .doc { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+    .cta-resume:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 3px; }
+
+    /* Elsewhere links */
     .elsewhere { border-top: 0; padding: 0 0 46px; }
     .elsewhere > h2 { padding-top: 13px; }
-    .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; max-width: 820px; }
-    .links a { display: block; padding: 12px 0 2px; border-top: 1px solid var(--ink); color: var(--ink); text-decoration: none; }
-    .links .place { display: block; font-weight: 600; }
-    .links .handle { display: block; font-family: var(--mono); font-size: 0.82rem; font-weight: 500; color: var(--accent-dark); overflow-wrap: anywhere; }
+    .links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 32px;
+      max-width: 780px;
+    }
+    .links a {
+      display: block;
+      padding: 12px 0 2px;
+      border-top: 1px solid var(--ink);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .links .place { display: block; font-weight: 600; font-size: 0.96rem; }
+    .links .handle {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent-dark);
+      overflow-wrap: anywhere;
+      margin-top: 1px;
+    }
     .links a:hover { border-top-color: var(--accent); }
     .links a:hover .place { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 
-    .areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; }
-    .areas h3 { font-family: var(--serif); font-size: 1.14rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; margin-bottom: 6px; }
-    .areas p { color: var(--ink-soft); max-width: 50ch; }
+    /* Worked example table */
+    .intro { color: var(--ink-soft); max-width: 64ch; margin-bottom: 18px; }
+    .table-wrap {
+      max-width: 780px;
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+    .events-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+    .events-table th {
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(217, 208, 195, 0.28);
+    }
+    .events-table td {
+      padding: 10px 16px;
+      border-top: 1px solid var(--line);
+      color: var(--ink);
+      vertical-align: top;
+    }
+    .events-table tbody tr:first-child td { border-top: 0; }
+    .events-table .col-event { width: 1%; padding-right: 32px; font-weight: 500; white-space: nowrap; }
+    .events-table th.col-event { font-weight: 600; }
+    .events-table .col-detail { color: var(--ink-soft); }
+    .events-table .col-latency { width: 1%; padding-left: 24px; text-align: right; white-space: nowrap; color: var(--ink-faint); }
+    .events-table th.col-latency { text-align: right; color: var(--ink-soft); }
+    .events-table tr.is-error td {
+      background: var(--error-bg);
+      color: var(--accent-deep);
+      font-weight: 600;
+    }
+    .events-table tr.is-error td:first-child { box-shadow: inset 3px 0 0 var(--accent-deep); }
+    .caption {
+      margin-top: 11px;
+      font-size: 0.86rem;
+      line-height: 1.52;
+      color: var(--ink-faint);
+      max-width: 64ch;
+    }
 
-    /* Second level: a name column, then the details. */
-    .ledger > li { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); column-gap: 32px; padding: 18px 0; border-top: 1px solid var(--line); }
+    /* Three beliefs */
+    .beliefs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 34px;
+    }
+    .belief { display: flex; flex-direction: column; }
+    .belief h3 {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.005em;
+      margin-bottom: 8px;
+    }
+    .belief p { color: var(--ink-soft); font-size: 0.96rem; line-height: 1.58; }
+    .belief-link {
+      margin-top: auto;
+      padding-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .belief-link a { text-decoration: none; border-bottom: 1px solid rgba(183, 72, 13, 0.45); padding-bottom: 1px; }
+    .belief-link a:hover { border-bottom-color: var(--ink); }
+
+    /* Two-column inner ledger for Experience, Open source, and Writing */
+    .tier-label {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      margin-bottom: 14px;
+    }
+    .tier-label + .ledger > li:first-child { padding-top: 0; border-top: 0; }
+    .tier-gap {
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .ledger > li {
+      display: grid;
+      grid-template-columns: var(--name) minmax(0, 1fr);
+      column-gap: 32px;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+    }
     .ledger > li:first-child { border-top: 0; padding-top: 0; }
     .ledger > li:last-child { padding-bottom: 0; }
-    .ledger h3 { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; }
-    .ledger h3 a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+    .ledger.compact > li { padding: 13px 0; }
+    .ledger.compact h3 { font-size: 1.02rem; }
+
+    .ledger h3 {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.32;
+      letter-spacing: -0.005em;
+    }
+    .ledger h3 a {
+      color: var(--ink);
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+    }
     .ledger h3 a:hover { color: var(--accent-dark); }
-    .ledger h3.handle { font-family: var(--mono); font-size: 0.92rem; font-weight: 600; letter-spacing: 0; line-height: 1.6; overflow-wrap: anywhere; }
-    .kind { font-size: 0.84rem; color: var(--ink-faint); margin-top: 3px; }
-    .what { color: var(--ink-soft); max-width: 66ch; }
-    .record { max-width: 66ch; margin-top: 6px; font-variant-numeric: tabular-nums; }
-    .fine { color: var(--ink-faint); font-size: 0.9rem; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+    .ext { font-family: var(--sans); font-size: 0.8em; font-weight: 500; color: var(--accent-dark); margin-left: 2px; }
+    .kind { font-size: 0.84rem; color: var(--ink-faint); margin-top: 3px; line-height: 1.4; }
+    .what { color: var(--ink-soft); max-width: 64ch; }
+    .what + .what { margin-top: 8px; }
 
-    .background p { color: var(--ink-soft); max-width: 68ch; }
-    .background p + p { margin-top: 12px; }
+    .role-list { max-width: 64ch; }
+    .role-list li { color: var(--ink-soft); }
+    .role-list li + li { margin-top: 7px; }
+    .role-list strong { color: var(--ink); font-weight: 600; }
 
-    footer { border-top: 1px solid var(--line); padding: 22px 0 48px; color: var(--ink-faint); font-size: 0.88rem; }
+    .fine {
+      color: var(--ink-faint);
+      font-size: 0.89rem;
+      line-height: 1.58;
+      max-width: 66ch;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .background p { color: var(--ink-soft); max-width: 64ch; }
+    .background p + p { margin-top: 13px; }
+    .background .resume-note { color: var(--ink-faint); font-size: 0.94rem; margin-top: 16px; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0 48px;
+      color: var(--ink-faint);
+      font-size: 0.88rem;
+    }
 
     @media (max-width: 1040px) {
-      .ledger > li { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+      .ledger > li { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+      .beliefs { gap: 24px 22px; }
     }
     @media (max-width: 900px) {
-      .row { grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding: 28px 0 32px; }
-      .row > h2 { font-size: 1.3rem; }
-      .hero { padding: 34px 0 26px; row-gap: 8px; }
-      .kicker { padding-top: 0; }
+      .row { grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding: 30px 0 34px; }
+      .row > h2 { font-size: 1.24rem; }
+      .hero { padding: 38px 0 26px; row-gap: 0; }
+      .hero-body { grid-column: 1; }
       .elsewhere { padding: 0 0 36px; }
       .elsewhere > h2 { padding-top: 0; }
+      .beliefs { grid-template-columns: minmax(0, 1fr); gap: 22px; }
     }
     @media (max-width: 640px) {
+      .shell, .topbar-inner { width: min(1140px, calc(100% - 32px)); }
+      .topbar-inner { padding: 12px 0; gap: 6px 16px; }
+      .topnav { gap: 4px 14px; }
+      .topnav a { font-size: 0.82rem; }
+      .kicker span { display: block; }
+      .kicker .kicker-sep { display: none; }
       .links { grid-template-columns: minmax(0, 1fr); }
-      .links li + li { margin-top: 4px; }
-      .areas { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .links li + li { margin-top: 6px; }
+      .events-table { font-size: 0.68rem; }
+      .events-table th, .events-table td { padding: 7px 9px; }
+      .events-table .col-event { padding-right: 10px; }
+      .events-table .col-latency { padding-left: 10px; }
     }
     @media print {
-      .skip-link { display: none; }
+      .skip-link, .topbar { display: none; }
+      body { background: #ffffff; }
+      .table-wrap { background: #ffffff; }
+      .row > h2 { position: static; }
+      h2, h3 { break-after: avoid; page-break-after: avoid; }
+      .tier-label { break-after: avoid; page-break-after: avoid; }
+      figure, .ledger > li, .belief { break-inside: avoid; page-break-inside: avoid; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .cta-resume { transition: none; }
     }
   </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<!-- site-nav:start -->
-<div class="site-topbar" data-site-nav>
-  <div class="site-topbar-inner">
-    <a class="site-brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
-    <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="nav-links site-nav" id="site-nav" aria-label="Primary">
-      <a href="/research/">Research</a>
-      <a href="/research/stories/">BQAA</a>
-      <div class="site-nav-folder">
-        <button type="button" class="site-nav-folder-button" aria-haspopup="true" aria-expanded="false" aria-controls="site-nav-menu-bigquery">BigQuery</button>
-        <div class="site-nav-menu" id="site-nav-menu-bigquery">
-          <a href="/research/conversational-analytics/">Conversational Analytics</a>
-          <a href="/research/bqml-ai-operators/">BQ ML / AI Ops</a>
-          <a href="/research/bigquery-graph/">BQ Graph</a>
-          <a href="/research/bigquery-lakehouse/">BQ Lakehouse</a>
-          <a href="/research/bigquery-search/">BQ Search</a>
-        </div>
-      </div>
-      <a href="/research/usage/">Usage</a>
-      <a href="/research/harness/">Harness</a>
-      <a href="/research/harness-lab/">Lab</a>
-      <a href="/research/templates/">Templates</a>
-      <a href="/research/jev/">Jev</a>
-      <a href="/research/durable-agents/">Durable</a>
-      <a href="/research/tl-agent-era/">Leadership</a>
-      <a href="/research/profile/" aria-current="page">Profile</a>
-      <div class="site-nav-folder">
-        <button type="button" class="site-nav-folder-button" aria-haspopup="true" aria-expanded="false" aria-controls="site-nav-menu-builds">Builds</button>
-        <div class="site-nav-menu" id="site-nav-menu-builds">
-          <a href="/rfc/">RFC</a>
-          <a href="/rfc/detailed-rfc/">Detailed RFC</a>
-          <a href="/evalbench/">EvalBench</a>
-          <a href="/research/builds/mcp-apps-feature-matrix/">MCP Apps matrix</a>
-        </div>
-      </div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/research/profile/" aria-current="page">Haiyuan Cao</a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="haiyuan-cao-resume.pdf" type="application/pdf">Résumé (PDF)</a>
+      <a href="#open-source">Open source</a>
+      <a href="#writing">Writing</a>
+      <a href="/research/">Field Brief</a>
     </nav>
   </div>
-</div>
-<!-- site-nav:end -->
+</header>
 
 <main class="shell" id="main">
-  <header class="row hero">
-    <p class="kicker">Profile</p>
-    <div>
+  <section class="row hero" aria-label="Introduction">
+    <div class="hero-body">
+      <p class="kicker"><span>Staff Software Engineer, Google</span><span class="kicker-sep" aria-hidden="true"> · </span><span class="nowrap">Greater Seattle Area</span></p>
       <h1>Haiyuan Cao</h1>
-      <p class="statement">Building agent trace and context layers at Google.</p>
-      <p class="lede">Haiyuan works at Google on agent observability: recording what AI agents do as traces in BigQuery, and giving teams the tools to analyze and evaluate it. He builds in the open, with a team of AI agents working under his direction.</p>
-      <p class="resume"><a href="haiyuan-cao-resume.pdf" type="application/pdf"><span class="doc">R&eacute;sum&eacute;</span> <span class="fmt">PDF, one page &middot; updated November 2026</span></a></p>
+      <p class="statement">I build tools that show what an AI agent did and whether it did it well.</p>
+      <p class="lede">I am the tech lead for BigQuery Agent Analytics at Google. It records each step an agent takes in BigQuery, and I build the open-source tools that inspect and evaluate those records. Before Google, I spent eight years at Microsoft, most recently as a Principal Software Engineer, working on GitHub Copilot, Azure OpenAI, Power Apps, and Power BI. I trained in theoretical and computational physics.</p>
+      <p class="cta-row">
+        <a class="cta-resume" href="haiyuan-cao-resume.pdf" type="application/pdf">
+          <span class="doc">Résumé</span>
+          <span class="fmt">PDF, two pages · updated December 2026</span>
+        </a>
+      </p>
     </div>
-  </header>
+  </section>
 
   <nav class="row elsewhere" aria-labelledby="elsewhere-h">
     <h2 id="elsewhere-h">Elsewhere</h2>
@@ -167,152 +480,204 @@
     </ul>
   </nav>
 
-  <section class="row" aria-labelledby="areas-h">
-    <h2 id="areas-h">Areas of technical leadership</h2>
-    <div class="areas">
-      <div>
-        <h3>Agent observability on BigQuery</h3>
-        <p>He works at Google on BigQuery Agent Analytics. Agent frameworks write their events to one <code>agent_events</code> table in BigQuery, and an open-source SDK reads that table for trace reconstruction, evaluation and dashboards.</p>
+  <section class="row" aria-labelledby="example-h">
+    <h2 id="example-h">What that looks like</h2>
+    <div>
+      <p class="intro">When a user asks an agent a simple question, the final reply often hides what went wrong along the way. Here is what an <code>agent_events</code> table captures from a single turn:</p>
+      <figure>
+        <div class="table-wrap">
+          <table class="events-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-event">event_type</th>
+                <th scope="col">what happened</th>
+                <th scope="col" class="col-latency">latency</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-event">USER_MESSAGE_RECEIVED</td>
+                <td class="col-detail">&ldquo;Where is order 1187?&rdquo;</td>
+                <td class="col-latency"><span aria-hidden="true">&mdash;</span><span class="sr-only">input event</span></td>
+              </tr>
+              <tr>
+                <td class="col-event">TOOL_STARTING</td>
+                <td class="col-detail">look_up_order</td>
+                <td class="col-latency"><span aria-hidden="true">&mdash;</span><span class="sr-only">start event</span></td>
+              </tr>
+              <tr class="is-error">
+                <td class="col-event">TOOL_ERROR</td>
+                <td class="col-detail">timed out</td>
+                <td class="col-latency">1,430 ms</td>
+              </tr>
+              <tr>
+                <td class="col-event">TOOL_COMPLETED</td>
+                <td class="col-detail">retried on summary table</td>
+                <td class="col-latency">890 ms</td>
+              </tr>
+              <tr>
+                <td class="col-event">LLM_RESPONSE</td>
+                <td class="col-detail">&ldquo;It ships tomorrow.&rdquo;</td>
+                <td class="col-latency">610 ms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption class="caption">Simplified illustrative trace using real <code>agent_events</code> event types.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="thinking-h">
+    <h2 id="thinking-h">How I think about the work</h2>
+    <div class="beliefs">
+      <div class="belief">
+        <h3>Throughput is not the measure.</h3>
+        <p>Once coding agents write code quickly, volume stops telling you much. What matters is whether the design holds up, and whether the code passes its checks and stays easy to change.</p>
+        <p class="belief-link"><a href="/research/tl-agent-era/">Leadership in the agent era &rarr;</a></p>
       </div>
-      <div>
-        <h3>Open-source stewardship</h3>
-        <p>The work ships in public repositories. He is one of two listed maintainers of BQ-OTEL-Exporter and prepared its v0.1.0 release. On the SDK, release pull requests and nightly audits for security, documentation drift and dead code come from his accounts.</p>
+      <div class="belief">
+        <h3>Judges should show their evidence.</h3>
+        <p>When an LLM evaluates another agent, it should quote the exact evidence from the session. Automatic failure labels require rule-based checks and the judge to agree; when they disagree, a human should see both.</p>
+        <p class="belief-link"><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK">BigQuery Agent Analytics SDK &rarr;</a></p>
       </div>
-      <div>
-        <h3>ADK documentation and Go package</h3>
-        <p>He contributes to Google&rsquo;s Agent Development Kit: documentation in adk-docs, including the Go plugin documentation for BigQuery Agent Analytics, and the <code>agentanalytics</code> package in adk-go.</p>
-      </div>
-      <div>
-        <h3>Engineering with an agent team</h3>
-        <p>He runs a multi-agent coding and research team, and publishes its playbook and a lab of curated tips and methods on this site.</p>
+      <div class="belief">
+        <h3>Keep the recorder boring.</h3>
+        <p>The ingestion path should never try to be clever. Reliability, a clear schema, and clean deduplication belong in the exporter; analysis belongs downstream.</p>
+        <p class="belief-link"><a href="https://github.com/GoogleCloudPlatform/BQ-OTEL-Exporter">BQ-OTEL-Exporter &rarr;</a></p>
       </div>
     </div>
   </section>
 
-  <section class="row" aria-labelledby="projects-h">
-    <h2 id="projects-h">Selected projects</h2>
+  <section class="row" aria-labelledby="experience-h">
+    <h2 id="experience-h">Experience</h2>
+    <ul class="ledger">
+      <li>
+        <div>
+          <h3>Google</h3>
+          <p class="kind">Staff Software Engineer · <span class="nowrap">2025&ndash;Present</span></p>
+          <p class="kind">Kirkland, WA</p>
+        </div>
+        <div>
+          <p class="what">Tech lead for BigQuery Agent Analytics. Its <a href="https://adk.dev/observability/bigquery-agent-analytics/">Agent Development Kit (ADK) plugin</a> became generally available in April 2026, and its <a href="https://docs.langchain.com/oss/python/integrations/callbacks/google_bigquery">LangGraph and LangChain callback handler</a> followed in November 2026. I lead the open-source SDK and co-maintain the OpenTelemetry exporter.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Microsoft</h3>
+          <p class="kind">Principal Software Engineer · <span class="nowrap">2017&ndash;2025</span></p>
+          <p class="kind">Bellevue, WA</p>
+        </div>
+        <div>
+          <ul class="role-list">
+            <li><strong>GitHub Copilot:</strong> Code understanding and predictive edits for Agent Mode and Next Edit Suggestions.</li>
+            <li><strong>Azure OpenAI On Your Data:</strong> Tech lead for retrieval-augmented generation (RAG) answer quality, synthetic data, and evaluation pipelines.</li>
+            <li><strong>Power Apps and Power BI:</strong> Natural-language-to-code features for Power Fx formulas and DAX queries.</li>
+            <li><strong>Earlier:</strong> Machine learning for scheduling and workflow engines.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Patents</h3>
+          <p class="kind">9 granted · 2 pending (US)</p>
+        </div>
+        <div>
+          <p class="what">Named inventor on 9 granted US patents and 2 pending applications, all assigned to Microsoft. They cover code generation, RAG evaluation, function calling, and machine-learning scheduling. I am the first-named inventor on the RAG evaluation application (<a href="https://patents.google.com/patent/US20260099693A1/en">US 2026/0099693</a>). The <a href="haiyuan-cao-resume.pdf" type="application/pdf">résumé</a> lists and links all eleven.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="row" id="open-source" aria-labelledby="oss-h">
+    <h2 id="oss-h">Open source</h2>
     <div>
+      <p class="tier-label">Core systems</p>
       <ul class="ledger">
         <li>
           <div>
             <h3><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK">BigQuery Agent Analytics SDK</a></h3>
-            <p class="kind">Python</p>
+            <p class="kind">Python · lead</p>
           </div>
           <div>
-            <p class="what">An open-source SDK for analyzing, evaluating and curating agent traces stored in BigQuery: trace reconstruction, evaluation metrics and graders, dashboards, and a context graph of agent decisions.</p>
-            <p class="record">321 pull requests opened and 307 merged. Release pull requests for versions 0.5.4, 0.6.0, 0.6.1 and 0.6.2 merged between <time datetime="2026-09-29">2026-09-29</time> and <time datetime="2026-11-05">2026-11-05</time>.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-Plugins">BigQuery Agent Analytics Plugins</a></h3>
-            <p class="kind">TypeScript</p>
-          </div>
-          <div>
-            <p class="what">Plugins that stream coding-agent sessions to BigQuery in the same <code>agent_events</code> schema, so coding-agent activity can be analyzed next to ADK agents.</p>
-            <p class="record">10 pull requests opened and 7 merged since the repository was created on <time datetime="2026-11-01">2026-11-01</time>.</p>
+            <p class="what">Rebuilds agent runs from raw events, diagnoses failures with quoted evidence, and fails a CI build when an agent regresses. Ships with dashboards, including a public <a href="https://grafana.com/grafana/dashboards/26278-bigquery-agent-analytics/">Grafana dashboard (ID 26278)</a>.</p>
           </div>
         </li>
         <li>
           <div>
             <h3><a href="https://github.com/GoogleCloudPlatform/BQ-OTEL-Exporter">BQ-OTEL-Exporter</a></h3>
-            <p class="kind">Go</p>
+            <p class="kind">Go · co-maintainer</p>
           </div>
           <div>
-            <p class="what">An OpenTelemetry Collector exporter that writes OTLP traces, logs and metrics to BigQuery through the Storage Write API, with a documented schema and read-time deduplication.</p>
-            <p class="record">One of two listed maintainers. 31 pull requests opened, all merged. Prepared the v0.1.0 release.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3>Agent Development Kit (ADK)</h3>
-            <p class="kind">Documentation and Go</p>
-          </div>
-          <div>
-            <p class="what">Documentation in <a href="https://github.com/google/adk-docs" class="repo">google/adk-docs</a>, including the Go plugin documentation for BigQuery Agent Analytics, and work on the <code>agentanalytics</code> package in <a href="https://github.com/google/adk-go" class="repo">google/adk-go</a>.</p>
-            <p class="record">27 pull requests merged to adk-docs and 18 to adk-go, from the Google work account.</p>
+            <p class="what">An OpenTelemetry Collector exporter that writes OTLP traces, logs, and metrics to BigQuery through the Storage Write API. Views remove duplicate rows at read time. I also send fixes upstream to <a href="https://github.com/open-telemetry/opentelemetry-collector-contrib" class="nowrap">opentelemetry-collector-contrib</a>.</p>
           </div>
         </li>
         <li>
           <div>
-            <h3><a href="https://github.com/haiyuan-eng-google/bigquery_agent_analytics_skill">BigQuery Agent Analytics skill</a></h3>
-            <p class="kind">Agent skill</p>
+            <h3>ADK &amp; LangGraph integrations</h3>
+            <p class="kind">Go and Python · contributor</p>
           </div>
           <div>
-            <p class="what">A prompt-only skill, with no server to run, that gives AI coding assistants ready-made queries and an analysis method for BigQuery Agent Analytics data.</p>
-            <p class="record">Ships with 5 base CTEs, 8 ready-to-run analytics queries and 11 diagnostic patterns.</p>
+            <p class="what">The <code>agentanalytics</code> package in <a href="https://github.com/google/adk-go" class="nowrap">google/adk-go</a>, observability guides on <a href="https://adk.dev/observability/bigquery-agent-analytics/">adk.dev</a>, and <code>BigQueryCallbackHandler</code> updates in <a href="https://github.com/langchain-ai/langchain-google" class="nowrap">langchain-ai/langchain-google</a>.</p>
+          </div>
+        </li>
+      </ul>
+
+      <p class="tier-label tier-gap">Tools &amp; extensions</p>
+      <ul class="ledger compact">
+        <li>
+          <div>
+            <h3><a href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-Plugins">BigQuery Agent Analytics Plugins</a></h3>
+            <p class="kind">TypeScript and Python · main contributor</p>
+          </div>
+          <div>
+            <p class="what">Plugins that record coding-agent sessions (Claude Code and others) in the same <code>agent_events</code> schema. They write in the background, so the developer never waits on BigQuery.</p>
           </div>
         </li>
         <li>
           <div>
             <h3><a href="https://github.com/haiyuan-eng-google/bqx-cli">dcx</a></h3>
-            <p class="kind">Rust</p>
+            <p class="kind">Rust · author</p>
           </div>
           <div>
-            <p class="what">An agent-native command-line tool for BigQuery, Spanner, AlloyDB, Cloud SQL and Looker, with structured JSON output and typed errors.</p>
-            <p class="record">Its analytics commands wrap the BigQuery Agent Analytics SDK.</p>
+            <p class="what">One command-line tool for BigQuery, Spanner, AlloyDB, Cloud SQL, and Looker, with compact JSON output for scripts and a built-in MCP server for agents.</p>
           </div>
         </li>
       </ul>
-      <p class="fine">Counts are pull requests opened from his two GitHub accounts, as of <time datetime="2026-11-10">2026-11-10</time>. Many were produced with an AI agent team under his direction.</p>
+
+      <p class="fine">I use AI coding agents for much of the implementation, and I am responsible for the architecture, verification, and what gets merged. My work account on GitHub is <a href="https://github.com/haiyuan-eng-google"><code>haiyuan-eng-google</code></a>; many of my SDK commits and personal essays live under <a href="https://github.com/caohy1988"><code>caohy1988</code></a>.</p>
     </div>
   </section>
 
-  <section class="row" aria-labelledby="open-source-h">
-    <h2 id="open-source-h">Open source</h2>
-    <div>
-      <ul class="ledger">
-        <li>
-          <div>
-            <h3 class="handle"><a href="https://github.com/haiyuan-eng-google">haiyuan-eng-google</a></h3>
-            <p class="kind">Google work</p>
-          </div>
-          <div>
-            <p class="what">Pull requests to the GoogleCloudPlatform and google repositories above, and the home of dcx and the BigQuery Agent Analytics skill.</p>
-            <p class="record">166 pull requests merged.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3 class="handle"><a href="https://github.com/caohy1988">caohy1988</a></h3>
-            <p class="kind">Personal</p>
-          </div>
-          <div>
-            <p class="what">Most of the SDK pull requests (275 of the 321 opened) and the repository behind this site.</p>
-            <p class="record">687 pull requests merged.</p>
-          </div>
-        </li>
-      </ul>
-      <p class="fine">Across the two accounts, 853 pull requests have been merged as of <time datetime="2026-11-10">2026-11-10</time>.</p>
-    </div>
-  </section>
-
-  <section class="row" aria-labelledby="site-h">
-    <h2 id="site-h">On this site</h2>
+  <section class="row" id="writing" aria-labelledby="writing-h">
+    <h2 id="writing-h">Selected writing</h2>
     <ul class="ledger">
       <li>
-        <h3><a href="/research/tl-agent-era/">Technical leadership in the AI agent era</a></h3>
-        <p class="what">His reading of the growth path from team to cross-team and area-level technical leadership, now that agents do much of the producing.</p>
+        <div>
+          <h3><a href="https://medium.com/google-cloud/your-agent-events-table-is-also-a-test-suite-999fbef885ed">Your BigQuery Agent Analytics Table Is Also a Test Suite<span class="ext" aria-hidden="true">&#8599;</span></a></h3>
+          <p class="kind">Google Cloud Community</p>
+        </div>
+        <div>
+          <p class="what">Turning production <code>agent_events</code> traces into CI regression checks.</p>
+        </div>
       </li>
       <li>
-        <h3><a href="/research/harness/">Agent harness playbook</a></h3>
-        <p class="what">How his team of AI agents is organized and run: who does what, how an ask becomes a published brief or a merged change, and the rules that keep the work checkable and safe.</p>
+        <div>
+          <h3><a href="/research/durable-agents/">Durable running agents, explained</a></h3>
+          <p class="kind">Systems study</p>
+        </div>
+        <div>
+          <p class="what">Illustrated comparison of 26 durable execution and long-running agent systems.</p>
+        </div>
       </li>
       <li>
-        <h3><a href="/research/durable-agents/">Durable running agents, explained</a></h3>
-        <p class="what">An independent illustrated study of durable running agents, with 26 systems compared.</p>
-      </li>
-      <li>
-        <h3><a href="/research/coding-agent-mod-bqaa/">A coding-agent mod for BigQuery Agent Analytics</a></h3>
-        <p class="what">A mod that turns coding-agent sessions, turns, model requests and tool calls into <code>agent_events</code> rows and writes them from the background, so no hook waits on BigQuery.</p>
-      </li>
-      <li>
-        <h3><a href="/research/">The Field Brief</a></h3>
-        <p class="what">A daily ranked watch on agent analytics. Public sources only.</p>
-      </li>
-      <li>
-        <h3><a href="/research/stories/">BigQuery Agent Analytics stories</a></h3>
-        <p class="what">Customer posts, talks and essays that explicitly feature BigQuery Agent Analytics, plus a short product progress check.</p>
+        <div>
+          <h3><a href="/research/tl-agent-era/">Technical leadership in the AI agent era</a></h3>
+          <p class="kind">Leadership</p>
+        </div>
+        <div>
+          <p class="what">Why output volume stops measuring engineering impact once agents do the typing.</p>
+        </div>
       </li>
     </ul>
   </section>
@@ -320,15 +685,16 @@
   <section class="row background" aria-labelledby="background-h">
     <h2 id="background-h">Background</h2>
     <div>
-      <p>Before this work he did physics and materials research. His public LinkedIn profile lists 10 journal papers from 2012 to 2016, in Physical Review Letters, Nature Communications, Scientific Reports and other journals. One of them, a first-author paper in Physical Review B, was named a 2015 Web of Science Highly Cited Paper.</p>
-      <p>The profile also lists him as a referee for <em>Nanoscale</em> and a member of the American Physical Society.</p>
+      <p>I studied physics at Fudan University: a B.S. in 2010, then a Ph.D. in theoretical and computational physics (2010&ndash;2015), where I simulated single-layer iron selenide (FeSe) superconductors from first principles. I then earned an M.S. in data science at Columbia University (2015&ndash;2016), completed a Data Scientist internship at Tapad, and spent a year as a researcher at Columbia University Medical Center before joining Microsoft.</p>
+      <p>From 2012 to 2016, I co-authored 10 peer-reviewed papers in physics and materials research, including a first-author <em>Physical Review B</em> paper named a 2015 Web of Science Highly Cited Paper and co-authored papers in <em>Physical Review Letters</em> and <em>Nature Communications</em>.</p>
+      <p class="resume-note">Complete dates, patent numbers, and academic details are in my <a href="haiyuan-cao-resume.pdf" type="application/pdf">two-page résumé (PDF)</a>.</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="shell">
-    <p>© Haiyuan Cao · Personal views. No confidential employer material.</p>
+    <p>&copy; 2026 Haiyuan Cao · Personal site; views are my own.</p>
   </div>
 </footer>
 </body>
