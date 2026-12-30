@@ -10,7 +10,7 @@ from __future__ import annotations
 import okf_bq_graph.job_audit as JA
 from okf_bq_graph.authz import SA_ALIAS
 
-SA = "okf-receipt-restricted@test-project-0728-467323.iam.gserviceaccount.com"
+SA = "okf-receipt-restricted@example-gcp-project.iam.gserviceaccount.com"
 OP = "operator@example.test"
 
 

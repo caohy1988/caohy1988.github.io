@@ -34,7 +34,7 @@ def test_multi_page_discovery_returns_the_exact_pin_and_concept():
     gets = [c for c in rd.calls if c[0] == "get"]
     assert gets == [("get", CFG.entry, "ALL")]
     assert [c[3] for c in rd.calls if c[0] == "list"] == [None, "p1", "p2"]
-    assert seed.authored_aspects == ["201486563047.us-central1.okf", "655216118709.global.overview"]
+    assert seed.authored_aspects == ["123456789012.us-central1.okf", "655216118709.global.overview"]
     rec = seed.record()
     assert rec["status"] == "OK" and rec["mode"] == "catalog-mock" and "not a live Catalog read" in rec["note"]
     assert len(seed.raw_entry_sha256) == 64 and len(seed.discovery["list_sha256"]) == 3
@@ -144,7 +144,7 @@ def test_empty_or_non_object_aspect_data_is_invalid():
 def test_returned_entry_name_or_type_must_match():
     e = C.sample_entry(); e["name"] = OTHER[0]
     assert C.read_seed(reader(entry=e), CFG).status == "ENTRY_MISMATCH"
-    e = C.sample_entry(); e["entryType"] = "projects/201486563047/locations/us-central1/entryTypes/generic"
+    e = C.sample_entry(); e["entryType"] = "projects/123456789012/locations/us-central1/entryTypes/generic"
     assert C.read_seed(reader(entry=e), CFG).status == "ENTRY_MISMATCH"
 
 

@@ -16,7 +16,7 @@
         "<dt>asked</dt><dd>“How many widgets are in stock?”</dd>" +
         "<dt>session_id</dt><dd><code>7e352c34-4c1c-4395-acd5-fb3c8f215346</code></dd>" +
         "<dt>eval_id</dt><dd><code>7e352c34</code></dd>" +
-        "<dt>real trace</dt><dd><code>test-project-0728-467323.bqaa_e2e_real.agent_events</code></dd>" +
+        "<dt>real trace</dt><dd><code>example-gcp-project.bqaa_e2e_real.agent_events</code></dd>" +
         "</dl>",
       note: "This is a real ADK session, not a toy. The customer asked a stock question. Then nothing."
     },
@@ -44,7 +44,7 @@
       body:
         '<span class="codeblock-label">CLI — static sample, not executed</span>' +
         '<div class="codeblock">$ bq-agent-sdk evalbench-native-import \\\n' +
-        "    --source-table test-project-0728-467323.bqaa_e2e_real.agent_events \\\n" +
+        "    --source-table example-gcp-project.bqaa_e2e_real.agent_events \\\n" +
         "    --job-id mvp-e2e-real-traces \\\n" +
         "    --target-dataset bqaa \\\n" +
         "    --session-id 7e352c34-4c1c-4395-acd5-fb3c8f215346 \\\n" +

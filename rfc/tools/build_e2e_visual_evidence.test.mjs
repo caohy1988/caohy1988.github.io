@@ -48,7 +48,7 @@ test("full job references agree with the plan's identity anchors", () => {
   for (const id of ["okf_cc_kp_20260915t082018z_0387_merge_head_b402d3731b67", "okf_cc_e2e-20260915t082049z-34e6ed72_retrieval_walk_7f2f49791577", "okf_rcpt_a783c736b3ac936351bef069_22e00a1dd6cb4fc8", "okf_rcpt_d2472cd6fef3b214eb39c20d_2a2706019e808fcb"]) {
     const j = find(id);
     assert.ok(j, id);
-    assert.equal(j.project, "test-project-0728-467323");
+    assert.equal(j.project, "example-gcp-project");
     assert.equal(j.location, "US");
   }
   assert.equal(find("okf_rcpt_d2472cd6fef3b214eb39c20d_2a2706019e808fcb").output_job, null, "substitution output.job stays null");

@@ -10,9 +10,9 @@
   var current = 1;
   var D = null;
 
-  var PROJECT = "test-project-0728-467323";
+  var PROJECT = "example-gcp-project";
   var TABLE = PROJECT + ".okf_rfc_demo.agent_events";
-  var OPERATOR = "raincoatrun@gmail.com";
+  var OPERATOR = "operator@example.com";
   var S_OBS = "f21ee192-d989-4c38-894f-66b6b82eaf18";
   var S_CON = "04fa3d56-f2f1-413e-8c2b-ec116835af84";
   var S_OBS2 = "1e6dfed7-27ce-4c4d-b2e7-c45de7c241d1";
@@ -430,7 +430,7 @@
       "</div>" +
       '<details class="nn"><summary>IAM contract · spec.md §1.3 · three service accounts, resource-specific grants, seven negative checks · RFC text only</summary><div class="nn-b">' +
       '<table class="iam"><thead><tr><th>Principal</th><th>Resource</th><th>Grant</th><th>Status today</th></tr></thead><tbody>' +
-      iamRow("operator, this capture (raincoatrun@gmail.com)", "project (Owner) · dataset okf_rfc_demo (OWNER)", "ran every bq, gcloud, curl and sample-script call in the default gcloud configuration; no service account created, nothing granted, nothing revoked", "live", "every job in bq_jobs_identity.json carries this user_email") +
+      iamRow("operator, this capture (operator@example.com)", "project (Owner) · dataset okf_rfc_demo (OWNER)", "ran every bq, gcloud, curl and sample-script call in the default gcloud configuration; no service account created, nothing granted, nothing revoked", "live", "every job in bq_jobs_identity.json carries this user_email") +
       iamRow("bootstrap operator, Phase A (human Owner)", "project · dataset okf_rfc_demo · each SA", "time-boxed roleAdmin, projectIamAdmin, serviceAccountAdmin, catalogAdmin, aspectTypeOwner, dataset dataOwner; Token Creator per SA; all setup-only roles to be revoked after the tape", "rfc", "not done; no time-boxing, no SA, no binding yet") +
       iamRow("okf-setup (one-time)", "project · dataset", "catalogEditor + aspectTypeOwner for type/group creation; dataOwner + jobUser for DDL and seeds; then every role must be revoked (checks 6, 7)", "rfc", "not created; the operator (not okf-setup) ran the DDL") +
       iamRow("okf-sync-writer-okf-rfc-demo", "EntryGroup okf-rfc-demo · EntryType okf-bundle · AspectTypes okf, okf-context-runtime · nine tables", "catalogEditor on the group; entryTypeUser; aspectTypeUser ×2; dataEditor per table (no dataset grant, so agent_events is unreachable); jobUser", "rfc", "not created") +

@@ -6,7 +6,7 @@
 4. **Closing**: blockquote, pilot paragraph, two asks and four roles (A7).
 5. **Gate tooling**: `rfc/tools/rfc_skim_check.mjs` gains `--window`, `--tokens`, `--max-rendered`, `--max-minutes` flags (defaults keep the landing gate identical); new `tests/test_rfc_detailed_align.py` (G2, G3).
 6. **Verify**: word counter; skim check for both pages; routes; site-nav sync and browser check; demo checkers; targeted pytest (links, fact-select, ceilings, exec-skim, detailed-align); full suite; screenshots of the detailed first screen at 1280 and 375.
-7. **Ship**: results below; push `feat/rfc-detailed-align`; PR against `main`; vault note under `Ship/rfc/`; Astra review. No merge.
+7. **Ship**: results below; push `feat/rfc-detailed-align`; PR against `main`; RFC summary note recorded; review requested. No merge.
 
 ## Result (filled in at delivery)
 

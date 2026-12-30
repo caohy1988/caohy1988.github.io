@@ -14,7 +14,7 @@ class QwenAuditRuns(unittest.TestCase):
         return json.dumps({
             "version": 1, "sessionId": sid,
             "timestamp": int(datetime(2026, 10, day, 3, tzinfo=cab.PT).timestamp() * 1000),
-            "models": {"qwen/qwen3.8-max-0902": {"requests": 1}},
+            "models": {"qwen-backup-model": {"requests": 1}},
             "job_type": job_type,
         })
 
@@ -62,7 +62,7 @@ class QwenAuditRuns(unittest.TestCase):
             (home / ".dsh").mkdir()
             (home / ".dsh" / ".env").write_text("OPENROUTER_API_KEY=fixture-key\n")
             (home / ".qwen" / "settings.json").write_text(json.dumps({
-                "model": {"name": "qwen/qwen3.8-max-0902"}}))
+                "model": {"name": "qwen-backup-model"}}))
             binary = home / "qwen"
             binary.write_text("#!/bin/sh\necho 0.26.1\n")
             binary.chmod(0o700)
@@ -72,7 +72,7 @@ class QwenAuditRuns(unittest.TestCase):
                 del record["job_type"]
                 record.update(project="private-project", startTime=record["timestamp"] - 1000,
                               durationMs=1000, totalLatencyMs=500, files={}, skills={}, tools={})
-                record["models"]["qwen/qwen3.8-max-0902"].update(
+                record["models"]["qwen-backup-model"].update(
                     inputTokens=25000, cachedTokens=0, outputTokens=10,
                     thoughtsTokens=0, totalTokens=25010, totalLatencyMs=500)
                 records.append(json.dumps(record))

@@ -4,8 +4,8 @@ and the Kimi config.toml parser.
 
     python3 test_qwen_usage.py
 
-Synthetic records, a temp HOME, a fake qwen binary and a fake curl; never reads the real ~/.qwen,
-~/.dsh or ~/.kimi-code, never touches the network or the real snapshot.json / index.html.
+Synthetic records, a temp HOME, a fake qwen binary and a fake curl; never reads real local qwen,
+dsh or kimi-code directories, never touches the network or the real snapshot.json / index.html.
 """
 import json
 import os
@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import collect_and_build as cab  # noqa: E402
 
 PT = cab.PT
-MODEL = "qwen/qwen3.8-max-0902"
+MODEL = "qwen-backup-model"
 PROJECT = "/Users/someone/private-client-project"
 SID = "0b7f3c1e-5d2a-4c39-9e61-7a8b9c0d1e2f"
 OR_KEY = "sk-or-v1-FAKEFAKEFAKE0123456789abcdef0123456789"
@@ -320,7 +320,7 @@ assert cab.qwen_settings_model(sp) is None and cab.qwen_settings_model(TMP / "mi
 
 # 10. Kimi config.toml: top-level default_model + [thinking] effort, via tomllib and the 3.9 scanner
 KIMI_TOML = """default_plan_mode = false
-default_model = "kimi-code/k3.1-pro"   # 2026-10-24 default
+default_model = "kimi-code/model.1-pro"   # 2026-10-24 default
 telemetry = false
 
 [loop_control]
@@ -340,23 +340,23 @@ effort = "max"
 model = "k3"
 default_effort = "low"
 
-[models."kimi-code/k3.1-pro"]
-model = "k3.1-pro"
+[models."kimi-code/model.1-pro"]
+model = "model.1-pro"
 support_efforts = [ "low", "high", "max" ]
 default_effort = "max"
 """
-WANT = {"default_model": "kimi-code/k3.1-pro", "effort": "max"}
+WANT = {"default_model": "kimi-code/model.1-pro", "effort": "max"}
 NONE = {"default_model": None, "effort": None}
-TAIL = 'default_model = "kimi-code/k3.1-pro"\n[thinking]\neffort = "max"\n'
+TAIL = 'default_model = "kimi-code/model.1-pro"\n[thinking]\neffort = "max"\n'
 VALID = [  # (valid TOML, expected); both parsers must agree on every one
     (KIMI_TOML, WANT),
     (KIMI_TOML.replace("\n", "\r\n"), WANT),
-    ('default_model = "kimi-code/k3.1-pro"\n# Example: """multiline"""\n[thinking]\neffort = "max"\n', WANT),
-    ('"default_model" = "kimi-code/k3.1-pro"\n["thinking"]\n\'effort\' = "max"\n', WANT),  # quoted keys
-    ("default_model = 'kimi-code/k3.1-pro' # literal, comment\n[ thinking ]   # spaced header\neffort='max'#tight\n", WANT),
-    ('default_model = "kimi-code/k3\\u002e1-pro"\nthinking.effort = "max"\n', WANT),  # escape; dotted key
-    ('default_model = "kimi-code/k3.1-pro"\nthinking = { enabled = true, effort = "max" }\n', WANT),  # inline table
-    ('default_model = """\nkimi-code/k3.1-pro"""\n[thinking]\neffort = \'\'\'max\'\'\'\n', WANT),  # one-line multi-line strings
+    ('default_model = "kimi-code/model.1-pro"\n# Example: """multiline"""\n[thinking]\neffort = "max"\n', WANT),
+    ('"default_model" = "kimi-code/model.1-pro"\n["thinking"]\n\'effort\' = "max"\n', WANT),  # quoted keys
+    ("default_model = 'kimi-code/model.1-pro' # literal, comment\n[ thinking ]   # spaced header\neffort='max'#tight\n", WANT),
+    ('default_model = "kimi-code/model\\u002e1-pro"\nthinking.effort = "max"\n', WANT),  # escape; dotted key
+    ('default_model = "kimi-code/model.1-pro"\nthinking = { enabled = true, effort = "max" }\n', WANT),  # inline table
+    ('default_model = """\nkimi-code/model.1-pro"""\n[thinking]\neffort = \'\'\'max\'\'\'\n', WANT),  # one-line multi-line strings
     # look-alike lines inside unrelated values or comments cannot shadow the real keys
     ('notes = """\ndefault_model = "evil/shadow"\n[thinking]\neffort = "low"\n"""\n' + TAIL, WANT),
     ("notes = '''\n[thinking]\neffort = 'low'\n'''\n" + TAIL, WANT),
@@ -365,31 +365,31 @@ VALID = [  # (valid TOML, expected); both parsers must agree on every one
      'esc = "a \\" [thinking] \\\\"\nwhen = 1979-05-27 07:32:00Z\n' + TAIL, WANT),
     ('[thinking]\neffort = "max"\n[thinking.sub]\neffort = "low"\n', dict(NONE, effort="max")),
     ('[thinking.sub]\nx = 1\n[thinking]\neffort = "max"\n', dict(NONE, effort="max")),  # super-table declared later
-    ('default_model = "kimi-code/k3.1-pro"\n[[hooks]]\n[hooks.sub]\nx = 1\n[[hooks]]\n[hooks.sub]\nx = 2\n'
+    ('default_model = "kimi-code/model.1-pro"\n[[hooks]]\n[hooks.sub]\nx = 1\n[[hooks]]\n[hooks.sub]\nx = 2\n'
      '[thinking]\neffort = "max"\n', WANT),  # a sub-table per array entry
-    ('default_model = "kimi-code/k3.1-pro"\nfruit.apple = "red"\n[fruit.texture]\nsmooth = true\n'
+    ('default_model = "kimi-code/model.1-pro"\nfruit.apple = "red"\n[fruit.texture]\nsmooth = true\n'
      '[thinking]\neffort = "max"\n', WANT),  # a sub-table of a dotted-key table
     (TAIL.replace("[thinking]", '[hooks.sub]\ndefault_model = "evil/in-table"\n[thinking]'), WANT),
-    ('default_model = "kimi-code/k3.1-pro"\n[[thinking]]\neffort = "low"\n', dict(WANT, effort=None)),  # array of tables
+    ('default_model = "kimi-code/model.1-pro"\n[[thinking]]\neffort = "low"\n', dict(WANT, effort=None)),  # array of tables
     ('["thinking.x"]\neffort = "low"\n', NONE),  # a quoted key with a dot is one key
     ('effort = "high"\n[models."kimi-code/k3"]\ndefault_model = "kimi-code/k3"\n', NONE),  # neither key where it counts
     ('default_model = "bad id; rm -rf /"\n[thinking]\neffort = "MAX!"\n', NONE),  # fail the id / effort regex
     ('default_model = """kimi-code/k3\nsecond line"""\n', NONE),
     ("telemetry = false\n", NONE),
     # multi-line basic strings decode like tomllib: escapes, line-ending backslash, first newline trimmed
-    ('default_model = """kimi-code/k3\\u002e1-pro"""\n[thinking]\neffort = "max"\n', WANT),  # review r2 repro
-    ('default_model = """kimi-code/k3\\U0000002e1-pro"""\n[thinking]\neffort = """\\\n    max"""\n', WANT),
-    ('default_model = """\\\n    kimi-code/\\\n    k3.1-pro"""\n' + TAIL[TAIL.index("["):], WANT),
-    ('default_model = """kimi-code/\\   \n\n  k3.1-pro"""\n' + TAIL[TAIL.index("["):], WANT),  # spaces, blank line
-    ('default_model = """\\\r\n  kimi-code/k3.1-pro"""\r\n[thinking]\r\neffort = "max"\r\n', WANT),  # CRLF
+    ('default_model = """kimi-code/model\\u002e1-pro"""\n[thinking]\neffort = "max"\n', WANT),  # review r2 repro
+    ('default_model = """kimi-code/model\\U0000002e1-pro"""\n[thinking]\neffort = """\\\n    max"""\n', WANT),
+    ('default_model = """\\\n    kimi-code/\\\n    model.1-pro"""\n' + TAIL[TAIL.index("["):], WANT),
+    ('default_model = """kimi-code/\\   \n\n  model.1-pro"""\n' + TAIL[TAIL.index("["):], WANT),  # spaces, blank line
+    ('default_model = """\\\r\n  kimi-code/model.1-pro"""\r\n[thinking]\r\neffort = "max"\r\n', WANT),  # CRLF
     ('note = """a \\"quoted\\" \\\\ path"""\n' + TAIL, WANT),
     ('default_model = """kimi-code/k3\\n"""\n', NONE),  # decodes to a value with a newline: fails the id regex
-    ("default_model = '''kimi-code/k3\\u002e1-pro'''\n", NONE),  # literal: no escapes, so a backslash stays
+    ("default_model = '''kimi-code/model\\u002e1-pro'''\n", NONE),  # literal: no escapes, so a backslash stays
 ]
 INVALID = [  # both parsers refuse the whole file, so nothing is read from it
-    'default_model = "kimi-code/k3"\ndefault_model = "kimi-code/k3.1-pro"\n',
-    'default_model = "kimi-code/k3.1-pro" junk\n',
-    'default_model = "kimi-code/k3.1-pro\n',
+    'default_model = "kimi-code/k3"\ndefault_model = "kimi-code/model.1-pro"\n',
+    'default_model = "kimi-code/model.1-pro" junk\n',
+    'default_model = "kimi-code/model.1-pro\n',
     'notes = """never closed\n' + TAIL,
     '[thinking]\neffort = "max"\n[thinking]\nenabled = true\n',
     "default_model = \n",
@@ -400,12 +400,12 @@ INVALID = [  # both parsers refuse the whole file, so nothing is read from it
     'default_model = "kimi-code/k3"\ndefault_model.x = 1\n',  # a value extended by a dotted key
     'thinking.effort.x = 1\nthinking.effort = "max"\n',  # a dotted-key table overwritten by a value
     '[thinking.effort]\nx = 1\n[thinking]\neffort = "max"\n',  # a header table overwritten by a value
-    'default_model = "kimi-code/k3.1-pro"\r[thinking]\neffort = "max"\n',  # bare CR
+    'default_model = "kimi-code/model.1-pro"\r[thinking]\neffort = "max"\n',  # bare CR
     'default_model = """kimi-code/k3\\q"""\n',  # unknown escape
     'default_model = """kimi-code/k3\\u002"""\n',  # short \u
     'default_model = """\\uD800"""\n',  # surrogate: not a Unicode scalar value
     'default_model = """kimi \\  x"""\n',  # backslash, spaces, then text: not a line ending
-    'default_model = "kimi-code/k3\\u 02e1-pro"\n',  # \u needs exactly 4 hex digits (int() would take " 02e")
+    'default_model = "kimi-code/model\\u 02e1-pro"\n',  # \u needs exactly 4 hex digits (int() would take " 02e")
     'default_model = "kimi-code/k3\\uD800"\n',
 ]
 modes = [False] + ([True] if cab.tomllib is not None else [])  # 3.9: the scanner only
@@ -418,11 +418,11 @@ for use_toml in modes:
         assert got["default_model"] is None and got["effort"] is None and "config_error" in got, (use_toml, doc, got)
 
 kc = cab.read_kimi_config()
-assert kc["default_model"] is None and kc["config_error"] == "~/.kimi-code/config.toml not found", kc
+assert kc["default_model"] is None and kc["config_error"] == "<local-config> not found", kc
 (TMP / ".kimi-code").mkdir()
 (TMP / ".kimi-code" / "config.toml").write_text(KIMI_TOML)
 kc = cab.read_kimi_config()
-assert (kc["default_model"], kc["effort"], kc["config_source"]) == ("kimi-code/k3.1-pro", "max", "~/.kimi-code/config.toml")
+assert (kc["default_model"], kc["effort"], kc["config_source"]) == ("kimi-code/model.1-pro", "max", "<local-config>")
 
 
 # 11. collect_kimi carries the model on the live-API path and on the fallback path
@@ -440,10 +440,10 @@ cred.parent.mkdir(parents=True)
 cred.write_text(json.dumps({"access_token": KIMI_TOKEN}))
 k = cab.collect_kimi()
 assert k["status"] == "ok" and k["used_percent"] == 60.0, k
-assert (k["default_model"], k["effort"]) == ("kimi-code/k3.1-pro", "max"), k
+assert (k["default_model"], k["effort"]) == ("kimi-code/model.1-pro", "max"), k
 cred.unlink()
 k = cab.collect_kimi()  # no credentials → vault-marker fallback (its status depends on /tmp logs; not asserted)
-assert k["source"].startswith("Wiki/Daily") and (k["default_model"], k["effort"]) == ("kimi-code/k3.1-pro", "max"), k
+assert k["source"].startswith("daily-logs") and (k["default_model"], k["effort"]) == ("kimi-code/model.1-pro", "max"), k
 cred.write_text(json.dumps({"access_token": KIMI_TOKEN}))
 
 # 12. main(): snapshot.json + index.html carry the Qwen card and the Kimi model; nothing private leaks
@@ -460,10 +460,10 @@ snap = json.loads(snap_text)
 html = (cab.HERE / "index.html").read_text()
 assert snap["qwen"]["usage"]["windows"]["all_time"]["est_cost_usd"] == 0.042968, snap["qwen"]
 assert snap["qwen"]["trial"]["setup_test_sessions"] == 1 and snap["qwen"]["pricing"]["label"] == "estimated, list price"
-assert (snap["kimi"]["default_model"], snap["kimi"]["effort"]) == ("kimi-code/k3.1-pro", "max")
+assert (snap["kimi"]["default_model"], snap["kimi"]["effort"]) == ("kimi-code/model.1-pro", "max")
 assert '<section class="card" id="qwen">' in html and "<h2>Qwen Code</h2>" in html
 assert "qwen --version · OpenRouter Qwen3.8-Max" in html and "24,755" in html
-assert "model <strong>kimi-code/k3.1-pro</strong> · effort <strong>max</strong>" in html
+assert "model <strong>kimi-code/model.1-pro</strong> · effort <strong>max</strong>" in html
 assert_private("snapshot.json", snap_text)
 assert_private("index.html", html)
 

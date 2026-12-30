@@ -2,7 +2,7 @@
 
 **Question.** Can BigQuery Graph (GA GQL, Enterprise capacity) preserve the useful semantics of Acme's OKF graph and perform
 seed-plus-two-hop governed retrieval within an analytical agent's operating envelope, at an honest Enterprise cost?
-Plans: intent / spec / plan in `/tmp/okf-spikes/graph/` (vault copies `Ship/rfc/2026-09-05-spike-graph-*.md`).
+Plans: spike intent, spec, and plan notes (2026-09-05).
 Joint framing: `JOINT_final.md` (parallel-spike, receipts-gated). **Results: [`evidence/report.md`](./evidence/report.md).**
 
 This is an experimental module, not a production serving-tier commitment. It does not implement or substitute for a
@@ -36,7 +36,7 @@ result-bound receipt; the sanctioned SQL it returns is retrieval evidence only (
 | `tests/` | `test_compile.py`, `test_oracle.py`, `test_retrieve.py` (contract runs against oracle by default; `OKF_LIVE_ENGINE=gql|fallback` runs it live); `test_catalog.py`, `test_catalog_publication.py`, `test_catalog_lifecycle.py`, `test_catalog_live.py` + the catalog cases in `test_chain.py` (all hermetic, injected Catalog responses / fake cloud) |
 | `evidence/` | Raw captures: capacity gate, smoke jobs, projection, publish log, integration/governance JSON, `requests.jsonl`, `summary.json`, `cost.json`, comparison, report |
 
-Source pin: `/Users/haiyuancao/knowledge-catalog/okf/bundles/acme_retail` @ knowledge-catalog `31da799a9aef176df12e91abbd119ea9385b75ec`
+Source pin: `/path/to/local/knowledge-catalog/okf/bundles/acme_retail` @ knowledge-catalog `31da799a9aef176df12e91abbd119ea9385b75ec`
 (17 markdown files + 2 artifacts; per-file SHA-256 in `evidence/projection_acme.json`). Publication id
 `pub_190192147fd7fd78` is derived from the source manifest digest, not from PR 474's observation publication.
 
@@ -913,12 +913,12 @@ Acme compiles to 44 nodes / 109 edges / 22 sections, 0 stubs; `bundle_b` to 17 /
 ```bash
 cd rfc/spikes/bq-graph
 python3 -m venv .venv && . .venv/bin/activate && pip install -e '.[dev]'
-gcloud auth login && gcloud auth application-default login && gcloud config set project test-project-0728-467323
+gcloud auth login && gcloud auth application-default login && gcloud config set project example-gcp-project
 export OKF_ACME_ROOT=/path/to/knowledge-catalog/okf/bundles/acme_retail     # pinned at commit 31da799 (tests skip if absent)
 export OKF_OPERATOR_EMAIL=$(gcloud config get-value account)                # used for job filtering and policy grants; never committed
 # one-time: dataset + remote embedding model (needs an existing BigQuery→Vertex connection with roles/aiplatform.user)
 bq mk --dataset --location=US --default_table_expiration=1209600 okf_graph_spike_20260905
-bq query --use_legacy_sql=false "CREATE MODEL IF NOT EXISTS okf_graph_spike_20260905.text_embedding REMOTE WITH CONNECTION \`test-project-0728-467323.us.bq-llm\` OPTIONS (ENDPOINT='text-embedding-005')"
+bq query --use_legacy_sql=false "CREATE MODEL IF NOT EXISTS okf_graph_spike_20260905.text_embedding REMOTE WITH CONNECTION \`example-gcp-project.us.bq-llm\` OPTIONS (ENDPOINT='text-embedding-005')"
 ```
 
 ## Run

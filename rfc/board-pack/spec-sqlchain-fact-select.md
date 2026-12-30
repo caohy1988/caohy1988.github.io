@@ -22,7 +22,7 @@ number, a boolean, a list of strings or a name→count map; no nested records.
 | `synthetic` | `true` |
 | `customer_data` | `none` plus the sentence that the Alder cohort has never been selected and is a customer dependency |
 | `scope` | engineering comparison only; 14 invented rows measure the chain's overhead, not fact-scan latency or cost at any customer scale; USD only, the FX table is empty |
-| `dataset`, `location` | `test-project-0728-467323.okf_receipt_spike_20260905`, `US` |
+| `dataset`, `location` | `example-gcp-project.okf_receipt_spike_20260905`, `US` |
 | `tables` | the seven table names, sorted |
 | `sdk_pin` | `6719eb535667963fa640dd4535e508b550eb6cb1` |
 | `fixture_path`, `fixture_sha256`, `fixture_bytes` | `examples/okf_attested_computation/fixtures/fixture.sql`, `940aacdc125a64c7ef88fdfb6eb16677b072b4b77d19443632b4308c4fe5f124`, 3375 |
@@ -32,7 +32,7 @@ number, a boolean, a list of strings or a name→count map; no nested records.
 | `content_manifest_format`, `content_manifest_sha256` | `okf-fact-content/1`, `7264e7df6276463dc4ec7a6b179b87bff08aaa105660ea37611398fc197454f0` — the canonical schema-and-rows manifest derived from the fixture script (§2) |
 | `row_counts`, `row_count_total` | `fulfillment_cost 2, fx_daily_rates 0, order_lines 3, orders 3, payment_fees 2, products 2, shipment_cost 2`; 14 |
 | `expected_gross_margin_usd_2026_01` | `400` (from `expected.json` `approved_january`) |
-| `loaded_by_job`, `loaded_utc` | `test-project-0728-467323:US.bqjob_rb53f55e41faf967_000001a073eea67a_1` (13 child jobs, DONE); `2026-09-05T23:36:55Z` to `23:37:11Z` |
+| `loaded_by_job`, `loaded_utc` | `example-gcp-project:US.bqjob_rb53f55e41faf967_000001a073eea67a_1` (13 child jobs, DONE); `2026-09-05T23:36:55Z` to `23:37:11Z` |
 | `load_evidence` | the legacy-reconcile listing index keeps that job's query text as a 600-byte prefix only: it proves a fixture load at that time, not byte identity with `fixture_sha256` |
 | `live_materialization` | `UNVERIFIED: …` — no live read was made by this selection |
 | `historical_chain_equivalence` | `UNPROVEN: …` — the 2026-09-07 chain's released `$400.00 VERIFIED` equals `approved_january`, which is consistent with this content and proves no byte-equality |

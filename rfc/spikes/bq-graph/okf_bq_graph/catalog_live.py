@@ -1250,7 +1250,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap.add_argument("--live", action="store_true", help="required: this driver has no hermetic mode (tests inject fakes through B2Experiment)")
     ap.add_argument("--out", default="evidence/catalog-chain", help="evidence root; the run writes <out>/<run_id>/")
     ap.add_argument("--run-id", default=None, help="default b2-<utc stamp>-<hex4>; also names the owned dataset/entry prefix")
-    ap.add_argument("--acme-root", default=os.environ.get("OKF_ACME_ROOT", "/Users/haiyuancao/knowledge-catalog/okf/bundles/acme_retail"))
+    ap.add_argument("--acme-root", default=os.environ.get("OKF_ACME_ROOT", "/path/to/local/knowledge-catalog/okf/bundles/acme_retail"))
     ap.add_argument("--sdk-root", default=None)
     ap.add_argument("--timeout-s", type=float, default=30.0, help="per cloud operation (harness limit, not an SLO)")
     ap.add_argument("--wall-cap-s", type=float, default=1200.0, help="experiment phase; new mutations are refused once it expires")

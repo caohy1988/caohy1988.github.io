@@ -1,7 +1,9 @@
-# `live/` — captures read from `test-project-0728-467323` on 2026-09-03
+# `live/` — captures read from `example-gcp-project` on 2026-09-03
+
+Note: these transcripts are sanitized with placeholder account and project identifiers (`operator@example.com`, `example-gcp-project`, `123456789012`).
 
 Every file here was produced by one `bq`, `gcloud`, `curl`, or sample-script invocation run by the
-**operator** (`raincoatrun@gmail.com`, project Owner, dataset OWNER, default gcloud configuration).
+**operator** (`operator@example.com`, project Owner, dataset OWNER, default gcloud configuration).
 The Phase A service accounts (`okf-setup`, `okf-sync-writer-okf-rfc-demo`, `okf-runtime-reader`),
 the custom role, the table-level grants, the boundary probe, and the negative checks of
 `spec.md` §1.3 were **not** created for this capture; they are the Phase A follow-up. The page says
@@ -29,7 +31,7 @@ is the `INFORMATION_SCHEMA.JOBS_BY_USER` row set for every `okf_full_demo_%` job
 | `beat5_serve_stmt3.json` | STATEMENT 3, pin-or-fail-stale resolution for three handles | `NO_HEAD`, `AMBIGUOUS_LEGACY`, `FAIL_CLOSED` |
 | `beat5_serve_stmt4.json` | STATEMENT 4, `publications` | 3 rows, all `seeded_pre_phase_a` |
 | `beat5_serve_stmt5.json` | STATEMENT 5, `context_ref_resolution` view | 3 legacy rows, 0 phase_a rows |
-| `bq_jobs_identity.json` | `INFORMATION_SCHEMA.JOBS_BY_USER` for `okf_full_demo_%` | every row `user_email = raincoatrun@gmail.com` |
+| `bq_jobs_identity.json` | `INFORMATION_SCHEMA.JOBS_BY_USER` for `okf_full_demo_%` | every row `user_email = operator@example.com` |
 | `provenance_sessions_summary.json` | `bq show -j` of the summary job: job id, state, executed query text, raw SHA-256 of that text and of `sql/sessions_summary.sql` (byte-identical, no normalization), result file hash and columns | binds job ↔ query ↔ SQL file ↔ result; **not** an identity source (identity comes only from `bq_jobs_identity.json`) |
 
 ## Knowledge Catalog (Dataplex Universal Catalog), `us-central1`

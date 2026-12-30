@@ -1,5 +1,5 @@
 {
-  "project": "test-project-0728-467323",
+  "project": "example-gcp-project",
   "location": "US",
   "windows": [
     {
@@ -7,98 +7,98 @@
       "opened_at": "2026-09-05T23:43:43Z",
       "steps": [
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
           "rc": 0,
           "at": "2026-09-05T23:43:45Z",
-          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-05T23:43:45.716260Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-05T23:43:45.716260Z\"\n}",
+          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-05T23:43:45.716260Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-05T23:43:45.716260Z\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=test-project-0728-467323 --assignee_type=PROJECT --job_type=QUERY",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=example-gcp-project --assignee_type=PROJECT --job_type=QUERY",
           "rc": 0,
           "at": "2026-09-05T23:43:48Z",
-          "stdout": "{\n  \"assignee\": \"projects/test-project-0728-467323\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/6422525903903109563\",\n  \"state\": \"ACTIVE\"\n}",
+          "stdout": "{\n  \"assignee\": \"projects/example-gcp-project\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/6422525903903109563\",\n  \"state\": \"ACTIVE\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-05T23:43:51Z",
-          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-05T23:43:45.716260Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-05T23:43:45.716260Z\"\n  }\n]",
+          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-05T23:43:45.716260Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-05T23:43:45.716260Z\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-05T23:43:53Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/6422525903903109563\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/6422525903903109563\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-05T23:46:30Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/6422525903903109563\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/6422525903903109563\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation_assignment reservations/okf-graph-spike-20260905/assignments/6422525903903109563",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation_assignment reservations/okf-graph-spike-20260905/assignments/6422525903903109563",
           "rc": 1,
           "at": "2026-09-05T23:46:33Z",
           "stdout": "BigQuery error in rm operation: Failed to delete reservation assignment\n'reservations/okf-graph-spike-20260905/assignments/6422525903903109563': Could\nnot parse reservation assignment identifier: reservations/okf-graph-\nspike-20260905/assignments/6422525903903109563",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
           "rc": 1,
           "at": "2026-09-05T23:46:36Z",
-          "stdout": "BigQuery error in rm operation: Failed to delete reservation 'okf-graph-\nspike-20260905': Cannot delete reservation with assignments for Project ID:\n[test-project-0728-467323], Location: [US], and Assignment ID(s):\n[6422525903903109563]. Please delete the assignments first.",
+          "stdout": "BigQuery error in rm operation: Failed to delete reservation 'okf-graph-\nspike-20260905': Cannot delete reservation with assignments for Project ID:\n[example-gcp-project], Location: [US], and Assignment ID(s):\n[6422525903903109563]. Please delete the assignments first.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-05T23:46:39Z",
-          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-05T23:43:45.716260Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-05T23:43:45.716260Z\"\n  }\n]",
+          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-05T23:43:45.716260Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-05T23:43:45.716260Z\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-05T23:46:42Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/6422525903903109563\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/6422525903903109563\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-05T23:47:09Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/6422525903903109563\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/6422525903903109563\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation_assignment okf-graph-spike-20260905.6422525903903109563",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation_assignment okf-graph-spike-20260905.6422525903903109563",
           "rc": 0,
           "at": "2026-09-05T23:47:12Z",
           "stdout": "Reservation assignment 'okf-graph-spike-20260905.6422525903903109563' successfully deleted.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
           "rc": 0,
           "at": "2026-09-05T23:47:15Z",
           "stdout": "Reservation 'okf-graph-spike-20260905' successfully deleted.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-05T23:47:17Z",
           "stdout": "No reservations found.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-05T23:47:20Z",
           "stdout": "No reservation assignments found.",
@@ -115,63 +115,63 @@
       "opened_at": "2026-09-06T00:07:32Z",
       "steps": [
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
           "rc": 0,
           "at": "2026-09-06T00:07:36Z",
-          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-06T00:07:36.101554Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-06T00:07:36.101554Z\"\n}",
+          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-06T00:07:36.101554Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-06T00:07:36.101554Z\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=test-project-0728-467323 --assignee_type=PROJECT --job_type=QUERY",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=example-gcp-project --assignee_type=PROJECT --job_type=QUERY",
           "rc": 0,
           "at": "2026-09-06T00:07:39Z",
-          "stdout": "{\n  \"assignee\": \"projects/test-project-0728-467323\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/2212724281181740675\",\n  \"state\": \"ACTIVE\"\n}",
+          "stdout": "{\n  \"assignee\": \"projects/example-gcp-project\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/2212724281181740675\",\n  \"state\": \"ACTIVE\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-06T00:07:42Z",
-          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-06T00:07:36.101554Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-06T00:07:36.101554Z\"\n  }\n]",
+          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-06T00:07:36.101554Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-06T00:07:36.101554Z\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-06T00:07:45Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/2212724281181740675\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/2212724281181740675\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-06T00:08:57Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/2212724281181740675\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/2212724281181740675\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation_assignment okf-graph-spike-20260905.2212724281181740675",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation_assignment okf-graph-spike-20260905.2212724281181740675",
           "rc": 0,
           "at": "2026-09-06T00:09:00Z",
           "stdout": "Reservation assignment 'okf-graph-spike-20260905.2212724281181740675' successfully deleted.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
           "rc": 0,
           "at": "2026-09-06T00:09:03Z",
           "stdout": "Reservation 'okf-graph-spike-20260905' successfully deleted.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-06T00:09:06Z",
           "stdout": "No reservations found.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-06T00:09:09Z",
           "stdout": "No reservation assignments found.",
@@ -188,31 +188,31 @@
       "opened_at": "2026-09-06T00:09:57Z",
       "steps": [
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
           "rc": 0,
           "at": "2026-09-06T00:10:00Z",
-          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-06T00:10:00.310074Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-06T00:10:00.310074Z\"\n}",
+          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-06T00:10:00.310074Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-06T00:10:00.310074Z\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=test-project-0728-467323 --assignee_type=PROJECT --job_type=QUERY",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=example-gcp-project --assignee_type=PROJECT --job_type=QUERY",
           "rc": 0,
           "at": "2026-09-06T00:10:03Z",
-          "stdout": "{\n  \"assignee\": \"projects/test-project-0728-467323\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/10529999974630532128\",\n  \"state\": \"ACTIVE\"\n}",
+          "stdout": "{\n  \"assignee\": \"projects/example-gcp-project\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/10529999974630532128\",\n  \"state\": \"ACTIVE\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-06T00:10:06Z",
-          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-06T00:10:00.310074Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-06T00:10:00.310074Z\"\n  }\n]",
+          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-06T00:10:00.310074Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-06T00:10:00.310074Z\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-06T00:10:09Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/10529999974630532128\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/10529999974630532128\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         }
       ],
@@ -227,35 +227,35 @@
       "label": "safety-0011",
       "steps": [
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-06T00:11:04Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/10529999974630532128\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/10529999974630532128\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation_assignment okf-graph-spike-20260905.10529999974630532128",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation_assignment okf-graph-spike-20260905.10529999974630532128",
           "rc": 0,
           "at": "2026-09-06T00:11:07Z",
           "stdout": "Reservation assignment 'okf-graph-spike-20260905.10529999974630532128' successfully deleted.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
           "rc": 0,
           "at": "2026-09-06T00:11:10Z",
           "stdout": "Reservation 'okf-graph-spike-20260905' successfully deleted.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-06T00:11:13Z",
           "stdout": "No reservations found.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-06T00:11:16Z",
           "stdout": "No reservation assignments found.",
@@ -271,63 +271,63 @@
       "opened_at": "2026-09-06T00:12:38Z",
       "steps": [
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
           "rc": 0,
           "at": "2026-09-06T00:12:41Z",
-          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-06T00:12:41.833850Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-06T00:12:41.833850Z\"\n}",
+          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-06T00:12:41.833850Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-06T00:12:41.833850Z\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=test-project-0728-467323 --assignee_type=PROJECT --job_type=QUERY",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=example-gcp-project --assignee_type=PROJECT --job_type=QUERY",
           "rc": 0,
           "at": "2026-09-06T00:12:44Z",
-          "stdout": "{\n  \"assignee\": \"projects/test-project-0728-467323\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/12363401580111279822\",\n  \"state\": \"ACTIVE\"\n}",
+          "stdout": "{\n  \"assignee\": \"projects/example-gcp-project\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/12363401580111279822\",\n  \"state\": \"ACTIVE\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-06T00:12:47Z",
-          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-06T00:12:41.833850Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-06T00:12:41.833850Z\"\n  }\n]",
+          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-06T00:12:41.833850Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-06T00:12:41.833850Z\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-06T00:12:50Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/12363401580111279822\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/12363401580111279822\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-06T00:15:43Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/12363401580111279822\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/12363401580111279822\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation_assignment okf-graph-spike-20260905.12363401580111279822",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation_assignment okf-graph-spike-20260905.12363401580111279822",
           "rc": 0,
           "at": "2026-09-06T00:15:47Z",
           "stdout": "Reservation assignment 'okf-graph-spike-20260905.12363401580111279822' successfully deleted.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
           "rc": 0,
           "at": "2026-09-06T00:15:50Z",
           "stdout": "Reservation 'okf-graph-spike-20260905' successfully deleted.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-06T00:15:53Z",
           "stdout": "No reservations found.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-06T00:15:55Z",
           "stdout": "No reservation assignments found.",
@@ -344,31 +344,31 @@
       "opened_at": "2026-09-06T00:17:56Z",
       "steps": [
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
           "rc": 0,
           "at": "2026-09-06T00:17:59Z",
-          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-06T00:17:59.244650Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-06T00:17:59.244650Z\"\n}",
+          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-06T00:17:59.244650Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-06T00:17:59.244650Z\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=test-project-0728-467323 --assignee_type=PROJECT --job_type=QUERY",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=example-gcp-project --assignee_type=PROJECT --job_type=QUERY",
           "rc": 0,
           "at": "2026-09-06T00:18:02Z",
-          "stdout": "{\n  \"assignee\": \"projects/test-project-0728-467323\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/9034570747782009444\",\n  \"state\": \"ACTIVE\"\n}",
+          "stdout": "{\n  \"assignee\": \"projects/example-gcp-project\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/9034570747782009444\",\n  \"state\": \"ACTIVE\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-06T00:18:05Z",
-          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-06T00:17:59.244650Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-06T00:17:59.244650Z\"\n  }\n]",
+          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-06T00:17:59.244650Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-06T00:17:59.244650Z\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-06T00:18:08Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/9034570747782009444\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/9034570747782009444\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         }
       ],
@@ -383,63 +383,63 @@
       "opened_at": "2026-09-08T16:30:46Z",
       "steps": [
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
           "rc": 0,
           "at": "2026-09-08T16:30:49Z",
-          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-08T16:30:49.408037Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-08T16:30:49.408037Z\"\n}",
+          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-08T16:30:49.408037Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-08T16:30:49.408037Z\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=test-project-0728-467323 --assignee_type=PROJECT --job_type=QUERY",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=example-gcp-project --assignee_type=PROJECT --job_type=QUERY",
           "rc": 0,
           "at": "2026-09-08T16:30:52Z",
-          "stdout": "{\n  \"assignee\": \"projects/test-project-0728-467323\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/2293612610973363195\",\n  \"state\": \"ACTIVE\"\n}",
+          "stdout": "{\n  \"assignee\": \"projects/example-gcp-project\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/2293612610973363195\",\n  \"state\": \"ACTIVE\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-08T16:30:55Z",
-          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-08T16:30:49.408037Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-08T16:30:49.408037Z\"\n  }\n]",
+          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-08T16:30:49.408037Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-08T16:30:49.408037Z\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-08T16:30:58Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/2293612610973363195\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/2293612610973363195\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-08T16:33:02Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/2293612610973363195\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/2293612610973363195\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation_assignment okf-graph-spike-20260905.2293612610973363195",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation_assignment okf-graph-spike-20260905.2293612610973363195",
           "rc": 0,
           "at": "2026-09-08T16:33:05Z",
           "stdout": "Reservation assignment 'okf-graph-spike-20260905.2293612610973363195' successfully deleted.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
           "rc": 0,
           "at": "2026-09-08T16:33:09Z",
           "stdout": "Reservation 'okf-graph-spike-20260905' successfully deleted.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-08T16:33:12Z",
           "stdout": "No reservations found.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-08T16:33:15Z",
           "stdout": "No reservation assignments found.",
@@ -467,63 +467,63 @@
       "opened_at": "2026-09-08T17:12:18Z",
       "steps": [
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
           "rc": 0,
           "at": "2026-09-08T17:12:21Z",
-          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-08T17:12:21.387763Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-08T17:12:21.387763Z\"\n}",
+          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-08T17:12:21.387763Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-08T17:12:21.387763Z\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=test-project-0728-467323 --assignee_type=PROJECT --job_type=QUERY",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=example-gcp-project --assignee_type=PROJECT --job_type=QUERY",
           "rc": 0,
           "at": "2026-09-08T17:12:24Z",
-          "stdout": "{\n  \"assignee\": \"projects/test-project-0728-467323\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/11216115625811484562\",\n  \"state\": \"ACTIVE\"\n}",
+          "stdout": "{\n  \"assignee\": \"projects/example-gcp-project\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/11216115625811484562\",\n  \"state\": \"ACTIVE\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-08T17:12:27Z",
-          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-08T17:12:21.387763Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-08T17:12:21.387763Z\"\n  }\n]",
+          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-08T17:12:21.387763Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-08T17:12:21.387763Z\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-08T17:12:30Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/11216115625811484562\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/11216115625811484562\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-08T17:15:07Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/11216115625811484562\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/11216115625811484562\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation_assignment okf-graph-spike-20260905.11216115625811484562",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation_assignment okf-graph-spike-20260905.11216115625811484562",
           "rc": 0,
           "at": "2026-09-08T17:15:10Z",
           "stdout": "Reservation assignment 'okf-graph-spike-20260905.11216115625811484562' successfully deleted.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
           "rc": 0,
           "at": "2026-09-08T17:15:13Z",
           "stdout": "Reservation 'okf-graph-spike-20260905' successfully deleted.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-08T17:15:15Z",
           "stdout": "No reservations found.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-08T17:15:18Z",
           "stdout": "No reservation assignments found.",
@@ -551,63 +551,63 @@
       "opened_at": "2026-09-08T17:43:21Z",
       "steps": [
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
           "rc": 0,
           "at": "2026-09-08T17:43:24Z",
-          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-08T17:43:24.645771Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-08T17:43:24.645771Z\"\n}",
+          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-08T17:43:24.645771Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-08T17:43:24.645771Z\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=test-project-0728-467323 --assignee_type=PROJECT --job_type=QUERY",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=example-gcp-project --assignee_type=PROJECT --job_type=QUERY",
           "rc": 0,
           "at": "2026-09-08T17:43:27Z",
-          "stdout": "{\n  \"assignee\": \"projects/test-project-0728-467323\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/9113694538397176343\",\n  \"state\": \"ACTIVE\"\n}",
+          "stdout": "{\n  \"assignee\": \"projects/example-gcp-project\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/9113694538397176343\",\n  \"state\": \"ACTIVE\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-08T17:43:30Z",
-          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-08T17:17:20.438046Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-demo-enterprise\",\n    \"updateTime\": \"2026-09-08T17:17:20.438046Z\"\n  },\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-08T17:43:24.645771Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-08T17:43:24.645771Z\"\n  }\n]",
+          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-08T17:17:20.438046Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-demo-enterprise\",\n    \"updateTime\": \"2026-09-08T17:17:20.438046Z\"\n  },\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-08T17:43:24.645771Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-08T17:43:24.645771Z\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-08T17:43:33Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/9113694538397176343\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/9113694538397176343\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-08T17:46:03Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/9113694538397176343\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/9113694538397176343\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation_assignment okf-graph-spike-20260905.9113694538397176343",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation_assignment okf-graph-spike-20260905.9113694538397176343",
           "rc": 0,
           "at": "2026-09-08T17:46:05Z",
           "stdout": "Reservation assignment 'okf-graph-spike-20260905.9113694538397176343' successfully deleted.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
           "rc": 0,
           "at": "2026-09-08T17:46:08Z",
           "stdout": "Reservation 'okf-graph-spike-20260905' successfully deleted.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-08T17:46:11Z",
-          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-08T17:17:20.438046Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-demo-enterprise\",\n    \"updateTime\": \"2026-09-08T17:17:20.438046Z\"\n  }\n]",
+          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-08T17:17:20.438046Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-demo-enterprise\",\n    \"updateTime\": \"2026-09-08T17:17:20.438046Z\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-08T17:46:13Z",
           "stdout": "No reservation assignments found.",
@@ -635,63 +635,63 @@
       "opened_at": "2026-09-08T18:32:58Z",
       "steps": [
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation --edition=ENTERPRISE --slots=0 --autoscale_max_slots=100 --ignore_idle_slots=true okf-graph-spike-20260905",
           "rc": 0,
           "at": "2026-09-08T18:33:01Z",
-          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-08T18:33:01.476087Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-08T18:33:01.476087Z\"\n}",
+          "stdout": "{\n  \"autoscale\": {\n    \"maxSlots\": \"100\"\n  },\n  \"creationTime\": \"2026-09-08T18:33:01.476087Z\",\n  \"edition\": \"ENTERPRISE\",\n  \"ignoreIdleSlots\": true,\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n  \"updateTime\": \"2026-09-08T18:33:01.476087Z\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=test-project-0728-467323 --assignee_type=PROJECT --job_type=QUERY",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson mk --reservation_assignment --reservation_id=okf-graph-spike-20260905 --assignee_id=example-gcp-project --assignee_type=PROJECT --job_type=QUERY",
           "rc": 0,
           "at": "2026-09-08T18:33:04Z",
-          "stdout": "{\n  \"assignee\": \"projects/test-project-0728-467323\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/17470754663534946693\",\n  \"state\": \"ACTIVE\"\n}",
+          "stdout": "{\n  \"assignee\": \"projects/example-gcp-project\",\n  \"jobType\": \"QUERY\",\n  \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/17470754663534946693\",\n  \"state\": \"ACTIVE\"\n}",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-08T18:33:06Z",
-          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-08T17:17:20.438046Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-demo-enterprise\",\n    \"updateTime\": \"2026-09-08T17:17:20.438046Z\"\n  },\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-08T18:33:01.476087Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-08T18:33:01.476087Z\"\n  }\n]",
+          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-08T17:17:20.438046Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-demo-enterprise\",\n    \"updateTime\": \"2026-09-08T17:17:20.438046Z\"\n  },\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-08T18:33:01.476087Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905\",\n    \"updateTime\": \"2026-09-08T18:33:01.476087Z\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-08T18:33:08Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/17470754663534946693\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/17470754663534946693\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-08T18:35:31Z",
-          "stdout": "[\n  {\n    \"assignee\": \"projects/test-project-0728-467323\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/17470754663534946693\",\n    \"state\": \"ACTIVE\"\n  }\n]",
+          "stdout": "[\n  {\n    \"assignee\": \"projects/example-gcp-project\",\n    \"jobType\": \"QUERY\",\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/17470754663534946693\",\n    \"state\": \"ACTIVE\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation_assignment okf-graph-spike-20260905.17470754663534946693",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation_assignment okf-graph-spike-20260905.17470754663534946693",
           "rc": 0,
           "at": "2026-09-08T18:35:33Z",
           "stdout": "Reservation assignment 'okf-graph-spike-20260905.17470754663534946693' successfully deleted.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson rm --reservation okf-graph-spike-20260905",
           "rc": 0,
           "at": "2026-09-08T18:35:36Z",
           "stdout": "Reservation 'okf-graph-spike-20260905' successfully deleted.",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation",
           "rc": 0,
           "at": "2026-09-08T18:35:38Z",
-          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-08T17:17:20.438046Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/test-project-0728-467323/locations/US/reservations/okf-demo-enterprise\",\n    \"updateTime\": \"2026-09-08T17:17:20.438046Z\"\n  }\n]",
+          "stdout": "[\n  {\n    \"autoscale\": {\n      \"maxSlots\": \"100\"\n    },\n    \"creationTime\": \"2026-09-08T17:17:20.438046Z\",\n    \"edition\": \"ENTERPRISE\",\n    \"ignoreIdleSlots\": true,\n    \"name\": \"projects/example-gcp-project/locations/US/reservations/okf-demo-enterprise\",\n    \"updateTime\": \"2026-09-08T17:17:20.438046Z\"\n  }\n]",
           "stderr": ""
         },
         {
-          "cmd": "bq --project_id=test-project-0728-467323 --location=US --format=prettyjson ls --reservation_assignment",
+          "cmd": "bq --project_id=example-gcp-project --location=US --format=prettyjson ls --reservation_assignment",
           "rc": 0,
           "at": "2026-09-08T18:35:40Z",
           "stdout": "No reservation assignments found.",
@@ -718,35 +718,35 @@
   "resources": [
     {
       "kind": "reservation",
-      "name": "projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905",
+      "name": "projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905",
       "created_at": "2026-09-05T23:43:43Z",
       "state": "deleted",
       "deleted_at": "2026-09-06T00:15:55Z"
     },
     {
       "kind": "reservation",
-      "name": "projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905",
+      "name": "projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905",
       "created_at": "2026-09-06T00:07:32Z",
       "state": "deleted",
       "deleted_at": "2026-09-06T00:15:55Z"
     },
     {
       "kind": "reservation",
-      "name": "projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905",
+      "name": "projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905",
       "created_at": "2026-09-06T00:09:57Z",
       "state": "deleted",
       "deleted_at": "2026-09-06T00:15:55Z"
     },
     {
       "kind": "reservation",
-      "name": "projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905",
+      "name": "projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905",
       "created_at": "2026-09-06T00:12:38Z",
       "state": "deleted",
       "deleted_at": "2026-09-06T00:15:55Z"
     },
     {
       "kind": "reservation",
-      "name": "projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905",
+      "name": "projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905",
       "created_at": "2026-09-06T00:17:56Z",
       "state": "deleted",
       "deleted_at": "2026-09-06T00:27:27Z",
@@ -755,7 +755,7 @@
     {
       "kind": "reservation",
       "window": "chain-gql-b-20260908b",
-      "name": "projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905",
+      "name": "projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905",
       "created_at": "2026-09-08T16:30:49Z",
       "state": "deleted",
       "pre_existing": false,
@@ -766,7 +766,7 @@
     {
       "kind": "assignment",
       "window": "chain-gql-b-20260908b",
-      "name": "projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/2293612610973363195",
+      "name": "projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/2293612610973363195",
       "created_at": "2026-09-08T16:30:52Z",
       "state": "deleted",
       "cleanup_attempted_at": "2026-09-08T16:33:15Z",
@@ -776,7 +776,7 @@
     {
       "kind": "reservation",
       "window": "chain-gql-b-20260908c",
-      "name": "projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905",
+      "name": "projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905",
       "created_at": "2026-09-08T17:12:21Z",
       "state": "deleted",
       "pre_existing": false,
@@ -787,7 +787,7 @@
     {
       "kind": "assignment",
       "window": "chain-gql-b-20260908c",
-      "name": "projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/11216115625811484562",
+      "name": "projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/11216115625811484562",
       "created_at": "2026-09-08T17:12:24Z",
       "state": "deleted",
       "cleanup_attempted_at": "2026-09-08T17:15:18Z",
@@ -797,7 +797,7 @@
     {
       "kind": "reservation",
       "window": "chain-gql-b-20260908d",
-      "name": "projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905",
+      "name": "projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905",
       "created_at": "2026-09-08T17:43:24Z",
       "state": "deleted",
       "pre_existing": false,
@@ -808,7 +808,7 @@
     {
       "kind": "assignment",
       "window": "chain-gql-b-20260908d",
-      "name": "projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/9113694538397176343",
+      "name": "projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/9113694538397176343",
       "created_at": "2026-09-08T17:43:27Z",
       "state": "deleted",
       "cleanup_attempted_at": "2026-09-08T17:46:13Z",
@@ -818,7 +818,7 @@
     {
       "kind": "reservation",
       "window": "chain-gql-b-20260908e",
-      "name": "projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905",
+      "name": "projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905",
       "created_at": "2026-09-08T18:33:01Z",
       "state": "deleted",
       "pre_existing": false,
@@ -829,7 +829,7 @@
     {
       "kind": "assignment",
       "window": "chain-gql-b-20260908e",
-      "name": "projects/test-project-0728-467323/locations/US/reservations/okf-graph-spike-20260905/assignments/17470754663534946693",
+      "name": "projects/example-gcp-project/locations/US/reservations/okf-graph-spike-20260905/assignments/17470754663534946693",
       "created_at": "2026-09-08T18:33:04Z",
       "state": "deleted",
       "cleanup_attempted_at": "2026-09-08T18:35:40Z",

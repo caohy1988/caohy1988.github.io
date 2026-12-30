@@ -1,9 +1,9 @@
 -- Never-emit scan over every agent-facing tool payload (TOOL_COMPLETED.content).
 -- Expected: 0 hits for every key. Read-only; runs today as any dataViewer.
---   bq query --use_legacy_sql=false --project_id=test-project-0728-467323 < never_emit_scan.sql
+--   bq query --use_legacy_sql=false --project_id=example-gcp-project < never_emit_scan.sql
 WITH tool_rows AS (
   SELECT session_id, content
-  FROM `test-project-0728-467323.okf_rfc_demo.agent_events`
+  FROM `example-gcp-project.okf_rfc_demo.agent_events`
   WHERE event_type = 'TOOL_COMPLETED'
 ), keys AS (
   SELECT k FROM UNNEST(['concept_version_id','bundle_path','source_path','principal',

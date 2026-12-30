@@ -1,6 +1,6 @@
-# Intent — Astra VP optimization of /rfc/full-demo/
+# Intent — VP walkthrough optimization of /rfc/full-demo/
 
-Haiyuan 2026-09-04 ~2:02 PM PT: **Use gpt-6-astra to fully optimize the story and demo show for a VP of BigQuery.**
+Goal (2026-09-04): **Optimize the story and demo walkthrough for a VP of BigQuery audience.**
 
 Audience: VP of BigQuery walkthrough (~5–8 minutes). They already know Catalog exists; they need why BigQuery is the runtime of KC + OKF, via a customer story they can retell.
 

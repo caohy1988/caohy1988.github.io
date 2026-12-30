@@ -1,4 +1,4 @@
-# Customer stories — grounded in real traces in `test-project-0728-467323.okf_rfc_demo.agent_events`
+# Customer stories — grounded in real traces in `example-gcp-project.okf_rfc_demo.agent_events`
 
 Every story below cites a session id, the table, concept titles, and the exact failure mode a
 Catalog-only deployment has. Nothing here is invented: the quotes are `content` fields read with
@@ -11,12 +11,12 @@ Shared facts:
 
 | Item | Value |
 |---|---|
-| Table | `test-project-0728-467323.okf_rfc_demo.agent_events` (DAY partition on `timestamp`, clustered `event_type, agent, user_id`, 212 rows) |
+| Table | `example-gcp-project.okf_rfc_demo.agent_events` (DAY partition on `timestamp`, clustered `event_type, agent, user_id`, 212 rows) |
 | Sessions | `f21ee192-d989-4c38-894f-66b6b82eaf18` (180 rows, observe agent, 12 invocations) · `1e6dfed7-27ce-4c4d-b2e7-c45de7c241d1` (15) · `04fa3d56-f2f1-413e-8c2b-ec116835af84` (14, consume agent) · `a63c3e86-5897-40cc-bdf3-77bfcf750b12` (3, consume agent, no tool call) |
 | Agents / model | `okf_rfc_observe_agent`, `okf_rfc_consume_agent`; `gemini-3.8-flash` |
 | Tools observed | `okf_retrieve_context` (13 completions), `okf_run_attested_computation` (13), `lookup_okf_context` (1) |
 | Concepts returned (rank order) | `Active-customer revenue` (Metric) · `Active-customer revenue by region and quarter` (Attested Computation) · `Active customer` (Business Concept) · `Revenue recognition eligibility` (Policy) · `Billing invoice lines` (BigQuery Table) · `CRM customers` (BigQuery Table); excluded: `Customer revenue (legacy)` (Metric, "superseded; out of force since 2026-06-20") |
-| Catalog entry (legacy, prior experiment) | `projects/test-project-0728-467323/locations/us-central1/entryGroups/okf-rfc-demo/entries/okf-derived-germany`, type `okf-concept`, created 2026-09-02T23:03:22Z, **no aspects**, publication pin only inside `entrySource.description`. Not shipped OKF-in-KC; the shipped `okf-bundle` + `okf` types are set up in Phase A. |
+| Catalog entry (legacy, prior experiment) | `projects/example-gcp-project/locations/us-central1/entryGroups/okf-rfc-demo/entries/okf-derived-germany`, type `okf-concept`, created 2026-09-02T23:03:22Z, **no aspects**, publication pin only inside `entrySource.description`. Not shipped OKF-in-KC; the shipped `okf-bundle` + `okf` types are set up in Phase A. |
 | Publications in play | In `agent_events`: `a25e1c0c…` (consume session) and `674153c5…` (observe sessions). Outside `agent_events`: `53bd1651…` (adapter CLI tape) and the legacy Catalog description (`a25e1c0c…`). Three distinct publications across two kinds of source. |
 
 ---

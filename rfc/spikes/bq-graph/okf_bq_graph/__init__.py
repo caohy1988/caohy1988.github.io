@@ -3,7 +3,7 @@
 Experimental module. Not a production serving-tier commitment.
 See ../README.md for the evidence index and ../BLOCKER.md if present.
 """
-PROJECT = "test-project-0728-467323"
+PROJECT = "example-gcp-project"
 LOCATION = "US"
 DATASET = "okf_graph_spike_20260905"
 RESERVATION = "okf-graph-spike-20260905"

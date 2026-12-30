@@ -582,7 +582,7 @@ class SyntheticBigQuery:
             stat = {"creationTime": "1000", "startTime": "1000", "endTime": "1001",
                     "query": {"totalBytesProcessed": str(billed), "totalBytesBilled": str(billed), "totalSlotMs": "1", "cacheHit": False}}
             if self.enterprise or n in self.fail_enterprise_at:
-                stat.update(edition="ENTERPRISE", reservation_id="test-project-0728-467323:US.okf-demo-enterprise")
+                stat.update(edition="ENTERPRISE", reservation_id="example-gcp-project:US.okf-demo-enterprise")
             status = {"state": "DONE"}
             if refused:
                 err = {"reason": "bytesBilledLimitExceeded", "message": f"Query exceeded limit for bytes billed: {cap}"}
@@ -602,7 +602,7 @@ class SyntheticBigQuery:
                 self.deferred.clear()
             if n in self.defer_insert_at:
                 if self.reveal_enterprise_at_readback:
-                    job["statistics"] = dict(stat, edition="ENTERPRISE", reservation_id="test-project-0728-467323:US.okf-demo-enterprise")
+                    job["statistics"] = dict(stat, edition="ENTERPRISE", reservation_id="example-gcp-project:US.okf-demo-enterprise")
                 self.deferred[job_id] = (job, window)
                 raise ReadTimeout("synthetic: insert queued remotely, no response before the client timeout")
             self.jobs[job_id] = job                       # the server keeps the job even when the client loses the response
@@ -625,7 +625,7 @@ class SyntheticBigQuery:
                 raise NotFound("synthetic: the insert has not committed")
             self.pending_result.discard(job_id)                # after the seal the server's terminal record is readable
             if self.reveal_enterprise_at_readback and job_id in self.jobs and "statistics" in self.jobs[job_id]:
-                self.jobs[job_id]["statistics"].update(edition="ENTERPRISE", reservation_id="test-project-0728-467323:US.okf-demo-enterprise")
+                self.jobs[job_id]["statistics"].update(edition="ENTERPRISE", reservation_id="example-gcp-project:US.okf-demo-enterprise")
             return {"job": self.jobs[job_id]}
         if method == "GET" and "/jobs/" in path:
             job_id = path.split("/jobs/")[1].split("?")[0]

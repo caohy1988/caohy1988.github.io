@@ -10,7 +10,7 @@
 ## Pass 2 — live (same PR, foreground)
 6. Run the four retrieval cells foreground under the plan budget; retain attempts + cell summaries.
 7. Regenerate/update `evidence/sql-baseline/` so measured cells show real n / p50 / p95 / state; unrun/stopped stay INCOMPLETE with why.
-8. Full pytest still green; vault note under Ship/builds.
+8. Full pytest still green; build summary note recorded.
 9. Push evidence + card update on the same PR. No merge (Haiyuan gate). Astra review after PR URL exists.
 
 ## Anti exit-while-waiting

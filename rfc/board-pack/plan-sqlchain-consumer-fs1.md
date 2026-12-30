@@ -32,8 +32,8 @@ staffing claim, no spending authorization. Intent in `intent-sqlchain-consumer-f
    each, committed under `evidence/consumer/` with every diagnostic; the card cites it by id.
 4. **Surfaces.** The wording in spec §9 on the story, the pack spec, the landing page, the detailed RFC, the
    Knowledge Publications plan and the spike README, with the surface tests extended.
-5. **Suite, PR, vault.** Full offline suite green under the Homebrew `python3.13`; PR opened against `main`, not
-   merged; Ship/builds and Ship/rfc notes filed.
+5. **Suite, PR, notes.** Full offline suite green under the Homebrew `python3.13`; PR opened against `main`, not
+   merged; build and RFC notes recorded.
 
 ## Budget block declared here and not spent
 

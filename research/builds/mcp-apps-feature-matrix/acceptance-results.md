@@ -1,6 +1,6 @@
-# Acceptance results — PLAN_v2 §8 (S1 residual fix, after PR4)
+# Acceptance results — automated gates (S1 residual fix, after PR4)
 
-- **Recorded:** 2026-09-14 PT by Opus (`claude-opus-5`), standing in for the quota-held Fable seat.
+- **Recorded:** 2026-09-14 PT.
 - **Page:** `index.html` on branch `research/mcp-apps-matrix-pm-readable-s1`, base `main` `d0e7ec6` (PR74 merged as `b0c4b43`). `index.html` SHA-256 after this change: `f9253d95…`.
 - **Reproduce:** `node tools/matrix_skim_check.mjs --check --engine all [--json FILE] [--shots DIR]`. It serves the repo on loopback and runs headless Chromium and WebKit through the gstack Playwright install. Exit 1 means a gate failed; exit 3 means no browser was found.
 - **Scope:** these are automated gates only. No MCP Apps UI was run for this record, and it adds no evidence to any cell. The human Safari Reader pass and the PM/UTL test have not been run; see `acceptance-checklist.md`.
@@ -23,10 +23,10 @@ Test suite (`node --test tools/matrix_judgments.test.mjs tools/matrix_preserve.t
 
 ## What changed
 
-1. **Measurement fix (Astra PR74 P2).** PR4 counted `main.innerText`, which includes 36 fully clipped accessible-name spans (`.visually-hidden` on compact triggers, "… : show evidence") and the phone-clipped "The short version" heading. `readableTextInPage` now hides fully clipped boxes (`clip: rect(0,0,0,0)`, or `overflow: hidden` at ≤ 1×1 px, absolutely positioned) for the length of one read and restores them. The DOM and accessibility tree do not change. `rawWords` is still recorded. A browser regression fixture (`matrix_skim_check.test.mjs`) proves a 6-word clipped label and a clipped heading are excluded at 375 px, the heading counts at 1280 px, and closed-fold text never counts. The S1 gate now also requires every `<details>` in `<main>` to be closed.
+1. **Measurement fix (PR74 P2).** PR4 counted `main.innerText`, which includes 36 fully clipped accessible-name spans (`.visually-hidden` on compact triggers, "… : show evidence") and the phone-clipped "The short version" heading. `readableTextInPage` now hides fully clipped boxes (`clip: rect(0,0,0,0)`, or `overflow: hidden` at ≤ 1×1 px, absolutely positioned) for the length of one read and restores them. The DOM and accessibility tree do not change. `rawWords` is still recorded. A browser regression fixture (`matrix_skim_check.test.mjs`) proves a 6-word clipped label and a clipped heading are excluded at 375 px, the heading counts at 1280 px, and closed-fold text never counts. The S1 gate now also requires every `<details>` in `<main>` to be closed.
 2. **Skim IA.** Layer B `#status-by-product` sits inside a closed `<details id="status-by-product-fold">` whose summary is the h2 "Status by product" plus "four questions per host" (7 words). The grid, cards, 72 disclosures and their keyboard/touch behaviour are unchanged once the fold is open. A fragment inside any fold opens it, and print opens every fold in `<main>`. Layer C next steps are trimmed from 179 to 133 words, keeping each scoped step, its expected update and the proposed owner role. The generator-inputs line drops from 23 to 7 words. The desktop-only meta tail no longer repeats the banner.
-3. **Official-vs-ours comparison (Haiyuan steer).** `#host-tldr` now leads its official-matrix block with **"Yes — this differs from the official MCP Apps matrix, intentionally."** It then gives a Question / Grain / Observed UI runs table: the official matrix asks whether a client implements `io.modelcontextprotocol/ui` (community CHECK); this page asks about the capability / registration-path / fallback gap on nine hosts (Full / Partial / Unknown with evidence links); observed UI runs: none. Both official links stay (overview, client matrix), plus the overlap line.
-4. **Feature-parity chips (Haiyuan binding steer).** Host TLDR chips moved from Documented / Partial / Unknown (doc parity) to **Full / Partial / Unknown (feature parity)**, each Why citing dense-matrix capability evidence with links: **2 Full** (GitHub Copilot — docs plus pinned source for version, mount, off/error fallbacks, toggle; Cursor — docs plus dated reports of mount restored in 3.12, plain-text fallback, no toggle), **3 Partial** (Claude Desktop, Claude Cowork, OpenAI Codex Desktop), **4 Unknown** (Claude Code, OpenAI Codex CLI, Antigravity CLI, Antigravity Desktop). Full rows still say they are not observed runs; Unknown rows still say Unknown ≠ unsupported. Layer B keeps its own evidence words (Documented, Reported, …), which answer column questions, not host parity. No cell evidence was added and no UI was run.
+3. **Official-vs-ours comparison.** `#host-tldr` now leads its official-matrix block with **"Yes — this differs from the official MCP Apps matrix, intentionally."** It then gives a Question / Grain / Observed UI runs table: the official matrix asks whether a client implements `io.modelcontextprotocol/ui` (community CHECK); this page asks about the capability / registration-path / fallback gap on nine hosts (Full / Partial / Unknown with evidence links); observed UI runs: none. Both official links stay (overview, client matrix), plus the overlap line.
+4. **Feature-parity chips.** Host TLDR chips moved from Documented / Partial / Unknown (doc parity) to **Full / Partial / Unknown (feature parity)**, each Why citing dense-matrix capability evidence with links: **2 Full** (GitHub Copilot — docs plus pinned source for version, mount, off/error fallbacks, toggle; Cursor — docs plus dated reports of mount restored in 3.12, plain-text fallback, no toggle), **3 Partial** (Claude Desktop, Claude Cowork, OpenAI Codex Desktop), **4 Unknown** (Claude Code, OpenAI Codex CLI, Antigravity CLI, Antigravity Desktop). Full rows still say they are not observed runs; Unknown rows still say Unknown ≠ unsupported. Layer B keeps its own evidence words (Documented, Reported, …), which answer column questions, not host parity. No cell evidence was added and no UI was run.
 
 ## S1 — reading load, folds closed
 
@@ -41,12 +41,12 @@ Readable words in `<main>` (whitespace tokens containing a letter or digit; full
 
 The counter-fix column runs the new counter against the unchanged `main` page. It shows the measurement fix alone leaves S1 failing (5.55–5.91 min), so the IA change was still needed.
 
-Words per section, against the PLAN_v2 §3 budgets:
+Words per section, against the section budgets:
 
 | Section | 375×667 | 1280×720 | PLAN budget |
 |---|---|---|---|
 | Layer A: kicker, h1, meta, short version, banner, by product | 377 | 386 | ≤ 450 ✓ |
-| Host status at a glance (`#host-tldr`: summary, "Yes — this differs" comparison, Host/Status/Why) | 329 | 347 | not in PLAN_v2 budget (PR73 additive) |
+| Host status at a glance (`#host-tldr`: summary, "Yes — this differs" comparison, Host/Status/Why) | 329 | 347 | additive section (PR73) |
 | Layer B: status by product, folded (summary only) | 7 | 7 | ≤ 300 ✓ |
 | Layer C: what would change this page | 133 | 133 | ≤ 150 ✓ |
 | Generator-inputs line + evidence fold summary | 17 | 17 | — |
@@ -68,7 +68,7 @@ Margin: 10 words at 1280×720. The host TLDR is still outside the A+B+C=900 budg
 | WebKit | 820×1180 | no | 352 | 216 | 262 | 4/4 | 437 |
 | WebKit | 320×568 | no | **599 (below fold)** | 342 | 445 | 3/4 | 145 |
 
-As in PR4, at 320×568 the banner ends below the first screen, so the Unknown-definition token is not visible without scrolling there. PLAN_v2 gates S2/S3 at 1280×720 and 375×667 only, so this is recorded, not failed.
+As in PR4, at 320×568 the banner ends below the first screen, so the Unknown-definition token is not visible without scrolling there. Automated checks gate S2/S3 at 1280×720 and 375×667 only, so this is recorded, not failed.
 
 ## S4 / S5 / S7 / S8
 
@@ -106,6 +106,6 @@ As in PR4, at 320×568 the banner ends below the first screen, so the Unknown-de
 |---|---|
 | Safari Reader View on the live URL | DEFERRED — requires a human in Safari |
 | Outside-reader five-question test (one PM, one UTL) | DEFERRED — requires human PM + UTL, no coaching, folds closed, 5 minutes each. If either reader misses Q4 (what Unknown means), human acceptance cannot be called complete. |
-| Astra review at this branch's exact HEAD | pending |
+| Secondary review at this branch's exact HEAD | pending |
 
 No reader answers, reader timings or Reader View observations have been recorded, and none may be filled in without a real session.

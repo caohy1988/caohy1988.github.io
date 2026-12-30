@@ -1,6 +1,6 @@
 # Plan — file-level edits for the Knowledge Catalog alignment
 
-Implement from this file. Worktree `/Users/haiyuancao/caohy1988.github.io-okf-kc-align`,
+Implement from this file. Worktree `/path/to/local/caohy1988.github.io-okf-kc-align`,
 branch `feat/rfc-kc-blog-align` off `main` `cc38d7a`. PR against
 `caohy1988/caohy1988.github.io` `main`. Do not merge. Do not touch SDK PR 474.
 

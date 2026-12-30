@@ -6,8 +6,8 @@ and DSH cards.
     python3 test_opencode_usage.py
 
 Builds throwaway opencode.db files with the OpenCode 1.19.4 table layout, uses a temp HOME, a fake
-opencode binary, a fake dsh binary and a fake key; never reads the real ~/.local/share/opencode,
-~/.config/opencode or ~/.dsh, never touches the network or the real snapshot.json / index.html.
+opencode binary, a fake dsh binary and a fake key; never reads real local opencode
+or dsh directories, never touches the network or the real snapshot.json / index.html.
 """
 import hashlib
 import json

@@ -33,7 +33,7 @@ Public SKU prices: Enterprise US multi-region pay-as-you-go **$0.06 / slot-hour*
 AuthorizedSession got 403 SERVICE_DISABLED for the quota project, which is why `capacity.json.skus.rows` is empty). On-demand GQL fails with
 `BigQuery Graph queries require a reservation with Enterprise or Enterprise Plus edition` (job
 `okf_graph_smoke_ondemand_20260905234252`); `CREATE PROPERTY GRAPH` itself works on-demand. Smoke job
-`okf_graph_smoke_ent_20260905234528_1` ran on `test-project-0728-467323:US.okf-graph-spike-20260905`, edition ENTERPRISE,
+`okf_graph_smoke_ent_20260905234528_1` ran on `example-gcp-project:US.okf-graph-spike-20260905`, edition ENTERPRISE,
 21,410 slot-ms. Reservation created 23:43:45, deleted 23:47:15, verified gone.
 
 Operational findings: (1) **assignment propagation is not atomic** — after `bq mk --reservation_assignment`, jobs route
@@ -174,7 +174,7 @@ The four BLOCKED rows above are the 2026-09-05 record and are kept as recorded. 
 
 ## Cost reconciliation (provisional)
 
-Window 2026-09-05T23:40:00Z → 2026-09-06T00:35:00Z. Named reservation `test-project-0728-467323:US.okf-graph-spike-20260905`: 323 jobs, 1,988,844 slot-ms → attribution $0.0331. Other pool(s) ['default-pipeline']: 26 jobs, 86,674 slot-ms (not billed at the Enterprise rate here). On-demand: 171 jobs, 1,293,942,784 bytes billed → $0.0074 at list rate (free tier not applied). Charged autoscale slot-seconds from RESERVATIONS_TIMELINE: 21,750 → **$0.3625** capacity bill estimate (baseline slot-seconds 0); legacy snapshot sum 850 slot-minutes shown for comparison only. Timeline last row: 2026-09-06 00:27:00+00:00.
+Window 2026-09-05T23:40:00Z → 2026-09-06T00:35:00Z. Named reservation `example-gcp-project:US.okf-graph-spike-20260905`: 323 jobs, 1,988,844 slot-ms → attribution $0.0331. Other pool(s) ['default-pipeline']: 26 jobs, 86,674 slot-ms (not billed at the Enterprise rate here). On-demand: 171 jobs, 1,293,942,784 bytes billed → $0.0074 at list rate (free tier not applied). Charged autoscale slot-seconds from RESERVATIONS_TIMELINE: 21,750 → **$0.3625** capacity bill estimate (baseline slot-seconds 0); legacy snapshot sum 850 slot-minutes shown for comparison only. Timeline last row: 2026-09-06 00:27:00+00:00.
 
 | minute (UTC) | baseline slots | autoscaled slots (snapshot) | charged autoscale slot-seconds |
 |---|---|---|---|

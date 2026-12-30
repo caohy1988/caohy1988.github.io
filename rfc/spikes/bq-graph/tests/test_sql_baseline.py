@@ -520,7 +520,7 @@ def test_row_counts_must_agree_with_the_script_and_with_the_total(plan):
 
 def test_the_selection_may_not_disagree_with_the_retained_chain(plan):
     with pytest.raises(ValueError, match="differs from what the retained chain used"):
-        sb.validate_plan(_selected(plan, version=_version(plan, dataset="test-project-0728-467323.other")))
+        sb.validate_plan(_selected(plan, version=_version(plan, dataset="example-gcp-project.other")))
     with pytest.raises(ValueError, match="differ from what the retained chain used"):
         sb.validate_plan(_selected(plan, version=_version(
             plan, tables=["orders"], row_counts={"orders": 3}, row_count_total=3)))

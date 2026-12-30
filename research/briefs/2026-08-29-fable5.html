@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fable 5 brief · 29 Aug 2026 — The Field Brief</title>
-  <meta name="description" content="Claude Code Fable 5 analysis: industry and academy for BigQuery Agent Analytics. 10:24 PM PT, 29 Aug 2026.">
+  <title>Field Brief · 29 Aug 2026 — The Field Brief</title>
+  <meta name="description" content="automated writer analysis: industry and academy for BigQuery Agent Analytics. 10:24 PM PT, 29 Aug 2026.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -58,9 +58,9 @@
     </div>
   </div>
   <main class="shell">
-    <p class="kicker">Claude Code · Fable 5 · 10:24 PM PT</p>
+    <p class="kicker">Field Brief · 10:24 PM PT</p>
     <article>
-<h1>Fable 5 brief: industry + academy → BQAA</h1>
+<h1>Field Brief: industry + academy → BQAA</h1>
 <p><strong>For:</strong> Haiyuan Cao, BigQuery Agent Analytics <strong>As of:</strong> 2026-08-29, ~22:30 PT (0.5.1 on PyPI at 19:50 PT; #435 plan v4 comments through 20:21 PT) <strong>Sources:</strong> the six notes in this folder plus primary pages fetched tonight (arXiv abs, ACL Anthology, vendor blogs/docs). Every number below is from one of those. Where a note and a primary page disagreed, the primary page wins and the disagreement is called out.</p>
 <p><strong>Thesis.</strong> This summer the industry converged on one demo and one substrate fight. The demo is &quot;an agent reads production traces, clusters failures, opens a PR&quot; (LangSmith Engine, Arize Signal, Amplitude Eval Agents). The substrate fight is who owns the trace table (Databricks Unity Catalog, Langfuse v4&#x27;s append-only observations table, Amplitude&#x27;s shared <code>user_id</code>). BQAA already won the substrate on GCP — a customer-owned, partitioned, joinable <code>agent_events</code> with no session cap — and tonight&#x27;s 0.5.1 shipped the eval primitives (EvalBench reader, 8 rubrics, golden matching at 0.92). What it does not have is a <em>named loop</em> over those primitives, so it loses the demo while winning the warehouse. Academia, meanwhile, says the demo is overclaimed: on natural long traces the best exact-root-step attribution is 24.1% (LongRCA), human annotators only agree 39.5% on the step, and even injected-error benchmarks top out at ~22% error-mode F1 (Who&amp;When Pro). That is the strongest argument for exactly the #435 shape reviewers converged on — session-level, EvalBench-only, uncertainty-gated — and against any span-forensics claim. The highest-expected-value six weeks: name the cluster→dataset→re-score loop on 0.5.1 primitives, catch the dated demand from the OpenAI Evals sunset, add three session-level columns (deterministic loop/thrash view, <code>failure_mode</code> enum, <code>responsible_role</code> with confidence). Do not start the #435 clock.</p>
 <hr>

@@ -1,6 +1,6 @@
 # Plan — BQAA → derived OKF prototype
 
-Implement from this file. Repo: `caohy1988/caohy1988.github.io`, branch `feat/rfc-okf-bqaa-adapter-demo`, worktree `/Users/haiyuancao/caohy1988.github.io-okf-demo`.
+Implement from this file. Repo: `caohy1988/caohy1988.github.io`, branch `feat/rfc-okf-bqaa-adapter-demo`, worktree `/path/to/local/caohy1988.github.io-okf-demo`.
 
 ## Layout
 
@@ -50,5 +50,5 @@ gh pr create --repo caohy1988/caohy1988.github.io --base main --title "feat(rfc)
 
 PR body must link `rfc/intent.md`, `rfc/spec.md`, `rfc/plan.md`, and say Haiyuan merges to publish https://caohy1988.github.io/rfc/demo/. Do not merge. Do not start Codex/Kimi (EM does that after the PR URL exists).
 
-Implementer: Claude Code Fable 5.1.
-`claude -p --permission-mode auto --output-format text --model claude-fable-5-1`
+Implementer: primary-coding-model.
+`agent-cli --permission-mode auto --output-format text --model primary-coding-model`

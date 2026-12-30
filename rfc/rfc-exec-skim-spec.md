@@ -33,7 +33,7 @@ Audited label: the masthead kicker `3–4 MIN READ` and the detailed page's back
 | # | Block | Content rule |
 |---|---|---|
 | 1 | Masthead kicker | `BIGQUERY / 5-MINUTE DECISION BRIEF / Detailed RFC →` (label change via this copy-map) |
-| 2 | **Decision block** (`#decision-request`, before the hero) | eyebrow names *proposed* BigQuery Knowledge Publications; one-sentence problem; the proposal in two sentences (Knowledge Publications first, SQL first, receipt as follow-on, both proposals); **Decision requested** (owner + Knowledge Catalog counterpart to scope a managed Preview; one Finance retention pilot with agreed data and budget); **Status** (feasibility on invented data only, each run a different part, nothing committed); **Checkpoint 2026-09-19: continue, narrow or stop** |
+| 2 | **Decision block** (`#decision-request`, before the hero) | eyebrow names *proposed* BigQuery Knowledge Publications; one-sentence problem; the proposal in two sentences (Knowledge Publications first, SQL first, receipt as follow-on, both proposals); **Feedback requested** (community feedback on scoping Knowledge Publications; illustrative Finance retention pilot on synthetic/cohort data); **Status** (feasibility on invented data only, each run a different part, nothing committed); **Checkpoint 2026-09-19: continue, narrow or stop** |
 | 3 | Hero (`#story-title`) | headline kept; one sentence of the 8:55 scene; reconciliation figure kept verbatim; near-miss paragraph kept |
 | 4 | Four roles (`#service-roles`) | Open Knowledge Format · Knowledge Catalog · BigQuery Knowledge Publications **(proposed)** · BigQuery Agent Analytics **(observes use and does not grant access or certify results)**; the "especially strong when" sentence kept |
 | 5 | Three cards (`#context-point`, `#access-point`, `#execution-point`) | headers become Finance's questions; eyebrow keeps `01 Replayable context` etc.; cells `Today · KC + OKF` vs `Proposed · Knowledge Publications`; two lines each; no per-card evidence notes (evidence lives once in block 7 and the technical fold) |
@@ -43,7 +43,7 @@ Audited label: the masthead kicker `3–4 MIN READ` and the detailed page's back
 | 9 | Technical-design fold | unchanged content; the fold stays closed by default |
 | 10 | Punchline | kept |
 | 11 | **Risks** (`#risk-strip`) | four rows: Catalog lag / stale pins; ordinary SQL may suffice; access inside graph queries unproven; a demonstration mistaken for readiness — each with its gate; link to the detailed phases/risks section |
-| 12 | Asks (`#ask-title`) | product ask and customer ask kept; add the four **roles** (BigQuery owner, Knowledge Catalog counterpart, Finance pilot owner, BigQuery Agent Analytics integration counterpart), no names; staffing, budget, real-data selection pending |
+| 12 | Open questions (`#ask-title`) | community feedback questions kept; list interested perspectives (BigQuery contributors, Knowledge Catalog maintainers, Finance data stewards, BigQuery Agent Analytics maintainers), no names; scope and real-data selection open |
 
 ## 3. Honesty beats (verbatim in meaning, each present on the page)
 

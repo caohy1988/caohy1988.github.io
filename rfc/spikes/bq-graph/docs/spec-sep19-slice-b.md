@@ -11,7 +11,7 @@
 8. Consumer cells remain NOT_IMPLEMENTED + FACTS_UNSELECTED; driver must refuse to pretend to fill them.
 
 ## Live run
-- Project `test-project-0728-467323`, corpus/publication from the plan.
+- Project `example-gcp-project`, corpus/publication from the plan.
 - Respect plan budget: 900 s/cell, 3600 s total, 64 GiB billed, $0.50 list on-demand.
 - Foreground wait to durable exit; retain evidence under `evidence/sql-baseline/` (or a dated subdir the card links).
 - Do not delete standing Enterprise reservation `US.okf-demo-enterprise` (unrelated to this on-demand run).

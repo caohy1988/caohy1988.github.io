@@ -80,7 +80,7 @@ class FakeJob:
 
 class FakeBQ:
     def __init__(self):
-        self.project = "test-project-0728-467323"
+        self.project = "example-gcp-project"
         self.datasets, self.jobs, self.queries, self.loads, self.calls = {}, {}, [], [], []
         self.rows = []
 
@@ -155,7 +155,7 @@ def cloud(bq):
 
 def test_get_dataset_absent_is_none_and_present_returns_labels(cloud, bq):
     assert cloud.get_dataset("okf_catalog_chain_x", 7) is None
-    bq.datasets["test-project-0728-467323.okf_catalog_chain_x"] = SimpleNamespace(labels={"okf_owner": "abc"}, location="US", dataset_id="okf_catalog_chain_x")
+    bq.datasets["example-gcp-project.okf_catalog_chain_x"] = SimpleNamespace(labels={"okf_owner": "abc"}, location="US", dataset_id="okf_catalog_chain_x")
     assert cloud.get_dataset("okf_catalog_chain_x", 7) == {"labels": {"okf_owner": "abc"}, "location": "US", "dataset_id": "okf_catalog_chain_x"}
     assert all(c[2] is None and c[3] == 7 for c in bq.calls)      # retry=None, bounded
 
@@ -165,7 +165,7 @@ def test_select_rows_is_parameterised_bounded_and_uncached(cloud, bq):
     bq.rows = [{"node_id": "n", "created_at": dt.datetime(2026, 9, 7, tzinfo=dt.timezone.utc)}]
     rows = cloud.select_rows("okf_catalog_chain_x", "nodes", {"publication_id": "pub_1", "bundle_id": "acme_retail"}, "okf_cc_x_select_rows_1", 9, exclude=("stale_after_ts",))
     q = bq.queries[-1]
-    assert q["sql"] == "SELECT * EXCEPT (stale_after_ts) FROM `test-project-0728-467323.okf_catalog_chain_x.nodes` WHERE bundle_id = @w0 AND publication_id = @w1"
+    assert q["sql"] == "SELECT * EXCEPT (stale_after_ts) FROM `example-gcp-project.okf_catalog_chain_x.nodes` WHERE bundle_id = @w0 AND publication_id = @w1"
     assert [(p.name, p.type_, p.value) for p in q["cfg"].query_parameters] == [("w0", "STRING", "acme_retail"), ("w1", "STRING", "pub_1")]
     assert q["cfg"].use_query_cache is False and q["cfg"].maximum_bytes_billed == PUB.MAX_BYTES_BILLED
     assert q["job_id"] == "okf_cc_x_select_rows_1" and q["project"] == bq.project and q["location"] == "US"
@@ -179,7 +179,7 @@ def test_insert_row_types_parameters_from_the_table_schema(cloud, bq):
     cloud.insert_row("okf_catalog_chain_x", "publications", {"publication_id": "pub_1", "node_count": 44, "validation_reasons": [], "created_at": "2026-09-07T00:00:00Z",
                                                             "ready_at": None, "stub": False}, "okf_cc_x_insert_row_1", 5)
     q = bq.queries[-1]
-    assert q["sql"].startswith("INSERT INTO `test-project-0728-467323.okf_catalog_chain_x.publications` (publication_id, node_count, validation_reasons, created_at, ready_at, stub) VALUES (@publication_id")
+    assert q["sql"].startswith("INSERT INTO `example-gcp-project.okf_catalog_chain_x.publications` (publication_id, node_count, validation_reasons, created_at, ready_at, stub) VALUES (@publication_id")
     types = {p.name: getattr(p, "type_", getattr(p, "array_type", None)) for p in q["cfg"].query_parameters}
     assert types == {"publication_id": "STRING", "node_count": "INT64", "validation_reasons": "STRING", "created_at": "TIMESTAMP", "ready_at": "TIMESTAMP", "stub": "BOOL"}
     created = next(p for p in q["cfg"].query_parameters if p.name == "created_at").value
@@ -191,18 +191,18 @@ def test_insert_row_types_parameters_from_the_table_schema(cloud, bq):
 def test_forbidden_sql_and_foreign_ddl_are_refused_before_any_client_call(cloud, bq):
     for bad in FORBIDDEN_SQL:
         with pytest.raises(ScopeViolation):
-            cloud.run_ddl("okf_catalog_chain_x", f"CREATE TABLE IF NOT EXISTS `test-project-0728-467323.okf_catalog_chain_x.t` (a STRING) -- {bad}", "okf_cc_x_ddl", 5)
+            cloud.run_ddl("okf_catalog_chain_x", f"CREATE TABLE IF NOT EXISTS `example-gcp-project.okf_catalog_chain_x.t` (a STRING) -- {bad}", "okf_cc_x_ddl", 5)
     with pytest.raises(ScopeViolation):
-        cloud.run_ddl("okf_catalog_chain_x", "CREATE TABLE IF NOT EXISTS `test-project-0728-467323.okf_graph_spike_20260905.nodes` (a STRING)", "okf_cc_x_ddl", 5)
+        cloud.run_ddl("okf_catalog_chain_x", "CREATE TABLE IF NOT EXISTS `example-gcp-project.okf_graph_spike_20260905.nodes` (a STRING)", "okf_cc_x_ddl", 5)
     assert bq.queries == []
-    cloud.run_ddl("okf_catalog_chain_x", "CREATE TABLE IF NOT EXISTS `test-project-0728-467323.okf_catalog_chain_x.nodes` (a STRING)", "okf_cc_x_ddl_ok", 5)
+    cloud.run_ddl("okf_catalog_chain_x", "CREATE TABLE IF NOT EXISTS `example-gcp-project.okf_catalog_chain_x.nodes` (a STRING)", "okf_cc_x_ddl_ok", 5)
     assert bq.queries[-1]["job_id"] == "okf_cc_x_ddl_ok"
 
 
 def test_load_rows_uses_the_driver_job_id_and_the_table_schema(cloud, bq):
     out = cloud.load_rows("okf_catalog_chain_x", "nodes", [{"node_id": "n", "tags": ["a"], "stub": False}], "okf_cc_x_load_rows_1", 6)
     l = bq.loads[-1]
-    assert l["job_id"] == "okf_cc_x_load_rows_1" and l["destination"] == "test-project-0728-467323.okf_catalog_chain_x.nodes" and l["timeout"] == 6
+    assert l["job_id"] == "okf_cc_x_load_rows_1" and l["destination"] == "example-gcp-project.okf_catalog_chain_x.nodes" and l["timeout"] == 6
     assert l["cfg"].write_disposition == "WRITE_APPEND" and l["cfg"].schema and out["job_id"] == "okf_cc_x_load_rows_1"
     with pytest.raises(ValueError):
         cloud.load_rows("okf_catalog_chain_x", "nodes`; DROP", [], "okf_cc_x_load_rows_2", 6)
@@ -210,7 +210,7 @@ def test_load_rows_uses_the_driver_job_id_and_the_table_schema(cloud, bq):
 
 def test_create_dataset_bookkeeping_is_the_only_source_of_attempt_outcome(cloud, bq):
     cloud.create_dataset("okf_catalog_chain_x", "US", {"okf_owner": "s"}, "okf_att_x_1", 5)
-    ds = bq.datasets["test-project-0728-467323.okf_catalog_chain_x"]
+    ds = bq.datasets["example-gcp-project.okf_catalog_chain_x"]
     assert ds.location == "US" and ds.labels == {"okf_owner": "s"} and ds.default_table_expiration_ms == 2 * 24 * 3600 * 1000
     assert cloud.attempt_outcome("dataset", "okf_catalog_chain_x", "okf_att_x_1", 5) == "APPLIED"
     assert cloud.attempt_outcome("entry", "okf_catalog_chain_x", "okf_att_x_1", 5) is None       # kind/name must match the attempt
@@ -229,16 +229,16 @@ def test_job_state_and_cancel_use_the_journaled_reference(cloud, bq):
     assert cloud.job_state("okf_cc_missing", 4) is None
     bq.jobs["okf_cc_j"] = FakeJob("okf_cc_j", state="RUNNING")
     assert cloud.job_state("okf_cc_j", 4) == {"state": "RUNNING", "error": None, "user_email": "op@example.test",
-                                              "project": "test-project-0728-467323", "location": "US"}
+                                              "project": "example-gcp-project", "location": "US"}
     # a child chain's job is read under ITS OWN reference, not the adapter's defaults
     assert cloud.job_state("okf_cc_j", 4, project="other-project", location="EU")["project"] == "other-project"
     assert bq.calls[-1][:4] == ("get_job", "okf_cc_j", "other-project", "EU")
     cloud.cancel_job("okf_cc_j", 4)
     assert bq.calls[-1] == ("cancel_job", "okf_cc_j", bq.project, "US", None, 4)
-    cloud.delete_dataset("okf_catalog_chain_x", 4) if "test-project-0728-467323.okf_catalog_chain_x" in bq.datasets else None
-    bq.datasets["test-project-0728-467323.okf_catalog_chain_x"] = object()
+    cloud.delete_dataset("okf_catalog_chain_x", 4) if "example-gcp-project.okf_catalog_chain_x" in bq.datasets else None
+    bq.datasets["example-gcp-project.okf_catalog_chain_x"] = object()
     cloud.delete_dataset("okf_catalog_chain_x", 4)
-    assert bq.calls[-1] == ("delete_dataset", "test-project-0728-467323.okf_catalog_chain_x", True, False, None, 4)
+    assert bq.calls[-1] == ("delete_dataset", "example-gcp-project.okf_catalog_chain_x", True, False, None, 4)
 
 
 ENTRY = "projects/p/locations/us-central1/entryGroups/okf-rfc-demo/entries/acme-retail-catalog-chain/r1/metrics/gross-margin"
@@ -508,7 +508,7 @@ def test_b2_experiment_all_cases_met_with_exact_cleanup(experiment):
     assert cases["wrong-seed-pin"]["chain"]["publication"]["reasons"] == ["SEED_MISSING"]
     assert cases["missing-runtime-aspect"]["chain"]["seed_status"] == "ASPECT_MISSING"
     rm = next(st for st in s["steps"] if st["step"] == "remove_runtime_aspect")
-    assert rm["runtime_aspect_present"] is False and sorted(rm["authored_aspects"]) == ["201486563047.us-central1.okf", "655216118709.global.overview"]
+    assert rm["runtime_aspect_present"] is False and sorted(rm["authored_aspects"]) == ["123456789012.us-central1.okf", "655216118709.global.overview"]
     # injection: raw live results retained before mutation, both mutations recorded, chain refused before the SDK
     inj = cases["mixed-payload-injection"]["injection"]
     assert [len(c["mutations"]) for c in inj["calls"]] == [1, 1, 0] and inj["calls"][2]["seed_origin"] == "injected-fixture-seed"

@@ -19,7 +19,7 @@ Five cases, in this order (docs/spec-connected-e2e.md):
                                   refused at publication, retrieval and authorization; the stored approved receipt is
                                   re-decided REFUSED; nothing executes after revocation.
 
-Modes. `--live` touches test-project-0728-467323: live Dataplex, BigQuery, IAM and the SDK receipt CLI with `--live`,
+Modes. `--live` touches example-gcp-project: live Dataplex, BigQuery, IAM and the SDK receipt CLI with `--live`,
 relational `fallback` engine (not BigQuery Graph), synthetic Acme data. `--hermetic` runs the same stages against the
 policy-emulating broker, the oracle engine, a policy-gated retained store and Catalog reader, and the SDK's SYNTHETIC
 emulation: it proves the harness, not the platform.
@@ -1097,11 +1097,11 @@ def print_progress(event: str, **kw: Any) -> None:
 
 def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="connected end-to-end run: Catalog discovery -> consumer, restricted requester, access + revocation")
-    ap.add_argument("--live", action="store_true", help="live GCP (test-project-0728-467323); default hermetic")
+    ap.add_argument("--live", action="store_true", help="live GCP (example-gcp-project); default hermetic")
     ap.add_argument("--hermetic", action="store_true")
     ap.add_argument("--out", default=str(OUT_DIR))
     ap.add_argument("--sdk-root", default=CH.sdk_root())
-    ap.add_argument("--acme-root", default=os.environ.get("OKF_ACME_ROOT", "/Users/haiyuancao/knowledge-catalog/okf/bundles/acme_retail"))
+    ap.add_argument("--acme-root", default=os.environ.get("OKF_ACME_ROOT", "/path/to/local/knowledge-catalog/okf/bundles/acme_retail"))
     ap.add_argument("--as-of", default=None)
     ap.add_argument("--wait-s", type=int, default=600, help="live: how long a grant or revocation may be waited for (default 600)")
     ap.add_argument("--sdk-python", default=None, help="interpreter for the SDK receipt child (default OKF_SDK_PYTHON, else this one)")

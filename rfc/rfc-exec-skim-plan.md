@@ -6,7 +6,7 @@
 4. **Detailed backlink label** in `rfc/detailed-rfc/index.html`: `Illustrative · 3–4 minutes.` → `Illustrative · 5-minute decision brief.` (label only; href unchanged).
 5. **Gate tooling**: `rfc/tools/rfc_skim_check.mjs` (rendered count, first-450-words tokens, minutes) and `rfc/spikes/bq-graph/tests/test_rfc_exec_skim.py` wrapping it.
 6. **Verify**: word counter; skim check; `check_rfc_routes.mjs`; `tools/site_nav.mjs --check`; `tools/check_site_nav.mjs` (the bar is untouched but the page changed); pytest link + fact-select + ceilings + skim tests; full spike suite; desktop and mobile screenshots of the first screen.
-7. **Ship**: record the measured counts in this plan; push `feat/rfc-exec-skim`; PR against `main`; vault note under `Ship/rfc/`; Astra review. No merge.
+7. **Ship**: record the measured counts in this plan; push `feat/rfc-exec-skim`; PR against `main`; RFC summary note recorded; review requested. No merge.
 
 ## Result (filled in at delivery)
 

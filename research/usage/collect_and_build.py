@@ -30,9 +30,11 @@ HERE = Path(__file__).resolve().parent
 PT = ZoneInfo("America/Los_Angeles")
 HUB_USAGE = Path.home() / "caohy1988.github.io/research/usage"
 PACKS = Path.home() / "Documents/agent-analytics-research/packs"
-WIKI_DAILY = Path.home() / "Documents/agent-context/Wiki/Daily"
-HUNT = Path.home() / "Documents/agent-context/Hunt/agent-analytics"
-CODEX_AUTH = Path.home() / ".codex/auth.json"
+VAULT_DIR = Path(os.environ.get("AGENT_VAULT_DIR", str(Path.home() / "agent-vault")))
+WIKI_DAILY = Path(os.environ.get("AGENT_DAILY_LOGS_DIR", str(VAULT_DIR / "daily-logs")))
+HUNT = Path(os.environ.get("AGENT_NOTES_DIR", str(VAULT_DIR / "notes")))
+CODEX_AUTH = Path(os.environ.get("CODEX_AUTH_PATH", str(Path.home() / ".codex/auth.json")))
+CODEX_REVIEWER_MODEL_KEY = os.environ.get("CODEX_REVIEWER_MODEL_KEY", "reviewer-seat")
 CLAUDE_BIN = Path.home() / ".local/bin/claude"
 MUSE_BIN = Path.home() / ".local/bin/muse"
 MUSE_AUTH = Path.home() / ".config/muse/auth.json"
@@ -486,7 +488,7 @@ def collect_codex() -> dict:
         auth = json.loads(CODEX_AUTH.read_text())
         token = auth.get("tokens", {}).get("access_token")
         if not token:
-            out["error"] = "no access_token in ~/.codex/auth.json"
+            out["error"] = "no access_token in <local-config>"
             return out
         # Prefer curl: macOS Python often fails SSL verify on chatgpt.com (no certifi).
         raw = None
@@ -547,11 +549,15 @@ def collect_codex() -> dict:
         out["plan_type"] = data.get("plan_type")
         out["bars"], addl = codex_windows(data)
         model_usage = data.get("model_usage") or {}
-        astra = model_usage.get("gpt-6-astra") or {}
-        out["gpt6_astra"] = {
-            "available": astra.get("available"),
-            "available_at": astra.get("available_at"),
-            "credits_would_enable": astra.get("credits_would_enable"),
+        reviewer_model = (
+            model_usage.get(CODEX_REVIEWER_MODEL_KEY)
+            or next(iter(model_usage.values()), None)
+            or {}
+        )
+        out["reviewer_seat"] = {
+            "available": reviewer_model.get("available"),
+            "available_at": reviewer_model.get("available_at"),
+            "credits_would_enable": reviewer_model.get("credits_would_enable"),
         }
         credits = data.get("credits") or {}
         out["credits"] = {
@@ -826,14 +832,14 @@ def parse_kimi_config(text: str, use_tomllib: bool = True) -> dict:
 
 
 def read_kimi_config() -> dict:
-    """Kimi default model + effort from ~/.kimi-code/config.toml (~ resolved per call, like collect_kimi)."""
-    out = {"default_model": None, "effort": None, "config_source": "~/.kimi-code/config.toml"}
+    """Kimi default model + effort from local config.toml (~ resolved per call, like collect_kimi)."""
+    out = {"default_model": None, "effort": None, "config_source": "<local-config>"}
     try:
         text = (Path.home() / ".kimi-code" / "config.toml").read_text(encoding="utf-8")
     except FileNotFoundError:
-        return dict(out, config_error="~/.kimi-code/config.toml not found")
+        return dict(out, config_error="<local-config> not found")
     except Exception:
-        return dict(out, config_error="~/.kimi-code/config.toml unreadable")
+        return dict(out, config_error="<local-config> unreadable")
     out.update(parse_kimi_config(text))
     return out
 
@@ -854,7 +860,7 @@ def collect_kimi() -> dict:
     }
     out.update(read_kimi_config())  # default model + effort ride along on every status path below
 
-    # --- Live API (Bearer from ~/.kimi-code/credentials/kimi-code.json) ---
+    # --- Live API (Bearer from local kimi credentials file) ---
     cred_path = Path.home() / ".kimi-code" / "credentials" / "kimi-code.json"
 
     def _fetch_usages(token: str):
@@ -1071,7 +1077,7 @@ def collect_kimi() -> dict:
         # fall through to vault markers
 
     # --- Fallback: vault markers ---
-    out["source"] = "Wiki/Daily + Hunt DONE_BLOCKED markers + kimi.out (API unavailable)"
+    out["source"] = "daily-logs + Hunt DONE_BLOCKED markers + kimi.out (API unavailable)"
     today = now_pt().strftime("%Y-%m-%d")
     daily = WIKI_DAILY / f"{today}-kimi.md"
     evidence = []
@@ -2163,7 +2169,7 @@ def collect_muse(share_dir=None, settings_path=None, muse_bin=None, auth_path=No
 
     out: dict = {
         "ok": False,
-        "source": "muse --version + ~/.config/muse/auth.json + session-index.db (7d local usage)",
+        "source": "muse --version + <local-config> + session-index.db (7d local usage)",
         "bars": [],
         "model": "muse-spark-1.3-contributor",
         "product": "Muse Code",
@@ -2310,7 +2316,7 @@ def collect_dsh() -> dict:
 
     out: dict = {
         "ok": False,
-        "source": "dsh --version + ~/.dsh/collect-model.patch.yml + credential presence",
+        "source": "dsh --version + <local-config> + credential presence",
         "bars": [],
         "product": "DeepSeek Harness",
         "seat": SMALL_SEAT,
@@ -2340,7 +2346,7 @@ def collect_dsh() -> dict:
         # (None when it cannot supply them; a leftover settings.yaml is never read).
         out["provider"], out["model"] = _dsh_overlay_model(DSH_DIR / "collect-model.patch.yml")
         if out["provider"] or out["model"]:
-            out["model_source"] = "~/.dsh/collect-model.patch.yml (dsh --patch collect overlay)"
+            out["model_source"] = "<local-config> (dsh --patch collect overlay)"
 
         # Auth health: key present but never expose value
         auth_ok = False
@@ -2370,17 +2376,17 @@ def collect_dsh() -> dict:
         out["detail"] = (
             "OpenRouter prepaid credits / PAYG (no Coding Plan quota bars). "
             "Card shows install + OpenRouter key presence + the collect model, read from the "
-            "dsh --patch overlay ~/.dsh/collect-model.patch.yml (dsh 0.2.0 has no settings.yaml)."
+            "dsh --patch overlay <local-config> (dsh 0.2.0 has no settings.yaml)."
         )
         if not auth_ok:
-            out["error"] = "OpenRouter key missing — set OPENROUTER_API_KEY in ~/.dsh/.env"
+            out["error"] = "OpenRouter key missing — set OPENROUTER_API_KEY in <local-config>"
     except Exception as e:
         out["error"] = safe_error(e)
     return out
 
 
 # OpenRouter list prices, USD per 1M tokens — estimates only; models not listed show tokens, no cost.
-QWEN_PRICES = {"qwen/qwen3.8-max-0902": {"input": 2.00, "cached_input": 0.25, "output": 6.00}}
+QWEN_PRICES = {"qwen-backup-model": {"input": 2.00, "cached_input": 0.25, "output": 6.00}}
 QWEN_TRIAL_START = datetime(2026, 10, 25, tzinfo=PT)  # first PT day of the nightly-audit trial; earlier = setup tests
 QWEN_TRIAL_END = datetime(2026, 10, 28, tzinfo=PT)  # exclusive end of the planned window, not trial completion
 QWEN_TRIAL_RUNS = 3
@@ -2400,7 +2406,7 @@ def _qwen_model_id(v) -> str | None:
 
 
 def qwen_settings_model(path: Path) -> str | None:
-    """model.name from ~/.qwen/settings.json (or a bare string `model`, the older layout)."""
+    """model.name from local qwen settings.json (or a bare string `model`, the older layout)."""
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except Exception:
@@ -2497,7 +2503,7 @@ def _qwen_excluded(bad: int, future: int) -> str:
 
 
 def summarize_qwen_usage(text: str, now: datetime) -> dict:
-    """Aggregate ~/.qwen/usage_record.jsonl text (one line per finished session).
+    """Aggregate local qwen usage_record.jsonl text (one line per finished session).
 
     Mirrors qwen's own reader: version-1 records only, and the last record wins per sessionId. Other
     non-blank lines are counted in bad_lines; records dated after `now` (the collection time) in
@@ -2589,10 +2595,10 @@ def summarize_qwen_usage(text: str, now: datetime) -> dict:
 
 def collect_qwen() -> dict:
     """Qwen Code trial seat — version, model, OpenRouter key presence, and usage + estimated cost from
-    ~/.qwen/usage_record.jsonl. OpenRouter PAYG: no plan bars."""
+    local usage_record.jsonl. OpenRouter PAYG: no plan bars."""
     out: dict = {
         "ok": False,
-        "source": "qwen --version + ~/.qwen/settings.json + ~/.qwen/usage_record.jsonl + key presence",
+        "source": "qwen --version + <local-config> + <local-log> + key presence",
         "bars": [],
         "product": "Qwen Code",
         "seat": "trial",
@@ -2633,12 +2639,12 @@ def collect_qwen() -> dict:
             except Exception as e:
                 errors.append(safe_error(e))
         out["model"] = qwen_settings_model(home / ".qwen" / "settings.json")
-        # ~/.local/bin/qwen-or sources ~/.dsh/.env at launch; presence check only, the value is never read out.
+        # local qwen-or wrapper sources local dsh env at launch; presence check only, the value is never read out.
         out["auth_ok"] = openrouter_key_present(home / ".dsh" / ".env")
         if out["auth_ok"]:
-            out["auth_mechanism"] = "~/.dsh/.env via qwen-or"
+            out["auth_mechanism"] = "<local-config> via qwen-or"
         else:
-            errors.append("OpenRouter key missing — qwen-or sources OPENROUTER_API_KEY from ~/.dsh/.env")
+            errors.append("OpenRouter key missing — qwen-or sources OPENROUTER_API_KEY from <local-config>")
         try:
             text = (home / ".qwen" / "usage_record.jsonl").read_text(encoding="utf-8", errors="replace")
         except FileNotFoundError:
@@ -3013,7 +3019,7 @@ def collect_opencode() -> dict:
             except Exception:
                 errors.append("opencode version check failed")
         out.update(opencode_config(home / ".config" / "opencode" / "opencode.json"))
-        # ~/.local/bin/opencode-or sources ~/.dsh/.env at launch; presence check only, the value is never read out.
+        # local opencode-or wrapper sources local dsh env at launch; presence check only, the value is never read out.
         out["auth_ok"] = openrouter_key_present(home / ".dsh" / ".env")
         if out["auth_ok"]:
             out["auth_mechanism"] = "DSH .env via opencode-or"
@@ -3142,7 +3148,7 @@ def collect_openrouter(now: datetime | None = None, *, clock=None) -> dict:
     clock = clock or ((lambda: now) if now is not None else (lambda: datetime.now(timezone.utc)))
     out: dict = {
         "ok": False,
-        "source": "GET https://openrouter.ai/api/v1/key with OPENROUTER_API_KEY from ~/.dsh/.env (read per build, never stored)",
+        "source": "GET https://openrouter.ai/api/v1/key with OPENROUTER_API_KEY from <local-config> (read per build, never stored)",
         "scope": "shared-key totals: DSH, Qwen Code and OpenCode (GLM-5.4), not split per seat",
         "seats": list(OPENROUTER_SEATS),
         "unit": "USD (OpenRouter credits are US dollars)",
@@ -3156,7 +3162,7 @@ def collect_openrouter(now: datetime | None = None, *, clock=None) -> dict:
     }
     key = read_openrouter_key(Path.home() / ".dsh" / ".env")  # ~ resolved per call (tests use a temp HOME)
     if not key:
-        out["error"] = "OPENROUTER_API_KEY not found in ~/.dsh/.env"
+        out["error"] = "OPENROUTER_API_KEY not found in <local-config>"
         return out
     try:
         for _attempt in range(2):
@@ -3380,7 +3386,7 @@ def _newest_dump(hunt: Path, glob_pat: str):
 def collect_routine_proxy(hunt: Path | None = None) -> dict:
     """Fleet routine fire-count proxy — NOT dollars. Newest Collection + Github dumps + Manage."""
     if hunt is None:
-        hunt = Path.home() / "Documents/agent-context" / "Hunt/agent-manage"
+        hunt = Path(os.environ.get("AGENT_ROUTINES_DIR", str(VAULT_DIR / "routines")))
     rows = []
     sources = []
 
@@ -3439,7 +3445,7 @@ def collect_routine_proxy(hunt: Path | None = None) -> dict:
         "total_fires_per_week": round(total, 1),
         "detail": (
             "Coarse cron math only. Newest *collection-bot-active-routines.md + "
-            "*github-bot-active-routines.md under Hunt/agent-manage/ plus Manage Bot. "
+            "*github-bot-active-routines.md plus Manage Bot. "
             "Event listeners show as (event listener) with no fires/week; paused routines count 0. "
             "Not tokens or plan spend."
         ),
@@ -3667,8 +3673,8 @@ def render_grok_body(grok: dict) -> str:
         </tr>"""
         )
     links = grok.get("links") or {}
-    ub = links.get("usage_billing") or "grokbot://app/v1/settings?id=plan"
-    od = links.get("on_demand") or "grokbot://app/v1/settings?id=on-demand"
+    ub = links.get("usage_billing")
+    od = links.get("on_demand")
     collected = grok.get("collected_at_pt") or grok.get("collected_at_utc")
     collected_pill = f" · box activity collected <strong>{esc(collected)}</strong>" if collected else ""
     stale_banner = ""
@@ -3708,8 +3714,8 @@ def render_grok_body(grok: dict) -> str:
       {_render_jev_calls(bots)}
       <p class="muted">Official per-bot usage: <strong>gap: usage page not read</strong>. The shares above count messages, not usage.</p>
       <p class="link-pills">
-        <a class="link-pill" href="{esc(ub)}">Usage &amp; Billing</a>
-        <a class="link-pill" href="{esc(od)}">On-demand</a>
+        {f'<a class="link-pill" href="{esc(ub)}">Usage &amp; Billing</a>' if ub else '<span class="link-pill">Usage &amp; Billing (redacted)</span>'}
+        {f'<a class="link-pill" href="{esc(od)}">On-demand</a>' if od else '<span class="link-pill">On-demand (redacted)</span>'}
       </p>
       <p class="muted">Activity share from local Grok Bot transcripts — not Cursor plan dollars. Open Usage &amp; Billing for included/on-demand spend.</p>
     """
@@ -3818,7 +3824,7 @@ def render_qwen_body(qwen: dict) -> str:
       {trial_html}
       {usage_html}
       <p class="muted">{esc(qwen.get('note') or QWEN_NOTE)}.</p>
-      <p class="muted">* Est. cost is estimated, list price: $2/M uncached input, $0.25/M cached input, $6/M output for qwen/qwen3.8-max-0902; other models show tokens only. Source: <code>~/.qwen/usage_record.jsonl</code>, one line per finished session.</p>
+      <p class="muted">* Est. cost is estimated, list price: $2/M uncached input, $0.25/M cached input, $6/M output for qwen-backup-model; other models show tokens only. Source: <code>&lt;local-log&gt;</code>, one line per finished session.</p>
     """
 
 
@@ -3925,8 +3931,8 @@ def render_cursor_body(cursor: dict) -> str:
       {err}
       <div class="metric">
         <div class="metric-label">Cursor CLI status</div>
-        <div class="status-chip ok">LOGGED IN</div>
-        <div class="metric-reset">login last checked {esc(CURSOR_CHECKED_AT)}, not by this build · account raincoatrun@gmail.com as checked 2026-11-02 · runs on Haiyuan's Cursor CLI usage (no plan bars)</div>
+        <div class="status-chip ok">REDACTED</div>
+        <div class="metric-reset">login last checked {esc(CURSOR_CHECKED_AT)}, not by this build · account &lt;redacted-account&gt; · runs on local Cursor CLI usage (no plan bars)</div>
       </div>
 
       <div class="metric">
@@ -3980,7 +3986,7 @@ def render_openrouter_body(orr: dict) -> str:
         </table>
       </div>
       {limit}
-      <p class="muted">From OpenRouter's own usage counters for the key in <code>~/.dsh/.env</code> (USD: OpenRouter credits are US dollars).{fetched} DSH, Qwen Code and OpenCode (GLM-5.4) send requests with this key; these are shared-key totals, not a per-seat split. DSH keeps no per-request ids. The Qwen card's est. cost is a separate list-price estimate from its local usage log.</p>
+      <p class="muted">From OpenRouter's own usage counters for the key in <code>&lt;local-config&gt;</code> (USD: OpenRouter credits are US dollars).{fetched} DSH, Qwen Code and OpenCode (GLM-5.4) send requests with this key; these are shared-key totals, not a per-seat split. DSH keeps no per-request ids. The Qwen card's est. cost is a separate list-price estimate from its local usage log.</p>
     """
 
 
@@ -4018,8 +4024,8 @@ def render_html(snap: dict) -> str:
         claude_body = f'<p class="err">Claude collect failed: {esc(claude.get("error") or "unknown")}</p>' + claude_body
 
     if codex.get("ok"):
-        astra = codex.get("gpt6_astra") or {}
-        av = "available" if astra.get("available") else "unavailable"
+        reviewer_model = codex.get("reviewer_seat") or {}
+        av = "available" if reviewer_model.get("available") else "unavailable"
         credits = codex.get("credits") or {}
         addl = ""
         for a in codex.get("additional_rate_limits") or []:
@@ -4031,7 +4037,7 @@ def render_html(snap: dict) -> str:
           {pacing_html(a.get('pacing'))}
         </div>"""
         codex_body = f"""
-        <p class="pill">plan: <strong>{esc(codex.get('plan_type'))}</strong> · gpt-6-astra: <strong>{esc(av)}</strong></p>
+        <p class="pill">plan: <strong>{esc(codex.get('plan_type'))}</strong> · reviewer seat: <strong>{esc(av)}</strong></p>
         {bars_html(codex.get('bars') or [])}
         {addl}
         <p class="muted">Credits: has={esc(credits.get('has_credits'))} balance={esc(credits.get('balance'))} unlimited={esc(credits.get('unlimited'))}</p>
@@ -4052,7 +4058,7 @@ def render_html(snap: dict) -> str:
       <p class="kimi-detail">{esc(kimi.get('detail') or '')}</p>
       {kimi_bars}
       {kimi_extra}
-      <p class="muted">Bars from live <code>/usages</code> API (used % = 100 − remaining). Vault markers are fallback only. Model + effort from <code>~/.kimi-code/config.toml</code>.</p>
+      <p class="muted">Bars from live <code>/usages</code> API (used % = 100 − remaining). Local markers are fallback only. Model + effort from <code>&lt;local-config&gt;</code>.</p>
     """
 
     # Agy
@@ -4587,7 +4593,7 @@ def render_html(snap: dict) -> str:
     <header class="hero">
       <p class="kicker">Mac CLIs · Grok activity</p>
       <h1>Agent model usage</h1>
-      <p class="lede">At-a-glance quotas for the Opus 5.5 seat, Codex/Astra, Kimi, Agy, Muse Spark, DSH (default small), OpenCode · GLM-5.4 (default small), Qwen Code (backup only), Cursor CLI (reviewer seat, no quota bars), OpenRouter spend (shared-key totals: DSH, Qwen Code and OpenCode GLM-5.4), Grok activity share, plus a routine fires/week proxy (not dollars).</p>
+      <p class="lede">At-a-glance quotas for the primary coding seat, Codex/Astra, Kimi, Agy, Muse Spark, DSH (default small), OpenCode · GLM-5.4 (default small), Qwen Code (backup only), Cursor CLI (reviewer seat, no quota bars), OpenRouter spend (shared-key totals: DSH, Qwen Code and OpenCode GLM-5.4), Grok activity share, plus a routine fires/week proxy (not dollars).</p>
       <div class="meta">
         <span>Last refreshed <strong>{esc(refreshed)}</strong></span>
         <span>Timezone <strong>America/Los_Angeles</strong></span>
@@ -4683,8 +4689,8 @@ def render_html(snap: dict) -> str:
 
     <aside class="note">
       <h3>How to refresh</h3>
-      <p>On the Mac, run <code>usage-dashboard/refresh.sh</code> (full path:
-      <code>/Users/haiyuancao/Documents/agent-analytics-research/usage-dashboard/refresh.sh</code>),
+      <p>On the local host, run <code>usage-dashboard/refresh.sh</code> (full path:
+      <code>&lt;local-dashboard-dir&gt;/refresh.sh</code>),
       then commit/push the hub — or wait for the routine that does it. Grok activity uses live box data when available, else <code>grok_box_activity.json</code>.</p>
     </aside>
   </main>

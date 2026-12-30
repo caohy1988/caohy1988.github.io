@@ -34,8 +34,8 @@ from zoneinfo import ZoneInfo
 
 PT = ZoneInfo("America/Los_Angeles")
 # The box paths below are read when a function runs, never as a default bound at import: tests redirect them.
-BOX_AGENTS = Path("/home/box/agent-data/agents")
-BOX_TRANS = Path("/home/box/agent-data/agent-transcripts")
+BOX_AGENTS = Path("<agent-host>/data/agents")
+BOX_TRANS = Path("<agent-host>/data/agent-transcripts")
 
 GROK_ORDER = [
     "Agent Analytics Collection Bot",
@@ -67,28 +67,28 @@ GROK_NOTE = (
     "roster bots get stale:true when their source is >24h old while peers are fresh, Jev only at >7 days."
 )
 GROK_LINKS = {
-    "usage_billing": "grokbot://app/v1/settings?id=plan",
-    "on_demand": "grokbot://app/v1/settings?id=on-demand",
+    "usage_billing": None,
+    "on_demand": None,
 }
 STALE_AFTER_HOURS = 36  # cache-level banner (collected_at age)
 SOURCE_STALE_AFTER_HOURS = 24.0  # per-bot relative source staleness
 CLOCK_SLACK_S = 300  # the clocks of two machines can differ a little; a time further ahead than this is wrong
-# Jev is called on demand via /home/box/bin/jev-route; real usage = router logs.
+# Jev is called on demand via <agent-host>/bin/jev-route; real usage = router logs.
 JEV_ID = "2ef4d2bc-4750-4633-9ea7-20b3b5015689"
-JEV_LOG_DIR = Path("/home/box/agent-data/jev/logs")
+JEV_LOG_DIR = Path("<agent-host>/data/jev/logs")
 JEV_SOURCE_LABEL = "jev-route logs"
 JEV_STALE_AFTER_HOURS = 24.0 * 7  # stale only if BOTH logs + chat folder >7d
 _JEV_LOG_RE = re.compile(r"^(\d{8}T\d{6})(\d{3})?Z(?:-(.+))?\.json$")
 # Agent Manage Bot works mostly through server routines that never touch
 # agents/<id>/, so its chat folder goes quiet while it works. Each Manage routine
-# run appends to the shared receipts log via /home/box/bin/receipt:
+# run appends to the shared receipts log via <agent-host>/bin/receipt:
 #   YYYY-MM-DDTHH:MM PT | <routine folder> | ok|skip|fail|parked | note
 # (PT local; Z/UTC/offset stamps also accepted). Other bots write there too, so
 # only Manage's routine folders count unless a line carries agent=<...>.
 # On the Mac the box log is not visible: the box collector embeds the summary as
 # bots[Manage].manage_receipts (and .receipts) in grok_box_activity.json and we reuse the newest.
 MANAGE_ID = "6a85c81a-8c66-4169-ae76-60d743932802"
-RECEIPTS_LOG = Path("/home/box/agent-data/receipts/routine-receipts.log")
+RECEIPTS_LOG = Path("<agent-host>/data/receipts/routine-receipts.log")
 MANAGE_RECEIPTS_LABEL = "routine receipts"
 MANAGE_RECEIPT_ROUTINES = {
     "weekday-usage-dashboard-refresh",

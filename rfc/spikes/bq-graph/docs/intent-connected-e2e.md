@@ -1,6 +1,6 @@
 # Intent — connected end-to-end run (RFC "What is still open")
 
-Author: Claude Opus (`claude-opus-5`), Mac implementer seat, 2026-09-14. Reviewer: Astra (Codex); Kimi dual LGTM if available.
+Author: primary-coding-model, local implementer seat, 2026-09-14. Reviewer: review-model (secondary review if available).
 Slice chosen by the parent (Grok Bot) after Haiyuan skipped the overnight picker. Not glance #10, not Phase A sync CLI,
 and not a re-record of the existing four-beat UI.
 
@@ -32,7 +32,7 @@ throughout.
 ## What this slice does
 
 One invocation, one `run_id` and one requester (`sa:okf-receipt-restricted`, via IAM impersonation) run five
-cases in order against live GCP in `test-project-0728-467323`. The Catalog, BigQuery, IAM and receipt APIs are live;
+cases in order against live GCP in `example-gcp-project`. The Catalog, BigQuery, IAM and receipt APIs are live;
 the data is synthetic.
 
 1. **connected-approved.** The requester's own Catalog read yields the pin, then the pinned publication, the trusted
@@ -59,12 +59,12 @@ Every BigQuery job the run submits is read back and bound to the role that submi
    (`okf_bq_graph/connected.py`). A new repository, `caohy1988/okf-connected-e2e`, holds the checked-in CLI and ADK
    agent that run it. The site links to both; `rfc/demo/live/run_okf_agent.py`'s `lookup_okf_context` stub is **not**
    the proof.
-2. **Real demo on `test-project-0728-467323`.** Live Catalog, BigQuery and IAM checks. The copy labels the data
+2. **Real demo on `example-gcp-project`.** Live Catalog, BigQuery and IAM checks. The copy labels the data
    (synthetic) separately from the APIs (live). Hermetic tests sit beside the live proof; the recorded run is live.
 3. **Model: `gemini-3.8-flash`** through `DEMO_MODEL_ID` / ADK `Gemini(model=...)`. The CLI refuses older model
    families and prints the model id in its banner.
 4. **Recorded e2e demo** of that live run (asciinema → mp4), wired into `/rfc/demo/`.
-5. **Opus implements → Astra reviews → merge after APPROVE.** A site PR on `caohy1988.github.io` plus a code PR on the
+5. **Implementer implements → reviewer reviews → merge after APPROVE.** A site PR on `caohy1988.github.io` plus a code PR on the
    new repository.
 
 ## Non-goals and constraints

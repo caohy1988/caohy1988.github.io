@@ -20,7 +20,7 @@
   var X = null;   // labelled extras: prior consume experiment, synthetic germany check
   var PR_URL = "https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/pull/474";
   var PR_HEAD = "476d37dc9d4210a335c2f77e78003f6a5ebe2878";
-  var BQ_CONSOLE = "https://console.cloud.google.com/bigquery?project=test-project-0728-467323&ws=!1m5!1m4!4m3!1stest-project-0728-467323!2sokf_rfc_demo!3sagent_events";
+  var BQ_CONSOLE = "https://console.cloud.google.com/bigquery?project=example-gcp-project&ws=!1m5!1m4!4m3!1sexample-gcp-project!2sokf_rfc_demo!3sagent_events";
   var NEVER_EMIT = ["concept_version_id", "bundle_path", "source_path", "principal", "user_id", "query_text", "sql", "parameter_values", "destination_table"];
   var TYPE_BY_DIR = { computations: "Attested Computation", concepts: "Business Concept", metrics: "Metric", policies: "Policy", tables: "BigQuery Table" };
   var CURRENT_METRIC = "Active-customer revenue";

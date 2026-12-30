@@ -14,19 +14,19 @@
 --   gcloud config configurations create okf-reader --no-activate
 --   export CLOUDSDK_ACTIVE_CONFIG_NAME=okf-reader
 --   gcloud config set account   <bootstrap-operator@…>
---   gcloud config set project   test-project-0728-467323
---   gcloud config set auth/impersonate_service_account okf-runtime-reader@test-project-0728-467323.iam.gserviceaccount.com
+--   gcloud config set project   example-gcp-project
+--   gcloud config set auth/impersonate_service_account okf-runtime-reader@example-gcp-project.iam.gserviceaccount.com
 --   sed -n '/^-- STATEMENT 1 /,/^-- END STATEMENT 1/p' attribution_two_key.sql \
---     | bq query --use_legacy_sql=false --project_id=test-project-0728-467323 --format=prettyjson > beat6_attribution.json
+--     | bq query --use_legacy_sql=false --project_id=example-gcp-project --format=prettyjson > beat6_attribution.json
 --   sed -n '/^-- STATEMENT 2 /,/^-- END STATEMENT 2/p' attribution_two_key.sql \
---     | bq query --use_legacy_sql=false --project_id=test-project-0728-467323 --format=prettyjson > beat6_demo_evidence.json
+--     | bq query --use_legacy_sql=false --project_id=example-gcp-project --format=prettyjson > beat6_demo_evidence.json
 --   unset CLOUDSDK_ACTIVE_CONFIG_NAME
 --
 -- Verified 2026-09-03: with this configuration bq attempts the impersonation (it fails
 -- only because the SA does not exist yet), and each piped statement reaches query
 -- validation. Phase A requirement (NOT yet met): the tape must show
 -- user_email = okf-runtime-reader@… in INFORMATION_SCHEMA.JOBS. The checked-in captures
--- (live/beat6_*.json, live/bq_jobs_identity.json) all ran as the operator raincoatrun@gmail.com.
+-- (live/beat6_*.json, live/bq_jobs_identity.json) all ran as the operator operator@example.com.
 --
 -- Relations read (all in okf_rfc_demo):
 --   publications                 (publication_id, …, source)   -- owns NO context_ref column
@@ -47,7 +47,7 @@ WITH ev AS (
     COALESCE(JSON_VALUE(content, '$.result.publication_id'),
              JSON_VALUE(content, '$.result.okf.publication_id')) AS event_publication_id,
     JSON_VALUE(content, '$.result.okf.verdict')                  AS verdict
-  FROM `test-project-0728-467323.okf_rfc_demo.agent_events`
+  FROM `example-gcp-project.okf_rfc_demo.agent_events`
   WHERE event_type = 'TOOL_COMPLETED'
 )
 SELECT
@@ -56,10 +56,10 @@ SELECT
   p.publication_id, p.source AS publication_source, r.binding_source,
   COUNT(*) AS n
 FROM ev
-JOIN `test-project-0728-467323.okf_rfc_demo.context_ref_resolution` r
+JOIN `example-gcp-project.okf_rfc_demo.context_ref_resolution` r
   ON r.context_ref = ev.event_context_ref
  AND r.publication_id = ev.event_publication_id            -- both keys
-JOIN `test-project-0728-467323.okf_rfc_demo.publications` p
+JOIN `example-gcp-project.okf_rfc_demo.publications` p
   ON p.publication_id = r.publication_id                   -- publications joined by id only
 WHERE ev.event_publication_id IS NOT NULL
 GROUP BY 1,2,3,4,5,6,7,8
@@ -78,6 +78,6 @@ ORDER BY band, session_id, tool;
 -- STATEMENT 2 — Table (b): separately sourced evidence (not agent_events rows).
 -- Seeded by sql/setup_runtime_tables.sql (Phase A: as okf-setup; the 2026-09-03 capture: as the operator).
 SELECT source, context_ref, publication_id, note
-FROM `test-project-0728-467323.okf_rfc_demo.demo_evidence`
+FROM `example-gcp-project.okf_rfc_demo.demo_evidence`
 ORDER BY source;
 -- END STATEMENT 2

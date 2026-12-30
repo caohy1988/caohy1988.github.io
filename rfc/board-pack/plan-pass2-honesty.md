@@ -62,7 +62,7 @@ otherwise carry the old picture away. Numbers in the edits come from `baseline.m
 
 Filled in after implementation (see the bottom of this file).
 
-## Validation record (Claude Fable 5.1, 2026-09-09 PT, `feat/board-pack-pass2-honesty` from `origin/main` `16d20ab`)
+## Validation record (primary-coding-model, 2026-09-09 PT, `feat/board-pack-pass2-honesty` from `origin/main` `16d20ab`)
 
 - **Edit script.** Sixteen exact-string replacements across `index.html` (6), `STORY.md` (4), `rfc/index.html` (4) and `spec.md` (2), each asserted to occur exactly once before replacement; dated addenda appended to `spec.md` and `intent.md`.
 - **Stale-phrase scan** over `rfc/**/*.html` and `rfc/board-pack/*.md` (dated slice documents and `rfc/full-rfc-align-*` excluded): no "declared plan", "no numbers in it", "predeclared and empty" or "only concurrency any recorded" survives in `index.html`, `STORY.md` or `rfc/index.html`. One hit in `intent.md` is this slice's own addendum describing what was false.

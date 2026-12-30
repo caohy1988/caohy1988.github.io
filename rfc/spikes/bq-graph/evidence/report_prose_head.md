@@ -33,7 +33,7 @@ Public SKU prices: Enterprise US multi-region pay-as-you-go **$0.06 / slot-hour*
 AuthorizedSession got 403 SERVICE_DISABLED for the quota project, which is why `capacity.json.skus.rows` is empty). On-demand GQL fails with
 `BigQuery Graph queries require a reservation with Enterprise or Enterprise Plus edition` (job
 `okf_graph_smoke_ondemand_20260905234252`); `CREATE PROPERTY GRAPH` itself works on-demand. Smoke job
-`okf_graph_smoke_ent_20260905234528_1` ran on `test-project-0728-467323:US.okf-graph-spike-20260905`, edition ENTERPRISE,
+`okf_graph_smoke_ent_20260905234528_1` ran on `example-gcp-project:US.okf-graph-spike-20260905`, edition ENTERPRISE,
 21,410 slot-ms. Reservation created 23:43:45, deleted 23:47:15, verified gone.
 
 Operational findings: (1) **assignment propagation is not atomic** — after `bq mk --reservation_assignment`, jobs route

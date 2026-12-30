@@ -23,7 +23,7 @@ from okf_bq_graph.compile import compile_bundle
 from okf_bq_graph.oracle import Graph
 
 AS_OF = "2026-09-06T00:00:00Z"
-SA = "okf-receipt-restricted@test-project-0728-467323.iam.gserviceaccount.com"
+SA = "okf-receipt-restricted@example-gcp-project.iam.gserviceaccount.com"
 DEPS = ["p.d.orders", "p.d.order_lines"]
 
 
@@ -151,7 +151,7 @@ def test_oracle_cached_replay_rechecks_a_hidden_computation_section_under_policy
     ("VERIFIED_BY", "metrics/gross-margin", "trust_tier"),                  # verification of the seed
     ("DERIVES_FROM", "metrics/gross-margin", "provenance"),                 # provenance of the seed
 ])
-def test_oracle_cached_replay_rechecks_verification_and_provenance_edges(projection, relation, anchor, field):   # Astra residual P1 / Opus P2
+def test_oracle_cached_replay_rechecks_verification_and_provenance_edges(projection, relation, anchor, field):   # review pass P1 / P2
     src = _node(projection, "Concept", anchor)
     clients, first = _warm(projection)
     revoked = Graph(_without_edges(projection, lambda e: e["src_id"] == src and e["relation"] == relation))
@@ -662,7 +662,7 @@ class _AclOwner(_Owner):
 
 OPERATOR_MEMBER = "user:operator@example.test"
 SDK_DS = "okf_receipt_spike_20260905"
-P = "test-project-0728-467323"
+P = "example-gcp-project"
 SDK_DEPS = [f"{P}.{SDK_DS}.orders", f"{P}.{SDK_DS}.order_lines"]
 ALL_ALLOWED = {f"{P}.{DATASET}.nodes", f"{P}.{RLS_DS}.nodes", *SDK_DEPS}
 

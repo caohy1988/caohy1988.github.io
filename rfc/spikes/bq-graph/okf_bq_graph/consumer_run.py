@@ -515,7 +515,7 @@ def run_hermetic(plan: Optional[dict], cells: Optional[list[str]], out_dir: Path
     from .oracle import Graph
     out_dir = Path(out_dir)
     sdk_root = sdk_root or default_sdk_root()
-    acme_root = acme_root or os.environ.get("OKF_ACME_ROOT", "/Users/haiyuancao/knowledge-catalog/okf/bundles/acme_retail")
+    acme_root = acme_root or os.environ.get("OKF_ACME_ROOT", "/path/to/local/knowledge-catalog/okf/bundles/acme_retail")
     as_of = as_of or _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     evaluation_date = _dt.date.fromisoformat(as_of[:10])
     run_id = run_id or fresh_run_id()

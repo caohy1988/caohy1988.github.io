@@ -1,13 +1,13 @@
-# Acceptance checklist — human steps (PLAN_v2 §7 PR4, §8)
+# Acceptance checklist — human steps (PR4)
 
 Automated §8 values are in `acceptance-results.md`. This file covers only the steps a script cannot do. None has been run. Nothing below may be filled in from memory, a transcript, or an agent's guess.
 
 | Step | Status | Owner |
 |---|---|---|
-| Safari Reader View pass (real Safari, live URL) | **DEFERRED — requires a human in Safari** | Haiyuan or a delegate with Safari |
+| Safari Reader View pass (real Safari, live URL) | **DEFERRED — requires a human in Safari** | Maintainer or a delegate with Safari |
 | Outside-reader test, one PM | **DEFERRED — requires human PM + UTL, no coaching, folds closed, 5 minutes each** | PM reader (not an author or reviewer of this page) |
 | Outside-reader test, one UTL | **DEFERRED — requires human PM + UTL, no coaching, folds closed, 5 minutes each** | UTL reader (not an author or reviewer of this page) |
-| Astra review at the exact PR4 HEAD | pending | Astra |
+| Secondary review at the exact PR4 HEAD | pending | Reviewer |
 
 Human acceptance is not complete until every row above is recorded. These rows do not block landing the automated gates in PR4.
 
@@ -43,7 +43,7 @@ Notes (verbatim oddities, missing sections):
 
 ## 2. Outside-reader five-question test
 
-Rules (PLAN_v2 §8): one PM and one UTL, separately. No coaching and no explanation of the page beforehand. Start with the page loaded and all folds closed. Each reader uses a device of their choice. After five minutes, ask the questions below verbatim and write the answers down verbatim. Do not correct or prompt.
+Rules: one PM and one UTL, separately. No coaching and no explanation of the page beforehand. Start with the page loaded and all folds closed. Each reader uses a device of their choice. After five minutes, ask the questions below verbatim and write the answers down verbatim. Do not correct or prompt.
 
 The five questions, verbatim:
 

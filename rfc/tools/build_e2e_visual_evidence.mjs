@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 export const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const PUBLISH_RUN = "kp-20260915t082018z-0387";
 export const CONSUME_RUN = "e2e-20260915t082049z-34e6ed72";
-export const PROJECT = "test-project-0728-467323";
+export const PROJECT = "example-gcp-project";
 const RUN_DIR = `rfc/spikes/bq-graph/evidence/publish-connected/${PUBLISH_RUN}`;
 const CON_DIR = `${RUN_DIR}/connected/${CONSUME_RUN}`;
 // Canonical inputs. The shorter connected/connected_live.json alias is deliberately not read.

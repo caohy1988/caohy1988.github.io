@@ -4,7 +4,7 @@
     python3 -m unittest test_muse_usage
 
 Builds a temp session-index.db (sessions schema subset) + fake JSONL session logs
-and a fake `muse` binary; never touches the real ~/.local/share/muse, ~/.config/muse,
+and a fake `muse` binary; never touches real local muse data or config,
 the network, or the real muse binary.
 """
 import json
@@ -26,7 +26,7 @@ REAL_COLLECT_MUSE = cab.collect_muse
 
 PT = cab.PT
 M1 = "muse-spark-1.3-contributor"
-M2 = "muse-wonder-full"
+M2 = "muse-collector-model"
 U1 = {"input_tokens": 1000, "output_tokens": 500, "cached_tokens": 100,
       "cache_write_tokens": 0, "cache_read_tokens": 50, "reasoning_tokens": 25}
 U2 = {"input_tokens": 2000, "output_tokens": 1000, "cached_tokens": 0,
@@ -350,7 +350,7 @@ class MuseUsageTests(unittest.TestCase):
         self.assertIn(self.today.isoformat(), html)  # per-day table row
         self.assertIn("3,000", html)  # today's input tokens
         self.assertIn(self.yesterday.isoformat(), html)
-        self.assertIn("muse-wonder-full <strong>9,000</strong>", html)  # by-model line
+        self.assertIn("muse-collector-model <strong>9,000</strong>", html)  # by-model line
         # sess-d's missing log: partial reason is visible in the card
         self.assertIn("PARTIAL", html)
         self.assertIn("Usage incomplete", html)

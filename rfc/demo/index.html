@@ -134,7 +134,7 @@
 
   <div class="walkthrough" id="connected-e2e">
     <h2 class="walk-title">RFC full path · publish in BigQuery, then consume · live run tape</h2>
-    <p class="walk-lede"><b>The canonical end-to-end demo, in plain English with captions, is <a href="../e2e/">/rfc/e2e/</a>.</b> A separate, later run, not the four beats above. An ADK agent on <code>gemini-3.8-flash</code> asks for Acme’s January 2026 gross margin, and its one tool runs the RFC’s path live in <code>test-project-0728-467323</code>, in the RFC’s order: publish in BigQuery, discover in the catalog, pin and retrieve a fixed context, evaluate current access, validate the calculation, enforce. BigQuery is the publish authority; the catalog entry is the discovery projection. The data is synthetic; the BigQuery, Catalog and IAM calls are real.</p>
+    <p class="walk-lede"><b>The canonical end-to-end demo, in plain English with captions, is <a href="../e2e/">/rfc/e2e/</a>.</b> A separate, later run, not the four beats above. An ADK agent on <code>gemini-3.8-flash</code> asks for Acme’s January 2026 gross margin, and its one tool runs the RFC’s path live in <code>example-gcp-project</code>, in the RFC’s order: publish in BigQuery, discover in the catalog, pin and retrieve a fixed context, evaluate current access, validate the calculation, enforce. BigQuery is the publish authority; the catalog entry is the discovery projection. The data is synthetic; the BigQuery, Catalog and IAM calls are real.</p>
     <div class="walk-media">
       <video controls preload="metadata" poster="okf-publish-connected-poster.png" src="okf-publish-connected.mp4" width="1280" aria-label="Terminal recording: an agent on gemini-3.8-flash asks one governed question; the run publishes the bundle in BigQuery (READY, head switched, catalog entry written after), then grants, releases, refuses and revokes live, ending E2E_PUBLISH_CONNECTED">Terminal recording of the publish-then-consume run.</video>
       <ol class="walk-captions">
@@ -162,7 +162,7 @@
           </div>
           <div class="idrow live-row">
             <div class="lbl"><b>Table · model</b>180 agent_events rows</div>
-            <div class="chip deriv"><span class="k">table</span><span class="v">test-project-0728-467323.okf_rfc_demo.agent_events</span></div>
+            <div class="chip deriv"><span class="k">table</span><span class="v">example-gcp-project.okf_rfc_demo.agent_events</span></div>
             <div class="chip deriv"><span class="k">model</span><span class="v">gemini-3.8-flash · Vertex global</span></div>
             <div class="chip deriv"><span class="k">event_count</span><span class="v">180 · multi-turn, one session · not padded</span></div>
             <span class="live-links-inline">
@@ -175,7 +175,7 @@
             <div class="chip deriv"><span class="k">publication_id</span><span class="v">sha256:53bd1651c43f69d53f591e4f91e3ccdda4640d8b36cb1dce1ac97328ffa39a77</span></div>
             <div class="chip deriv"><span class="k">adapter</span><span class="v">okf-bqaa-adapter:v0 · python examples/okf_bqaa_adapter/run.py</span></div>
             <span class="live-links-inline">
-              <a class="lk bq" href="https://console.cloud.google.com/bigquery?project=test-project-0728-467323&amp;ws=!1m5!1m4!4m3!1stest-project-0728-467323!2sokf_rfc_demo!3sagent_events" target="_blank" rel="noopener">BigQuery ↗</a>
+              <a class="lk bq" href="https://console.cloud.google.com/bigquery?project=example-gcp-project&amp;ws=!1m5!1m4!4m3!1sexample-gcp-project!2sokf_rfc_demo!3sagent_events" target="_blank" rel="noopener">BigQuery ↗</a>
             </span>
           </div>
         </section>
@@ -201,7 +201,7 @@
           <div class="live-card walk-live" aria-label="Live observe run summary">
             <div class="lh"><span>Live observe run · <code>okf_rfc_demo</code></span><span class="tag">derived / demo · observer-only · nothing attested</span></div>
             <dl class="kv">
-              <dt>table</dt><dd><code>test-project-0728-467323.okf_rfc_demo.agent_events</code></dd>
+              <dt>table</dt><dd><code>example-gcp-project.okf_rfc_demo.agent_events</code></dd>
               <dt>agent</dt><dd><code>okf_rfc_observe_agent</code> · google-adk · <code>gemini-3.8-flash</code> · Vertex <code>global</code></dd>
               <dt>session_id</dt><dd><code>f21ee192-d989-4c38-894f-66b6b82eaf18</code></dd>
               <dt>trace_id</dt><dd><code>e-c7214361-4017-43d7-af4e-cddfe51b09a4</code> · first of 12 invocations</dd>
@@ -215,7 +215,7 @@
             </dl>
             <div class="live-links">
               <a class="lk pr" href="https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/pull/474" target="_blank" rel="noopener">SDK PR 474 (merged) · examples/okf_bqaa_adapter ↗</a>
-              <a class="lk bq" href="https://console.cloud.google.com/bigquery?project=test-project-0728-467323&amp;ws=!1m5!1m4!4m3!1stest-project-0728-467323!2sokf_rfc_demo!3sagent_events" target="_blank" rel="noopener">Open the table in BigQuery ↗</a>
+              <a class="lk bq" href="https://console.cloud.google.com/bigquery?project=example-gcp-project&amp;ws=!1m5!1m4!4m3!1sexample-gcp-project!2sokf_rfc_demo!3sagent_events" target="_blank" rel="noopener">Open the table in BigQuery ↗</a>
               <a class="lk cli" href="cli/okf-bqaa-cli-transcript.txt">transcript</a>
               <a class="lk cli" href="cli/okf-bqaa-cli.cast">asciinema .cast</a>
               <a class="lk cli" href="cli/okf-bqaa-cli.gif">gif</a>
@@ -237,7 +237,7 @@ python3 examples/okf_bqaa_adapter/run.py --lookup 'okf:env-junk#deadbeef'   # FA
       <summary>What is real here, and what is not</summary>
       <div class="body">
         <ul>
-          <li><b>Real, live GCP (before this page was built):</b> ADK agent <code>okf_rfc_observe_agent</code> on <code>gemini-3.8-flash</code> (Vertex <code>global</code>) ran a multi-turn session, <code>f21ee192-d989-4c38-894f-66b6b82eaf18</code>, and the <code>BigQueryAgentAnalyticsPlugin</code> wrote 180 rows to <code>test-project-0728-467323.okf_rfc_demo.agent_events</code>. The full 180-row export lives on SDK PR 474 (merged 2026-09-03); this page carries a trimmed snapshot (histogram, identities, six sample rows) plus <code>live.json</code>.</li>
+          <li><b>Real, live GCP (before this page was built):</b> ADK agent <code>okf_rfc_observe_agent</code> on <code>gemini-3.8-flash</code> (Vertex <code>global</code>) ran a multi-turn session, <code>f21ee192-d989-4c38-894f-66b6b82eaf18</code>, and the <code>BigQueryAgentAnalyticsPlugin</code> wrote 180 rows to <code>example-gcp-project.okf_rfc_demo.agent_events</code>. The full 180-row export lives on SDK PR 474 (merged 2026-09-03); this page carries a trimmed snapshot (histogram, identities, six sample rows) plus <code>live.json</code>.</li>
           <li><b>Real, stdlib CLI:</b> <code>python examples/okf_bqaa_adapter/run.py</code> (<code>okf-bqaa-adapter:v0</code>) read that export and emitted 8 derived files with observation / snapshot / publication ids; <code>--lookup</code> resolved <code>okf:env-observe#674153c572f6</code> and failed closed (exit 2) on a junk ref. The transcript, asciinema cast, gif and mp4 in <code>cli/</code> are that run. The identities on this page are copied from the CLI's <code>live_identities.json</code>; the browser recomputes none of them.</li>
           <li><b>Real, authored fixture:</b> Phase 0 golden identities for <code>cymbal-finance-core</code>, display-only, never read or written by the adapter.</li>
           <li><b>Derived views, not writes:</b> the Catalog handle on beat 3 is what a Knowledge Catalog entry would expose. This CLI path wrote nothing to Knowledge Catalog and issued no DML; there is no real Catalog pin for publication <code>sha256:53bd1651…</code>. The Dataplex entry <code>okf-derived-germany</code> is a leftover of the prior consume experiment and is labelled as such.</li>

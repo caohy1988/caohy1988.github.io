@@ -126,7 +126,7 @@ composable with ordinary analytics. That is a later addition, also proposed, and
 
 ## 4. MVP versus later
 
-**MVP (proposed first managed Preview).**
+**MVP (proposed initial scope).**
 
 - One region.
 - One team-owned bundle per publication, inside one access boundary.

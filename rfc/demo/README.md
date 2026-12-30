@@ -76,7 +76,7 @@ python examples/okf_bqaa_adapter/run.py --lookup 'okf:env-junk#deadbeef'   # FAI
 | SDK | `GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK` [PR 474](https://github.com/GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK/pull/474) recording-time HEAD `476d37dc9d4210a335c2f77e78003f6a5ebe2878`, `examples/okf_bqaa_adapter`. **PR 474 merged 2026-09-03T16:54:58Z** (merge commit `4f54b5c0506d646f0fb785469701abbcc1ead79e`); the tape, cast, and transcript are a pre-merge recording of that HEAD |
 | Adapter | `okf-bqaa-adapter:v0`, stdlib only, no GCP on the default path |
 | Observe agent | `okf_rfc_observe_agent`, google-adk, `gemini-3.8-flash`, Vertex `global` |
-| Table | `test-project-0728-467323.okf_rfc_demo.agent_events` |
+| Table | `example-gcp-project.okf_rfc_demo.agent_events` |
 | Session | `f21ee192-d989-4c38-894f-66b6b82eaf18` |
 | Trace | `e-c7214361-4017-43d7-af4e-cddfe51b09a4` (first of 12 invocations) |
 | Events | 180 rows, multi-turn, one session; not padded |

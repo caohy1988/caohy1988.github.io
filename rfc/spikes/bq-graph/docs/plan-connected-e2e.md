@@ -11,11 +11,11 @@ Implements `spec-connected-e2e.md`. Branch `rfc/connected-e2e` (worktree `~/caoh
 | U3 | `okf_bq_graph/connected.py` — facts read-back (`readback_manifest`), case functions, acceptance, verdict, record writer, CLI (`--hermetic` / `--live`) | hermetic end-to-end with fakes (FakeBigQuery-style store, mock Catalog with policy-controlled status, HermeticBroker-like live-shaped fake broker, fake SDK runner): E2E_CONNECTED; regressions: Catalog grant ignored on revocation → WRONG; payload tamper → WRONG; facts drift → approved REFUSED + WRONG; revocation not observed → NOT_REACHED; teardown readback mismatch → E2E_INCOMPLETE; e-mail never in record |
 | U4 | full spike suite green (`env -u OKF_LIVE_ENGINE python3.13 -m pytest tests -q -p no:cacheprovider`) | suite output retained in PR body |
 | U5 | new repo `okf-connected-e2e`: `pyproject.toml`, `okf_connected_e2e/{cli,agent,payload}.py`, tests, README | `pytest` green in the venv; `okf-e2e agent --hermetic` runs the agent tool against the hermetic runner without a model call |
-| U6 | **live pass** (foreground, `test-project-0728-467323`): `okf-e2e agent --live` under asciinema, `DEMO_MODEL_ID=gemini-3.8-flash`, `OKF_SDK_PYTHON=/usr/local/opt/python@3.13/bin/python3.13` | record verdict read from `connected_live.json`; follow-up `jobs.get` audit over the retained inventory; Catalog policy and dataset ACLs read back equal to pre-run |
+| U6 | **live pass** (foreground, `example-gcp-project`): `okf-e2e agent --live` under asciinema, `DEMO_MODEL_ID=gemini-3.8-flash`, `OKF_SDK_PYTHON=/usr/local/opt/python@3.13/bin/python3.13` | record verdict read from `connected_live.json`; follow-up `jobs.get` audit over the retained inventory; Catalog policy and dataset ACLs read back equal to pre-run |
 | U7 | evidence pack + `evidence/report-connected-e2e.md`; README section | scan for e-mails / `concept_id` / SQL text in the tool-payload transcript |
 | U8 | asciinema → agg → ffmpeg `rfc/demo/okf-connected-e2e.mp4` (+ poster); `/rfc/demo/` section; `/rfc/` still-open copy | `tools/check_site_nav.mjs` (pre-existing `research/usage` failures excluded); visual check of both pages |
 | U9 | PRs: site PR + code-repo PR; request Astra; merge only after Astra APPROVE | PR URLs in notes |
-| U10 | vault notes (`Ship/builds/`, `Ship/rfc/`) + `/tmp/okf-connected-e2e/OPUS_CONNECTED_E2E_NOTES.md` | files exist |
+| U10 | build, RFC, and session summary notes | notes recorded |
 
 ## Stop rules
 

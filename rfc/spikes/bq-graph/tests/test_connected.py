@@ -23,7 +23,7 @@ from okf_bq_graph.compile import compile_bundle
 
 TODAY = dt.date(2026, 9, 14)
 AS_OF = "2026-09-14T00:00:00Z"
-SA = "okf-receipt-restricted@test-project-0728-467323.iam.gserviceaccount.com"
+SA = "okf-receipt-restricted@example-gcp-project.iam.gserviceaccount.com"
 MEMBER = f"serviceAccount:{SA}"
 GROUP = CatalogConfig().group
 

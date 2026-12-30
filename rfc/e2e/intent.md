@@ -1,10 +1,10 @@
 # Intent — dedicated end-to-end demo page `/rfc/e2e/`
 
-> **Superseded in part (2026-09-15, branch `rfc/e2e-viz`).** Haiyuan (~07:31 PT): the CLI-first demo was still too hard to understand. The page now follows [`VISUAL_PLAN.md`](VISUAL_PLAN.md): six reader-controlled steps (Publish → Catalog → Discover → Retrieve → Receipt → Revoke) with a synchronized panel, generated from the retained run files. The tape sits under Evidence.
+> **Superseded in part (2026-09-15, branch `rfc/e2e-viz`).** Feedback update: the CLI-first demo was still too hard to understand. The page now follows [`VISUAL_PLAN.md`](VISUAL_PLAN.md): six reader-controlled steps (Publish → Catalog → Discover → Retrieve → Receipt → Revoke) with a synchronized panel, generated from the retained run files. The tape sits under Evidence.
 >
 > Still in force from this document: the problem, both planes, the Alder → Acme scenario, the honesty rules and the non-goals, including no new live run. The "page plus tape" five-minute outcome and acceptance (a)–(c) are replaced by VISUAL_PLAN's Verification Contract.
 
-Owner ask (Haiyuan, 2026-09-15 ~06:51 PT, with 06:53 and 06:57 additions). Implementer: Claude Opus. Reviewer and overnight merge representative: Astra; second LGTM: Kimi.
+Design note (2026-09-15). Implementer: primary-coding-model. Reviewer: review-model.
 
 ## Problem
 
@@ -43,7 +43,7 @@ One page, `/rfc/e2e/`, that is the canonical end-to-end demo and nothing else. A
    - Job ids, hashes and technical residuals sit in an Evidence disclosure.
 4. **Tape a viewer can follow without the report.** Human setup, stage labels, and a closing verdict in plain words, carried by captions and a chapter list over the real recording.
 5. **Real and honest.**
-   - Retained live evidence on `test-project-0728-467323` only; nothing hermetic is labelled live.
+   - Retained live evidence on `example-gcp-project` only; nothing hermetic is labelled live.
    - Synthetic data, plain SQL, n = 1.
    - Residuals named; no readiness claim.
 
@@ -55,7 +55,7 @@ One page, `/rfc/e2e/`, that is the canonical end-to-end demo and nothing else. A
 
 `/rfc/demo/` stays as it is, apart from a one-line pointer.
 
-## Scenario (Haiyuan ~07:07 PT steer)
+## Scenario
 
 The page uses the documented Acme gross-margin publish-connected path (`kp-20260915t082018z-0387`), not a new invented story.
 
@@ -68,7 +68,7 @@ It maps onto the `/rfc/` landing's framing:
 
 The landing already names this run under "The three as one path" and "The bar, shown once". The page says in its path lede that the retention slide is illustrative and that this run puts the same checks live on Acme.
 
-The fixture is synthetic and labelled. Every call hit live GCP APIs on `test-project-0728-467323`.
+The fixture is synthetic and labelled. Every call hit live GCP APIs on `example-gcp-project`.
 
 ## Non-goals
 

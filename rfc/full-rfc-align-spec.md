@@ -120,7 +120,7 @@ Compare against the baseline commit, not an already edited working copy. Byte-st
 | Anchors and evidence destinations | Preserve all existing `id` values and href destinations, including fragments and capture links. New anchors may be added uniquely. No pin substitutions or normalized `spikes` paths. |
 | Detailed contracts | Preserve optional OKF core/producer syntax, one-domain default, no LLM-inferred typed edges, current authorization before every disclosure, privileged-only denied details, retention/purge/revocation limits and source-native reviewed changes. |
 | Attestation | Preserve caller-delegated execution and the separate constrained attester target, exact `ATTESTED`/`UNVERIFIABLE`/`REJECTED` semantics, named parameters, threat model, key lifecycle, fail-closed evidence and consumer enforcement. Apply R13's explicit gap clarification; never silently grant row access or adopt same-credential verification as the final design. |
-| Phase structure | Keep phases 0, 1, 2, 3, 4, 5, their ownership and deliverables, plus conditional 2b type reuse. Keep pending validator, regenerated-vector rerun and owner sign-offs pending. Graph equivalence applies when promoting the optional Graph implementation, not to receipt or relational baseline completion. |
+| Phase structure | Keep phases 0, 1, 2, 3, 4, 5, their responsibilities and deliverables, plus conditional 2b type reuse. Keep pending validator, regenerated-vector rerun and maintainer sign-offs pending. Graph equivalence applies when promoting the optional Graph implementation, not to receipt or relational baseline completion. |
 
 ## Acceptance examples and checks
 

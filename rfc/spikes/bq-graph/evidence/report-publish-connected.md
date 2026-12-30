@@ -2,7 +2,7 @@
 
 **Result: `E2E_PUBLISH_CONNECTED`** for run `kp-20260915t082018z-0387` (08:20:18–08:32:49 UTC).
 
-One invocation ran the RFC's order on live GCP APIs in `test-project-0728-467323`: the Acme bundle was published in BigQuery (append, full-row readback, `READY`, atomic head `MERGE`), a Catalog entry pinned to that publication was written from the `READY` rows, and the restricted requester then discovered it, pinned it, retrieved the declared calculation, was authorized, ran the receipt and was revoked. It is **not** readiness: one run, synthetic data, relational SQL rather than BigQuery Graph, the SDK's own verifier. See "What this run does not establish".
+One invocation ran the RFC's order on live GCP APIs in `example-gcp-project`: the Acme bundle was published in BigQuery (append, full-row readback, `READY`, atomic head `MERGE`), a Catalog entry pinned to that publication was written from the `READY` rows, and the restricted requester then discovered it, pinned it, retrieved the declared calculation, was authorized, ran the receipt and was revoked. It is **not** readiness: one run, synthetic data, relational SQL rather than BigQuery Graph, the SDK's own verifier. See "What this run does not establish".
 
 - **Runner:** `okf_bq_graph.publish_connected/0.1.0` (consume half `okf_bq_graph.connected/0.1.0`) at spike commit `c075801`.
 - **CLI and agent:** [`caohy1988/okf-connected-e2e`](https://github.com/caohy1988/okf-connected-e2e) `7773909` (0.2.0), model `gemini-3.8-flash` on Vertex AI (`global`).
@@ -63,7 +63,7 @@ Non-job writes (dataset and Catalog entry): `create_dataset` DONE, `create_entry
 
 **`READY` row** (full-row readback checks: dangling, distinct, edge_rows, edges_sha256, node_rows, nodes_sha256, section_hashes all true): `source_pin` `31da799a9aef176df12e91abbd119ea9385b75ec`, `nodes_sha256` `47a1278ef2bc4e2c…`, `edges_sha256` `95a193a0c41354a1…`, `ready_at` 2026-09-15T08:20:35.758988+00:00.
 
-**Catalog entry:** `projects/test-project-0728-467323/locations/us-central1/entryGroups/okf-rfc-demo/entries/acme-retail-kp-publish/kp-20260915t082018z-0387/metrics/gross-margin`.
+**Catalog entry:** `projects/example-gcp-project/locations/us-central1/entryGroups/okf-rfc-demo/entries/acme-retail-kp-publish/kp-20260915t082018z-0387/metrics/gross-margin`.
 
 ## Consume: the connected cases against that publication
 

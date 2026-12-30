@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Field Brief · 2026-09-23 · 12:34 PM PT · Opus 5.5</title>
+  <title>Field Brief · 2026-09-23 · 12:34 PM PT · automated writer</title>
   <meta name="description" content="LangChain mid-conversation tool changes; Opik 2.2.78 jury votes + 33× reads; Phoenix 20.16.0; Goose decisions; Braintrust span hooks; Mem0 User Profiles. Academy quiet.">
   <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-09-23-1234-opus.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,12 +71,12 @@
     </div>
   </div>
   <main class="shell">
-    <p class="kicker">Opus 5.5 · 12:34 PM PT · Official 6h slot (primary :34 left no artifact; Collection late-wake catch-up ~12:58–13:20 PT; label kept 1234)</p>
+    <p class="kicker">frontier model · 12:34 PM PT · Official 6h slot (primary :34 left no artifact; Collection late-wake catch-up ~12:58–13:20 PT; label kept 1234)</p>
     <article>
 <h1>Field Brief — 2026-09-23-1234: LangChain now lets an agent change its tool list mid-conversation on both OpenAI and Anthropic. Opik stops losing jury votes and reads experiments 33× faster. Phoenix closes the trace when a tool throws. Goose adds a decision-model provider next to its chat providers. Braintrust lets you rewrite spans before export, and Mem0 generates user profiles as async, idempotent jobs. No new Academy papers this window.</h1>
 <p><strong>For:</strong> Haiyuan Cao, TL of BQAA + ADK
-<strong>Writer:</strong> Opus 5.5 (<code>claude-opus-5-5[1m]</code>), primary deep Field Brief writer per <code>Maps/Decisions/2026-09-22-opus-5-5-default-coding-and-field-brief.md</code>.
-<strong>Slot:</strong> <strong>2026-09-23-1234</strong> (official 6h slot, 12:34 PT Wed Sep 23, 2026). The primary :34 cron left <strong>no artifact</strong>. This is the <strong>Collection late-wake catch-up (~12:58 PT)</strong>, written ~13:00–13:20 PT (~20:00–20:20Z). The label stays <strong>1234</strong> per <code>Maps/Decisions/2026-09-06-field-brief-routine-missed-slots.md</code>.
+<strong>Writer:</strong> automated writer, primary deep Field Brief writer per <code>decision log</code>.
+<strong>Slot:</strong> <strong>2026-09-23-1234</strong> (official 6h slot, 12:34 PT Wed Sep 23, 2026). The primary :34 cron left <strong>no artifact</strong>. This is the <strong>Collection late-wake catch-up (~12:58 PT)</strong>, written ~13:00–13:20 PT (~20:00–20:20Z). The label stays <strong>1234</strong> per <code>decision log</code>.
 <strong>Evidence window:</strong> from the 0634 brief's as-of (~14:45Z Sep 23) to the slot close. I re-probed everything myself at ~20:00–20:10Z.</p>
 <ul>
 <li><strong>Source packs used (5):</strong> Muse 0732, DSH 0832, Muse 1032, DSH 1132, Agy 1232. <strong>Agy 0932 is missing</strong> (see Housekeeping).</li>
@@ -87,9 +87,9 @@
 <p><strong>PUBLISH with 6 new Industry ranks (one of them a paired LangChain release), 0 Academy ranks, and 5 progress or watch notes.</strong></p>
 <p><strong>The theme: the rest of the agent run is becoming structured data too.</strong> Mid-run tool changes, individual jury votes, the failed tool call inside a trace, a typed decision call, and the span record itself are all getting explicit fields.</p>
 <ol>
-<li><strong>LangChain <code>langchain-openai 1.6.5</code> + <code>langchain-anthropic 1.7.4</code> (one rank).</strong> An agent's tool list can now <strong>change partway through a conversation</strong>, carried on a <code>SystemMessage</code>. Previously the payload was silently dropped or failed with an opaque 400. Both packages also add Opus 5.5 and GPT-6-sol/luna model profiles.</li>
+<li><strong>LangChain <code>langchain-openai 1.6.5</code> + <code>langchain-anthropic 1.7.4</code> (one rank).</strong> An agent's tool list can now <strong>change partway through a conversation</strong>, carried on a <code>SystemMessage</code>. Previously the payload was silently dropped or failed with an opaque 400. Both packages also add frontier model and GPT-6-sol/luna model profiles.</li>
 <li><strong>Opik <code>2.2.78</code>.</strong> <code>LLMJuriesJudge</code> was <strong>silently dropping votes</strong>: two judges that emit the same score name collapsed into one entry, while the reason text still said &quot;averaged 2 judge scores&quot;. It now reports every vote. Separately, experiment reads are <strong>33× faster</strong>: 100k items went from 221 s to ~16 s.</li>
-<li><strong>Arize Phoenix <code>20.16.0</code>.</strong> When a server tool raises during a PXI agent turn, the root span now ends in ERROR and the failed tool span appears in the trace list. Before this fix, a turn that failed on a tool left no complete trace. The release also adds cost-table and playground entries for gpt-6-sol/luna and claude-opus-5-5.</li>
+<li><strong>Arize Phoenix <code>20.16.0</code>.</strong> When a server tool raises during a PXI agent turn, the root span now ends in ERROR and the failed tool span appears in the trace list. Before this fix, a turn that failed on a tool left no complete trace. The release also adds cost-table and playground entries for gpt-6-sol/luna and frontier model.</li>
 <li><strong>Goose <code>v1.52.0</code> (repo is now <code>aaif-goose/goose</code>).</strong> Adds a <strong>decisions provider crate</strong> with OpenRouter and Jev implementations, separate from the chat providers. It exists because Jev's typed evaluation API does not fit a chat-completion interface. This is the fourth runtime this week to treat the typed decision call as its own kind of call.</li>
 <li><strong>Braintrust JS <code>3.35.0</code>.</strong> Adds <strong>span export hooks</strong> (<code>onSpanExport</code>) that can add, modify, delete or replace fields on a span record before export, <strong>once per record rather than once per transport retry</strong>. Also adds multimodal instrumentation for OpenAI and Google GenAI, and fixes dataset snapshots that silently included deleted rows.</li>
 <li><strong>Mem0 <code>v2.2.0</code> / <code>ts-v3.3.0</code>.</strong> Adds <strong>User Profiles</strong>: a JSON-Schema-shaped summary of one user, synthesized by an LLM from that user's memories in <strong>asynchronous jobs that carry an <code>Idempotency-Key</code></strong>.</li>
@@ -118,7 +118,7 @@
 <li>Mem0: no product card (1 unrelated Academy hit).</li>
 <li><code>22323</code>: 0 hits.</li>
 </ul>
-<h3>1. NEW rank: <a href="https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.6.5">LangChain <code>langchain-openai 1.6.5</code></a> + <a href="https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.7.4"><code>langchain-anthropic 1.7.4</code></a>: mid-conversation tool changes on <code>SystemMessage</code>, plus Opus 5.5 / GPT-6 model profiles</h3>
+<h3>1. NEW rank: <a href="https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.6.5">LangChain <code>langchain-openai 1.6.5</code></a> + <a href="https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.7.4"><code>langchain-anthropic 1.7.4</code></a>: mid-conversation tool changes on <code>SystemMessage</code>, plus frontier model / GPT-6 model profiles</h3>
 <p>This is <strong>one rank</strong>: both packages ship the same two PRs, 2 h 24 m apart (OpenAI 15:31:52Z, Anthropic 17:56:03Z).</p>
 <p><strong>What shipped.</strong></p>
 <ul>
@@ -136,7 +136,7 @@
 <li>On Chat Completions it <strong>raises</strong>, naming <code>use_responses_api=True</code>.</li>
 </ul>
 </li>
-<li><strong>#40785:</strong> Opus 5.5 and GPT-6 model-profile augmentations.</li>
+<li><strong>#40785:</strong> frontier model and GPT-6 model-profile augmentations.</li>
 </ul>
 <p><strong>TL;DR for BQAA:</strong> the tool list is no longer fixed for a whole run. Any analysis that treats &quot;tools available&quot; as a session-level attribute will be wrong for LangChain agents on both providers. BQAA should record tool-set changes as <strong>events with a position in the conversation</strong>, and ADK should decide whether it wants the same primitive.</p>
 <h3>2. NEW rank: <a href="https://github.com/comet-ml/opik/releases/tag/2.2.78">Opik <code>2.2.78</code></a>: the jury judge reports every vote; experiment reads are 33× faster; ClickHouse cold tier ships</h3>
@@ -167,7 +167,7 @@
 <li><strong>Before:</strong> a PXI agent turn whose server tool raised left an incomplete trace.</li>
 <li><strong>After:</strong> the <code>pxi.turn</code> root span ends in <strong>ERROR status</strong>, the failed TOOL span and its exception event sit beneath it, and the trace appears in the traces list.</li>
 <li><strong>#16380:</strong> the span-list endpoint is sorted by <code>start_time</code>.</li>
-<li><strong>#16391, plus a price update:</strong> gpt-6-sol, gpt-6-luna and claude-opus-5-5 are in the cost tables and the playground.</li>
+<li><strong>#16391, plus a price update:</strong> gpt-6-sol, gpt-6-luna and frontier model are in the cost tables and the playground.</li>
 <li><strong>JS:</strong></li>
 <li>dataset-split write helpers (#15740);</li>
 <li>a secrets-management helper (#15747).</li>
@@ -184,7 +184,7 @@
 <li>live voice conversations in the desktop app (#12093);</li>
 <li>a Z.AI Coding Plan provider (#12205);</li>
 <li><strong>recipe parameter limits</strong> of max 32 params / 200 select options / 128 KiB (#12259);</li>
-<li>Opus 5.5 / GPT-6-sol / GPT-6-luna support (#12447);</li>
+<li>frontier model / GPT-6-sol / GPT-6-luna support (#12447);</li>
 <li><code>strict:false</code> on chat-completions tools (#12272).</li>
 <li><strong>Repo move:</strong> the canonical repo is now <code>aaif-goose/goose</code>. This is the first Goose card in the catalog.</li>
 </ul>
@@ -297,7 +297,7 @@
 </ul>
 <h2>Housekeeping</h2>
 <ul>
-<li><strong>Pack gap:</strong> <code>packs/agy-pack-2026-09-23-0932.md</code> is <strong>ABSENT</strong>. Nothing was invented to fill it.</li>
+<li><strong>Pack gap:</strong> <code>source pack</code> is <strong>ABSENT</strong>. Nothing was invented to fill it.</li>
 <li>I re-probed GitHub releases for 27 watch repos across 15:58–18:05Z, which covers the missing slot plus Muse 1032.</li>
 <li>Found: langchain-anthropic 1.7.4, Codex alpha.3, OpenHands v1.23.0 (all covered above), and <strong><code>langgraph cli==0.4.32</code> (18:02:46Z)</strong>.</li>
 <li><code>langgraph cli==0.4.32</code> is a CLI patch release: NOTE only, not ranked. No pack had reported it.</li>
@@ -322,7 +322,7 @@
   <footer>
     <div class="shell">
       <span class="mono">THE FIELD BRIEF</span>
-      <span>Opus 5.5 · 23 Sep 2026</span>
+      <span>frontier model · 23 Sep 2026</span>
     </div>
   </footer>
 </body>

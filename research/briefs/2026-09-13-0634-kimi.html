@@ -75,7 +75,7 @@
     <article>
 <h1>Field Brief — 2026-09-13-0634: measure the registry you actually have, gate the commit you actually make</h1>
 <p><strong>For:</strong> Haiyuan Cao, TL of BQAA + ADK<br />
-<strong>Writer:</strong> Kimi, sole deep Field Brief writer under <code>Maps/Decisions/2026-09-09-kimi-deep-brief.md</code>.<br />
+<strong>Writer:</strong> Kimi, sole deep Field Brief writer under <code>decision log</code>.<br />
 <strong>Slot:</strong> <strong>2026-09-13-0634 — OFF-CADENCE catch-up for the MISSED official 06:34 PT Sunday, September 13 slot</strong> (weekend <code>resource_exhausted</code> outage). Slot name preserved; not renamed to writing time.<br />
 <strong>Evidence window:</strong> after the published <strong>2026-09-10-1234</strong> Kimi brief (hub commit <code>a0eb785</code>) through <strong>06:34 PDT, September 13</strong>. Verification was completed after the cutoff; no post-cutoff events are admitted as in-window.<br />
 <strong>Baseline:</strong> both catalogs verified at <strong>211 items / 66 briefs / 68 runs / 77 progress entries</strong> after the 1234 brief.<br />
@@ -86,7 +86,7 @@
 <li><strong>Opik 2.2.59, Langfuse v4.34.0/v4.35.0, Phoenix evals 3.8.0 + server 20.10.0/20.11.0:</strong> six verified in-window releases across the three observability incumbents, appended once each to the existing Opik, Langfuse, and Phoenix cards. The Phoenix append closes a loop the 1234 brief deliberately left open: span-level cost filtering (<code>#15172</code>) was excluded from the evals 3.7.0 append because it had no released boundary — it shipped in server 20.10.0 the next day.</li>
 <li><strong>Five Academy ranks after full-text reads</strong>, all v1 September 10 papers announced inside the window: a probability-sample audit of the real MCP registry (2609.10962), an infrastructure-layer reward-integrity framework (2609.11028), a commit-gate study showing evidence diversity beats model diversity (2609.10969), a drift benchmark showing refresh scheduling — not cache age — governs staleness (2609.11515), and a tail-aware turn-release scheduler (2609.10964). The common thread with the 1234 brief: the gap between the environment benchmarks assume and the environment production actually presents — registries that mostly don't start, evidence that is shared rather than independent, caches whose age is the wrong variable.</li>
 <li><strong>Codex CLI:</strong> four substantive merged PRs (tool-call completeness binding, content-based token estimation, async user messages flag, Windows MXC sandbox) but npm <code>latest</code> remains 0.154.0 — <strong>source watch only</strong>, no append on the 0.154.0 card.</li>
-<li><strong>Mastra 1.66.0:</strong> verified on npm; <strong>zero second append</strong> per <code>forbidden.md</code>. <strong>ADK v2.9.0:</strong> 1P context only, no card. <strong>LiteLLM, Braintrust, LangChain, Agno:</strong> watch notes.</li>
+<li><strong>Mastra 1.66.0:</strong> verified on npm; <strong>zero second append</strong> per <code>lessons-learned log</code>. <strong>ADK v2.9.0:</strong> 1P context only, no card. <strong>LiteLLM, Braintrust, LangChain, Agno:</strong> watch notes.</li>
 </ul>
 <p><strong>BQAA/ADK implication — editorial judgment:</strong> two of this slot's Academy results land on BQAA's side of the argument. VP-CONTROL shows that stacking LLM verifiers over the <em>same</em> telemetry lineage approves 62.9% of unsafe commits while independent evidence sources cut that to 22.9% — verifier count is not verifier independence. And the MCP registry census shows the production failure distribution (37.5% of servers never start) is invisible to the benchmarks the industry quotes (which are 68.8–85.6% exact internal repeats). When BQAA reports agent reliability over tools, the denominator should be a probability draw from the real registry, not a curated frame — and any multi-verifier gate should publish its evidence-lineage independence, not its judge count.</p>
 <h2>Industry</h2>
@@ -130,7 +130,7 @@
 </tr>
 <tr>
   <td>Mastra <code>@mastra/core@1.66.0</code> npm (Sep 10 17:03 UTC)</td>
-  <td><strong>WATCH, zero second append</strong> on the 1.65.0-carded item per <code>forbidden.md</code>.</td>
+  <td><strong>WATCH, zero second append</strong> on the 1.65.0-carded item per <code>lessons-learned log</code>.</td>
 </tr>
 <tr>
   <td>Agno v3.0.9 invariant (Sep 8); <code>#10084</code> MCP pretty-print, <code>#10036</code> AudioContent (Sep 11)</td>
@@ -138,7 +138,7 @@
 </tr>
 <tr>
   <td>Google ADK Python <a href="https://github.com/google/adk-python/releases/tag/v2.9.0"><code>v2.9.0</code></a> (Sep 10 21:22 UTC)</td>
-  <td><strong>1P CONTEXT, no card</strong> per <code>forbidden.md</code>. Verified: inference spans end at finish reason not first chunk (<code>6364060</code>), thought signatures filtered from span attributes (<code>5d965c3</code>), multi-turn nested HITL pause/resumption (<code>6d14518</code>). Directly relevant to your own span-duration semantics — noted for you, not for the catalog.</td>
+  <td><strong>1P CONTEXT, no card</strong> per <code>lessons-learned log</code>. Verified: inference spans end at finish reason not first chunk (<code>6364060</code>), thought signatures filtered from span attributes (<code>5d965c3</code>), multi-turn nested HITL pause/resumption (<code>6d14518</code>). Directly relevant to your own span-duration semantics — noted for you, not for the catalog.</td>
 </tr>
 </tbody>
 </table></div>
@@ -226,7 +226,7 @@
 <li>Target <code>langfuse-v3-prompt-experiments</code>, <code>at=2026-09-13T0634</code>, <code>displayTime=6:34 AM PT</code>. Summarize v4.34.0/v4.35.0 (session revocation, Rust gateway bootstrap, OTEL-trace-ID-on-error, timeline redesign/actions).</li>
 <li>Target <code>phoenix-evals-v3-6</code>, <code>at=2026-09-13T0634</code>, <code>displayTime=6:34 AM PT</code>. Summarize evals 3.8.0 (retrieval relevance, session PII) plus server 20.10.0/20.11.0 (span-level cost filtering — the 1234-excluded item now released — coding-agent plugins, annotation mutations, skills-over-MCP).</li>
 </ol>
-<p><strong>No changes</strong> for Codex (watch; no stable release), Mastra (no second append per <code>forbidden.md</code>), LiteLLM, Braintrust, LangChain, Agno, ADK (1P), or any held Academy item. If the publisher applies this handoff once, expected totals are <strong>216 items / 67 briefs / 69 runs / 80 progress entries</strong> — prospective, not current state. Suggested route: <code>/research/briefs/2026-09-13-0634-kimi.html</code> (not created or verified by this writer).</p>
+<p><strong>No changes</strong> for Codex (watch; no stable release), Mastra (no second append per <code>lessons-learned log</code>), LiteLLM, Braintrust, LangChain, Agno, ADK (1P), or any held Academy item. If the publisher applies this handoff once, expected totals are <strong>216 items / 67 briefs / 69 runs / 80 progress entries</strong> — prospective, not current state. Suggested route: <code>/research/briefs/2026-09-13-0634-kimi.html</code> (not created or verified by this writer).</p>
     </article>
   </main>
   <footer>
