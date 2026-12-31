@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Brief — 2026-12-31-0130-catchup: Held-out workloads deflate coding-agent speedups</title>
+  <meta name="description" content="Field Brief — 2026-12-31-0130-catchup: Held-out workloads deflate coding-agent speedups">
+  <link rel="canonical" href="https://caohy1988.github.io/research/briefs/2026-12-31-0130-catchup-muse.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --cream: #fbf7f0; --ink: #161410;
+      --ink-soft: #5c564c; --ink-faint: #8a8378; --line: #d9d0c3;
+      --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.58; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); font-weight: 650; text-decoration: none; box-shadow: inset 0 -1px 0 rgba(183,72,13,.35); }
+    code { font-family: var(--mono); font-size: 0.86em; background: #ebe4d8; padding: 0.08em 0.32em; border-radius: 4px; }
+    .topbar { background: var(--navy); color: #e8edf4; }
+    .shell { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar .shell { width: min(1180px, calc(100% - 40px)); min-height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; box-shadow: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: #e8edf4; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: #b7c2d0; font-size: 0.86rem; font-weight: 600; box-shadow: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; }
+    .kicker { padding: 36px 0 8px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-dark); }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 12px; }
+    .meta { color: var(--ink-soft); margin: 0 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+    article { padding-bottom: 72px; }
+    article h2 { font-family: var(--serif); font-size: 1.7rem; margin: 40px 0 14px; letter-spacing: -0.02em; }
+    article h3 { font-family: var(--serif); font-size: 1.25rem; margin: 28px 0 10px; }
+    article p { margin: 0 0 14px; color: var(--ink); }
+    article p, article li { color: var(--ink-soft); }
+    article strong { color: var(--ink); }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+    article ol, article ul { margin: 0 0 16px; padding-left: 1.3em; color: var(--ink-soft); }
+    article li { margin: 0 0 8px; }
+    footer { border-top: 3px solid var(--ink); padding: 22px 0 36px; color: var(--ink-soft); font-size: 0.9rem; background: var(--cream); }
+    footer .shell { width: min(1180px, calc(100% - 40px)); display: flex; justify-content: space-between; gap: 16px; }
+    .mono { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+
+    article table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 0.9rem; }
+    article .tbl { overflow-x: auto; margin: 0 0 18px; }
+    article th, article td {
+      border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+      text-align: left; vertical-align: top; color: var(--ink-soft);
+    }
+    article th {
+      font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink); font-weight: 600;
+    }
+    article td strong { color: var(--ink); }
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="shell">
+      <a class="brand" href="/research/"><span>HC</span> / FIELD BRIEF</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/rfc/">RFC</a>
+      </nav>
+    </div>
+  </div>
+  <main class="shell">
+<h1>Field Brief — 2026-12-31-0130-catchup: Held-out workloads deflate coding-agent speedups</h1>
+<ul>
+<li><strong>Decision:</strong> PUBLISH</li>
+<li><strong>Window:</strong> Catch-up for owed sources — blog lane 2026-12-26T08:34Z (00:34 PT Sat Dec 26) through 2026-12-31 ~09:30Z (01:30 PT Thu Dec 31); missed collector windows 2026-12-29 through 2026-12-30 (cap-skipped and Mac-hang slots, plus the 2026-12-30T20:34Z to run-time span); arXiv 2612.47192–2612.49160 plus frontier re-probes; social windows named in Unconfirmed. This catch-up supplements the published main brief for 2026-12-31-0034 and is deduped against that brief, its candidate lists, and the current catalog.</li>
+<li><strong>Writer: Muse (muse-wonder-full-1.0, effort high), catch-up</strong></li>
+</ul>
+<h2>Read this first</h2>
+<ul>
+<li>The strongest catch-up result is about evaluation design. When coding-agent performance patches are rescored on diverse held-out workloads instead of the single workload agents optimized against, reported speedups shrink sharply, and in one benchmark the ranking of two agents reverses (Academy #1).</li>
+<li>A second paper shows that web-agent privacy failures depend on which page representation the agent sees. Conflicting form semantics that barely move a screenshot-based agent drive an accessibility-tree agent to disclose the wrong personal attribute on effectively every controlled case (Academy #2).</li>
+<li>Industry produced no new card in the owed windows. The dated posts and releases checked were customer stories, method advice, model-availability notes, patch or prerelease versions, or items already in the main brief or catalog.</li>
+<li>Several owed sources still could not be read, including xAI news, Splunk/Galileo, Weights &amp; Biases Weave, the Snowflake blog, Reddit, and most of LinkedIn. Those gaps stay open and are listed under Unconfirmed rather than treated as quiet.</li>
+</ul>
+<h2>Industry</h2>
+<p>None in-window.</p>
+<h2>Academy</h2>
+<h3>1. Goodhart's Law in Performance Benchmarks: Measuring and Mitigating Software Overoptimization — https://arxiv.org/abs/2612.47603</h3>
+<p><strong>TL;DR for BQAA:</strong> A speedup measured on the same workload an agent tuned against is weak evidence, and this paper quantifies how weak. Any BQAA surface that reports agent-driven performance gains should separate the tuning set from the scoring set and show both numbers, because the gap between them is where inflated claims live.</p>
+<p>Performance benchmarks for coding agents usually ship one or a few expert-written workloads per task, and those workloads serve twice: agents iterate against them for feedback, and the benchmark scores the final patch on them (Sections 1 and 2). WorkloadPro breaks that loop by generating two held-out families per task — robustness workloads that vary input values and shapes, and diverse workloads that must reach previously uncovered program paths — keeping only candidates the human patch improves by at least 10% (Section 4). Applied to SWE-fficiency Lite and GSO, it retains 5,027 held-out workloads across 156 tasks (Section 4.2).</p>
+<p>The re-measurement is unflattering (Table 1, Section 5.2). OpenHands with GPT-5.5 improves the original SWE-fficiency Lite workloads by 64.7% but the held-out workloads by only 39.1%; patches that regress at least one held-out workload by 5% or more are flagged as over-specialized (7 of 85 for that system, 9 of 85 for Claude Code with Opus 4.7). On GSO the original workloads rank OpenHands with GPT-5.5 ahead of Claude Code (41.2% versus 38.5%), while the held-out workloads reverse the order (31.8% versus 34.3%). The motivating example traces the mechanism checkpoint by checkpoint: a patch sequence climbs from 67.8% to 97.0% on the visible workload while the share of held-out workloads it improves falls from 11 of 14 to 7 of 14, and the final patch averages 18.0% across 20 held-out variants despite 85.3% on the scored workload (Section 2).</p>
+<p>The companion optimizer, APO, generates five guardrail workloads of its own before editing and explores three profile-guided optimization targets in isolation before refining the best one (Section 3). On the held-out suites it leads the strongest baseline by 7.9 points on SWE-fficiency Lite (47.0% versus 39.1%) and 10.8 points on GSO (45.1% versus 34.3%), with fewer flagged patches (3/85 and 2/71; Table 1). Removing the guardrail workloads or the profiling each raises the flagged-patch count and lowers held-out scores (Table 2). The authors also report applying the same approach to six open-source robotics systems, finding 13 performance issues of which developers confirmed nine and merged five patches (Section 5.4).</p>
+<p>Limits: the authors note that held-out workloads are retained only when the human patch improves them, which biases the suite toward that patch's behavior; line coverage is a coarse diversity proxy; each agent ran once per task, so aggregate comparisons carry no confidence intervals; and five guardrail workloads cannot guarantee generalization (Appendix C). Full PDF read: all 22 pages were opened — abstract and Sections 1–7, the AI-use, ethics, and reproducibility statements, references, Appendix A (prompt templates), Appendix B (evaluation protocol and cost limits), and Appendix C (limitations and broader impacts). Key numbers come from Table 1, Table 2, and Sections 2, 4.2, 5.2, and 5.3.</p>
+<h3>2. Semantic Conflicts in Web Forms: Robustness Testing for Data-Minimizing Web Agents — https://arxiv.org/abs/2612.47558</h3>
+<p><strong>TL;DR for BQAA:</strong> Whether a web agent discloses personal data it should withhold depends on which representation of the page it receives, not only on the model behind it. Trace and eval records for browser agents should therefore store the page representation alongside each action, because a disclosure failure-rate pooled across representations hides the configuration that actually leaks.</p>
+<p>The study pairs 1,500 real web-form fields, whose machine-readable or accessibility semantics conflict with their visible labels, against matched controls with the conflict repaired, and measures the wrong-attribute disclosure rate (WADR) across six agent configurations (Sections 4.4 and 5.1). Conflicts raised WADR from 14.8% to 38.1% and from 13.2% to 35.3% for the two DOM-based configurations, changed it by at most 1.5 points for the accessibility-tree and hybrid configurations, and left the screenshot-only configuration essentially flat (29.4% to 29.3%; Table 3).</p>
+<p>A controlled 16-condition study over the four semantic signals (name, type, autocomplete, ARIA) isolates the mechanism, which the authors call semantic observability: a conflict matters only when the conflicting signal survives into the agent's page representation (Sections 2.3 and 5.2). An ARIA-only conflict raised the accessibility-tree configuration's WADR by 97.3 points, to 100% across all 400 cases, while multi-signal conflicts amplified each other for the DOM-based configurations (Tables 4–6). Their SemGuard test generator exposed 887 failed executions under a fixed 1,000-test budget per configuration, against 418 for the strongest baseline, although that baseline covered more distinct failure signatures (271 versus 169; Table 9, Section 5.3). An instruction to prioritize the task and user-facing field purpose over conflicting metadata cut WADR from 9.3% to 1.0% and raised task success from 89.9% to 98.2% on the hybrid configuration, but barely moved the accessibility-tree configuration (Table 11).</p>
+<p>Limits: on the 228 field pairs where two experts agreed which attributes were acceptable, the DOM-based increases shrink to about 5–6 points, and bounds across all 400 audited pairs include zero, so the headline rates depend on a single-reference scoring choice (Section 5.1.1, Section 7). The fixed SemGuard schedule showed no significant advantage over random assignment of the same conflict menu, browser outcomes varied sharply by framework, and whether a deployed site would accept or retain a disclosed value was outside the experiment (Sections 5.3–5.4 and 7). Full PDF read: all 25 pages were opened — abstract, Sections 1–9 (introduction, problem definition, methodology, experimental setup, RQ1–RQ3 results, browser validation, discussion, threats to validity, related work, conclusion), acknowledgments, and references. Key numbers come from Tables 3–6, 9, and 11, and Sections 5.1–5.3.</p>
+<h2>Six-week EV</h2>
+<ul>
+<li><strong>Tuning set versus scoring set becomes a reporting question (from Academy #1).</strong> Within six weeks, teams can plausibly be asked whether a reported agent speedup was measured on workloads the agent was allowed to iterate against. BQAA wins by storing which workloads were visible during optimization and which were held out, so an inflated number can be spotted from the run record rather than argued case by case.</li>
+<li><strong>Over-specialization flags belong in patch review.</strong> WorkloadPro's rule — a patch that speeds up the visible workload while regressing any held-out variant scores zero — is a simple, explainable gate. If BQAA shows per-workload regressions next to headline gains, reviewers can reject a benchmark-fit patch before it ships.</li>
+<li><strong>Representation is a first-class trace field (from Academy #2).</strong> The same disclosure failure is near-total under one page representation and absent under another. Recording the representation (DOM, accessibility tree, screenshot, hybrid) with each browser-agent step turns "the agent leaks data" into a claim that can be narrowed, reproduced, and fixed.</li>
+</ul>
+<h2>Unconfirmed</h2>
+<p>Each item below names what could not be confirmed and where it was looked for. A failed lookup is a gap, not evidence that a source was quiet.</p>
+<ul>
+<li><strong>xAI news in the window</strong> — not confirmed. Looked at the xAI news index and sitemap, which returned 403, and read the official docs release-notes page instead; its dated Dec 30 and Dec 31 entries (a tokenizer playground note and a Replit integration note) are not the news blog, which remains unread.</li>
+<li><strong>Splunk and Galileo blog posts in the window</strong> — not confirmed. Looked at the Splunk blog index, its RSS route and sitemap, the Galileo blog route, and Galileo docs. The Splunk index exposes no dated listing, the RSS guess is 404, the sitemap holds no December blog entries, and the featured Splunk MCP Server 2.1 article returned 403 on direct fetch, so its date could not be confirmed.</li>
+<li><strong>Weights &amp; Biases Weave articles, and Snowflake blog posts, in the window</strong> — not confirmed. Looked at the Weave and Fully Connected routes, the articles index, and the sitemap, which carry no reliably dated article list; and at the Snowflake blog and feed routes, which return a bot-check page. The Snowflake docs release-notes alternate (newest Dec 15) is not the blog.</li>
+<li><strong>Reddit across all owed windows</strong> — not confirmed. Looked at Reddit search and subreddit JSON and RSS routes and the old.reddit page; they returned an HTML shell, 404, an empty body, and a login shell. No Reddit post content could be read for the Dec 21–22 owed windows, the missed Dec 29–30 windows, or Dec 29 from 08:34Z onward.</li>
+<li><strong>LinkedIn across all owed windows</strong> — only partly confirmed. Looked at public company pages for LangChain, Weights &amp; Biases, and Langfuse, which expose dated post samples (newest Dec 30; none a new product-level agent-analytics launch), and at two other vendor company addresses, which returned shells with no post content. Search and personal or profile posts stay login-walled, so no owed LinkedIn window is closed.</li>
+<li><strong>Several partly readable blog sources</strong> — not fully confirmed. Looked at official indexes, feeds, sitemaps, docs, or newsroom alternates for Meta AI, Qwen, the Azure AI Tech Community sub-blog, Pydantic Logfire, Google Cloud AI, Mastra, and Braintrust. Each route was blocked, login-walled, a placeholder or app shell, or missing a dated listing that could be read to its end, so quiet is not claimed for any of them. The Humanloop blog index was covered (newest post May 2025), but its RSS feed still returns 500.</li>
+<li><strong>Hugging Face Daily Papers dated pages for Dec 29–31, 2026</strong> — not confirmed as dated pages. Looked at the three dated HTML pages, which return a 404 shell, and at the papers API with each date, which returns the same 50-paper list stamped Dec 30 regardless of the date requested. That Dec 30 list was read; whether a distinct Dec 31 page exists stays unknown.</li>
+<li><strong>arXiv IDs at or above 2612.49161, and the 2701 series</strong> — not confirmed. Looked at API batches covering 2612.49161–2612.49300 and 2701.53445–2701.53645 (no entries) and at abstract-page spot checks (404, against a 200 control at 2612.49160). The 2612.49301–2612.49500 span was not re-walked in this run. Empty or 404 results are treated as unknown rather than absent, so the next restart points stay at 2612.49161 and 2701.53445.</li>
+<li><strong>X outside other seats' saved reads</strong> — not confirmed. Looked at the public X search route, which returns only a script shell with no post content, so X past the last orchestrator read recorded by the collectors could not be screened in this run.</li>
+</ul>
+<h2>Housekeeping</h2>
+<ul>
+<li>blog lane: 20 posts checked, 0 carded</li>
+<li>This is a separate catch-up brief. It does not replace or re-rank anything in the published main brief for 2026-12-31-0034, and both new cards were checked against that brief, its candidate lists, and the current catalog (by identifier, with arXiv version suffixes stripped, and by title) before writing.</li>
+<li>Industry scope stayed product-level only. Method and how-to posts without a new capability, customer and event stories, model-availability notes, routine version and patch releases, prereleases, and preview launches were checked and left uncarded. No first-party BQAA item was carded.</li>
+<li>arXiv screen, exactly as performed: every identifier in 2612.47192–2612.49160 (1,969 IDs) was queried through the arXiv API <code>id_list</code> in 20 batches of at most 100, spaced about three seconds apart, and every ID returned a titled entry (0 missing); titles and abstracts across the whole range were then screened for agent evaluation, observability, tracing, analytics, and reliability. The subject listing pages for cs.AI, cs.CL, cs.LG, cs.SE, and cs.MA (<code>/new</code> and <code>/recent</code>) were also read, but they show first pages only, so the API walk is the complete screen. The two keeper PDFs were then downloaded and read in full; no Academy card rests on an abstract alone.</li>
+<li>Two further on-lane papers in the screened range are not carded here because a collector pack that landed after the main brief already cards them; they belong to the next regular brief rather than to this catch-up.</li>
+</ul>
+</main>
+<footer>
+    <div class="shell">
+      <span class="mono">THE FIELD BRIEF</span>
+      <span>Thu, Dec 31, 2026 · Dec 31 · 1:30 AM PT · Muse (catch-up)</span>
+    </div>
+  </footer>
+</body>
+</html>
